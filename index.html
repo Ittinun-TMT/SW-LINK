@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SW-Link · Service-Warehouse Link</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23F37021'/%3E%3Cpath d='M9 7h9M9 12h9M9 17h9M5 7h.01M5 12h.01M5 17h.01' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>SW-LINK · Service-Warehouse Link</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23F37021'/%3E%3Cg fill='none' stroke='white' stroke-width='1.8'%3E%3Crect x='5' y='5' width='5.5' height='5.5' rx='1.4'/%3E%3Crect x='13.5' y='5' width='5.5' height='5.5' rx='1.4'/%3E%3Crect x='5' y='13.5' width='5.5' height='5.5' rx='1.4'/%3E%3Crect x='13.5' y='13.5' width='5.5' height='5.5' rx='1.4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="dns-prefetch" href="https://script.googleusercontent.com">
@@ -3638,7 +3638,7 @@ function lgTick(){const el=$('#lgClock');if(!el||$('#login').classList.contains(
   el.textContent=d.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.'}
 lgTick();setInterval(lgTick,15000);
 function showLogin(msg){lgTick();$('#login').classList.remove('hide');$('#lgErr').textContent=msg||'';const e=LS.get('svwh_emp','');$('#lgEmp').value=e;setTimeout(()=>{$('#lgEmp').focus();$('#lgEmp').select()},80)}
-function toLogin(msg){$$('.qban').forEach(x=>x.remove());document.body.classList.remove('qb-on');$('#toasts').innerHTML='';document.body.classList.remove('phone');try{ME&&sessionStorage.removeItem('svwh_sec_'+ME.emp)}catch(e){}$('#secp').classList.remove('on');TOKEN='';ME=null;R=[];DV='';document.title='ระบบใบสั่งงาน Warehouse 2';LS.del('svwh_tok');LS.del('svwh_snap');IDB.del('snap');$('#shell').hidden=true;$('#dock').classList.remove('on');closeOverlays();LD.hide();showLogin(msg)}
+function toLogin(msg){$$('.qban').forEach(x=>x.remove());document.body.classList.remove('qb-on');$('#toasts').innerHTML='';document.body.classList.remove('phone');try{ME&&sessionStorage.removeItem('svwh_sec_'+ME.emp)}catch(e){}$('#secp').classList.remove('on');TOKEN='';ME=null;R=[];DV='';document.title='SW-LINK · Service-Warehouse Link';LS.del('svwh_tok');LS.del('svwh_snap');IDB.del('snap');$('#shell').hidden=true;$('#dock').classList.remove('on');closeOverlays();LD.hide();showLogin(msg)}
 /* ---------- เปิดเร็ว: เก็บ Master + ข้อมูลล่าสุดไว้ในเครื่อง · Master ส่งซ้ำเฉพาะเมื่อมีการแก้ชีท ---------- */
 /* แคชในเครื่อง: รายการงาน (snap) + ลูกค้า/สินค้า (master) เก็บใน IndexedDB (ไม่ติดเพดาน ~5 MB ของ localStorage) · IndexedDB ใช้ไม่ได้ → ใช้ localStorage แทน */
 let MASTERC=null;
@@ -3707,7 +3707,7 @@ function startApp(){$('#login').classList.add('hide');$('#shell').hidden=false;s
   const pn=$('#pNav [data-n]');if(ME.group==='QA'){pn.dataset.n='qa';$('i',pn).textContent='🔍'}else{pn.dataset.n='wh';$('i',pn).textContent='📦'}
   {const g=gtShow();$('#pNav [data-n=gt]').hidden=!g;$('#pNav').classList.toggle('n3',g)}
   $('#bellBtn').hidden=ME.group==='WH';   // WH ไม่ใช้กระดิ่ง
-  const bt=ME.group==='WH'?'WH Prepare':ME.group==='QA'?'QA':'SV → WH';$('#brandT').textContent=bt;document.title=bt+' · ระบบใบสั่งงาน Warehouse 2';
+  const bt=ME.group==='WH'?'WH Prepare':ME.group==='QA'?'QA':'SV → WH';$('#brandT').textContent=bt;document.title='SW-LINK · Work Orders';
   if(LS.get('svwh_mini',false))document.body.classList.add('navmini');navMiniUI();
   $('#fzSide').innerHTML=fzSeg();
   loadDraft();buildNav();syncLabel();offRestore();quotaPeek();setTimeout(()=>{if(ME&&!$('#secp.on')&&!navigator.webdriver)startTour()},1400);   // ชุดทดสอบอัตโนมัติ (webdriver) ไม่เปิดเอง
