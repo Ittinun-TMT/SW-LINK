@@ -3145,6 +3145,71 @@ body.phone .p-nav.n3{grid-template-columns:repeat(3,1fr)}
 .lx-app.soon .lk{position:absolute;top:8px;right:9px}.lx-app.soon .lk svg{width:12px;height:12px}
 .lx-app.soon .at b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:900px){.lx-app.soon{padding:9px 4px}}
+/* ===================== HUB · เลือก Project ===================== */
+.hub{position:fixed;inset:0;z-index:70;background:#050F22;color:#fff;overflow:hidden auto;opacity:0;visibility:hidden;transition:opacity .45s var(--out),visibility .45s}
+.hub.on{opacity:1;visibility:visible}
+.hub[hidden]{display:none}
+body.hub-on{overflow:hidden}
+.hb-wrap{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;gap:28px;padding:32px clamp(22px,5vw,72px) 26px;max-width:1440px;margin:0 auto;box-sizing:border-box}
+.hb-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hb-me{display:flex;align-items:center;gap:12px;padding:6px 6px 6px 8px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);min-width:0;animation:lxIn .7s var(--out) both}
+.hb-me .av{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(246,180,76,.22),rgba(243,112,33,.12));color:#F6C27A;flex:none}
+.hb-me .av svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.hb-me .t{min-width:0}.hb-me .t b{display:block;font-size:calc(14.5px*var(--fz,1));font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-me .t small{display:block;font-size:calc(11.5px*var(--fz,1));color:#9FB0CC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.hb-out{width:38px;height:38px;border-radius:12px;border:0;background:rgba(255,255,255,.06);color:#B9C6DC;display:grid;place-items:center;cursor:pointer;flex:none;transition:background-color .2s,color .2s}
+.hb-out:hover{background:rgba(239,68,68,.16);color:#FFB4B4}
+.hb-out svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hb-main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px;min-height:0}
+.hb-hero>*{animation:lxIn .8s var(--out) both}.hb-hero>:nth-child(2){animation-delay:.06s}.hb-hero>:nth-child(3){animation-delay:.12s}
+.hb-hero .lx-kicker{margin-bottom:14px}.hb-hero .lx-kicker b{font-weight:400}
+.hb-hero h1{font-size:clamp(36px,4.2vw,58px);line-height:1.08;margin:0 0 12px;font-weight:500;letter-spacing:-1px}
+.hb-hero h1 em{font-style:normal;background:linear-gradient(90deg,#FFB35C,#F6C27A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hb-sub{margin:0;color:#9FB0CC;font-size:calc(16px*var(--fz,1))}
+.hb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.hb-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;min-height:290px;padding:20px 20px 18px;border-radius:24px;font:inherit;color:inherit;box-sizing:border-box;animation:lxIn .8s var(--out) both;min-width:0}
+.hb-card:nth-child(2){animation-delay:.06s}.hb-card:nth-child(3){animation-delay:.12s}.hb-card:nth-child(4){animation-delay:.18s}
+.hb-ct{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:18px}
+.hb-n{font-size:calc(12.5px*var(--fz,1));letter-spacing:2px;color:#8FA1C0;font-variant-numeric:tabular-nums}
+.hb-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:12px;flex:none}
+.hb-ic svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hb-card>b{font-size:calc(21px*var(--fz,1));font-weight:500;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-card>small{font-size:calc(13px*var(--fz,1));color:#9FB0CC;line-height:1.5}
+.hb-cf{margin-top:auto;width:100%;display:flex;align-items:center;justify-content:space-between;padding-top:14px}
+/* live */
+.hb-card.on{cursor:pointer;border:1px solid rgba(246,180,76,.42);background:linear-gradient(160deg,rgba(246,180,76,.18),rgba(255,139,62,.05) 55%,rgba(255,255,255,.02));box-shadow:0 22px 50px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.1);transition:transform .35s var(--out),box-shadow .35s var(--out),border-color .35s}
+.hb-card.on::before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:radial-gradient(420px 220px at 20% 0%,rgba(255,179,92,.22),transparent 70%);pointer-events:none}
+.hb-card.on:hover,.hb-card.on:focus-visible{transform:translateY(-4px);border-color:rgba(255,179,92,.75);box-shadow:0 30px 60px rgba(0,0,0,.34),0 0 0 4px rgba(246,180,76,.14),inset 0 1px 0 rgba(255,255,255,.12);outline:none}
+.hb-card.on .hb-ic{background:linear-gradient(135deg,#FFB35C,#F37021);color:#fff;box-shadow:0 10px 24px rgba(243,112,33,.45)}
+.hb-card.on .hb-n{color:#E6C28A}
+.hb-card .lv{font-style:normal;font-size:calc(11px*var(--fz,1));letter-spacing:1.4px;font-weight:600;color:#7FE3B8;background:rgba(34,197,139,.12);border:1px solid rgba(34,197,139,.35);padding:4px 10px;border-radius:20px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.hb-card .lv::before{content:"";width:6px;height:6px;border-radius:50%;background:#22C58B;box-shadow:0 0 8px #22C58B}
+.hb-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;margin-top:14px}
+.hb-st span{display:flex;flex-direction:column;gap:1px;padding:8px 9px;border-radius:12px;background:rgba(5,15,34,.35);border:1px solid rgba(255,255,255,.07);font-size:calc(11px*var(--fz,1));color:#9FB0CC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-st b{font-size:calc(19px*var(--fz,1));font-weight:500;color:#fff;font-variant-numeric:tabular-nums;line-height:1.2}
+.hb-card.on .hb-cf span{font-size:calc(14.5px*var(--fz,1));font-weight:500;color:#FFD3A1}
+.hb-card.on .hb-cf i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#FFB35C,#F37021);box-shadow:0 8px 20px rgba(243,112,33,.4);transition:transform .35s var(--out)}
+.hb-card.on:hover .hb-cf i{transform:translateX(4px)}
+.hb-cf i svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* soon */
+.hb-card.soon{border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.025);cursor:default}
+.hb-card.soon .hb-ic{background:rgba(255,255,255,.05);color:#5E7194}
+.hb-card.soon>b{color:#C5D1E5}.hb-card.soon>small{color:#7487A6}
+.hb-lk{color:#6E80A0;display:grid}.hb-lk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9}
+.hb-card.soon .hb-cf em{font-style:normal;font-size:calc(11px*var(--fz,1));letter-spacing:1.5px;text-transform:uppercase;color:#C9A66B}
+.hb-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:calc(12.5px*var(--fz,1));color:#7487A6;animation:lxIn .9s var(--out) .2s both}
+.hb-foot b{color:#C9D4E8;font-weight:500}.hb-foot a{color:#F4A35A;text-decoration:none;font-weight:600;border-bottom:1px dashed rgba(244,163,90,.5)}
+@media (max-width:1180px){.hb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hb-card{min-height:0}.hb-card.on{grid-row:span 3}.hb-card.soon{flex-direction:row;align-items:center;gap:14px;padding:14px 16px;flex-wrap:nowrap}
+  .hb-card.soon .hb-ct{order:3;width:auto;margin:0 0 0 auto;gap:10px}.hb-card.soon .hb-ic{width:42px;height:42px;margin:0;border-radius:13px}.hb-card.soon>b{font-size:calc(16px*var(--fz,1))}.hb-card.soon>small{display:none}.hb-card.soon .hb-cf{display:none}
+  .hb-card.soon .hb-n{order:2}}
+@media (max-width:700px){.hb-wrap{padding:18px 16px 18px;gap:18px}.hb-top .lx-logo small{display:none}.hb-me .t small{max-width:130px}.hb-me .t b{font-size:calc(13.5px*var(--fz,1))}.hb-me .av{display:none}
+  .hb-main{justify-content:flex-start;gap:20px}.hb-hero h1{font-size:calc(34px*var(--fz,1))}.hb-sub{font-size:calc(14.5px*var(--fz,1))}
+  .hb-grid{grid-template-columns:1fr;gap:10px}.hb-card.on{grid-row:auto;padding:16px}.hb-card.on .hb-ct{margin-bottom:10px}.hb-card.on .hb-ic{width:46px;height:46px}
+  .hb-foot{flex-direction:column;gap:4px;font-size:calc(12px*var(--fz,1))}}
+.hb-top .lx-logo b{white-space:nowrap}
+@media (max-width:1180px){.hb-card.soon .hb-n{display:none}}
+@media (max-width:700px){.hb-top .lx-mark{width:42px;height:42px;border-radius:13px}.hb-top .lx-mark::after{inset:-4px;border-radius:16px}.hb-top .lx-mark svg{width:21px;height:21px}.hb-top .lx-logo{gap:11px}.hb-top .lx-logo b{font-size:calc(17px*var(--fz,1))}
+  .hb-me .t small .r{display:none}.hb-me{padding:5px 5px 5px 12px}.hb-out{width:34px;height:34px}}
 
 </style>
 </head>
@@ -3206,13 +3271,33 @@ body.phone .p-nav.n3{grid-template-columns:repeat(3,1fr)}
   </div>
 </div>
 
+<!-- ============ HUB · เลือก Project หลังเข้าสู่ระบบ ============ -->
+<div class="hub lux" id="hub" hidden>
+  <div class="lx-bg" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><div class="lx-grid"></div><div class="lx-grain"></div></div>
+  <div class="hb-wrap">
+    <header class="hb-top">
+      <div class="lx-logo"><span class="lx-mark"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></span><span><b>SW-Link</b><small>SERVICE-WAREHOUSE LINK</small></span></div>
+      <div class="hb-me"><span class="av" id="hbAv"></span><span class="t"><b id="hbNick"></b><small id="hbRole"></small></span><button type="button" class="hb-out" id="hbOut" title="ออกจากระบบ" aria-label="ออกจากระบบ"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg></button></div>
+    </header>
+    <main class="hb-main">
+      <div class="hb-hero">
+        <p class="lx-kicker"><span></span><b id="hbHi">สวัสดี</b></p>
+        <h1>Select a <em>project</em></h1>
+        <p class="hb-sub">เลือกระบบงานที่ต้องการเข้าใช้งาน</p>
+      </div>
+      <div class="hb-grid" id="hbGrid"></div>
+    </main>
+    <footer class="hb-foot"><span>Sync the Need, Speed the Supply.</span><span>ไม่พบระบบงานที่ต้องการ? ติดต่อ <b>Nine Engineer</b> · Tel : <a href="tel:2521">2521</a></span></footer>
+  </div>
+</div>
+
 <!-- ============ SHELL ============ -->
 <div class="shell" id="shell" hidden>
   <aside class="nav sb" id="nav" aria-label="เมนูหลัก">
    <div class="sb-in">
     <div class="sb-head">
       <div class="sb-mark"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg></div>
-      <div class="sb-bt"><b id="brandT">SV → WH</b><small>WAREHOUSE 2</small></div>
+      <div class="sb-bt"><b id="brandT">SV → WH</b><small>WORK ORDERS</small></div>
       <button type="button" class="sb-tg" id="navToggle" data-tip="ย่อเมนู" aria-label="ย่อเมนู"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/><path d="M19 6.5 13.5 12l5.5 5.5" opacity=".45"/></svg></button>
     </div>
     <nav class="nav-items" id="navItems"></nav>
@@ -3220,6 +3305,7 @@ body.phone .p-nav.n3{grid-template-columns:repeat(3,1fr)}
       <div class="sb-tools">
         <button type="button" class="sb-row" id="sync" data-tip="อัปเดตข้อมูล"><span class="sb-ic"><i class="sb-dot"></i></span><span class="sb-tx" id="syncT">—</span></button>
         <div class="sb-row sb-fz" id="fzRow" data-tip="ขนาดตัวอักษร"><button type="button" class="sb-ic" id="fzCyc" aria-label="เปลี่ยนขนาดตัวอักษร"><b>ก</b><small>+</small></button><span class="sb-tx" id="fzSide"></span></div>
+        <button type="button" class="sb-row" id="btnHub" hidden data-tip="เปลี่ยน Project"><span class="sb-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span class="sb-tx">เปลี่ยน Project</span></button>
         <button type="button" class="sb-row" id="btnTour" data-tip="คำแนะนำการใช้งาน"><span class="sb-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6M12 17.2h.01"/></svg></span><span class="sb-tx">คำแนะนำการใช้งาน</span></button>
         <button type="button" class="sb-row" id="btnUI" hidden data-tip="สลับหน้าจอ"></button>
       </div>
@@ -3633,12 +3719,36 @@ function renderLxApps(){const el=$('#lxApps');if(!el)return;const live=PROJECTS.
   el.innerHTML=live.map(p=>`<div class="lx-app on"><span class="ai"><svg viewBox="0 0 24 24">${p.ic||''}</svg></span><div class="at"><b>${esc(p.t)}</b><small>${esc(p.d)}</small></div><em class="lv">LIVE</em></div>`).join('')
     +`<div class="lx-soon"><div class="lx-sh"><span>${soon.length} more modules</span><i></i><small>Coming soon</small></div><div class="lx-sg" style="--n:${soon.length}">${soon.map((p,i)=>`<div class="lx-app soon"><span class="ai n">${String(PROJECTS.indexOf(p)+1).padStart(2,'0')}</span><div class="at"><b>${esc(p.t)}</b><small>${esc(p.d)}</small></div><span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg></span></div>`).join('')}</div></div>`}
 renderLxApps();
+/* ===================== HUB · เลือก Project หลังเข้าสู่ระบบ =====================
+ * SV / WH / Admin → เลือก Project ก่อน · QA ใช้ได้แค่ Work Orders → เข้าตรงเลย
+ * เปิดแท็บเดิมซ้ำ (รีโหลด) → จำ Project ที่เลือกไว้ในแท็บนี้ ไม่ถามซ้ำ */
+const hubOK=()=>!!ME&&ME.group!=='QA';
+const HUBK='swl_proj';let HUBWANT=false;   // true = กำลังรอเลือก Project → ยังไม่เปิดตัวเลือก Gate / Section
+function hubStats(){const t=todayISO(),c=s=>R.filter(r=>r.status===s).length;
+  if(ME.group==='WH')return [[c('รอเตรียม'),'รอจัดเตรียม'],[c('กำลังเตรียม'),'กำลังเตรียม'],[R.filter(r=>r.status==='Complete'&&(r.whTime||'').startsWith(t)).length,'เสร็จวันนี้']];
+  return [[c('รอ QA'),'รอ QA'],[c('รอเตรียม')+c('กำลังเตรียม'),'รอ WH'],[c('รอ SV แก้ไข'),'ส่งกลับแก้ไข']]}
+const LOCK_IC='<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg>';
+function renderHub(){const h=new Date().getHours();
+  $('#hbHi').textContent=(h<5?'สวัสดีตอนดึก':h<11?'อรุณสวัสดิ์':h<16?'สวัสดีตอนบ่าย':h<19?'สวัสดีตอนเย็น':'สวัสดีตอนค่ำ')+' · คุณ'+(ME.nickname||'');
+  $('#hbAv').innerHTML=AV_IC;$('#hbNick').textContent=ME.nickname||'';$('#hbRole').innerHTML=(ME.roleLabel?`<span class="r">${esc(ME.roleLabel)}</span>`:'')+(ME.roleLabel&&ME.dep?'<span class="r"> · </span>':'')+esc(ME.dep||'');
+  $('#hbGrid').innerHTML=PROJECTS.map((p,i)=>{const n=String(i+1).padStart(2,'0');
+    if(!p.live)return `<div class="hb-card soon" aria-disabled="true"><div class="hb-ct"><span class="hb-n">${n}</span><span class="hb-lk">${LOCK_IC}</span></div><span class="hb-ic"><svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5" stroke-dasharray="3 3"/></svg></span><b>${esc(p.t)}</b><small>${esc(p.d)}</small><div class="hb-cf"><em>Coming soon</em></div></div>`;
+    return `<button type="button" class="hb-card on" data-proj="${p.k}"><div class="hb-ct"><span class="hb-n">${n}</span><em class="lv">LIVE</em></div><span class="hb-ic"><svg viewBox="0 0 24 24">${p.ic||''}</svg></span><b>${esc(p.t)}</b><small>${esc(p.d)}</small><div class="hb-st">${hubStats().map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}</div><div class="hb-cf"><span>เข้าใช้งาน</span><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div></button>`}).join('')}
+function showHub(){if(!hubOK())return false;HUBWANT=true;renderHub();const el=$('#hub');el.hidden=false;requestAnimationFrame(()=>el.classList.add('on'));document.body.classList.add('hub-on');
+  setTimeout(()=>{const b=$('#hbGrid [data-proj]');b&&b.focus({preventScroll:true})},350);return true}
+function hubEnter(k){try{sessionStorage.setItem(HUBK,k)}catch(e){}HUBWANT=false;if(curView==='wh')setTimeout(()=>renderWH(),480);const el=$('#hub');el.classList.remove('on');document.body.classList.remove('hub-on');setTimeout(()=>{if(!el.classList.contains('on'))el.hidden=true},450);
+  setTimeout(()=>{if(ME&&!$('#secp.on')&&!navigator.webdriver)startTour()},700)}
+function hubHide(){HUBWANT=false;const el=$('#hub');el.classList.remove('on');el.hidden=true;document.body.classList.remove('hub-on')}
+const hubPicked=()=>{try{return !!sessionStorage.getItem(HUBK)}catch(e){return false}};
+$('#hbGrid').addEventListener('click',e=>{const b=e.target.closest('[data-proj]');if(b)hubEnter(b.dataset.proj)});
+$('#hbOut').onclick=()=>$('#btnOut').click();
+$('#btnHub').onclick=()=>{closeOverlays();showHub()};
 function lgTick(){const el=$('#lgClock');if(!el||$('#login').classList.contains('hide'))return;const d=new Date(),h=d.getHours();
   $('#lgHi').textContent=h<5?'สวัสดีตอนดึก':h<11?'อรุณสวัสดิ์':h<16?'สวัสดีตอนบ่าย':h<19?'สวัสดีตอนเย็น':'สวัสดีตอนค่ำ';
   el.textContent=d.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.'}
 lgTick();setInterval(lgTick,15000);
 function showLogin(msg){lgTick();$('#login').classList.remove('hide');$('#lgErr').textContent=msg||'';const e=LS.get('svwh_emp','');$('#lgEmp').value=e;setTimeout(()=>{$('#lgEmp').focus();$('#lgEmp').select()},80)}
-function toLogin(msg){$$('.qban').forEach(x=>x.remove());document.body.classList.remove('qb-on');$('#toasts').innerHTML='';document.body.classList.remove('phone');try{ME&&sessionStorage.removeItem('svwh_sec_'+ME.emp)}catch(e){}$('#secp').classList.remove('on');TOKEN='';ME=null;R=[];DV='';document.title='SW-LINK';LS.del('svwh_tok');LS.del('svwh_snap');IDB.del('snap');$('#shell').hidden=true;$('#dock').classList.remove('on');closeOverlays();LD.hide();showLogin(msg)}
+function toLogin(msg){$$('.qban').forEach(x=>x.remove());document.body.classList.remove('qb-on');$('#toasts').innerHTML='';document.body.classList.remove('phone');try{ME&&sessionStorage.removeItem('svwh_sec_'+ME.emp)}catch(e){}$('#secp').classList.remove('on');TOKEN='';ME=null;R=[];DV='';document.title='SW-LINK';LS.del('svwh_tok');LS.del('svwh_snap');IDB.del('snap');$('#shell').hidden=true;hubHide();try{sessionStorage.removeItem(HUBK)}catch(e){}$('#dock').classList.remove('on');closeOverlays();LD.hide();showLogin(msg)}
 /* ---------- เปิดเร็ว: เก็บ Master + ข้อมูลล่าสุดไว้ในเครื่อง · Master ส่งซ้ำเฉพาะเมื่อมีการแก้ชีท ---------- */
 /* แคชในเครื่อง: รายการงาน (snap) + ลูกค้า/สินค้า (master) เก็บใน IndexedDB (ไม่ติดเพดาน ~5 MB ของ localStorage) · IndexedDB ใช้ไม่ได้ → ใช้ localStorage แทน */
 let MASTERC=null;
@@ -3680,7 +3790,7 @@ $('#lgForm').addEventListener('submit',async e=>{e.preventDefault();if(LGBUSY)re
   LGBUSY=1;try{const j=await api('login',{emp,days:CFG.listDays,mv:mvLocal(),bv:BATS.v,...px},byteProg(LD,1));
     if(px.pin||px.newPin)LS.set('svwh_pin_'+emp,1);else LS.del('svwh_pin_'+emp);pinUI('');
     TOKEN=j.token;LS.set('svwh_tok',TOKEN);if($('#lgRemember').checked)LS.set('svwh_emp',emp);else LS.del('svwh_emp');
-    LD.step(2,`สวัสดีคุณ${j.user.nickname}`);await frame();applyBoot(j);startApp();await LD.ok(`ยินดีต้อนรับ คุณ${ME.nickname}`)}
+    LD.step(2,`สวัสดีคุณ${j.user.nickname}`);await frame();applyBoot(j);try{sessionStorage.removeItem(HUBK)}catch(e){}HUBWANT=hubOK();startApp();showHub();await LD.ok(`ยินดีต้อนรับ คุณ${ME.nickname}`)}
   catch(x){LD.hide();$('#lgErr').textContent=String(x.message||'').replace(/ติดต่อผู้จัดการ Service( เพื่อเพิ่มผู้ใช้)?/,'ติดต่อ Nine Engineer (Tel 2521)$1');shakeEl($('#lgForm'));
     if(x.code==='PIN_NEED'||x.code==='PIN_BAD'||x.code==='PIN_LOCK'){LS.set('svwh_pin_'+emp,1);pinUI('need');if(x.code==='PIN_NEED')$('#lgErr').textContent=''}
     else if(x.code==='PIN_SET'){pinUI('set');if(!px.newPin)$('#lgErr').textContent=''}
@@ -3688,15 +3798,15 @@ $('#lgForm').addEventListener('submit',async e=>{e.preventDefault();if(LGBUSY)re
 async function resume(){
   const s=(await IDB.get('snap'))||LS.get('svwh_snap'),mc=MASTERC=(await IDB.get('master'))||LS.get('svwh_master')||null;
   if(s&&s.ME&&mc&&mc.d){                         // เปิดทันทีจากข้อมูลในเครื่อง แล้วอัปเดตเบื้องหลัง
-    ME=s.ME;CFG=Object.assign(CFG,s.CFG||{});ROLES=CFG.roles||{};R=s.R||[];DV=s.dv||'';SNAPDAYS=(s.CFG||{}).listDays||0;PREFS=s.PREFS||{me:{},team:{}};WSTAFF=s.WSTAFF||[];renderChips();setMaster(mc.d);lastSync=s.t||0;startApp();bgBoot();return}
+    ME=s.ME;CFG=Object.assign(CFG,s.CFG||{});ROLES=CFG.roles||{};R=s.R||[];DV=s.dv||'';SNAPDAYS=(s.CFG||{}).listDays||0;PREFS=s.PREFS||{me:{},team:{}};WSTAFF=s.WSTAFF||[];renderChips();setMaster(mc.d);lastSync=s.t||0;HUBWANT=hubOK()&&!hubPicked();startApp();if(HUBWANT)showHub();bgBoot();return}
   LD.show('กำลังโหลดข้อมูล','',['เชื่อมต่อเซิร์ฟเวอร์','รับข้อมูลลูกค้า · Material · ใบสั่งงาน','จัดเตรียมหน้าจอ'],[.62,.3,.08]);
-  try{const j=await api('bootstrap',{days:CFG.listDays,mv:''},byteProg(LD,1));LD.step(2);await frame();applyBoot(j);startApp();await LD.ok('พร้อมใช้งาน')}
+  try{const j=await api('bootstrap',{days:CFG.listDays,mv:''},byteProg(LD,1));LD.step(2);await frame();applyBoot(j);HUBWANT=hubOK()&&!hubPicked();startApp();if(HUBWANT)showHub();await LD.ok('พร้อมใช้งาน')}
   catch(e){LD.hide();if(e.code!=='AUTH')showLogin(e.message)}}
 async function bgBoot(){syncing=true;setSync('ing');$('#syncT').textContent='กำลังอัปเดต…';rfBusy(true);topline(true);
   try{const dl=!!(DV&&SNAPDAYS),j=await api('bootstrap',dl?{days:CFG.listDays,mv:mvLocal(),bv:BATS.v,dv:DV,delta:1,sd:SNAPDAYS}:{days:CFG.listDays,mv:mvLocal(),bv:BATS.v}),rc=j.user.role!==ME.role||j.user.dep!==ME.dep;SNAPDAYS=0;
     if(rc&&j.delta){DV='';return await bgBoot()}   // บทบาท/ทีมเปลี่ยน → ขอข้อมูลทั้งหมดใหม่
     applyBoot(j);
-    if(rc){buildNav();go(curView,true)}setSync('');afterSync()}
+    if(rc){buildNav();go(curView,true)}setSync('');afterSync();if($('#hub.on'))renderHub()}
   catch(e){setSync('err')}
   finally{syncing=false;syncLabel();topline(false);rfBusy(false)}}
 applyFz(LS.get('svwh_fz',1));
@@ -3706,11 +3816,11 @@ function startApp(){$('#login').classList.add('hide');$('#shell').hidden=false;s
   applyUI();   // WH_OP: มือถือเสมอ · QA / QA_LEAD: เลือกตามเครื่อง หรือสลับเองได้
   const pn=$('#pNav [data-n]');if(ME.group==='QA'){pn.dataset.n='qa';$('i',pn).textContent='🔍'}else{pn.dataset.n='wh';$('i',pn).textContent='📦'}
   {const g=gtShow();$('#pNav [data-n=gt]').hidden=!g;$('#pNav').classList.toggle('n3',g)}
-  $('#bellBtn').hidden=ME.group==='WH';   // WH ไม่ใช้กระดิ่ง
+  $('#bellBtn').hidden=ME.group==='WH';$('#btnHub').hidden=!hubOK();   // WH ไม่ใช้กระดิ่ง
   const bt=ME.group==='WH'?'WH Prepare':ME.group==='QA'?'QA':'SV → WH';$('#brandT').textContent=bt;document.title='SW-LINK';
   if(LS.get('svwh_mini',false))document.body.classList.add('navmini');navMiniUI();
   $('#fzSide').innerHTML=fzSeg();
-  loadDraft();buildNav();syncLabel();offRestore();quotaPeek();setTimeout(()=>{if(ME&&!$('#secp.on')&&!navigator.webdriver)startTour()},1400);   // ชุดทดสอบอัตโนมัติ (webdriver) ไม่เปิดเอง
+  loadDraft();buildNav();syncLabel();offRestore();quotaPeek();setTimeout(()=>{if(ME&&!$('#secp.on')&&!HUBWANT&&!navigator.webdriver)startTour()},1400);   // ชุดทดสอบอัตโนมัติ (webdriver) ไม่เปิดเอง
   const first=has('create')?'sv':ME.group==='QA'?'qa':ME.group==='WH'?'wh':'tk';go(LS.get('svwh_view_'+ME.emp,first),true);
 }
 /* ===================== กันข้อมูลหาย (สัญญาณอ่อน / แอปรีโหลด) =====================
@@ -5613,7 +5723,7 @@ function docCard(r,i,ani){const st=r.status,sel=WSEL.has(r.docNo),w=st==='รอ
    ${r.remark?`<div class="dc-rm" title="${esc(r.remark)}">💬 ${esc(r.remark)}</div>`:''}${r.qaRemark?`<div class="dc-qa">QA: ${esc(r.qaRemark)}</div>`:''}
    <div class="dc-f">${qw?'<span class="pp qwait">🔍 รอ QA คัดสภาพ · เตรียมของให้ QA ตรวจ</span>':r.startTime||r.whPrep?`<span class="pp">${r.startTime?`👷 ${esc(r.prepBy||'-')} · 🔍 ${esc(r.checkBy||'-')}`:`📌 ${esc(r.prepBy)}`}</span>`:'<span class="pp mut">ยังไม่เริ่ม</span>'}
      ${!w&&!qw?`<span class="ph ${imgN(r)?'ok':''}">📷 ${imgN(r)}/2</span>`:''}${dr?'<span class="dr" title="มีข้อมูลที่ยังไม่บันทึก">● ร่าง</span>':''}<span class="sp"></span>${btn}</div></article>`}
-function renderWH(fromSync){if(!ME||!has('whView'))return;if(isSecRole()&&curView==='wh'&&!secChosen())openSecPicker(true);renderWHKpis();renderWHFac();renderGate();if(isPhone())renderPhone();if(isPhone()&&curView==='wh'&&!GPK&&needGatePick())openGatePick(true);
+function renderWH(fromSync){if(!ME||!has('whView'))return;if(isSecRole()&&curView==='wh'&&!secChosen()&&!HUBWANT)openSecPicker(true);renderWHKpis();renderWHFac();renderGate();if(isPhone())renderPhone();if(isPhone()&&curView==='wh'&&!GPK&&!HUBWANT&&needGatePick())openGatePick(true);
   $('#whN4').textContent=whTabN('cx');{const pr=$('#whPer');pr.hidden=!whDoneTab();$('#whDue').hidden=whDoneTab();if(whDoneTab())pr.innerHTML=perChips(false)}
   $('#whN0').textContent=R.filter(r=>r.status==='รอ QA'&&whRec(r)).length;$('#whN1').textContent=R.filter(r=>r.status==='รอเตรียม'&&whRec(r)).length;$('#whN2').textContent=R.filter(r=>r.status==='กำลังเตรียม'&&whRec(r)).length;$('#whN3').textContent=whTabN('done');
   $$('#whTabs button').forEach(b=>b.classList.toggle('on',whTabOn(b.dataset.t)));$('#whMine').classList.toggle('on',WMINE);$('#whMineL').hidden=!canWH();
@@ -6044,10 +6154,10 @@ function openMe(){const t=todayISO(),mine=R.filter(r=>(r.whPrep===ME.emp||r.whCh
   $('#modal').className='modal whm pme';$('#modal').innerHTML=`<div class="pme-h"><span class="av">${AV_IC}</span><b>${esc(ME.nickname)}</b><span>${esc(ME.name||'')}</span><small>${esc((ROLES[ME.role]||{}).label||ME.role)} · ${esc(ME.dep||'')} · EMP ${esc(ME.emp)}</small></div>
    <div class="pme-st">${stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
    <div class="pme-fz"><span>ขนาดตัวอักษร<small>อ่านง่ายขึ้นบนมือถือ · เครื่องนี้จะจำไว้</small></span>${fzSeg()}</div>
-   <div class="pme-l">${Object.keys(gateKeysAll()).length&&ME.group==='WH'?`<button data-m="gate">📍 เปลี่ยน Gate <small>ตอนนี้: ${esc(gateCur()?gateName(gateCur()):'ทุก Gate')}</small></button>`:''}<button data-m="tour">❔ ดูคำแนะนำการใช้งาน</button>${uiFlex()?'<button data-m="ui">🖥️ ใช้หน้าจอคอม <small>เครื่องนี้จะจำไว้</small></button>':''}<button data-m="refresh">🔄 อัปเดตข้อมูลล่าสุด <small>${esc($('#syncT').textContent)}</small></button><button data-m="out" class="bad">🚪 ออกจากระบบ</button></div>
+   <div class="pme-l">${Object.keys(gateKeysAll()).length&&ME.group==='WH'?`<button data-m="gate">📍 เปลี่ยน Gate <small>ตอนนี้: ${esc(gateCur()?gateName(gateCur()):'ทุก Gate')}</small></button>`:''}${hubOK()?'<button data-m="hub">🧩 เปลี่ยน Project <small>ตอนนี้: Work Orders</small></button>':''}<button data-m="tour">❔ ดูคำแนะนำการใช้งาน</button>${uiFlex()?'<button data-m="ui">🖥️ ใช้หน้าจอคอม <small>เครื่องนี้จะจำไว้</small></button>':''}<button data-m="refresh">🔄 อัปเดตข้อมูลล่าสุด <small>${esc($('#syncT').textContent)}</small></button><button data-m="out" class="bad">🚪 ออกจากระบบ</button></div>
    <button class="btn ghost pme-x" data-m="x">ปิด</button>`;openModal();
   $('#modal').onclick=e=>{const b=e.target.closest('[data-m]');if(!b||!$('#modal').classList.contains('pme'))return;const m=b.dataset.m;closeOverlays();$('#modal').onclick=null;
-    if(m==='tour'){closeOverlays();return setTimeout(()=>startTour(true),350)}if(m==='ui')return switchUI();if(m==='gate'){if(curView!=='wh')go('wh');return setTimeout(()=>openGatePick(false),300)}if(m==='refresh')refresh(false);if(m==='tk')go('tk');if(m==='out')$('#btnOut').click()}}
+    if(m==='hub')return showHub();if(m==='tour'){closeOverlays();return setTimeout(()=>startTour(true),350)}if(m==='ui')return switchUI();if(m==='gate'){if(curView!=='wh')go('wh');return setTimeout(()=>openGatePick(false),300)}if(m==='refresh')refresh(false);if(m==='tk')go('tk');if(m==='out')$('#btnOut').click()}}
 /** ใบจัดเตรียม (พิมพ์ A4 แนวนอน) */
 function printPick(g){if(!g||!g.length)return;const r=g[0],rs=[...new Set(g.map(x=>x.remark).filter(Boolean))],ac=g.filter(x=>x.status!=='รอเตรียม'),pp=uniq(ac.map(x=>x.prepBy)),cc=uniq(ac.map(x=>x.checkBy));
   const rows=g.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.docNo)}</td><td>${esc(x.item)}</td><td>${esc(x.material)}</td><td>${esc(x.desc)}</td><td class="r"><b>${fmtN(x.qty)}</b></td><td>${esc(x.grade)}</td><td>${esc(x.batch)}</td><td>${esc(x.sloc)}${gateKey(x)?'<br><small>'+esc(gateOf(x)[1]?gateOf(x)[1]+' · '+gateOf(x)[0]:'Gate '+gateOf(x)[0])+'</small>':''}</td><td>${esc(x.itemCat)}</td><td>${esc(x.qaRemark)}</td><td>${rs.length>1?esc(x.remark):''}</td><td>${esc(x.whHeat||'')}${x.whLoc?'<br><small>'+esc(x.whLoc)+'</small>':''}</td><td class="r">${x.whQty!==''&&x.whQty!=null?fmtN(x.whQty):''}</td></tr>`).join('');
