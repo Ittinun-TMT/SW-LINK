@@ -3225,6 +3225,35 @@ body.hub-on{overflow:hidden}
 .qa-doc .qa-mt{color:var(--ink,#0F1E36)}.qa-doc .qa-mt code{font-size:calc(12px*var(--fz,1))}
 .qa-doc .fac-r{align-items:center}.qa-doc .qa-q{margin-left:auto;font-size:calc(13px*var(--fz,1));font-weight:600;font-variant-numeric:tabular-nums}.qa-doc .qa-q small{font-size:calc(10.5px*var(--fz,1));color:var(--muted);font-weight:400}
 .qd-h .so .qd-lb{display:block;font-size:calc(11.5px*var(--fz,1));font-weight:400;color:var(--muted);letter-spacing:.3px;margin-bottom:1px}
+/* ===================== ตัวกรอง Sloc (จัดกลุ่มตามโรง) ===================== */
+.sfb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sfb button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;line-height:1}
+.sfb-all{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:10px;background:#F1F4F9;color:var(--n7,#1E3A66);font-size:calc(13px*var(--fz,1));font-weight:500;border:1px solid #E1E7F0!important;transition:background-color .2s,color .2s}
+.sfb-all b,.sfb-c b{font-size:calc(11px*var(--fz,1));font-weight:600;min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:inline-grid;place-items:center;background:rgba(15,30,54,.07);font-variant-numeric:tabular-nums}
+.sfb-all.on{background:var(--n8,#0F1E36);color:#fff;border-color:transparent!important}.sfb-all.on b{background:rgba(255,255,255,.18)}
+.sfb-g{display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:12px;background:#fff;border:1px solid #E1E7F0}
+.sfb-g.un{border-style:dashed;border-color:#F2BCBC;background:#FFFAFA}
+.sfb-f{height:26px;padding:0 8px 0 7px;border-radius:9px;font-size:calc(12px*var(--fz,1));font-weight:600;color:var(--n7,#1E3A66);white-space:nowrap;transition:background-color .2s,color .2s}
+.sfb-f:hover{background:#F1F4F9}.sfb-f.on{background:#FFF1E4;color:#C2560C}
+.sfb-g.un .sfb-f{color:#9B3B3B}
+.sfb-c{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 6px 0 9px;border-radius:9px;font-size:calc(12.5px*var(--fz,1));font-weight:600;letter-spacing:.2px;color:var(--ink,#0F1E36);background:#F5F7FB;font-variant-numeric:tabular-nums;transition:background-color .2s,color .2s,box-shadow .2s}
+.sfb-c:hover{background:#EAEFF7}
+.sfb-c.on{background:linear-gradient(135deg,#FF9A3D,#F37021);color:#fff;box-shadow:0 4px 10px rgba(243,112,33,.28)}.sfb-c.on b{background:rgba(255,255,255,.25)}
+.sfb-c.z:not(.on){opacity:.5}
+.sfb button:focus-visible{outline:2px solid #F37021;outline-offset:2px}
+/* QA desktop: อยู่ใต้ช่องค้นหา */
+.qa-filters .sfb{gap:6px}
+/* หน้าติดตามงาน: บรรทัดเต็ม */
+.tk-tool>.tk-sfb{flex-basis:100%;padding-top:8px;border-top:1px dashed var(--line2,#E6EBF2)}
+.tk-tool>.tk-sfb:empty{display:none}
+.tki .sl .slfac{white-space:nowrap;font-size:calc(11px*var(--fz,1))}
+/* QA มือถือ: เลื่อนแนวนอน */
+.ph-sfb{display:none}
+body.phone .ph-sfb{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:36px 2px 4px;scrollbar-width:none;gap:6px}
+body.phone .ph-sfb::-webkit-scrollbar{display:none}
+body.phone .ph-sfb>*{flex:none}
+body.phone .ph-sfb+.ph-due{padding-top:6px}
+body.phone .ph-sfb .sfb-all{height:34px}body.phone .ph-sfb .sfb-c{height:28px}
 
 </style>
 </head>
@@ -3419,6 +3448,7 @@ body.hub-on{overflow:hidden}
             <div class="ph-search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="qpSearch" placeholder="สแกน / พิมพ์เลขที่เอกสาร, SO/DO, ลูกค้า" autocomplete="off" enterkeyhint="search"><button type="button" id="qpClr" hidden>✕</button></div>
             <div class="ph-tabs" id="qpTabs"></div>
           </div>
+          <div class="sfb ph-sfb" id="qpSloc" aria-label="กรองตาม Sloc"></div>
           <div class="ph-due" id="qpDue"></div>
           <div class="wh-docs" id="qpList"></div>
         </div>
@@ -3427,7 +3457,7 @@ body.hub-on{overflow:hidden}
             <div class="qa-filters">
               <div class="seg" id="qaTabs"><button data-t="wait" class="on">รอตรวจ <b id="qaN1"></b></button><button data-t="done">ตรวจแล้ววันนี้ <b id="qaN2"></b></button></div>
               <input class="in" id="qaSearch" placeholder="ค้นหา เลขเอกสาร / SO / DO / ลูกค้า / Material">
-              <select class="in" id="qaType"><option value="">ทุก Product Type</option></select>
+              <div class="sfb" id="qaSloc" aria-label="กรองตาม Sloc"></div>
             </div>
             <div class="jl" id="qaList"></div>
           </div>
@@ -3475,6 +3505,7 @@ body.hub-on{overflow:hidden}
             <button class="btn sm" id="btnTSV" title="คัดลอกไปวางใน Excel"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>คัดลอก</button>
             <button class="btn sm navy" id="btnCSV" title="ดาวน์โหลดเป็นไฟล์ Excel (.xlsx)"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Excel</button>
           </div>
+          <div class="sfb tk-sfb" id="tkSloc" aria-label="กรองตาม Sloc"></div>
           <div class="tk-act" id="tkAct"></div>
         </div>
         <div class="tk-list" id="tkList"></div>
@@ -5342,17 +5373,17 @@ const gkey=r=>r.so+'|'+r.custCode+'|'+r.shipDate;
 function groupBy(recs){const g={};recs.forEach(r=>{(g[gkey(r)]=g[gkey(r)]||[]).push(r)});return Object.values(g).sort((a,b)=>(a[0].shipDate||'9').localeCompare(b[0].shipDate||'9')||String(a[0].docNo).localeCompare(String(b[0].docNo)))}
 const matchQ=(r,q)=>!q||[r.so,r.custName,r.custCode,r.material,r.desc,r.docNo,r.creator].join(' ').toLowerCase().includes(q);
 function renderQA(fromSync){if(isPhone())renderQAPhone(fromSync);
-  const q=$('#qaSearch').value.trim().toLowerCase(),ty=$('#qaType').value;
-  const all=R.filter(r=>r.status==='รอ QA'),recs=all.filter(r=>matchQ(r,q)&&(!ty||r.type===ty)),gs=qaDocs(recs);   // QA ยึดเลขเอกสาร: 1 รายการ = 1 เอกสาร
+  slInit();const q=$('#qaSearch').value.trim().toLowerCase();
+  const all=R.filter(r=>r.status==='รอ QA'),hit=all.filter(r=>matchQ(r,q)),recs=hit.filter(r=>slOk(r,QSLOC)),gs=qaDocs(recs);   // QA ยึดเลขเอกสาร: 1 รายการ = 1 เอกสาร · กรองตาม Sloc
   const done=R.filter(r=>r.qaTime&&r.qaTime.startsWith(todayISO())).sort((a,b)=>b.qaTime.localeCompare(a.qaTime));
   $('#qaN1').textContent=all.length;$('#qaN2').textContent=done.length;
-  const cur=$('#qaType').value;$('#qaType').innerHTML='<option value="">ทุก Product Type</option>'+[...new Set(all.map(r=>r.type).filter(Boolean))].sort().map(t=>`<option ${t===cur?'selected':''}>${esc(t)}</option>`).join('');
+  $('#qaSloc').innerHTML=slocBar(QTAB==='done'?done.filter(r=>matchQ(r,q)):hit,QSLOC);
   $$('#qaTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===QTAB));
   if(QTAB==='done'){
-    $('#qaList').innerHTML=done.length?done.filter(r=>matchQ(r,q)).map((r,i)=>`<div class="job-li ani" style="--i:${i}" data-doc="${r.docNo}"><div class="l1"><span class="so">${r.docNo}</span>${stTag(r.status)}${qaResTag(r)}${canUndo(r)?`<button class="btn xs ghost sp" data-undo="${r.docNo}" title="ย้อนกลับไปรอ QA">↺ ย้อน</button>`:''}</div><div class="cu">${esc(r.material)} · ${esc(r.qaRemark||'-')}</div><div class="cu">${esc(short(r.custName,40))} · ${fmtDT(r.qaTime).slice(9)} · ${esc(r.qaBy||'')}</div><div class="fac-r">${facChips([r])}</div></div>`).join(''):'<div class="empty">ยังไม่มีงานที่ตรวจวันนี้</div>';
+    $('#qaList').innerHTML=done.length?done.filter(r=>matchQ(r,q)&&slOk(r,QSLOC)).map((r,i)=>`<div class="job-li ani" style="--i:${i}" data-doc="${r.docNo}"><div class="l1"><span class="so">${r.docNo}</span>${stTag(r.status)}${qaResTag(r)}${canUndo(r)?`<button class="btn xs ghost sp" data-undo="${r.docNo}" title="ย้อนกลับไปรอ QA">↺ ย้อน</button>`:''}</div><div class="cu">${esc(r.material)} · ${esc(r.qaRemark||'-')}</div><div class="cu">${esc(short(r.custName,40))} · ${fmtDT(r.qaTime).slice(9)} · ${esc(r.qaBy||'')}</div><div class="fac-r">${facChips([r])}</div></div>`).join(''):'<div class="empty">ยังไม่มีงานที่ตรวจวันนี้</div>';
     $('#qaDetail').innerHTML=`<div class="empty" style="padding:80px 20px">${ic('ok')}<div>เลือกรายการทางซ้ายเพื่อดูรายละเอียด</div></div>`;return}
   if(!gs.some(g=>g[0].docNo===QSEL))QSEL=gs.length?gs[0][0].docNo:null;
-  $('#qaList').innerHTML=gs.length?gs.map((g,i)=>{const r=g[0];return `<button class="job-li qa-doc ${fromSync?'':'ani'} ${r.docNo===QSEL?'on':''}" style="--i:${i}" data-k="${esc(r.docNo)}"><div class="l1"><span class="so">${esc(r.docNo)}</span><span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span></div><div class="cu qa-mt"><code>${esc(r.material)}</code> ${esc(r.desc||'')}</div><div class="cu">${soK(r.so)} ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName)}</div><div class="cu">${esc(r.creator)} · ${esc(r.team||'')}${r.type?' · '+esc(r.type):''}</div><div class="fac-r">${facChips(g)}<b class="qa-q">${fmtN(r.qty)} <small>PC.</small></b></div></button>`}).join(''):`<div class="empty">${ic('ok')}<div>ไม่มีงานรอ QA 🎉</div></div>`;
+  $('#qaList').innerHTML=gs.length?gs.map((g,i)=>{const r=g[0];return `<button class="job-li qa-doc ${fromSync?'':'ani'} ${r.docNo===QSEL?'on':''}" style="--i:${i}" data-k="${esc(r.docNo)}"><div class="l1"><span class="so">${esc(r.docNo)}</span><span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span></div><div class="cu qa-mt"><code>${esc(r.material)}</code> ${esc(r.desc||'')}</div><div class="cu">${soK(r.so)} ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName)}</div><div class="cu">${esc(r.creator)} · ${esc(r.team||'')}${r.type?' · '+esc(r.type):''}</div><div class="fac-r">${facChips(g)}<b class="qa-q">${fmtN(r.qty)} <small>PC.</small></b></div></button>`}).join(''):QSLOC.size&&hit.length?`<div class="empty">${ic('ok')}<div>ไม่มีงานรอ QA ใน Sloc ที่เลือก</div><button type="button" class="btn sm" data-slclr>ดูทุก Sloc (${hit.length})</button></div>`:`<div class="empty">${ic('ok')}<div>ไม่มีงานรอ QA 🎉</div></div>`;
   renderQADetail(gs.find(g=>g[0].docNo===QSEL),fromSync)}
 const qaDocs=recs=>recs.slice().sort((a,b)=>(a.shipDate||'9').localeCompare(b.shipDate||'9')||docSort(a.docNo).localeCompare(docSort(b.docNo))).map(r=>[r]);
 function renderQADetail(g,keep){const box=$('#qaDetail');
@@ -5393,7 +5424,8 @@ $('#qaDetail').addEventListener('click',async e=>{const b=e.target.closest('[dat
 async function undoQA(doc){if(!await uiConfirm('ย้อนผล QA?',`เอกสาร #${doc} จะกลับไปเป็น "รอ QA" และล้างผลตรวจเดิม`,{ok:'ย้อนผล',danger:true}))return;
   const j=await task('กำลังย้อนผล QA',['ส่งคำขอ','บันทึกลงฐานข้อมูล'],async ld=>{const r=await api('qaUndo',{docNo:doc});ld.step(1);return r},'ย้อนกลับไปรอ QA แล้ว');
   if(j){merge(j.records);renderView();if(DRDOC)openDetail(DRDOC)}}
-$('#qaSearch').addEventListener('input',deb(()=>renderQA(true)));$('#qaType').addEventListener('change',()=>renderQA(true));
+$('#qaSearch').addEventListener('input',deb(()=>renderQA(true)));$('#qaSloc').addEventListener('click',e=>{if(slocClick(e,QSLOC)){slSave('svwh_qasloc',QSLOC);renderQA(true)}});
+$('#qaList').addEventListener('click',e=>{if(e.target.closest('[data-slclr]')){QSLOC.clear();slSave('svwh_qasloc',QSLOC);renderQA(true)}});
 
 /* ---- QA: หน้าเอกสาร (Remark QA + รูป 1–2 รูป → ผ่าน / ไม่ผ่าน) · Role QA ใช้หน้าจอแบบมือถือ ---- */
 let QDOC=null,QLIST=[],QDR={},QDUE='',QPTAB='wait';   // QDR = ร่างที่ยังไม่บันทึก {rm, im:{11:{data,kb}|{del:true}}}
@@ -5491,7 +5523,8 @@ function renderQAPhone(fromSync){if(!ME)return;const t=todayISO(),wt=R.filter(r=
   const tabs=[['wait','🔍','รอตรวจ',wt.length],['pass','✅','ผ่านวันนี้',dn.filter(r=>r.status!=='No pass').length],['fail','⛔','ไม่ผ่านวันนี้',dn.filter(r=>r.status==='No pass').length]];
   $('#qpTabs').innerHTML=tabs.map(([k,ic2,l,n])=>`<button data-t="${k}" class="${QPTAB===k?'on':''}"><i>${ic2}</i><b>${n}</b><span>${l}</span></button>`).join('');
   const q=$('#qpSearch').value.trim().toLowerCase();$('#qpClr').hidden=!q;
-  let base=(QPTAB==='wait'?wt:dn.filter(r=>(r.status==='No pass')===(QPTAB==='fail'))).filter(r=>matchQ(r,q));
+  slInit();let base=(QPTAB==='wait'?wt:dn.filter(r=>(r.status==='No pass')===(QPTAB==='fail'))).filter(r=>matchQ(r,q));
+  $('#qpSloc').innerHTML=slocBar(base,QSLOC);base=base.filter(r=>slOk(r,QSLOC));
   if(QPTAB==='wait'){const D2=[['','ทั้งหมด',base.length],['late','เลยกำหนด',base.filter(r=>r.shipDate&&r.shipDate<t).length],['today','ขึ้นวันนี้',base.filter(r=>r.shipDate===t).length],['tmr','พรุ่งนี้',base.filter(r=>r.shipDate===addDays(1)).length]];
     $('#qpDue').innerHTML=D2.map(([k,l,n])=>`<button class="${QDUE===k?'on':''} ${k==='late'&&n?'hot':''}" data-d="${k}">${l}<b>${n}</b></button>`).join('');
     if(QDUE==='late')base=base.filter(r=>r.shipDate&&r.shipDate<t);if(QDUE==='today')base=base.filter(r=>r.shipDate===t);if(QDUE==='tmr')base=base.filter(r=>r.shipDate===addDays(1));
@@ -5501,6 +5534,7 @@ function renderQAPhone(fromSync){if(!ME)return;const t=todayISO(),wt=R.filter(r=
   $('#qpList').innerHTML=base.length?base.map((r,i)=>qaCard(r,i,!fromSync)).join(''):`<div class="empty">${ic('ok')}<div>${QPTAB==='wait'?'ไม่มีงานรอ QA 🎉':'ยังไม่มีรายการวันนี้'}</div></div>`;
   $$('#pNav [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===curView))}
 $('#qpList').addEventListener('click',e=>{const c=e.target.closest('[data-qdoc]');if(c)openQADoc(c.dataset.qdoc)});
+$('#qpSloc').addEventListener('click',e=>{if(slocClick(e,QSLOC)){slSave('svwh_qasloc',QSLOC);renderQAPhone(true)}});
 $('#qpTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){QPTAB=b.dataset.t;renderQAPhone()}};
 $('#qpDue').onclick=e=>{const b=e.target.closest('[data-d]');if(b){QDUE=b.dataset.d;renderQAPhone()}};
 $('#qpSearch').addEventListener('input',deb(()=>renderQAPhone(true)));
@@ -5628,6 +5662,23 @@ function renderWHKpis(){const box=$('#whKpis');if(!box)return;
 /* QA: บอกว่า Sloc แต่ละตัวคือโรงอะไร (จากชีท Factory) — รวมตามโรง: 🏭 HS 2E03, 2A08 */
 function facChips(g){const m=new Map();g.forEach(x=>{const s=String(x.sloc||'').trim().toUpperCase();if(!s)return;const f=facOf(x);const k=f||'';(m.get(k)||m.set(k,{d:f?divOf(x):'',s:new Set()}).get(k)).s.add(s)});
   return [...m].map(([f,o])=>f?`<span class="fac-t" title="${esc(o.d)}">🏭 ${esc(f)}<small>${[...o.s].map(esc).join(', ')}</small></span>`:`<span class="fac-t un" title="Sloc นี้ยังไม่อยู่ในข้อมูล Factory">🏭 ไม่ระบุ<small>${[...o.s].map(esc).join(', ')}</small></span>`).join('')}
+/* ===== ตัวกรอง Sloc (QA คัดตาม Sloc เสมอ) — จัดกลุ่มตามโรง · เลือกได้หลาย Sloc · กดชื่อโรง = เลือกทั้งโรง ===== */
+const slKey=r=>String(r.sloc||'').trim().toUpperCase()||'—';
+const slOk=(r,S)=>!S.size||S.has(slKey(r));
+function slocBar(recs,S){const cnt={};recs.forEach(r=>{const k=slKey(r);cnt[k]=(cnt[k]||0)+1});S.forEach(k=>{if(!(k in cnt))cnt[k]=0});
+  const grp={};Object.keys(cnt).forEach(k=>{const f=k==='—'?'':((D.fac[k]||[])[0]||'');(grp[f]||(grp[f]=[])).push(k)});
+  const fo=f=>f?(FACS.indexOf(f)<0?99:FACS.indexOf(f)):999;
+  const gs=Object.keys(grp).sort((a,b)=>fo(a)-fo(b)||a.localeCompare(b));
+  return `<button type="button" class="sfb-all ${S.size?'':'on'}" data-sl=""><span>ทุก Sloc</span><b>${recs.length}</b></button>`+gs.map(f=>{const ks=grp[f].sort(),all=ks.every(k=>S.has(k));
+    return `<div class="sfb-g ${f?'':'un'}"><button type="button" class="sfb-f ${all&&S.size?'on':''}" data-slf="${esc(ks.join(','))}" title="${f?'เลือกทั้งโรง '+esc(f):'Sloc ที่ไม่อยู่ในชีท Factory'}">🏭 ${esc(f||'ไม่ระบุ')}</button>${ks.map(k=>`<button type="button" class="sfb-c ${S.has(k)?'on':''} ${cnt[k]?'':'z'}" data-sl="${esc(k)}">${esc(k)}<b>${cnt[k]}</b></button>`).join('')}</div>`}).join('')}
+/** กดตัวกรอง → อัปเดตชุด Sloc ที่เลือก (คืน true ถ้ามีการเปลี่ยน) */
+function slocClick(e,S){const c=e.target.closest('[data-sl]'),f=e.target.closest('[data-slf]');
+  if(c){const k=c.dataset.sl;if(!k)S.clear();else S.has(k)?S.delete(k):S.add(k);return true}
+  if(f){const ks=f.dataset.slf.split(',').filter(Boolean),all=ks.every(k=>S.has(k));ks.forEach(k=>all?S.delete(k):S.add(k));return true}
+  return false}
+const slLoad=k=>new Set(ME?LS.get(k+'_'+ME.emp,[]):[]),slSave=(k,S)=>{if(ME)LS.set(k+'_'+ME.emp,[...S])};
+let QSLOC=new Set(),TKSLOC=new Set(),SLFOR=null;
+function slInit(){if(!ME||SLFOR===ME.emp)return;SLFOR=ME.emp;QSLOC=slLoad('svwh_qasloc');TKSLOC=slLoad('svwh_tksloc')}
 const facTag=r=>{const f=facOf(r);return f?`<span class="fac-t" title="${esc(divOf(r))}">🏭 ${esc(f)}</span>`:`<span class="fac-t un" title="Sloc ${esc(r.sloc||'-')} ยังไม่อยู่ในข้อมูล Factory">🏭 ไม่ระบุ</span>`};
 /** ชิปเลือกโรงงาน (แสดงเมื่อดูแลมากกว่า 1 โรงงาน) */
 function renderWHFac(){if(isSecRole()){const b=$('#whFac');b.hidden=false;const n=R.filter(r=>whOpen(r)&&whRec(r)).length;
@@ -6247,7 +6298,8 @@ function renderTK(fromSync){
   fs('#tkCreator',[...new Set(base.map(r=>r.creator).filter(Boolean))].sort().map(x=>[x,x]),'ผู้จัดทำทุกคน');
   $('#tkTeam').hidden=tkScope!=='all';$('#tkCreator').hidden=tkScope==='mine';
   const q=$('#tkSearch').value.trim().toLowerCase(),dt=$('#tkDate').value,tm=$('#tkTeam').value,cr=$('#tkCreator').value;
-  const pre=base.filter(r=>(!tm||r.team===tm)&&(!cr||r.creator===cr)&&tkDateOk(r,dt)&&(matchQ(r,q)||String(r.sloc||'').toLowerCase().includes(q)));
+  slInit();const pre0=base.filter(r=>(!tm||r.team===tm)&&(!cr||r.creator===cr)&&tkDateOk(r,dt)&&(matchQ(r,q)||String(r.sloc||'').toLowerCase().includes(q)));
+  $('#tkSloc').innerHTML=slocBar(pre0,TKSLOC);const pre=pre0.filter(r=>slOk(r,TKSLOC));
   // แถบขั้นตอน
   const fl=$('#tkFlow');if(!fl.children.length)fl.innerHTML=TK_FLOW.map(([k,l,c],i)=>`${i===1||i===5||i===7?'<i class="tf-sep"></i>':i>1&&i<5?'<i class="tf-ar">›</i>':''}<button type="button" class="tf ${c}" data-st="${esc(k)}"><b>0</b><span>${l}</span></button>`).join('');
   TK_FLOW.forEach(([k])=>{const el=$(`#tkFlow [data-st="${k}"]`),v=pre.filter(r=>tkStOk(r,k)).length;el.classList.toggle('on',TKST===k);if(k==='รอ SV แก้ไข')el.classList.toggle('hot',v>0);const b=$('b',el);if(b.textContent!==String(v))countTo(b,v)});
@@ -6256,8 +6308,8 @@ function renderTK(fromSync){
   const list=rows.slice().sort((a,b)=>TKASC?docSort(a.docNo).localeCompare(docSort(b.docNo)):docSort(b.docNo).localeCompare(docSort(a.docNo)));
   const shown=list.slice(0,TKMORE);
   $('#tkList').innerHTML=shown.length?`<article class="tkc tk-flat"><div class="tkc-l"><div class="tkf-h"><button type="button" class="tkf-sort" id="tkSort" title="สลับลำดับ">เลขที่เอกสาร <b>${TKASC?'↑ เก่า → ใหม่':'↓ ใหม่ → เก่า'}</b></button><span>SO / Item · ลูกค้า</span><span>Material</span><span class="r">จำนวน</span><span>Sloc</span><span>ขั้นตอน</span><span>สถานะ</span><span></span></div>${shown.map((x,i)=>tkRow(x,i,!fromSync)).join('')}</div></article>`+(list.length>TKMORE?`<button class="btn tk-more" id="tkMore">แสดงเพิ่มอีก ${Math.min(60,list.length-TKMORE)} รายการ (เหลือ ${list.length-TKMORE})</button>`:'')
-    :`<div class="empty tk-empty">${ic('empty')}<div>ไม่พบใบสั่งงานตามเงื่อนไข</div>${TKST||q||dt?'<button class="btn sm" id="tkReset">ล้างตัวกรอง</button>':''}</div>`;
-  $('#tkAct').innerHTML=TKST||q||dt||tm||cr?`<span class="hint">พบ <b>${rows.length}</b> รายการ</span><button type="button" class="lnk tk-clr" id="tkReset2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>ล้างตัวกรอง</button>`:'';
+    :`<div class="empty tk-empty">${ic('empty')}<div>ไม่พบใบสั่งงานตามเงื่อนไข</div>${TKST||q||dt||TKSLOC.size?'<button class="btn sm" id="tkReset">ล้างตัวกรอง</button>':''}</div>`;
+  $('#tkAct').innerHTML=TKST||q||dt||tm||cr||TKSLOC.size?`<span class="hint">พบ <b>${rows.length}</b> รายการ</span><button type="button" class="lnk tk-clr" id="tkReset2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>ล้างตัวกรอง</button>`:'';
   $('#tkFoot').textContent=`แสดง ${shown.length} จาก ${rows.length} รายการ · งานค้างทั้งหมด + งานที่ปิดแล้วใน ${CFG.listDays} วันล่าสุด (เก่ากว่านั้นดูใน Google Sheet)`}
 /** แถวรายการ 1 เลขที่เอกสาร (หน้าติดตามงาน) */
 function tkRow(x,i,ani){const open=OPEN.includes(x.status);
@@ -6265,7 +6317,7 @@ function tkRow(x,i,ani){const open=OPEN.includes(x.status);
    <span class="d"><b>${esc(x.docNo)}</b><small class="due ${open?dueClass(x.shipDate):''}">${open?dueText(x.shipDate):'ขึ้นของ '+fmtD(x.shipDate)}</small></span>
    <span class="so"><b>${soK(x.so)} ${esc(x.so)}<i> / ${esc(x.item||'-')}</i></b><span class="cu" title="${esc(x.custName)}">${esc(x.custName||'-')}</span><small>👤 ${esc(x.creator||'-')} · ${fmtDT(x.svTime)}</small></span>
    <span class="m"><code>${esc(x.material)}</code><small>${esc(x.desc||'')}</small></span><span class="q">${fmtN(x.qty)}<small>PC.</small></span>
-   <span class="sl">${esc(x.sloc||'-')}${x.itemCat?`<small>${esc(x.itemCat)}</small>`:''}</span>${stepHTML(x)}<span class="s">${stTag(x.status)}${qaResTag(x)}</span>
+   <span class="sl">${esc(x.sloc||'-')}<small class="slfac" title="${esc(divOf(x))}">🏭 ${esc(facOf(x)||'ไม่ระบุ')}${x.itemCat?' · '+esc(x.itemCat):''}</small></span>${stepHTML(x)}<span class="s">${stTag(x.status)}${qaResTag(x)}</span>
    <span class="a">${canEdit(x)?`<button type="button" class="btn xs ghost" data-ed="${esc(x.docNo)}" title="แก้ไขรายการนี้">✎</button>`:''}<i>›</i></span>
    ${x.status==='รอ SV แก้ไข'?`<div class="tki-ret"><span>↩ WH ส่งกลับให้แก้: <b>${esc(x.retReason||'-')}</b> <small>${esc(retBy(x))} · ${fmtDT(x.retTime)}</small></span>${canEdit(x)?`<button type="button" class="btn xs" data-ed="${esc(x.docNo)}">✎ แก้ไข</button><button type="button" class="btn xs pri" data-resub="${esc(x.docNo)}">ส่งคืน WH ↗</button>`:''}</div>`:''}</div>`}
 /** การ์ดใบสั่งงาน 1 ใบ */
@@ -6287,8 +6339,9 @@ function tkCard(g,i,ani){const r=g[0],cnt={};g.forEach(x=>{const k=(ST[x.status]
 $('#tkFlow').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;TKST=TKST===b.dataset.st?'':b.dataset.st;TKMORE=60;renderTK(true)});
 $('#tkScope').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;tkScope=b.dataset.sc;TKMORE=60;renderTK(true)});
 const tkSearchR=deb(()=>{TKMORE=60;renderTK(true)});$('#tkSearch').addEventListener('input',tkSearchR);['#tkDate','#tkTeam','#tkCreator'].forEach(id=>$(id).addEventListener('input',()=>{TKMORE=60;renderTK(true)}));
-const tkReset=()=>{TKST='';['#tkSearch','#tkDate','#tkTeam','#tkCreator'].forEach(id=>$(id).value='');renderTK(true)};
+const tkReset=()=>{TKST='';TKSLOC.clear();slSave('svwh_tksloc',TKSLOC);['#tkSearch','#tkDate','#tkTeam','#tkCreator'].forEach(id=>$(id).value='');renderTK(true)};
 $('#tkAct').addEventListener('click',e=>{if(e.target.id==='tkReset2')tkReset()});
+$('#tkSloc').addEventListener('click',e=>{if(slocClick(e,TKSLOC)){slSave('svwh_tksloc',TKSLOC);TKMORE=60;renderTK(true)}});
 $('#tkList').addEventListener('click',e=>{if(e.target.id==='tkReset')return tkReset();if(e.target.closest('#tkSort')){TKASC=!TKASC;return renderTK(true)}if(e.target.id==='tkMore'){TKMORE+=60;return renderTK(true)}
   const rs=e.target.closest('[data-resub]');if(rs)return svResubmit([rs.dataset.resub],rs);
   const ed=e.target.closest('[data-ed]');if(ed)return openEdit(ed.dataset.ed);
