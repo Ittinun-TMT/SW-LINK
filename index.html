@@ -3214,6 +3214,17 @@ body.hub-on{overflow:hidden}
 @media (min-width:901px) and (max-width:1320px){.lx-app.soon .ai.n{display:none}.lx-app.soon{padding-left:14px}}
 @media (max-width:1180px){.hb-card.soon{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ic t lk" "ic s lk";column-gap:14px;row-gap:1px;align-items:center}
   .hb-card.soon .hb-ic{grid-area:ic}.hb-card.soon>b{grid-area:t;align-self:end}.hb-card.soon>small{grid-area:s;display:block;align-self:start;font-size:calc(12px*var(--fz,1))}.hb-card.soon .hb-ct{grid-area:lk;margin:0}}
+/* QA · Sloc → โรงงาน */
+.fac-t small{font-size:calc(10.5px*var(--fz,1));opacity:.72;margin-left:5px;font-weight:400;font-variant-numeric:tabular-nums}
+.fac-r{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.fac-r .fac-t{margin-left:0}
+.job-li.on .fac-r .fac-t{background:#fff}
+.qi .sub .slf{display:inline-flex;align-items:center;gap:2px}.qi .sub .slf b{font-weight:600;color:var(--ink,#0F1E36)}
+.qd-meta .fac-t{margin-left:0;font-size:calc(12px*var(--fz,1));padding:3px 10px;border-radius:20px}
+/* QA ยึดเลขเอกสาร */
+.qa-doc .l1 .so{font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.qa-doc .qa-mt{color:var(--ink,#0F1E36)}.qa-doc .qa-mt code{font-size:calc(12px*var(--fz,1))}
+.qa-doc .fac-r{align-items:center}.qa-doc .qa-q{margin-left:auto;font-size:calc(13px*var(--fz,1));font-weight:600;font-variant-numeric:tabular-nums}.qa-doc .qa-q small{font-size:calc(10.5px*var(--fz,1));color:var(--muted);font-weight:400}
+.qd-h .so .qd-lb{display:block;font-size:calc(11.5px*var(--fz,1));font-weight:400;color:var(--muted);letter-spacing:.3px;margin-bottom:1px}
 
 </style>
 </head>
@@ -3405,7 +3416,7 @@ body.hub-on{overflow:hidden}
           <div class="p-head" id="qpHead">
             <div class="ph-top"><div class="ph-hi"><span class="av" id="qpAv"></span><div><small>สวัสดี</small><b id="qpName"></b><span>🔍 QA · ตรวจคัดสภาพ</span></div></div>
               <button class="ph-ib" data-p="refresh" title="อัปเดต"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>
-            <div class="ph-search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="qpSearch" placeholder="สแกน / พิมพ์เลขที่เอกสาร, SO, ลูกค้า" autocomplete="off" enterkeyhint="search"><button type="button" id="qpClr" hidden>✕</button></div>
+            <div class="ph-search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="qpSearch" placeholder="สแกน / พิมพ์เลขที่เอกสาร, SO/DO, ลูกค้า" autocomplete="off" enterkeyhint="search"><button type="button" id="qpClr" hidden>✕</button></div>
             <div class="ph-tabs" id="qpTabs"></div>
           </div>
           <div class="ph-due" id="qpDue"></div>
@@ -3415,7 +3426,7 @@ body.hub-on{overflow:hidden}
           <div class="card qa-list fx">
             <div class="qa-filters">
               <div class="seg" id="qaTabs"><button data-t="wait" class="on">รอตรวจ <b id="qaN1"></b></button><button data-t="done">ตรวจแล้ววันนี้ <b id="qaN2"></b></button></div>
-              <input class="in" id="qaSearch" placeholder="ค้นหา SO / ลูกค้า / Material">
+              <input class="in" id="qaSearch" placeholder="ค้นหา เลขเอกสาร / SO / DO / ลูกค้า / Material">
               <select class="in" id="qaType"><option value="">ทุก Product Type</option></select>
             </div>
             <div class="jl" id="qaList"></div>
@@ -3462,7 +3473,7 @@ body.hub-on{overflow:hidden}
           <select class="in" id="tkCreator"></select>
           <div class="sp row tk-ex">
             <button class="btn sm" id="btnTSV" title="คัดลอกไปวางใน Excel"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>คัดลอก</button>
-            <button class="btn sm navy" id="btnCSV"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>CSV</button>
+            <button class="btn sm navy" id="btnCSV" title="ดาวน์โหลดเป็นไฟล์ Excel (.xlsx)"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Excel</button>
           </div>
           <div class="tk-act" id="tkAct"></div>
         </div>
@@ -3695,7 +3706,7 @@ function deriveType(l){const m=D.mat[l.material];return m&&m[2]?m[2]:''}
 const RM_CHIPS=['เน้นเหล็กไทย','เรียบสวย ไม่เป็นสนิม','ระดับสนิมสเกลไม่เกิน 1.5','ใบเซอร์ค่าเคมีครบทุกช่อง','ห้ามพ่น / ห้ามติดสติ๊กเกอร์บนผิว','แพ็คละไม่เกิน 2 ตัน','ชั่งเตรียม','เตรียมแล้วโอนเข้า SO'];
 
 /* ================= status / perms ================= */
-const COLS=[['เลขที่เอกสาร','docNo'],['สถานะ','status'],['Sale Order','so'],['SO Item','item'],['Sold-to pt','custCode'],['ชื่อลูกค้า','custName'],['Material','material'],['Material Description','desc'],['จำนวน (PC.)','qty'],['เกรด','grade'],['Batch','batch'],['Sloc','sloc'],['Item Cat.','itemCat'],['Group Sale','gsale'],['Group Product','gprod'],['Product Type','type'],['วันที่ขึ้นของ','shipDate'],['Remark SV','remark'],['ต้อง QA','qaReq'],['ผล QA','qaResult'],['ผู้จัดทำ','creator'],['ทีม','team'],['เวลาสั่งงาน','svTime'],['Remark QA','qaRemark'],['ผู้ตรวจ QA','qaBy'],['เวลาตรวจ QA','qaTime'],['ผู้จัดเตรียม WH','whPrep'],['ผู้ตรวจสอบ WH','whCheck'],['หมายเหตุ WH','whRemark'],['เวลาเตรียมเสร็จ WH','whTime'],['ผู้ยกเลิก','cancelBy'],['เหตุผลยกเลิก','cancelReason'],['เวลายกเลิก','cancelTime']];
+const COLS=[['เลขที่เอกสาร','docNo'],['สถานะ','status'],['SO / DO','so'],['SO Item','item'],['Sold-to pt','custCode'],['ชื่อลูกค้า','custName'],['Material','material'],['Material Description','desc'],['จำนวน (PC.)','qty'],['เกรด','grade'],['Batch','batch'],['Sloc','sloc'],['Item Cat.','itemCat'],['Group Sale','gsale'],['Group Product','gprod'],['Product Type','type'],['วันที่ขึ้นของ','shipDate'],['Remark SV','remark'],['ต้อง QA','qaReq'],['ผล QA','qaResult'],['ผู้จัดทำ','creator'],['ทีม','team'],['เวลาสั่งงาน','svTime'],['Remark QA','qaRemark'],['ผู้ตรวจ QA','qaBy'],['เวลาตรวจ QA','qaTime'],['ผู้จัดเตรียม WH','whPrep'],['ผู้ตรวจสอบ WH','whCheck'],['หมายเหตุ WH','whRemark'],['เวลาเตรียมเสร็จ WH','whTime'],['ผู้ยกเลิก','cancelBy'],['เหตุผลยกเลิก','cancelReason'],['เวลายกเลิก','cancelTime']];
 const ST={'รอ QA':['รอ QA คัดสภาพ','qa'],'รอเตรียม':['รอ WH จัดเตรียม','wh'],'กำลังเตรียม':['กำลังจัดเตรียม','prog'],'Complete':['Complete','ok'],'No pass':['No pass','bad'],'No stock':['No stock','bad'],'SV Cancel':['SV Cancel','muted'],'WH Cancel':['WH Cancel','muted'],'รอ SV แก้ไข':['ส่งกลับ SV แก้ไข','ret']};
 /** ป้ายผล QA (ผ่าน / ไม่ผ่าน) — แสดงคู่กับสถานะ */
 const qaResTag=r=>r&&r.qaResult?`<span class="qres ${r.qaResult==='ผ่าน'?'ok':'bad'}">${r.qaResult==='ผ่าน'?'✓ QA ผ่าน':'✕ QA ไม่ผ่าน'}</span>`:'';
@@ -4279,7 +4290,7 @@ const myNoPass=()=>{const wk=addDays(-7);return R.filter(r=>r.creatorEmp===ME.em
 /** แจ้งเตือนตามแผนก: SV = QA ไม่ผ่าน / No stock ของฉัน · WH = งานที่มอบหมายให้ฉัน */
 function bellData(){const wk=addDays(-7);
   if(ME.group==='WH'){const asg=R.filter(r=>r.status==='รอเตรียม'&&r.whPrep===ME.emp).sort((a,b)=>(a.shipDate||'9').localeCompare(b.shipDate||'9'));
-    return {title:'👤 งานที่มอบหมายให้คุณ',recentTitle:'🕘 งาน WH ล่าสุดของฉัน',notices:asg.map(r=>({doc:r.docNo,ic:'👤',h:`<b>${esc(r.docNo)}</b> · SO ${esc(r.so)} · ${esc(r.material)}<br><span>${esc(short(r.custName,30))} — ${dueText(r.shipDate)}</span>`})),
+    return {title:'👤 งานที่มอบหมายให้คุณ',recentTitle:'🕘 งาน WH ล่าสุดของฉัน',notices:asg.map(r=>({doc:r.docNo,ic:'👤',h:`<b>${esc(r.docNo)}</b> · ${soK(r.so)} ${esc(r.so)} · ${esc(r.material)}<br><span>${esc(short(r.custName,30))} — ${dueText(r.shipDate)}</span>`})),
       recent:R.filter(r=>isMineWH(r)&&!whOpen(r)||r.status==='กำลังเตรียม'&&r.whPrep===ME.emp).sort((a,b)=>(b.whTime||b.startTime||'').localeCompare(a.whTime||a.startTime||''))}}
   const bad=R.filter(r=>r.creatorEmp===ME.emp&&((r.status==='No pass'&&(r.qaTime||'').slice(0,10)>=wk)||(['No stock','WH Cancel'].includes(r.status)&&(r.whTime||'').slice(0,10)>=wk)));
   return {title:'🔔 QA ไม่ผ่าน / No stock / WH ยกเลิก (7 วันล่าสุด)',recentTitle:'🕘 ใบสั่งงานล่าสุดของฉัน',
@@ -4501,7 +4512,7 @@ function renderDup(){$$('#itemsBody tr[data-id]').forEach(tr=>{const l=L.find(x=
   if(!ids.length){bar.hidden=true;bar.innerHTML=''}else{bar.hidden=false;bar.classList.toggle('done',!open);
     bar.innerHTML=`<div class="db-t"><b>${open?`⚠ SO / Item เคยเปิดแล้ว ${open} รายการ`:'✓ ยืนยันเปิดซ้ำครบแล้ว'}</b><span>${open?'ดูประวัติด้านล่าง — ถ้าต้องการเปิดซ้ำจริง กด "ยืนยันเปิดซ้ำ" พร้อมเหตุผล หรือลบแถวที่ซ้ำ':'รายการเหล่านี้จะส่งพร้อมเหตุผลที่เปิดซ้ำ'}</span></div>
       <div class="db-l">${L.map((l,i)=>{const d=DUPS[l.id];if(!d)return '';const ok=!d.inBatch&&l.dupOk;
-        return `<div class="db-i ${ok?'ok':''}" data-id="${l.id}"><div class="db-r"><span class="db-n">แถว ${i+1} · SO ${esc(soOf(l))} / ${l.item?'Item '+esc(l.item):esc(l.material)} → ${d.inBatch?`ซ้ำกับแถว ${d.inBatch} ในใบนี้ (เปิดซ้ำในใบเดียวกันไม่ได้)`:`มีแล้ว <b>${esc(d.docNo)}</b> ${esc(d.status)}`}</span>
+        return `<div class="db-i ${ok?'ok':''}" data-id="${l.id}"><div class="db-r"><span class="db-n">แถว ${i+1} · ${soK(soOf(l))} ${esc(soOf(l))} / ${l.item?'Item '+esc(l.item):esc(l.material)} → ${d.inBatch?`ซ้ำกับแถว ${d.inBatch} ในใบนี้ (เปิดซ้ำในใบเดียวกันไม่ได้)`:`มีแล้ว <b>${esc(d.docNo)}</b> ${esc(d.status)}`}</span>
           ${d.inBatch?'':ok?`<span class="db-ok">✓ เปิดซ้ำ · ${esc(short(l.dupOk,40))}</span><button type="button" class="lnk" data-dupun="${l.id}">ยกเลิก</button>`:`<button type="button" class="btn sm" data-dupok="${l.id}">ยืนยันเปิดซ้ำ</button>`}</div>${d.inBatch?'':histHTML(d.hist)}</div>`}).join('')}</div>
       <div class="db-a">${canAll&&open>1?'<button type="button" class="btn sm" id="dupOkAll">ยืนยันเปิดซ้ำทั้งหมด</button>':''}${open?'<button type="button" class="btn sm bad" id="dupDel">ลบแถวที่ซ้ำ</button>':''}</div>`}
   renderDock()}
@@ -4522,10 +4533,10 @@ function lineErrs(l){const e=[];if(!custOf(l).name)e.push('cust');if(!l.material
 function lineWarn(l){const w=[];if(!l.desc)w.push('desc');if(!l.itemCat)w.push('itemCat');return w}
 
 /* ================= classify / parse ================= */
-const FL={custCode:'รหัสลูกค้า',custName:'ชื่อลูกค้า',so:'Sale Order',item:'SO Item',material:'Material',desc:'Description',qty:'จำนวน',grade:'เกรด',batch:'Batch',sloc:'Sloc',itemCat:'Item Cat.',gsale:'Group Sale',gprod:'Group Product',type:'Product Type',shipDate:'วันที่ขึ้นของ',remark:'Remark SV'};
+const FL={custCode:'รหัสลูกค้า',custName:'ชื่อลูกค้า',so:'SO / DO',item:'SO Item',material:'Material',desc:'Description',qty:'จำนวน',grade:'เกรด',batch:'Batch',sloc:'Sloc',itemCat:'Item Cat.',gsale:'Group Sale',gprod:'Group Product',type:'Product Type',shipDate:'วันที่ขึ้นของ',remark:'Remark SV'};
 const ALIAS={custName:['sold-to party name','name of sold-to party','ชื่อลูกค้า','customer name','name 1','name1','name'],
   custCode:['sold-to pt','sold-to pt.','sold-to party','sold to party','sold-to','soldto','customer','รหัสลูกค้า','sold-to pa'],
-  so:['sale order','sales order','sales document','sales doc.','sales doc','so','so no','so no.','เลขที่ so','sd document','sales docu.','document'],
+  so:['sale order','sales order','sales document','sales doc.','sales doc','so','so no','so no.','เลขที่ so','sd document','sales docu.','document','so / do','so/do','do','do no','do no.','เลขที่ do','delivery','delivery no','delivery no.','outbound delivery','outb. delivery','deliv. no'],
   item:['so item','item','itm','sales document item','item no'],material:['material','material number','mat.','รหัสสินค้า','วัสดุ','material no.'],
   desc:['material description','description','short text','รายละเอียด','ชื่อสินค้า','item description','material desc.','description of material'],
   qty:['จำนวน (pc.)','จำนวน','order quantity','qty','quantity','order qty','confirmed qty','cumul.order qty','pc.','ord. qty','order qty.'],
@@ -4539,8 +4550,11 @@ function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(Math.abs(m-n)
 function headerField(h){h=normH(h);if(!h)return null;for(const k in ALIAS)if(ALIAS[k].includes(h))return k;
   if(h.length<4)return null;let best=null,bd=9;for(const k in ALIAS)for(const a of ALIAS[k]){if(a.length<4)continue;const d=lev(h,a),lim=a.length>=8?2:1;if(d<=lim&&d<bd){bd=d;best=k}}return best}
 const isMat=v=>!/\s/.test(v)&&v.includes('-')&&/\d/.test(v)&&/[A-Z]/i.test(v)&&v.length>=6&&!/[฀-๿]/.test(v);
+/* SO / DO ใช้ช่องเดียวกัน — DO ขึ้นต้นด้วย 23 เสมอ */
+const isDO=v=>/^23\d{6,10}$/.test(String(v??'').trim()),soK=v=>isDO(v)?'DO':'SO';
 function classify(v){v=String(v??'').trim();if(!v)return 'empty';
   if(/\n/.test(v)||/^\d+\s*[.)]\s*\D/.test(v))return 'remark';
+  if(isDO(v))return 'so';   // DO (ขึ้นต้น 23) ใช้ช่องเดียวกับ SO
   if(parseDate(v))return 'date';
   if(/^1\d{7}$/.test(v))return 'custCode';
   if(/^\d{9,10}$/.test(v))return 'so';
@@ -4582,7 +4596,7 @@ function contentMap(rows,ncol){const map=[];
 /** แคปหน้าจอ / คัดลอกจาก SAP แค่ 5 คอลัมน์นี้ — ที่เหลือ (Sloc, Remark, เกรด, Batch) กรอกในขั้นตอนที่ 3 · Sloc/Group เติมจากชีท Materials */
 const STD_DEFAULT=['so','item','material','desc','itemCat','qty'];
 const STD_OLD='custName,custCode,so,item,material,desc,qty,grade,batch,sloc,itemCat';
-const STD_LABEL={custName:'Sold-to party name',custCode:'Sold-to pt',so:'Sale Order',item:'SO Item',material:'Material',desc:'Material Description',qty:'จำนวน (PC.)',grade:'เกรด',batch:'Batch',sloc:'Sloc',itemCat:'Item Cat.'};
+const STD_LABEL={custName:'Sold-to party name',custCode:'Sold-to pt',so:'SO / DO',item:'SO Item',material:'Material',desc:'Material Description',qty:'จำนวน (PC.)',grade:'เกรด',batch:'Batch',sloc:'Sloc',itemCat:'Item Cat.'};
 const STD_NEED={so:1,material:1,qty:1};
 const stdCols=()=>{const c=(CFG.importCols||[]).filter(k=>STD_LABEL[k]);const j=c.join(',');return c.length>=3&&j!==STD_OLD&&j!=='so,item,material,desc,qty'?c:STD_DEFAULT};   // ค่าเดิม 5 คอลัมน์ → ใช้ลำดับใหม่ (Item Cat. ลำดับ 5 · จำนวน ลำดับ 6)
 const AGREE={custName:['custName','text','desc','remark'],custCode:['custCode'],so:['so'],item:['item','num'],material:['material'],desc:['desc','custName','text','remark'],qty:['num','item'],grade:['grade','batch','empty'],batch:['batch','grade','empty','text'],sloc:['sloc'],itemCat:['itemCat','empty']};
@@ -4775,7 +4789,7 @@ function loadScript(src){return new Promise((ok,no)=>{const s=document.createEle
 function loadImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('เปิดไฟล์รูปนี้ไม่ได้'))};im.src=u})}
 /* ================= SV render ================= */
 /** ลำดับตาราง: ข้อมูลจาก SAP → ช่องที่กรอกเอง → ช่องที่เติมจากชีท Materials */
-const GF=[['so','SO',112],['item','Item',58],['cust','ลูกค้า',230],['material','Material',180],['desc','Material Description',250],['qty','จำนวน (PC.)',84],
+const GF=[['so','SO / DO',112],['item','Item',58],['cust','ลูกค้า',230],['material','Material',180],['desc','Material Description',250],['qty','จำนวน (PC.)',84],
   ['sloc','Sloc',168],['itemCat','Item Cat.',108],['grade','เกรด',80],['batch','Batch',236],['qa','QA',54]];   // Group Sale · Product · Type ไม่แสดงในหน้า SV (ระบบเติมจากชีท Materials ให้เองตอนบันทึก)
 const GF_MANUAL={sloc:1,grade:1,batch:1,itemCat:1,qa:1};
 $('#itemsHead').innerHTML='<th class="idx"><label class="ck" title="เลือกทั้งหมด"><input type="checkbox" id="selAll"><i></i></label></th>'+GF.map(([k,l,w])=>`<th style="min-width:${w}px" class="${GF_MANUAL[k]?'man':''}">${l}${k==='grade'?'<small>✍️ กรอกเอง</small>':k==='sloc'?'<small>✍️ เลือกเอง</small>':k==='batch'?'<small>☑ ติ้กเลือก</small>':''}</th>`).join('')+'<th></th>';
@@ -5240,7 +5254,7 @@ function confirmSubmit(){return new Promise(ok=>{const MC_=multiCust();const n=L
      <div class="cf-n">ผู้จัดทำ <b>${esc(ME.creator||ME.nickname)}</b> · ${esc(ME.dep||'')} · มี Remark ${nr}/${n} รายการ</div>
     </div>
     <div class="cfs-r"><div class="cfs-rh">รายการที่จะส่ง <b>${n}</b></div>
-     <div class="cf-l ${n>9?'two three':n>6?'two':''}">${L.map((l,i)=>`<div><i>${i+1}</i><div class="m"><div class="mt"><code>${esc(l.material)}</code><b class="q">${fmtN(l.qty)}</b></div><div class="d">${esc(l.desc||'')}</div><small>${MC_?`<b class="cf-lc">${esc(short(custOf(l).name,28))}${shipOf(l)!==(H.shipDate||'')?` · 📅 ${fmtD(shipOf(l))}`:''}</b> · `:''}SO ${esc(soOf(l))}/${esc(l.item)} · ${esc(l.sloc)} · ${esc(l.itemCat||'ไม่มี Item Cat.')}${l.qa?' · <em class="qa">QA</em>':''}${finalRemark(l)?` · <span class="rm" title="${esc(finalRemark(l))}">💬 ${esc(finalRemark(l))}</span>`:''}</small></div></div>`).join('')}</div>
+     <div class="cf-l ${n>9?'two three':n>6?'two':''}">${L.map((l,i)=>`<div><i>${i+1}</i><div class="m"><div class="mt"><code>${esc(l.material)}</code><b class="q">${fmtN(l.qty)}</b></div><div class="d">${esc(l.desc||'')}</div><small>${MC_?`<b class="cf-lc">${esc(short(custOf(l).name,28))}${shipOf(l)!==(H.shipDate||'')?` · 📅 ${fmtD(shipOf(l))}`:''}</b> · `:''}${soK(soOf(l))} ${esc(soOf(l))}/${esc(l.item)} · ${esc(l.sloc)} · ${esc(l.itemCat||'ไม่มี Item Cat.')}${l.qa?' · <em class="qa">QA</em>':''}${finalRemark(l)?` · <span class="rm" title="${esc(finalRemark(l))}">💬 ${esc(finalRemark(l))}</span>`:''}</small></div></div>`).join('')}</div>
     </div>
    </div>
    <div class="cf-f"><button class="btn ghost" id="cfNo">← กลับไปแก้ไข</button><button class="btn pri lg" id="cfOk">ยืนยันส่ง ${n} รายการ</button></div>`;
@@ -5281,7 +5295,7 @@ function showDone(out,hd){hd=hd||{};const qa=out.filter(r=>r.qaReq==='YES').leng
   openModal();
   $('#mNew').onclick=()=>{closeOverlays();setStep(1,{focus:true})};
   $('#dnTk').onclick=()=>{closeOverlays();setStep(1);go('tk')};
-  $('#dnCopy').onclick=async()=>{const t=rs.map(r=>`${r.docNo}\tSO ${r.so}/${r.item}\t${r.material}\t${r.qty}`).join('\n');try{await navigator.clipboard.writeText(t);toast(`คัดลอก ${rs.length} เลขที่แล้ว`,'okk')}catch(e){toast('คัดลอกไม่ได้','bad')}};
+  $('#dnCopy').onclick=async()=>{const t=rs.map(r=>`${r.docNo}\t${soK(r.so)} ${r.so}/${r.item}\t${r.material}\t${r.qty}`).join('\n');try{await navigator.clipboard.writeText(t);toast(`คัดลอก ${rs.length} เลขที่แล้ว`,'okk')}catch(e){toast('คัดลอกไม่ได้','bad')}};
   setTimeout(()=>$('#mNew')&&$('#mNew').focus({preventScroll:true}),120)}
 function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#F37021','#FFB27A','#1B4180','#6D40DF','#11A26C','#F6B44C'];
   for(let i=0;i<70;i++){const p=document.createElement('i');p.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-duration:${1.4+Math.random()*1.6}s;animation-delay:${Math.random()*.3}s;transform:rotate(${Math.random()*360}deg)`;c.appendChild(p)}
@@ -5329,31 +5343,32 @@ function groupBy(recs){const g={};recs.forEach(r=>{(g[gkey(r)]=g[gkey(r)]||[]).p
 const matchQ=(r,q)=>!q||[r.so,r.custName,r.custCode,r.material,r.desc,r.docNo,r.creator].join(' ').toLowerCase().includes(q);
 function renderQA(fromSync){if(isPhone())renderQAPhone(fromSync);
   const q=$('#qaSearch').value.trim().toLowerCase(),ty=$('#qaType').value;
-  const all=R.filter(r=>r.status==='รอ QA'),recs=all.filter(r=>matchQ(r,q)&&(!ty||r.type===ty)),gs=groupBy(recs);
+  const all=R.filter(r=>r.status==='รอ QA'),recs=all.filter(r=>matchQ(r,q)&&(!ty||r.type===ty)),gs=qaDocs(recs);   // QA ยึดเลขเอกสาร: 1 รายการ = 1 เอกสาร
   const done=R.filter(r=>r.qaTime&&r.qaTime.startsWith(todayISO())).sort((a,b)=>b.qaTime.localeCompare(a.qaTime));
   $('#qaN1').textContent=all.length;$('#qaN2').textContent=done.length;
   const cur=$('#qaType').value;$('#qaType').innerHTML='<option value="">ทุก Product Type</option>'+[...new Set(all.map(r=>r.type).filter(Boolean))].sort().map(t=>`<option ${t===cur?'selected':''}>${esc(t)}</option>`).join('');
   $$('#qaTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===QTAB));
   if(QTAB==='done'){
-    $('#qaList').innerHTML=done.length?done.filter(r=>matchQ(r,q)).map((r,i)=>`<div class="job-li ani" style="--i:${i}" data-doc="${r.docNo}"><div class="l1"><span class="so">${r.docNo}</span>${stTag(r.status)}${qaResTag(r)}${canUndo(r)?`<button class="btn xs ghost sp" data-undo="${r.docNo}" title="ย้อนกลับไปรอ QA">↺ ย้อน</button>`:''}</div><div class="cu">${esc(r.material)} · ${esc(r.qaRemark||'-')}</div><div class="cu">${esc(short(r.custName,40))} · ${fmtDT(r.qaTime).slice(9)} · ${esc(r.qaBy||'')}</div></div>`).join(''):'<div class="empty">ยังไม่มีงานที่ตรวจวันนี้</div>';
+    $('#qaList').innerHTML=done.length?done.filter(r=>matchQ(r,q)).map((r,i)=>`<div class="job-li ani" style="--i:${i}" data-doc="${r.docNo}"><div class="l1"><span class="so">${r.docNo}</span>${stTag(r.status)}${qaResTag(r)}${canUndo(r)?`<button class="btn xs ghost sp" data-undo="${r.docNo}" title="ย้อนกลับไปรอ QA">↺ ย้อน</button>`:''}</div><div class="cu">${esc(r.material)} · ${esc(r.qaRemark||'-')}</div><div class="cu">${esc(short(r.custName,40))} · ${fmtDT(r.qaTime).slice(9)} · ${esc(r.qaBy||'')}</div><div class="fac-r">${facChips([r])}</div></div>`).join(''):'<div class="empty">ยังไม่มีงานที่ตรวจวันนี้</div>';
     $('#qaDetail').innerHTML=`<div class="empty" style="padding:80px 20px">${ic('ok')}<div>เลือกรายการทางซ้ายเพื่อดูรายละเอียด</div></div>`;return}
-  if(!gs.some(g=>gkey(g[0])===QSEL))QSEL=gs.length?gkey(gs[0][0]):null;
-  $('#qaList').innerHTML=gs.length?gs.map((g,i)=>{const r=g[0];return `<button class="job-li ${fromSync?'':'ani'} ${gkey(r)===QSEL?'on':''}" style="--i:${i}" data-k="${esc(gkey(r))}"><div class="l1"><span class="so">SO ${esc(r.so)}</span><span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span><span class="cnt">${g.length}</span></div><div class="cu">${esc(r.custName)}</div><div class="cu">${esc(r.creator)} · ${esc(r.team||'')} · ${[...new Set(g.map(x=>x.type))].join(', ')}</div></button>`}).join(''):`<div class="empty">${ic('ok')}<div>ไม่มีงานรอ QA 🎉</div></div>`;
-  renderQADetail(gs.find(g=>gkey(g[0])===QSEL),fromSync)}
+  if(!gs.some(g=>g[0].docNo===QSEL))QSEL=gs.length?gs[0][0].docNo:null;
+  $('#qaList').innerHTML=gs.length?gs.map((g,i)=>{const r=g[0];return `<button class="job-li qa-doc ${fromSync?'':'ani'} ${r.docNo===QSEL?'on':''}" style="--i:${i}" data-k="${esc(r.docNo)}"><div class="l1"><span class="so">${esc(r.docNo)}</span><span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span></div><div class="cu qa-mt"><code>${esc(r.material)}</code> ${esc(r.desc||'')}</div><div class="cu">${soK(r.so)} ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName)}</div><div class="cu">${esc(r.creator)} · ${esc(r.team||'')}${r.type?' · '+esc(r.type):''}</div><div class="fac-r">${facChips(g)}<b class="qa-q">${fmtN(r.qty)} <small>PC.</small></b></div></button>`}).join(''):`<div class="empty">${ic('ok')}<div>ไม่มีงานรอ QA 🎉</div></div>`;
+  renderQADetail(gs.find(g=>g[0].docNo===QSEL),fromSync)}
+const qaDocs=recs=>recs.slice().sort((a,b)=>(a.shipDate||'9').localeCompare(b.shipDate||'9')||docSort(a.docNo).localeCompare(docSort(b.docNo))).map(r=>[r]);
 function renderQADetail(g,keep){const box=$('#qaDetail');
   if(!g){box.innerHTML=`<div class="empty" style="padding:80px 20px">${ic('ok')}<div>ไม่มีงานรอ QA คัดสภาพ</div></div>`;return}
   const ae=document.activeElement,fd=ae&&ae.closest&&ae.closest('#qaDetail .qi')?ae.closest('.qi').dataset.doc:null,caret=fd?ae.selectionStart:0;
   const r=g[0],rs=[...new Set(g.map(x=>x.remark).filter(Boolean))],one=rs.length<=1;
-  box.innerHTML=`<div class="qd-h"><div><div class="so">SO ${esc(r.so)}</div><div class="cu">${esc(r.custName)} <span class="mut">(${esc(r.custCode)})</span></div>
-     <div class="qd-meta"><span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span><span class="who-chip">สั่งโดย <b>${esc(r.creator)}</b> · ${esc(r.team||'-')} · ${fmtDT(r.svTime)}</span></div></div>
+  box.innerHTML=`<div class="qd-h"><div><div class="so"><small class="qd-lb">เลขเอกสาร</small>${esc(r.docNo)}</div><div class="cu">${soK(r.so)} <b>${esc(r.so)}</b> / Item ${esc(r.item||'-')} · ${esc(r.custName)} <span class="mut">(${esc(r.custCode)})</span></div>
+     <div class="qd-meta"><span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span><span class="who-chip">สั่งโดย <b>${esc(r.creator)}</b> · ${esc(r.team||'-')} · ${fmtDT(r.svTime)}</span>${facChips(g)}</div></div>
 </div>
    ${one&&rs[0]?`<div class="req"><small>ความต้องการลูกค้า (Remark SV)</small>${esc(rs[0])}</div>`:''}${g.map(x=>x.docNo).filter(d=>svImgN(rec(d)||{}))[0]?refBox(g.find(x=>svImgN(x)).docNo):''}
    <div class="qi-list">${g.map((x,i)=>`<div class="qi ${keep?'':'fx'}" style="--i:${i}" data-doc="${x.docNo}">
-     <div class="mt"><div><code>${esc(x.material)}</code> ${esc(x.desc)}</div><div class="sub"><span>Item ${esc(x.item)}</span>·<span>Sloc ${esc(x.sloc)}</span>${x.itemCat?`·<span>${esc(x.itemCat)}</span>`:''}${x.batch?`·<span>Batch ${esc(x.batch)}</span>`:''}${x.grade?`·<span>${esc(x.grade)}</span>`:''}${x.gprod?`·<span>${esc(x.gprod)}</span>`:''}${x.type?`·<span>${esc(x.type)}</span>`:''}·<span class="mut">#${x.docNo}</span></div>${one?'':`<div class="rq-mini">${esc(x.remark)}</div>`}</div>
+     <div class="mt"><div><code>${esc(x.material)}</code> ${esc(x.desc)}</div><div class="sub"><span>Item ${esc(x.item)}</span>·<span class="slf">Sloc <b>${esc(x.sloc)}</b>${facTag(x)}</span>${x.itemCat?`·<span>${esc(x.itemCat)}</span>`:''}${x.batch?`·<span>Batch ${esc(x.batch)}</span>`:''}${x.grade?`·<span>${esc(x.grade)}</span>`:''}${x.gprod?`·<span>${esc(x.gprod)}</span>`:''}${x.type?`·<span>${esc(x.type)}</span>`:''}·<span class="mut">#${x.docNo}</span></div>${one?'':`<div class="rq-mini">${esc(x.remark)}</div>`}</div>
      <div class="qty">${fmtN(x.qty)}<small>PC.</small></div>
      <div class="qi-st">${qaRm(x.docNo)?`<span>✎ ${esc(short(qaRm(x.docNo),60))}</span>`:'<span class="mut">ยังไม่ใส่ Remark QA</span>'}<span class="ph ${qaImgs(x.docNo).filter(Boolean).length?'ok':''}">📷 ${qaImgs(x.docNo).filter(Boolean).length||qaImgN(x)}/2</span>${QDR[x.docNo]?'<span class="dr">● ร่าง</span>':''}</div>
      <div class="acts"><button class="btn sm pri" data-act="open">🔍 ตรวจ + แนบรูป</button></div></div>`).join('')}</div>
-   <div class="qd-f"><span class="hint">${g.length} รายการในใบนี้ · ทุกรายการต้องใส่ Remark QA และแนบรูปอย่างน้อย 1 รูป</span></div>`;
+   <div class="qd-f"><span class="hint">ใส่ Remark QA และแนบรูปอย่างน้อย 1 รูป ก่อนบันทึกผล</span></div>`;
   if(fd){const el=$(`#qaDetail .qi[data-doc="${fd}"] [data-rm]`);if(el){el.focus();try{el.setSelectionRange(caret,caret)}catch(e){}}}}
 $('#qaList').addEventListener('click',e=>{const u=e.target.closest('[data-undo]');if(u){e.stopPropagation();return undoQA(u.dataset.undo)}
   const b=e.target.closest('[data-k]');if(b){QSEL=b.dataset.k;$$('#qaList .job-li').forEach(x=>x.classList.toggle('on',x===b));renderQA(false);return}
@@ -5412,7 +5427,7 @@ function renderQADoc(keep){const doc=QDOC,r=rec(doc),box=$('#modal');if(!r)retur
    <div class="pd-b"><div class="pd-cl">
     <div class="pd-hero ${w?'st-w':st==='No pass'?'st-x':'st-c'}">
       <div class="pd-r1">${stTag(st)}${qaResTag(r)}${w?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="pd-tm">${fmtDT(r.qaTime)}</span>`}</div>
-      <div class="pd-so">SO <b>${esc(r.so)}</b> · Item <b>${esc(r.item||'-')}</b></div><div class="pd-cu">${esc(r.custName)}</div>
+      <div class="pd-so">${soK(r.so)} <b>${esc(r.so)}</b> · Item <b>${esc(r.item||'-')}</b></div><div class="pd-cu">${esc(r.custName)}</div>
       <div class="pd-mat"><div><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div><div class="pd-q"><b>${fmtN(r.qty)}</b><small>PC.</small></div></div>
       ${r.so?`<div class="pd-bc" data-a="bczoom">${code128svg(soBar(r),56)}<span>${esc(soBar(r))}</span></div>`:''}
     </div>
@@ -5454,7 +5469,7 @@ $('#modal').addEventListener('click',async e=>{if(!inQA())return;const t=e.targe
   const nv=t.closest('[data-nav]');if(nv){const i=QLIST.indexOf(doc)+ +nv.dataset.nav;if(QLIST[i])openQADoc(QLIST[i]);return}
   const b=t.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
   if(a==='close'){QDOC=null;return closeOverlays()}
-  if(a==='bczoom'){const r=rec(doc),s=soBar(r),zz=document.createElement('div');zz.className='zoom bcz';zz.innerHTML=`<div class="bcz-b">${code128svg(s,120)}<b>${esc(s)}</b><small>SO ${esc(r.so)} · Item ${esc(r.item||'')} · #${esc(r.docNo)}</small></div><button>✕</button>`;zz.onclick=()=>zz.remove();document.body.appendChild(zz);return}
+  if(a==='bczoom'){const r=rec(doc),s=soBar(r),zz=document.createElement('div');zz.className='zoom bcz';zz.innerHTML=`<div class="bcz-b">${code128svg(s,120)}<b>${esc(s)}</b><small>${soK(r.so)} ${esc(r.so)} · Item ${esc(r.item||'')} · #${esc(r.docNo)}</small></div><button>✕</button>`;zz.onclick=()=>zz.remove();document.body.appendChild(zz);return}
   if(a==='dlall'){qaImgs(doc).forEach((x,i)=>{if(x)setTimeout(()=>dlData(x.data,`${doc}_QA_รูป${x.no-10}.jpg`),i*400)});return}
   if(a==='qsave')return qaSaveDoc(b,'');if(a==='qpass')return qaSaveDoc(b,'pass');if(a==='qfail')return qaSaveDoc(b,'fail');
   if(a==='qundo'){closeOverlays();QDOC=null;return undoQA(doc)}});
@@ -5466,7 +5481,7 @@ document.addEventListener('paste',e=>{if(!inQA())return;const r=rec(QDOC);if(!r|
 function qaCard(r,i,ani){const w=r.status==='รอ QA',n=w?qaImgs(r.docNo).filter(Boolean).length:qaImgN(r),rm=qaRm(r.docNo);
   return `<article class="dc ${w?'st-w':r.status==='No pass'?'st-x':'st-c'} ${ani?'ani':''}" style="--i:${Math.min(i,14)}" data-qdoc="${esc(r.docNo)}" tabindex="0">
    <div class="dc-h"><span class="dc-no">${esc(r.docNo)}</span>${stTag(r.status)}${qaResTag(r)}<span class="sp"></span>${w?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="dc-t">${fmtDT(r.qaTime).slice(9)}</span>`}</div>
-   <div class="dc-so">SO <b>${esc(r.so)}</b> / ${esc(r.item||'-')} · <span>${esc(r.custName)}</span></div>
+   <div class="dc-so">${soK(r.so)} <b>${esc(r.so)}</b> / ${esc(r.item||'-')} · <span>${esc(r.custName)}</span></div>
    <div class="dc-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div>
    <div class="dc-q"><b>${fmtN(r.qty)}</b><small>PC.</small>${facTag(r)}${gateTag(r)}<span class="sl">${esc(r.sloc||'-')}</span>${r.itemCat?`<span class="ic">${esc(r.itemCat)}</span>`:''}${r.grade?`<span class="ic">${esc(r.grade)}</span>`:''}</div>
    ${r.remark?`<div class="dc-rm" title="${esc(r.remark)}">💬 ${esc(r.remark)}</div>`:''}${rm?`<div class="dc-qa">QA: ${esc(rm)}</div>`:''}
@@ -5610,6 +5625,9 @@ function renderWHKpis(){const box=$('#whKpis');if(!box)return;
   $('.wk-bar',box).classList.toggle('empty',!tot);
   S.forEach(s=>{const c=$(`.wkc[data-k="${s[0]}"]`,box);set(c,s[3]);c.classList.toggle('on',WTAB===s[0]);c.classList.toggle('z',!s[3])});
   D.forEach(d=>{const c=$(`.wkd[data-k="${d[0]}"]`,box);set(c,d[5]);c.classList.toggle('on',WTAB===d[0]&&WPER==='today');c.classList.toggle('z',!d[5])})}
+/* QA: บอกว่า Sloc แต่ละตัวคือโรงอะไร (จากชีท Factory) — รวมตามโรง: 🏭 HS 2E03, 2A08 */
+function facChips(g){const m=new Map();g.forEach(x=>{const s=String(x.sloc||'').trim().toUpperCase();if(!s)return;const f=facOf(x);const k=f||'';(m.get(k)||m.set(k,{d:f?divOf(x):'',s:new Set()}).get(k)).s.add(s)});
+  return [...m].map(([f,o])=>f?`<span class="fac-t" title="${esc(o.d)}">🏭 ${esc(f)}<small>${[...o.s].map(esc).join(', ')}</small></span>`:`<span class="fac-t un" title="Sloc นี้ยังไม่อยู่ในข้อมูล Factory">🏭 ไม่ระบุ<small>${[...o.s].map(esc).join(', ')}</small></span>`).join('')}
 const facTag=r=>{const f=facOf(r);return f?`<span class="fac-t" title="${esc(divOf(r))}">🏭 ${esc(f)}</span>`:`<span class="fac-t un" title="Sloc ${esc(r.sloc||'-')} ยังไม่อยู่ในข้อมูล Factory">🏭 ไม่ระบุ</span>`};
 /** ชิปเลือกโรงงาน (แสดงเมื่อดูแลมากกว่า 1 โรงงาน) */
 function renderWHFac(){if(isSecRole()){const b=$('#whFac');b.hidden=false;const n=R.filter(r=>whOpen(r)&&whRec(r)).length;
@@ -5720,7 +5738,7 @@ function docCard(r,i,ani){const st=r.status,sel=WSEL.has(r.docNo),w=st==='รอ
   const btn=!canWH()?'':w?`<button class="btn sm pri" data-a="start">▶ เริ่ม</button>`:p?`<button class="btn sm ok" data-a="open">📝 บันทึกผล</button>`:'';
   return `<article class="dc ${cls} ${sel?'sel':''} ${ani?'ani':''}" style="--i:${Math.min(i,14)}" data-doc="${esc(r.docNo)}" tabindex="0">
    <div class="dc-h">${w&&canWH()?`<label class="ck dc-ck" title="เลือก"><input type="checkbox" data-sel ${sel?'checked':''}><i></i></label>`:''}<span class="dc-no">${esc(r.docNo)}</span>${stTag(st)}${qaResTag(r)}<span class="sp"></span>${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="dc-t">${(a=>a.startsWith(todayISO())?fmtDT(a).slice(9):fmtDT(a))(whClosedAt(r))}</span>`}</div>
-   <div class="dc-so">SO <b>${esc(r.so)}</b> / ${esc(r.item||'-')} · <span>${esc(r.custName)}</span></div>
+   <div class="dc-so">${soK(r.so)} <b>${esc(r.so)}</b> / ${esc(r.item||'-')} · <span>${esc(r.custName)}</span></div>
    <div class="dc-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div>
    <div class="dc-q"><b>${fmtN(r.qty)}</b><small>PC.</small>${r.whQty!==''&&r.whQty!=null&&String(r.whQty)!==String(r.qty)?`<em class="wq">จ่ายจริง ${fmtN(r.whQty)}</em>`:''}${facTag(r)}${gateTag(r)}<span class="sl">${esc(r.sloc||'-')}</span>${r.itemCat?`<span class="ic">${esc(r.itemCat)}</span>`:''}${r.grade?`<span class="ic">${esc(r.grade)}</span>`:''}</div>
    ${WH_CX.includes(st)?`<div class="dc-cx">⛔ ${st==='SV Cancel'?'SV ยกเลิก':'WH ยกเลิก'}${r.cancelBy?' โดย '+esc(r.cancelBy):''}${r.cancelReason?' · '+esc(r.cancelReason):''}</div>`:st==='No stock'&&r.whRemark?`<div class="dc-cx ns">⚠️ No stock · ${esc(r.whRemark)}</div>`:''}
@@ -5808,12 +5826,12 @@ function renderDoc(keep){$('#modal').classList.remove('st2m');const doc=WDOC,r=r
     if(x)return `<div class="ph-s has ${x.isNew?'new':''}"><img src="${x.thumb||x.data}" data-full="${x.data}" alt="รูป ${no}" data-zoom="${no}" loading="lazy"><div class="ph-b"><span>รูป ${no}${x.kb?` · ${x.kb} KB`:''}${x.isNew?' · <em>ยังไม่บันทึก</em>':''}</span><button type="button" data-dl="${no}" title="ดาวน์โหลด">⤓</button>${ed?`<button type="button" data-rp="${no}" title="เปลี่ยนรูป">↻</button><button type="button" data-rm="${no}" title="ลบรูป">✕</button>`:''}</div></div>`;
     return ed?`<label class="ph-s add"><input type="file" accept="image/*" data-up="${no}" hidden><span class="ph-i">📷</span><b>${no===1?'ถ่ายรูป / เลือกรูป':'รูปที่ 2'}</b><small>หรือกด Ctrl+V วางรูป</small></label>`:`<div class="ph-s none"><small>ไม่มีรูป ${no}</small></div>`};
   box.innerHTML=`<div class="whm-h wd-h"><div class="whm-t"><small class="lb">เลขที่เอกสาร</small><div class="wd-no">${esc(r.docNo)} ${stTag(st)}${qaResTag(r)}${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:''}</div>
-     <div class="whm-cu">SO ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName)} <span>(${esc(r.custCode)})</span></div></div>
+     <div class="whm-cu">${soK(r.so)} ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName)} <span>(${esc(r.custCode)})</span></div></div>
      <div class="wd-nav"><button type="button" data-nav="-1" ${i>0?'':'disabled'} title="เอกสารก่อนหน้า">‹</button><small>${i>=0?`${i+1}/${WLIST.length}`:''}</small><button type="button" data-nav="1" ${i>=0&&i<WLIST.length-1?'':'disabled'} title="เอกสารถัดไป">›</button></div>
      <button class="whm-x" data-a="close" title="ปิด (Esc)">✕</button></div>
    <div class="whm-b">
     <div class="wd-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span><b>${fmtN(r.qty)}<small> PC.</small></b></div>
-    ${r.so?`<div class="wd-bc" data-a="bczoom" title="แตะเพื่อขยายให้สแกนง่าย"><div class="bcw">${code128svg(soBar(r),64)}</div><div class="bct"><small>Barcode · SO + Item</small><b>${esc(soBar(r))}</b><span>SO ${esc(r.so)} · Item ${esc(String('000000'+(r.item||'')).slice(-6))}</span></div><button type="button" class="ech" data-a="bcdl" title="ดาวน์โหลดรูป Barcode">⤓</button></div>`:''}
+    ${r.so?`<div class="wd-bc" data-a="bczoom" title="แตะเพื่อขยายให้สแกนง่าย"><div class="bcw">${code128svg(soBar(r),64)}</div><div class="bct"><small>Barcode · SO + Item</small><b>${esc(soBar(r))}</b><span>${soK(r.so)} ${esc(r.so)} · Item ${esc(String('000000'+(r.item||'')).slice(-6))}</span></div><button type="button" class="ech" data-a="bcdl" title="ดาวน์โหลดรูป Barcode">⤓</button></div>`:''}
     <div class="whm-info wd-info">
       <div><small>Sloc · โรงงาน</small><b>${esc(r.sloc||'-')} · ${esc(facOf(r)||'ไม่ระบุ')}</b><span>${esc(divOf(r)||'')}</span></div>
       <div><small>Item Cat. · เกรด · Batch</small><b>${esc(r.itemCat||'-')} · ${esc(r.grade||'-')}</b><span>Batch ${esc(r.batch||'-')}</span></div>
@@ -5862,7 +5880,7 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
    <div class="pd-b"><div class="pd-cl">
     <div class="pd-hero ${qw?'st-q':w?'st-w':p?'st-p':st==='Complete'?'st-c':'st-x'}">
       <div class="pd-r1">${stTag(st)}${qaResTag(r)}${gateTag(r)}${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="pd-tm">${fmtDT(r.whTime)}</span>`}</div>
-      <div class="pd-so">SO <b>${esc(r.so)}</b> · Item <b>${esc(r.item||'-')}</b></div><div class="pd-cu">${esc(r.custName)}</div>
+      <div class="pd-so">${soK(r.so)} <b>${esc(r.so)}</b> · Item <b>${esc(r.item||'-')}</b></div><div class="pd-cu">${esc(r.custName)}</div>
       <div class="pd-mat"><div><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div><div class="pd-q"><b>${fmtN(r.qty)}</b><small>PC.</small></div></div>
       ${r.so?`<div class="pd-bc" data-a="bczoom">${code128svg(soBar(r),56)}<span>${esc(soBar(r))}</span></div>`:''}
     </div>
@@ -5982,7 +6000,7 @@ function renderStart(){const S=WSTART,box=$('#modal');box.classList.remove('pdm'
      <div class="st2-items">${pool.map(x=>{const on=S.sel.has(x.docNo);return `<label class="st2-it ${on?'on':''} ${many?'':'one'}">${many?`<input type="checkbox" data-sel="${esc(x.docNo)}" ${on?'checked':''}><span class="st2-ck"></span>`:''}
        <div class="st2-d"><div class="st2-r1"><b>${esc(x.docNo)}</b>${x.shipDate?`<span class="due ${dueClass(x.shipDate)}">${dueText(x.shipDate)}</span>`:''}${x.whPrep&&!edit?`<span class="st2-asg">📌 ${esc(x.prepBy)}</span>`:''}</div>
          <div class="st2-mat"><code>${esc(x.material)}</code><span>${esc(x.desc||'')}</span></div>
-         <div class="st2-meta"><span>SO <b>${esc(x.so)}</b> / ${esc(x.item||'-')}</span><span>Sloc <b>${esc(x.sloc||'-')}</b>${facOf(x)?' · '+esc(facOf(x)):''}</span>${x.itemCat?`<span>${esc(x.itemCat)}</span>`:''}</div>
+         <div class="st2-meta"><span>${soK(x.so)} <b>${esc(x.so)}</b> / ${esc(x.item||'-')}</span><span>Sloc <b>${esc(x.sloc||'-')}</b>${facOf(x)?' · '+esc(facOf(x)):''}</span>${x.itemCat?`<span>${esc(x.itemCat)}</span>`:''}</div>
          ${x.remark?`<div class="st2-rm">💬 ${esc(x.remark)}</div>`:''}</div>
        <div class="st2-q"><b>${fmtN(x.qty)}</b><small>PC.</small></div></label>`}).join('')}</div></section>
     <section class="st2-sec"><div class="st2-l"><span class="st2-n">2</span><span>ผู้รับผิดชอบ</span></div>
@@ -6100,7 +6118,7 @@ $('#modal').addEventListener('click',async e=>{if(!inWD())return;const t=e.targe
   if(a==='whcancel')return whCancelDoc(WDOC);
   if(a==='whret')return whReturnDoc(WDOC);
   if(a==='bczoom'||a==='bcdl'){const r=rec(WDOC),t=soBar(r);if(a==='bcdl')return bcPng(t,png=>dlData(png,`barcode_${t}.png`));
-    const z=document.createElement('div');z.className='zoom bcz';z.innerHTML=`<div class="bcz-b">${code128svg(t,120)}<b>${esc(t)}</b><small>SO ${esc(r.so)} · Item ${esc(r.item||'')} · #${esc(r.docNo)}</small></div><button>✕</button>`;z.onclick=()=>z.remove();document.body.appendChild(z);return}
+    const z=document.createElement('div');z.className='zoom bcz';z.innerHTML=`<div class="bcz-b">${code128svg(t,120)}<b>${esc(t)}</b><small>${soK(r.so)} ${esc(r.so)} · Item ${esc(r.item||'')} · #${esc(r.docNo)}</small></div><button>✕</button>`;z.onclick=()=>z.remove();document.body.appendChild(z);return}
   if(a==='qtyeq'){wdSet(WDOC,'whQty',String(rec(WDOC).qty));return renderDoc(true)}
   if(a==='qmin'||a==='qplus'){const r=rec(WDOC),cur=wdF(WDOC,'whQty'),v=Math.max(0,(cur===''?+r.qty:+cur||0)+(a==='qplus'?1:-1));wdSet(WDOC,'whQty',String(v));return renderDoc(true)}
   if(a==='unlock'){WEDIT.add(WDOC);return renderDoc(true)}
@@ -6165,10 +6183,10 @@ function openMe(){const t=todayISO(),mine=R.filter(r=>(r.whPrep===ME.emp||r.whCh
 /** ใบจัดเตรียม (พิมพ์ A4 แนวนอน) */
 function printPick(g){if(!g||!g.length)return;const r=g[0],rs=[...new Set(g.map(x=>x.remark).filter(Boolean))],ac=g.filter(x=>x.status!=='รอเตรียม'),pp=uniq(ac.map(x=>x.prepBy)),cc=uniq(ac.map(x=>x.checkBy));
   const rows=g.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.docNo)}</td><td>${esc(x.item)}</td><td>${esc(x.material)}</td><td>${esc(x.desc)}</td><td class="r"><b>${fmtN(x.qty)}</b></td><td>${esc(x.grade)}</td><td>${esc(x.batch)}</td><td>${esc(x.sloc)}${gateKey(x)?'<br><small>'+esc(gateOf(x)[1]?gateOf(x)[1]+' · '+gateOf(x)[0]:'Gate '+gateOf(x)[0])+'</small>':''}</td><td>${esc(x.itemCat)}</td><td>${esc(x.qaRemark)}</td><td>${rs.length>1?esc(x.remark):''}</td><td>${esc(x.whHeat||'')}${x.whLoc?'<br><small>'+esc(x.whLoc)+'</small>':''}</td><td class="r">${x.whQty!==''&&x.whQty!=null?fmtN(x.whQty):''}</td></tr>`).join('');
-  const html=`<!doctype html><html><head><meta charset="utf-8"><title>ใบจัดเตรียม SO ${esc(r.so)}</title><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet"><style>@page{size:A4 landscape;margin:10mm}body{font-family:Kanit,Tahoma,sans-serif;font-size:11px;color:#111;margin:0}
+  const html=`<!doctype html><html><head><meta charset="utf-8"><title>ใบจัดเตรียม ${soK(r.so)} ${esc(r.so)}</title><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet"><style>@page{size:A4 landscape;margin:10mm}body{font-family:Kanit,Tahoma,sans-serif;font-size:11px;color:#111;margin:0}
    h1{font-size:18px;margin:0;color:#0F2A4A}.hd{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid #F37021;padding-bottom:8px}.big{font-size:15px}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #9aa7b8;padding:5px 6px;vertical-align:top}th{background:#EEF3FA;font-weight:500;text-align:left}.r{text-align:right}
    .box{border:1px solid #F3B38A;background:#FFF6EE;padding:6px 10px;margin-top:8px;white-space:pre-line}.sig{display:flex;gap:40px;margin-top:34px}.sig div{flex:1;border-top:1px solid #333;padding-top:4px;text-align:center}</style></head><body>
-   <div class="hd"><div><h1>ใบจัดเตรียมสินค้า · Warehouse</h1><div class="big">SO <b>${esc(r.so)}</b> · ${esc(r.custName)} (${esc(r.custCode)})</div><div>โรงงาน <b>${esc(facOf(r)||'ไม่ระบุ')}</b>${divOf(r)?' · '+esc(divOf(r)):''}</div></div><div style="text-align:right">วันขึ้นของ <b class="big">${r.shipDate?fmtD(r.shipDate):'-'}</b><br>สั่งโดย ${esc(r.creator)} · ทีม ${esc(r.team||'-')}<br>พิมพ์โดย ${esc(ME.nickname)} · ${new Date().toLocaleString('th-TH')}</div></div>
+   <div class="hd"><div><h1>ใบจัดเตรียมสินค้า · Warehouse</h1><div class="big">${soK(r.so)} <b>${esc(r.so)}</b> · ${esc(r.custName)} (${esc(r.custCode)})</div><div>โรงงาน <b>${esc(facOf(r)||'ไม่ระบุ')}</b>${divOf(r)?' · '+esc(divOf(r)):''}</div></div><div style="text-align:right">วันขึ้นของ <b class="big">${r.shipDate?fmtD(r.shipDate):'-'}</b><br>สั่งโดย ${esc(r.creator)} · ทีม ${esc(r.team||'-')}<br>พิมพ์โดย ${esc(ME.nickname)} · ${new Date().toLocaleString('th-TH')}</div></div>
    ${rs.length===1?`<div class="box"><b>Remark SV:</b> ${esc(rs[0])}</div>`:''}
    <table><thead><tr><th>#</th><th>เลขที่เอกสาร</th><th>Item</th><th>Material</th><th>Description</th><th class="r">จำนวน</th><th>เกรด</th><th>Batch</th><th>Sloc</th><th>Item Cat.</th><th>QA</th><th>${rs.length>1?'Remark SV':''}</th><th style="width:120px">Coil/Heat · กอง</th><th style="width:60px">จ่ายจริง</th></tr></thead><tbody>${rows}</tbody></table>
    <div class="sig"><div>ผู้จัดเตรียม${pp.length?'<br><b>'+esc(pp.join(', '))+'</b>':''}</div><div>ผู้ตรวจสอบ${cc.length?'<br><b>'+esc(cc.join(', '))+'</b>':''}</div><div>ผู้รับสินค้า / คนขับ</div></div></body></html>`;
@@ -6245,7 +6263,7 @@ function renderTK(fromSync){
 function tkRow(x,i,ani){const open=OPEN.includes(x.status);
   return `<div class="tki tkf ${ani?'ani':''}" style="--i:${Math.min(i,14)}" data-doc="${esc(x.docNo)}" tabindex="0">
    <span class="d"><b>${esc(x.docNo)}</b><small class="due ${open?dueClass(x.shipDate):''}">${open?dueText(x.shipDate):'ขึ้นของ '+fmtD(x.shipDate)}</small></span>
-   <span class="so"><b>SO ${esc(x.so)}<i> / ${esc(x.item||'-')}</i></b><span class="cu" title="${esc(x.custName)}">${esc(x.custName||'-')}</span><small>👤 ${esc(x.creator||'-')} · ${fmtDT(x.svTime)}</small></span>
+   <span class="so"><b>${soK(x.so)} ${esc(x.so)}<i> / ${esc(x.item||'-')}</i></b><span class="cu" title="${esc(x.custName)}">${esc(x.custName||'-')}</span><small>👤 ${esc(x.creator||'-')} · ${fmtDT(x.svTime)}</small></span>
    <span class="m"><code>${esc(x.material)}</code><small>${esc(x.desc||'')}</small></span><span class="q">${fmtN(x.qty)}<small>PC.</small></span>
    <span class="sl">${esc(x.sloc||'-')}${x.itemCat?`<small>${esc(x.itemCat)}</small>`:''}</span>${stepHTML(x)}<span class="s">${stTag(x.status)}${qaResTag(x)}</span>
    <span class="a">${canEdit(x)?`<button type="button" class="btn xs ghost" data-ed="${esc(x.docNo)}" title="แก้ไขรายการนี้">✎</button>`:''}<i>›</i></span>
@@ -6256,7 +6274,7 @@ function tkCard(g,i,ani){const r=g[0],cnt={};g.forEach(x=>{const k=(ST[x.status]
     cls=g.every(x=>x.status==='Complete')?'s-ok':g.some(x=>['No pass','No stock'].includes(x.status))?'s-bad':g.every(x=>['SV Cancel','WH Cancel'].includes(x.status))?'s-cx':g.some(x=>x.status==='กำลังเตรียม')?'s-prog':g.some(x=>x.status==='รอ QA')?'s-qa':'s-wh';
   const order=['qa','wh','prog','ok','bad','muted'],seg=order.filter(k=>cnt[k]).map(k=>`<i class="${k}" style="flex:${cnt[k]}" title="${cnt[k]} รายการ"></i>`).join('');
   return `<article class="tkc ${cls} ${ani?'ani':''}" style="--i:${Math.min(i,12)}" data-k="${esc(gkey(r))}">
-   <div class="tkc-h"><div class="tkc-t"><div class="tkc-so"><span class="tkc-sn">SO ${esc(r.so)}</span><span class="tkc-cu">${esc(r.custName)}</span></div>
+   <div class="tkc-h"><div class="tkc-t"><div class="tkc-so"><span class="tkc-sn">${soK(r.so)} ${esc(r.so)}</span><span class="tkc-cu">${esc(r.custName)}</span></div>
      <div class="tkc-m"><span>👤 ${esc(r.creator||'-')} · ${esc(r.team||'-')}</span><span>🕒 สั่ง ${fmtDT(sv)}</span><span>📦 ${g.length} รายการ · ${fmtN(pc)} PC.</span></div></div>
      <div class="tkc-r"><span class="due ${open?dueClass(r.shipDate):''}">${open?dueText(r.shipDate):'ขึ้นของ '+fmtD(r.shipDate)}</span>
        <div class="tkc-seg">${seg}</div><div class="tkc-sum">${order.filter(k=>cnt[k]).map(k=>`<span class="tag ${k}">${({qa:'รอ QA',wh:'รอ WH',prog:'กำลังเตรียม',ok:'Complete',bad:'มีปัญหา',muted:'ยกเลิก'})[k]} ${cnt[k]}</span>`).join('')}</div></div></div>
@@ -6283,7 +6301,7 @@ function openDetail(doc){const r=rec(doc);if(!r)return;DRDOC=doc;
   const has=v=>v!=null&&String(v).trim()!==''&&String(v).trim()!=='-',st=r.status,fac=facOf(r);
   const hist=shipHist(r);
   $('#drTitle').textContent=r.docNo;
-  $('#drSub').textContent=[r.so?`SO ${r.so}${r.item?' / '+r.item:''}`:'',r.custName].filter(Boolean).join(' · ');
+  $('#drSub').textContent=[r.so?`${soK(r.so)} ${r.so}${r.item?' / '+r.item:''}`:'',r.custName].filter(Boolean).join(' · ');
   $('#drHs').innerHTML=`${stTag(st)}${qaResTag(r)}`;
   const row=(l,v)=>v?`<dt>${l}</dt><dd>${v}</dd>`:'';
   const note=(cls,l,v,who)=>has(v)?`<div class="dn ${cls}"><small>${l}${who?` · <span>${who}</span>`:''}</small><p>${esc(v)}</p></div>`:'';
@@ -6347,7 +6365,7 @@ function shipDlg(doc){const r=rec(doc);if(!r||!canShip(r))return;
     <div class="shp-q">${[0,1,2,3].map(n=>{const d=addDays(n);return `<button type="button" class="chip" data-shq="${d}">${n===0?'วันนี้':n===1?'พรุ่งนี้':fmtD(d)}</button>`}).join('')}</div>
     <label class="hint" style="margin-top:12px;display:block">เหตุผล (ไม่บังคับ)</label><div class="wcx-ch">${SHIP_WHY.map(c=>`<button type="button" class="chip" data-shw="${esc(c)}">${esc(c)}</button>`).join('')}</div>
     <input class="in" id="shpWhy" placeholder="เลือกด้านบน หรือพิมพ์เอง" maxlength="200">
-    ${sib.length?`<label class="shp-all"><input type="checkbox" id="shpAll"><span>ใช้กับรายการอื่นใน SO ${esc(r.so)} ด้วย (${sib.length} รายการ: ${sib.slice(0,6).map(x=>esc(x.docNo)).join(', ')}${sib.length>6?'…':''})</span></label>`:''}
+    ${sib.length?`<label class="shp-all"><input type="checkbox" id="shpAll"><span>ใช้กับรายการอื่นใน ${soK(r.so)} ${esc(r.so)} ด้วย (${sib.length} รายการ: ${sib.slice(0,6).map(x=>esc(x.docNo)).join(', ')}${sib.length>6?'…':''})</span></label>`:''}
     <p class="hint" style="margin:10px 0 0">เปลี่ยนได้จนกว่าของจะขึ้นรถ · ระบบเก็บประวัติทุกครั้ง · WH เห็นวันใหม่ทันทีที่อัปเดต</p>`,'บันทึกวันใหม่',async btn=>{
     const nd=$('#shpNew').value,why=$('#shpWhy').value.trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(nd)){$('#shpNew').classList.add('err');$('#shpNew').focus();return}
     if(nd===r.shipDate&&!($('#shpAll')&&$('#shpAll').checked)){closeM();return}
@@ -6362,7 +6380,7 @@ function shipDlg(doc){const r=rec(doc);if(!r||!canShip(r))return;
   setTimeout(()=>{const f=$('#shpNew');if(f){f.focus();try{f.showPicker&&0}catch(e){}}},80)}
 
 /* ---- แก้ไขใบสั่งงานที่ส่งแล้ว: แก้ได้ทุกช่องที่ SV กรอกเอง · ช่องอัตโนมัติระบบเติมให้ ---- */
-const ED_LAB={custName:'ชื่อลูกค้า',shipDate:'วันที่ขึ้นของ',so:'Sale Order',item:'SO Item',material:'Material',desc:'Description',qty:'จำนวน',sloc:'Sloc',itemCat:'Item Cat.',grade:'เกรด',batch:'Batch',remark:'Remark SV',qa:'ส่ง QA'};
+const ED_LAB={custName:'ชื่อลูกค้า',shipDate:'วันที่ขึ้นของ',so:'SO / DO',item:'SO Item',material:'Material',desc:'Description',qty:'จำนวน',sloc:'Sloc',itemCat:'Item Cat.',grade:'เกรด',batch:'Batch',remark:'Remark SV',qa:'ส่ง QA'};
 let ED=null;
 function openEdit(doc){const r=rec(doc);if(!r)return;if(!canEdit(r))return toast('แก้ไม่ได้ — สถานะ '+esc(r.status)+' หรือไม่มีสิทธิ์','bad');
   const v={custName:r.custName,custCode:r.custCode,shipDate:r.shipDate,so:r.so,item:r.item,material:r.material,desc:r.desc,qty:r.qty,sloc:r.sloc,itemCat:r.itemCat,grade:r.grade,batch:r.batch,remark:r.remark,qa:r.qaReq==='YES'};
@@ -6383,7 +6401,7 @@ function renderEdit(){const v=ED.v,r=ED.r,d=edDerived(),opts=(D.msl[String(v.mat
      ${f('shipDate','วันที่ขึ้นของ',`<button type="button" class="in datebtn" data-cal>${v.shipDate?fmtThai(v.shipDate):'เลือกวันที่'}</button>`)}
    </div></div>
    <div class="ed-sec"><h4>รายการ</h4><div class="ed-g4">
-     ${f('so','Sale Order',inp('so','inputmode="numeric"'))}${f('item','SO Item',inp('item','inputmode="numeric"'))}
+     ${f('so','SO / DO',inp('so','inputmode="numeric"'))}${f('item','SO Item',inp('item','inputmode="numeric"'))}
      ${f('material','Material',inp('material','autocomplete="off"'),'w2')}
      ${d.m?`<div class="ef auto w3"><label>Material Description <em>อัตโนมัติ</em></label><div class="ro">${esc(d.desc||'—')}</div></div>`:f('desc','Material Description (ไม่มีในข้อมูล — กรอกเอง)',inp('desc'),'w3')}
      ${f('qty','จำนวน (PC.)',inp('qty','inputmode="decimal"'))}
@@ -6424,7 +6442,7 @@ async function saveEdit(btn){const ch=edChanged(),v=ED.v,d=edDerived();if(!ch.le
 /** แก้หัวใบ (ลูกค้า · วันขึ้นของ) ทุกรายการในใบที่ยังแก้ได้ */
 function openEditGroup(g){const ok=g.filter(canEdit),r=g[0];if(!ok.length)return;const st={custName:r.custName,shipDate:r.shipDate};
   const draw=()=>{const c=NAME2CODE[(st.custName||'').trim()];
-    openForm(`<h3>แก้ไขหัวใบ · SO ${esc(r.so)}</h3><p class="hint" style="margin:0 0 14px">ใช้กับ <b>${ok.length}</b> รายการที่ WH ยังไม่เริ่ม${ok.length<g.length?` (ข้าม ${g.length-ok.length} รายการที่เริ่มแล้ว/ปิดแล้ว)`:''}</p><div class="form2">
+    openForm(`<h3>แก้ไขหัวใบ · ${soK(r.so)} ${esc(r.so)}</h3><p class="hint" style="margin:0 0 14px">ใช้กับ <b>${ok.length}</b> รายการที่ WH ยังไม่เริ่ม${ok.length<g.length?` (ข้าม ${g.length-ok.length} รายการที่เริ่มแล้ว/ปิดแล้ว)`:''}</p><div class="form2">
       <div class="full"><label>ชื่อลูกค้า</label><input class="in" id="egCu" data-ac="custName" autocomplete="off" value="${esc(st.custName)}"></div>
       <div><label>Sold-to pt (อัตโนมัติ)</label><div class="in ro-in">${esc(c||(st.custName===r.custName?r.custCode:'—'))}</div></div>
       <div><label>วันที่ขึ้นของ</label><button type="button" class="in datebtn" id="egDt">${st.shipDate?fmtThai(st.shipDate):'เลือกวันที่'}</button></div>
@@ -6452,11 +6470,38 @@ function cancelDocs(docs){openForm(`<h3>ยกเลิกเอกสาร (SV
   if(!j)return;merge(j.records);(j.conflicts||[]).forEach(c=>{if(c.record)merge([c.record])});renderView();
   if(j.conflicts&&j.conflicts.length)toast(j.conflicts.map(c=>`#${c.docNo}: ${esc(c.msg)}`).join('<br>'),'bad')},'bad')}
 function exportVal(r,k){let v=r[k]??'';if(/Time$/.test(k)&&v)v=v.replace('T',' ');return String(v)}
-$('#btnCSV').onclick=()=>{const q=c=>/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;
-  const csv='﻿'+[COLS.map(c=>q(c[0])).join(','),...TKROWS.map(r=>COLS.map(([,k])=>q(exportVal(r,k))).join(','))].join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`Warehouse2_${todayISO()}.csv`;a.click();toast(`Export ${TKROWS.length} รายการ`,'okk')};
-$('#btnTSV').onclick=()=>{const c=v=>/[\t\n"]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
-  copyText([COLS.map(x=>x[0]).join('\t'),...TKROWS.slice().reverse().map(r=>COLS.map(([,k])=>c(exportVal(r,k))).join('\t'))].join('\n'),`คัดลอก ${TKROWS.length} แถวแล้ว — วางใน Excel / Google Sheet ได้เลย`)};
+/* ===== Export Excel (.xlsx) — รหัสทุกตัวเก็บเป็น "ข้อความ" กัน Excel แปลงเอง
+ * (2E03 → 2000 · Batch/SO Item เลข 0 นำหน้าหาย · เลขยาว → 1.2E+15) · จำนวน = ตัวเลข · วันที่/เวลา = วันที่จริงของ Excel */
+const XNUM=new Set(['qty']),XDT=/Time$/,XD=new Set(['shipDate']);
+function xSerial(v,withTime){const m=String(v||'').match(/^(\d{4})-(\d\d)-(\d\d)(?:[T ](\d\d):(\d\d)(?::(\d\d))?)?/);if(!m)return null;
+  const t=Date.UTC(+m[1],m[2]-1,+m[3],withTime?+(m[4]||0):0,withTime?+(m[5]||0):0,withTime?+(m[6]||0):0);return (t-Date.UTC(1899,11,30))/864e5}
+function xCell(r,k){const v=exportVal(r,k);if(v==='')return {t:'s',v:''};
+  if(XNUM.has(k)&&/^-?\d+(\.\d+)?$/.test(v.replace(/,/g,'')))return {t:'n',v:+v.replace(/,/g,''),z:'#,##0'};
+  if(XDT.test(k)||XD.has(k)){const n=xSerial(v,XDT.test(k));if(n!=null)return {t:'n',v:n,z:XDT.test(k)?'dd/mm/yyyy hh:mm':'dd/mm/yyyy'}}
+  return {t:'s',v,z:'@'}}
+function csvExport(name){const q=c=>/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;
+  const csv='\uFEFF'+[COLS.map(c=>q(c[0])).join(','),...TKROWS.map(r=>COLS.map(([,k])=>q(exportVal(r,k))).join(','))].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';a.click()}
+$('#btnCSV').onclick=async()=>{if(!TKROWS.length)return toast('ไม่มีรายการให้ Export','bad');
+  const name=`Link-Order_${todayISO()}`,b=$('#btnCSV');b.disabled=true;
+  try{const X=await cfXLSX();
+    const aoa=[COLS.map(c=>({t:'s',v:c[0]})),...TKROWS.map(r=>COLS.map(([,k])=>xCell(r,k)))];
+    const ws=X.utils.aoa_to_sheet(aoa);
+    ws['!cols']=COLS.map(([h,k],i)=>({wch:XDT.test(k)?17:XD.has(k)?12:Math.min(44,Math.max(String(h).length+2,...TKROWS.slice(0,300).map(r=>exportVal(r,k).length+2)))}));
+    ws['!autofilter']={ref:X.utils.encode_range({s:{r:0,c:0},e:{r:TKROWS.length,c:COLS.length-1}})};
+    const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Link-Order');X.writeFile(wb,name+'.xlsx',{compression:true});
+    toast(`Export Excel ${TKROWS.length} รายการ`,'okk')}
+  catch(e){csvExport(name);toast('โหลดตัวสร้าง Excel ไม่สำเร็จ — Export เป็น CSV แทน','bad')}
+  finally{b.disabled=false}};
+/* คัดลอก → วางใน Excel: ส่งเป็นตาราง HTML ที่กำหนดคอลัมน์รหัสเป็นข้อความ (Excel ไม่แปลง 2E03/เลข 0 นำหน้า) + ข้อความธรรมดาสำหรับที่อื่น */
+$('#btnTSV').onclick=()=>{const c=v=>/[\t\n"]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v,rows=TKROWS.slice().reverse();
+  const tsv=[COLS.map(x=>x[0]).join('\t'),...rows.map(r=>COLS.map(([,k])=>c(exportVal(r,k))).join('\t'))].join('\n');
+  const msg=`คัดลอก ${TKROWS.length} แถวแล้ว — วางใน Excel / Google Sheet ได้เลย`;
+  const td=(r,k)=>{const v=exportVal(r,k);return XNUM.has(k)||XDT.test(k)||XD.has(k)?`<td>${esc(v)}</td>`:`<td style="mso-number-format:'\\@'">${esc(v)}</td>`};
+  const html=`<meta charset="utf-8"><table><tr>${COLS.map(x=>`<th>${esc(x[0])}</th>`).join('')}</tr>${rows.map(r=>`<tr>${COLS.map(([,k])=>td(r,k)).join('')}</tr>`).join('')}</table>`;
+  if(navigator.clipboard&&window.isSecureContext&&window.ClipboardItem){
+    navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([tsv],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})]).then(()=>toast(msg,'okk'),()=>copyText(tsv,msg))}
+  else copyText(tsv,msg)};
 
 /* ================= Users (Admin) ================= */
 let USERS=[];
