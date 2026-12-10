@@ -3210,6 +3210,10 @@ body.hub-on{overflow:hidden}
 @media (max-width:1180px){.hb-card.soon .hb-n{display:none}}
 @media (max-width:700px){.hb-top .lx-mark{width:42px;height:42px;border-radius:13px}.hb-top .lx-mark::after{inset:-4px;border-radius:16px}.hb-top .lx-mark svg{width:21px;height:21px}.hb-top .lx-logo{gap:11px}.hb-top .lx-logo b{font-size:calc(17px*var(--fz,1))}
   .hb-me .t small .r{display:none}.hb-me{padding:5px 5px 5px 12px}.hb-out{width:34px;height:34px}}
+/* ชื่อ Project ยาวขึ้น (Special-Ops) */
+@media (min-width:901px) and (max-width:1320px){.lx-app.soon .ai.n{display:none}.lx-app.soon{padding-left:14px}}
+@media (max-width:1180px){.hb-card.soon{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ic t lk" "ic s lk";column-gap:14px;row-gap:1px;align-items:center}
+  .hb-card.soon .hb-ic{grid-area:ic}.hb-card.soon>b{grid-area:t;align-self:end}.hb-card.soon>small{grid-area:s;display:block;align-self:start;font-size:calc(12px*var(--fz,1))}.hb-card.soon .hb-ct{grid-area:lk;margin:0}}
 
 </style>
 </head>
@@ -3297,7 +3301,7 @@ body.hub-on{overflow:hidden}
    <div class="sb-in">
     <div class="sb-head">
       <div class="sb-mark"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg></div>
-      <div class="sb-bt"><b id="brandT">SV → WH</b><small>WORK ORDERS</small></div>
+      <div class="sb-bt"><b id="brandT">SV → WH</b><small>LINK-ORDER</small></div>
       <button type="button" class="sb-tg" id="navToggle" data-tip="ย่อเมนู" aria-label="ย่อเมนู"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/><path d="M19 6.5 13.5 12l5.5 5.5" opacity=".45"/></svg></button>
     </div>
     <nav class="nav-items" id="navItems"></nav>
@@ -3711,16 +3715,16 @@ const canUndo=r=>has('qaUndo')&&['รอเตรียม','No pass'].includes(
 /** หน้าเข้าสู่ระบบ: คำทักทายตามช่วงเวลา + วันที่/เวลาไทย */
 /* ===== ระบบงานร่วม SV × WH (หน้า Login) — แก้ชื่อ / รายละเอียดโปรเจกต์ที่นี่ · live:false = เร็ว ๆ นี้ ===== */
 const PROJECTS=[
-  {k:'wo',t:'Work Orders',d:'SAP → QA Inspection → WH Prepare',live:true,ic:'<path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/>'},
-  {k:'p2',t:'Project 02',d:'Planning',live:false},
-  {k:'p3',t:'Project 03',d:'Planning',live:false},
-  {k:'p4',t:'Project 04',d:'Planning',live:false}];
+  {k:'wo',t:'Link-Order',d:'SAP → QA Inspection → WH Prepare',live:true,ic:'<path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/>'},
+  {k:'p2',t:'Special-Ops',d:'Vendor & Claim',live:false},
+  {k:'p3',t:'Night-Prep',d:'Planning',live:false},
+  {k:'p4',t:'Spec-Lock',d:'Planning',live:false}];
 function renderLxApps(){const el=$('#lxApps');if(!el)return;const live=PROJECTS.filter(p=>p.live),soon=PROJECTS.filter(p=>!p.live);
   el.innerHTML=live.map(p=>`<div class="lx-app on"><span class="ai"><svg viewBox="0 0 24 24">${p.ic||''}</svg></span><div class="at"><b>${esc(p.t)}</b><small>${esc(p.d)}</small></div><em class="lv">LIVE</em></div>`).join('')
     +`<div class="lx-soon"><div class="lx-sh"><span>${soon.length} more modules</span><i></i><small>Coming soon</small></div><div class="lx-sg" style="--n:${soon.length}">${soon.map((p,i)=>`<div class="lx-app soon"><span class="ai n">${String(PROJECTS.indexOf(p)+1).padStart(2,'0')}</span><div class="at"><b>${esc(p.t)}</b><small>${esc(p.d)}</small></div><span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg></span></div>`).join('')}</div></div>`}
 renderLxApps();
 /* ===================== HUB · เลือก Project หลังเข้าสู่ระบบ =====================
- * SV / WH / Admin → เลือก Project ก่อน · QA ใช้ได้แค่ Work Orders → เข้าตรงเลย
+ * SV / WH / Admin → เลือก Project ก่อน · QA ใช้ได้แค่ Link-Order → เข้าตรงเลย
  * เปิดแท็บเดิมซ้ำ (รีโหลด) → จำ Project ที่เลือกไว้ในแท็บนี้ ไม่ถามซ้ำ */
 const hubOK=()=>!!ME&&ME.group!=='QA';
 const HUBK='swl_proj';let HUBWANT=false;   // true = กำลังรอเลือก Project → ยังไม่เปิดตัวเลือก Gate / Section
@@ -6154,7 +6158,7 @@ function openMe(){const t=todayISO(),mine=R.filter(r=>(r.whPrep===ME.emp||r.whCh
   $('#modal').className='modal whm pme';$('#modal').innerHTML=`<div class="pme-h"><span class="av">${AV_IC}</span><b>${esc(ME.nickname)}</b><span>${esc(ME.name||'')}</span><small>${esc((ROLES[ME.role]||{}).label||ME.role)} · ${esc(ME.dep||'')} · EMP ${esc(ME.emp)}</small></div>
    <div class="pme-st">${stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
    <div class="pme-fz"><span>ขนาดตัวอักษร<small>อ่านง่ายขึ้นบนมือถือ · เครื่องนี้จะจำไว้</small></span>${fzSeg()}</div>
-   <div class="pme-l">${Object.keys(gateKeysAll()).length&&ME.group==='WH'?`<button data-m="gate">📍 เปลี่ยน Gate <small>ตอนนี้: ${esc(gateCur()?gateName(gateCur()):'ทุก Gate')}</small></button>`:''}${hubOK()?'<button data-m="hub">🧩 เปลี่ยน Project <small>ตอนนี้: Work Orders</small></button>':''}<button data-m="tour">❔ ดูคำแนะนำการใช้งาน</button>${uiFlex()?'<button data-m="ui">🖥️ ใช้หน้าจอคอม <small>เครื่องนี้จะจำไว้</small></button>':''}<button data-m="refresh">🔄 อัปเดตข้อมูลล่าสุด <small>${esc($('#syncT').textContent)}</small></button><button data-m="out" class="bad">🚪 ออกจากระบบ</button></div>
+   <div class="pme-l">${Object.keys(gateKeysAll()).length&&ME.group==='WH'?`<button data-m="gate">📍 เปลี่ยน Gate <small>ตอนนี้: ${esc(gateCur()?gateName(gateCur()):'ทุก Gate')}</small></button>`:''}${hubOK()?'<button data-m="hub">🧩 เปลี่ยน Project <small>ตอนนี้: Link-Order</small></button>':''}<button data-m="tour">❔ ดูคำแนะนำการใช้งาน</button>${uiFlex()?'<button data-m="ui">🖥️ ใช้หน้าจอคอม <small>เครื่องนี้จะจำไว้</small></button>':''}<button data-m="refresh">🔄 อัปเดตข้อมูลล่าสุด <small>${esc($('#syncT').textContent)}</small></button><button data-m="out" class="bad">🚪 ออกจากระบบ</button></div>
    <button class="btn ghost pme-x" data-m="x">ปิด</button>`;openModal();
   $('#modal').onclick=e=>{const b=e.target.closest('[data-m]');if(!b||!$('#modal').classList.contains('pme'))return;const m=b.dataset.m;closeOverlays();$('#modal').onclick=null;
     if(m==='hub')return showHub();if(m==='tour'){closeOverlays();return setTimeout(()=>startTour(true),350)}if(m==='ui')return switchUI();if(m==='gate'){if(curView!=='wh')go('wh');return setTimeout(()=>openGatePick(false),300)}if(m==='refresh')refresh(false);if(m==='tk')go('tk');if(m==='out')$('#btnOut').click()}}
