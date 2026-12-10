@@ -3254,6 +3254,9 @@ body.phone .ph-sfb::-webkit-scrollbar{display:none}
 body.phone .ph-sfb>*{flex:none}
 body.phone .ph-sfb+.ph-due{padding-top:6px}
 body.phone .ph-sfb .sfb-all{height:34px}body.phone .ph-sfb .sfb-c{height:28px}
+/* QA · Layout (Mat.Gate) */
+.fac-t.lay{background:#FFF4E8;color:#B4530C;border-color:#F8D3AE;font-weight:600;letter-spacing:.2px}
+.job-li.on .fac-r .fac-t.lay{background:#FFF4E8}
 
 </style>
 </head>
@@ -5380,10 +5383,10 @@ function renderQA(fromSync){if(isPhone())renderQAPhone(fromSync);
   $('#qaSloc').innerHTML=slocBar(QTAB==='done'?done.filter(r=>matchQ(r,q)):hit,QSLOC);
   $$('#qaTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===QTAB));
   if(QTAB==='done'){
-    $('#qaList').innerHTML=done.length?done.filter(r=>matchQ(r,q)&&slOk(r,QSLOC)).map((r,i)=>`<div class="job-li ani" style="--i:${i}" data-doc="${r.docNo}"><div class="l1"><span class="so">${r.docNo}</span>${stTag(r.status)}${qaResTag(r)}${canUndo(r)?`<button class="btn xs ghost sp" data-undo="${r.docNo}" title="ย้อนกลับไปรอ QA">↺ ย้อน</button>`:''}</div><div class="cu">${esc(r.material)} · ${esc(r.qaRemark||'-')}</div><div class="cu">${esc(short(r.custName,40))} · ${fmtDT(r.qaTime).slice(9)} · ${esc(r.qaBy||'')}</div><div class="fac-r">${facChips([r])}</div></div>`).join(''):'<div class="empty">ยังไม่มีงานที่ตรวจวันนี้</div>';
+    $('#qaList').innerHTML=done.length?done.filter(r=>matchQ(r,q)&&slOk(r,QSLOC)).map((r,i)=>`<div class="job-li ani" style="--i:${i}" data-doc="${r.docNo}"><div class="l1"><span class="so">${r.docNo}</span>${stTag(r.status)}${qaResTag(r)}${canUndo(r)?`<button class="btn xs ghost sp" data-undo="${r.docNo}" title="ย้อนกลับไปรอ QA">↺ ย้อน</button>`:''}</div><div class="cu">${esc(r.material)} · ${esc(r.qaRemark||'-')}</div><div class="cu">${esc(short(r.custName,40))} · ${fmtDT(r.qaTime).slice(9)} · ${esc(r.qaBy||'')}</div><div class="fac-r">${facChips([r])}${layTag(r)}</div></div>`).join(''):'<div class="empty">ยังไม่มีงานที่ตรวจวันนี้</div>';
     $('#qaDetail').innerHTML=`<div class="empty" style="padding:80px 20px">${ic('ok')}<div>เลือกรายการทางซ้ายเพื่อดูรายละเอียด</div></div>`;return}
   if(!gs.some(g=>g[0].docNo===QSEL))QSEL=gs.length?gs[0][0].docNo:null;
-  $('#qaList').innerHTML=gs.length?gs.map((g,i)=>{const r=g[0];return `<button class="job-li qa-doc ${fromSync?'':'ani'} ${r.docNo===QSEL?'on':''}" style="--i:${i}" data-k="${esc(r.docNo)}"><div class="l1"><span class="so">${esc(r.docNo)}</span><span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span></div><div class="cu qa-mt"><code>${esc(r.material)}</code> ${esc(r.desc||'')}</div><div class="cu">${soK(r.so)} ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName)}</div><div class="cu">${esc(r.creator)} · ${esc(r.team||'')}${r.type?' · '+esc(r.type):''}</div><div class="fac-r">${facChips(g)}<b class="qa-q">${fmtN(r.qty)} <small>PC.</small></b></div></button>`}).join(''):QSLOC.size&&hit.length?`<div class="empty">${ic('ok')}<div>ไม่มีงานรอ QA ใน Sloc ที่เลือก</div><button type="button" class="btn sm" data-slclr>ดูทุก Sloc (${hit.length})</button></div>`:`<div class="empty">${ic('ok')}<div>ไม่มีงานรอ QA 🎉</div></div>`;
+  $('#qaList').innerHTML=gs.length?gs.map((g,i)=>{const r=g[0];return `<button class="job-li qa-doc ${fromSync?'':'ani'} ${r.docNo===QSEL?'on':''}" style="--i:${i}" data-k="${esc(r.docNo)}"><div class="l1"><span class="so">${esc(r.docNo)}</span><span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span></div><div class="cu qa-mt"><code>${esc(r.material)}</code> ${esc(r.desc||'')}</div><div class="cu">${soK(r.so)} ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName)}</div><div class="cu">${esc(r.creator)} · ${esc(r.team||'')}${r.type?' · '+esc(r.type):''}</div><div class="fac-r">${facChips(g)}${layTag(r)}<b class="qa-q">${fmtN(r.qty)} <small>PC.</small></b></div></button>`}).join(''):QSLOC.size&&hit.length?`<div class="empty">${ic('ok')}<div>ไม่มีงานรอ QA ใน Sloc ที่เลือก</div><button type="button" class="btn sm" data-slclr>ดูทุก Sloc (${hit.length})</button></div>`:`<div class="empty">${ic('ok')}<div>ไม่มีงานรอ QA 🎉</div></div>`;
   renderQADetail(gs.find(g=>g[0].docNo===QSEL),fromSync)}
 const qaDocs=recs=>recs.slice().sort((a,b)=>(a.shipDate||'9').localeCompare(b.shipDate||'9')||docSort(a.docNo).localeCompare(docSort(b.docNo))).map(r=>[r]);
 function renderQADetail(g,keep){const box=$('#qaDetail');
@@ -5391,11 +5394,11 @@ function renderQADetail(g,keep){const box=$('#qaDetail');
   const ae=document.activeElement,fd=ae&&ae.closest&&ae.closest('#qaDetail .qi')?ae.closest('.qi').dataset.doc:null,caret=fd?ae.selectionStart:0;
   const r=g[0],rs=[...new Set(g.map(x=>x.remark).filter(Boolean))],one=rs.length<=1;
   box.innerHTML=`<div class="qd-h"><div><div class="so"><small class="qd-lb">เลขเอกสาร</small>${esc(r.docNo)}</div><div class="cu">${soK(r.so)} <b>${esc(r.so)}</b> / Item ${esc(r.item||'-')} · ${esc(r.custName)} <span class="mut">(${esc(r.custCode)})</span></div>
-     <div class="qd-meta"><span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span><span class="who-chip">สั่งโดย <b>${esc(r.creator)}</b> · ${esc(r.team||'-')} · ${fmtDT(r.svTime)}</span>${facChips(g)}</div></div>
+     <div class="qd-meta"><span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span><span class="who-chip">สั่งโดย <b>${esc(r.creator)}</b> · ${esc(r.team||'-')} · ${fmtDT(r.svTime)}</span>${facChips(g)}${g.length===1?layTag(r):''}</div></div>
 </div>
    ${one&&rs[0]?`<div class="req"><small>ความต้องการลูกค้า (Remark SV)</small>${esc(rs[0])}</div>`:''}${g.map(x=>x.docNo).filter(d=>svImgN(rec(d)||{}))[0]?refBox(g.find(x=>svImgN(x)).docNo):''}
    <div class="qi-list">${g.map((x,i)=>`<div class="qi ${keep?'':'fx'}" style="--i:${i}" data-doc="${x.docNo}">
-     <div class="mt"><div><code>${esc(x.material)}</code> ${esc(x.desc)}</div><div class="sub"><span>Item ${esc(x.item)}</span>·<span class="slf">Sloc <b>${esc(x.sloc)}</b>${facTag(x)}</span>${x.itemCat?`·<span>${esc(x.itemCat)}</span>`:''}${x.batch?`·<span>Batch ${esc(x.batch)}</span>`:''}${x.grade?`·<span>${esc(x.grade)}</span>`:''}${x.gprod?`·<span>${esc(x.gprod)}</span>`:''}${x.type?`·<span>${esc(x.type)}</span>`:''}·<span class="mut">#${x.docNo}</span></div>${one?'':`<div class="rq-mini">${esc(x.remark)}</div>`}</div>
+     <div class="mt"><div><code>${esc(x.material)}</code> ${esc(x.desc)}</div><div class="sub"><span>Item ${esc(x.item)}</span>·<span class="slf">Sloc <b>${esc(x.sloc)}</b>${facTag(x)}${layTag(x)}</span>${x.itemCat?`·<span>${esc(x.itemCat)}</span>`:''}${x.batch?`·<span>Batch ${esc(x.batch)}</span>`:''}${x.grade?`·<span>${esc(x.grade)}</span>`:''}${x.gprod?`·<span>${esc(x.gprod)}</span>`:''}${x.type?`·<span>${esc(x.type)}</span>`:''}·<span class="mut">#${x.docNo}</span></div>${one?'':`<div class="rq-mini">${esc(x.remark)}</div>`}</div>
      <div class="qty">${fmtN(x.qty)}<small>PC.</small></div>
      <div class="qi-st">${qaRm(x.docNo)?`<span>✎ ${esc(short(qaRm(x.docNo),60))}</span>`:'<span class="mut">ยังไม่ใส่ Remark QA</span>'}<span class="ph ${qaImgs(x.docNo).filter(Boolean).length?'ok':''}">📷 ${qaImgs(x.docNo).filter(Boolean).length||qaImgN(x)}/2</span>${QDR[x.docNo]?'<span class="dr">● ร่าง</span>':''}</div>
      <div class="acts"><button class="btn sm pri" data-act="open">🔍 ตรวจ + แนบรูป</button></div></div>`).join('')}</div>
@@ -5463,7 +5466,7 @@ function renderQADoc(keep){const doc=QDOC,r=rec(doc),box=$('#modal');if(!r)retur
       <div class="pd-mat"><div><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div><div class="pd-q"><b>${fmtN(r.qty)}</b><small>PC.</small></div></div>
       ${r.so?`<div class="pd-bc" data-a="bczoom">${code128svg(soBar(r),56)}<span>${esc(soBar(r))}</span></div>`:''}
     </div>
-    <div class="pd-chips"><div><small>Sloc · โรงงาน</small><b>${esc(r.sloc||'-')} · ${esc(facOf(r)||'-')}</b></div><div><small>Item Cat. · เกรด</small><b>${esc(r.itemCat||'-')} · ${esc(r.grade||'-')}</b></div>
+    <div class="pd-chips"><div><small>Sloc · โรงงาน${layOf(r)?' · Layout':''}</small><b>${esc(r.sloc||'-')} · ${esc(facOf(r)||'-')}${layOf(r)?' · 📍 '+esc(layOf(r)):''}</b></div><div><small>Item Cat. · เกรด</small><b>${esc(r.itemCat||'-')} · ${esc(r.grade||'-')}</b></div>
       <div><small>วันขึ้นของ</small><b>${r.shipDate?fmtD(r.shipDate):'-'}</b></div><div><small>Batch · Type</small><b>${esc(r.batch||'-')} · ${esc(r.type||'-')}</b></div></div>
     ${r.remark?`<div class="pd-rm"><small>💬 ความต้องการลูกค้า (Remark SV)</small>${esc(r.remark)}</div>`:''}${refBox(r.docNo)}
     <div class="pd-who">สั่งโดย <b>${esc(r.creator||'-')}</b> · ${esc(r.team||'-')} · ${fmtDT(r.svTime)}</div>
@@ -5515,7 +5518,7 @@ function qaCard(r,i,ani){const w=r.status==='รอ QA',n=w?qaImgs(r.docNo).filt
    <div class="dc-h"><span class="dc-no">${esc(r.docNo)}</span>${stTag(r.status)}${qaResTag(r)}<span class="sp"></span>${w?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="dc-t">${fmtDT(r.qaTime).slice(9)}</span>`}</div>
    <div class="dc-so">${soK(r.so)} <b>${esc(r.so)}</b> / ${esc(r.item||'-')} · <span>${esc(r.custName)}</span></div>
    <div class="dc-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div>
-   <div class="dc-q"><b>${fmtN(r.qty)}</b><small>PC.</small>${facTag(r)}${gateTag(r)}<span class="sl">${esc(r.sloc||'-')}</span>${r.itemCat?`<span class="ic">${esc(r.itemCat)}</span>`:''}${r.grade?`<span class="ic">${esc(r.grade)}</span>`:''}</div>
+   <div class="dc-q"><b>${fmtN(r.qty)}</b><small>PC.</small>${facTag(r)}<span class="sl">${esc(r.sloc||'-')}</span>${layTag(r)}${r.itemCat?`<span class="ic">${esc(r.itemCat)}</span>`:''}${r.grade?`<span class="ic">${esc(r.grade)}</span>`:''}</div>
    ${r.remark?`<div class="dc-rm" title="${esc(r.remark)}">💬 ${esc(r.remark)}</div>`:''}${rm?`<div class="dc-qa">QA: ${esc(rm)}</div>`:''}
    <div class="dc-f"><span class="pp ${w?'mut':''}">${w?(rm?'✎ ใส่ Remark แล้ว':'ยังไม่ตรวจ'):'🔍 '+esc(r.qaBy||'-')}</span><span class="ph ${n?'ok':''}">📷 ${n}/2</span>${QDR[r.docNo]?'<span class="dr">● ร่าง</span>':''}<span class="sp"></span>${w&&canQA()?'<button class="btn sm pri">🔍 ตรวจ</button>':''}</div></article>`}
 function renderQAPhone(fromSync){if(!ME)return;const t=todayISO(),wt=R.filter(r=>r.status==='รอ QA'),dn=R.filter(r=>r.qaTime&&r.qaTime.startsWith(t));
@@ -5679,6 +5682,9 @@ function slocClick(e,S){const c=e.target.closest('[data-sl]'),f=e.target.closest
 const slLoad=k=>new Set(ME?LS.get(k+'_'+ME.emp,[]):[]),slSave=(k,S)=>{if(ME)LS.set(k+'_'+ME.emp,[...S])};
 let QSLOC=new Set(),TKSLOC=new Set(),SLFOR=null;
 function slInit(){if(!ME||SLFOR===ME.emp)return;SLFOR=ME.emp;QSLOC=slLoad('svwh_qasloc');TKSLOC=slLoad('svwh_tksloc')}
+/* QA: Layout จากชีท Mat.Gate (Material + Sloc) — ระบุตำแหน่งชัดกว่า Sloc · ไม่มี = แสดงแค่ Sloc + โรง */
+const layOf=r=>{const g=gateOf(r);return g&&g[0]?String(g[0]):''};
+const layTag=r=>{const l=layOf(r);return l?`<span class="fac-t lay" title="Layout จากชีท Mat.Gate">📍 ${esc(l)}</span>`:''};
 const facTag=r=>{const f=facOf(r);return f?`<span class="fac-t" title="${esc(divOf(r))}">🏭 ${esc(f)}</span>`:`<span class="fac-t un" title="Sloc ${esc(r.sloc||'-')} ยังไม่อยู่ในข้อมูล Factory">🏭 ไม่ระบุ</span>`};
 /** ชิปเลือกโรงงาน (แสดงเมื่อดูแลมากกว่า 1 โรงงาน) */
 function renderWHFac(){if(isSecRole()){const b=$('#whFac');b.hidden=false;const n=R.filter(r=>whOpen(r)&&whRec(r)).length;
