@@ -3549,6 +3549,23 @@ body.phone .sor-f .gal-sog{grid-template-columns:minmax(0,1fr)}body.phone .sor-f
 html.lite .sor-hl{transition:none}
 .sor-tl .gal-rt td:nth-child(2){width:158px}
 @media(max-width:860px){.sor-ft{position:sticky;bottom:-14px;z-index:2;margin:10px -14px -14px;padding:10px 14px 14px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 16px rgba(15,30,54,.06)}}
+/* รายละเอียดต่อ Item (ข้อ 13) · ฟอร์มขอ PR/PO + หน้าตรวจจาก PDF */
+.gal-rt tr.gal-rdt td{width:auto!important;padding:0 4px 8px}.gal-rt tr.gal-rdt .in{font-size:calc(13px*var(--fz,1));padding:6px 9px;background:#FAFBFD}
+.gal-rt tr.gal-rdt .in:focus{background:#fff}
+.sor-tl .gal-rt tr.sor-drw td{width:auto!important;padding:0 4px 10px;border-bottom:1px dashed var(--line)}
+.sor-drw label{display:block;font-size:calc(11.5px*var(--fz,1));color:var(--muted);margin:0 0 3px 2px}.sor-drw textarea.in{width:100%;resize:vertical;min-height:44px;font-size:calc(13px*var(--fz,1));line-height:1.45;font-family:inherit}
+@media(max-width:600px){.gal-rt tr.gal-rdt{display:block}.gal-rt tr.gal-rdt td:first-child{display:none}.gal-rt tr.gal-rdt td{display:block;padding:0 0 8px}
+  #sorL tr.sor-drw{display:block;padding:0 0 10px;border-top:0}#sorL tr.sor-drw td{display:block}}
+body.phone .gal-rt tr.gal-rdt{display:block}body.phone .gal-rt tr.gal-rdt td:first-child{display:none}body.phone .gal-rt tr.gal-rdt td{display:block}
+/* สถานะงานตามตารางบันทึกงานจ้างชุบ: รอส่งชุบ (ส้ม) → อยู่ระหว่างชุบ (เหลือง) → รับเข้า WN แล้ว (เขียว) */
+.gal-ph{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:calc(12.5px*var(--fz,1));color:var(--muted);margin-top:2px}.gal-ph b{color:var(--n8,#0F1E36);font-weight:600}
+.gal-phs{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-weight:600;font-size:calc(12px*var(--fz,1));border:1px solid transparent}
+.gal-phs::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.gal-phs.o{color:#C2560C;background:#FFF1E6;border-color:#FBD3B4}.gal-phs.y{color:#9A6B00;background:#FFF8DB;border-color:#F3E09A}.gal-phs.g{color:#14805A;background:#E8F7EF;border-color:#B5E3CB}.gal-phs.rq{color:#5B4BB7;background:#F1EEFF;border-color:#D6CEFA}
+
+/* กระดิ่งแจ้งเตือน: หัวกล่อง + ปุ่ม "อ่านทั้งหมด" */
+#noticeH{display:flex;align-items:center;gap:8px}#noticeH>span{flex:1;min-width:0}
+.bl-all{background:none;border:0;padding:2px 4px;color:var(--o6,#D65F12);font:inherit;font-size:calc(12px*var(--fz,1));font-weight:500;cursor:pointer;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
 
 </style>
 </head>
@@ -4114,6 +4131,11 @@ const galLeft=j=>Math.max(0,(+j.qty||0)-(+j.recvQty||0));
 const galFac=s=>((D.fac||{})[String(s||'').trim().toUpperCase()]||[])[0]||'';
 const galDT=iso=>{iso=String(iso||'');return /^\d{4}-\d{2}-\d{2}/.test(iso)?iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4):''};
 const galKey=v=>[v.so,v.item,v.po||'',v.dummy||''].join('|');
+/** ตามตารางบันทึกงานจ้างชุบ: 20 สถานะงาน (รอส่งชุบ ส้ม → อยู่ระหว่างชุบ เหลือง → รับเข้า WN แล้ว เขียว) · 19 ระยะเวลาชุบ/ค้าง · 21 รวม Lead Time (ยังไม่ถึง WN = นับถึงวันนี้) */
+const galDD=(a,b)=>a?Math.max(0,Math.round((Date.parse(b||todayISO())-Date.parse(a))/864e5)):null;
+const galPh=j=>j.status===GS.CANCEL?null:j.status===GS.REQ?['รอ PR/PO','rq']:(j.wnDate||[GS.FULL,GS.DONE].includes(j.status))?['รับเข้า WN แล้ว','g']:j.vendorDate?['อยู่ระหว่างชุบ','y']:['รอส่งชุบ','o'];
+const galPlateD=j=>j.status===GS.CANCEL||!j.vendorDate?null:galDD(j.vendorDate,j.wnDate);
+const galLeadD=j=>j.status===GS.CANCEL||!j.docDate?null:galDD(j.docDate,j.wnDate);
 const GAL_TABS=[['out','ที่โรงชุบ',j=>j.status===GS.OUT||j.status===GS.PART],['in','รอเตรียม',j=>j.status===GS.PART||j.status===GS.FULL],
   ['done','เตรียมเสร็จ',j=>j.status===GS.DONE],['cx','ยกเลิก',j=>j.status===GS.CANCEL],['all','ทั้งหมด',()=>true]];
 const GAL_RQT=['req','รอ PR/PO',j=>j.status===GS.REQ];
@@ -4189,7 +4211,7 @@ function galCardReq(j){const act=[];
    <div class="gal-wait"><i>⏳</i><span>รอ Service Stock เปิด PR/PO<small>ขอโดย ${esc(j.creator||'-')}${j.team?' · '+esc(j.team):''} · ${galAge(j.createdAt)}</small></span></div>
    ${act.length?`<div class="gal-ca">${act.join('')}</div>`:''}</div>`}
 function galCard(j,i){if(j.status===GS.REQ)return galCardReq(j);const st=GS_CLS[j.status]||'',f=galFac(j.sloc),pc=j.qty?Math.min(100,Math.round(100*(+j.recvQty||0)/j.qty)):0,act=[];
-  const days=j.vendorDate&&[GS.OUT,GS.PART].includes(j.status)?Math.max(0,Math.round((Date.parse(todayISO())-Date.parse(j.vendorDate))/864e5)):null;
+  const ph=galPh(j),pd=galPlateD(j),ld=galLeadD(j);
   if(galWH()&&[GS.OUT,GS.PART].includes(j.status))act.push('<button type="button" class="btn sm navy" data-a="recv">📥 รับเข้า</button>');
   if(galWH()&&[GS.PART,GS.FULL].includes(j.status))act.push('<button type="button" class="btn sm ok" data-a="done">✓ เตรียมเสร็จ</button>');
   if(galOwn(j)&&j.status!==GS.CANCEL)act.push('<button type="button" class="btn sm" data-a="edit">✎ แก้ไข</button>');
@@ -4198,21 +4220,22 @@ function galCard(j,i){if(j.status===GS.REQ)return galCardReq(j);const st=GS_CLS[
    <div class="gal-so"><span>SO <b>${esc(j.so)}</b> / ${esc(j.item)}</span>${j.po?`<span>PO ${esc(j.po)}</span>`:''}${j.docDate?`<span>รับเอกสาร ${fmtD(j.docDate)}</span>`:''}</div>
    <div class="gal-cu">${esc(j.cust||'—')}</div>
    <div class="gal-m"><b>${esc(j.material)}</b><small>${esc(j.desc||'')}</small></div>
-   <div class="gal-qt"><div><small>จำนวน</small><b>${fmtN(j.qty)}</b></div><div><small>น้ำหนัก (กก.)</small><b>${fmtN(j.weight)}</b></div><div><small>รับเข้าแล้ว</small><b>${fmtN(+j.recvQty||0)}<i>/${fmtN(j.qty)}</i></b></div></div>
+   <div class="gal-qt"><div><small>จำนวน</small><b>${fmtN(j.qty)}</b></div><div><small>น้ำหนักรวม (กก.)</small><b>${fmtN(j.weight)}</b></div><div><small>รับเข้าแล้ว</small><b>${fmtN(+j.recvQty||0)}<i>/${fmtN(j.qty)}</i></b></div></div>
    <div class="gal-bar"><i style="width:${pc}%"></i></div>
    <div class="gal-mt">${[['ถึงโรงชุบ',fmtD(j.vendorDate)],['Dummy',j.dummy],['GR.',j.gr],['ถึง WN',fmtD(j.wnDate)]].map(([l,v])=>`<span><small>${l}</small>${esc(v||'–')}</span>`).join('')}</div>
-   ${days!=null?`<div class="gal-age">อยู่ที่โรงชุบ ${days} วัน</div>`:''}${j.status===GS.CANCEL&&j.cancelReason?`<div class="gal-age cx">ยกเลิก: ${esc(j.cancelReason)}</div>`:''}
+   ${ph?`<div class="gal-ph"><span class="gal-phs ${ph[1]}">${ph[0]}</span>${pd!=null?`<span>${j.wnDate?'ชุบ':'อยู่โรงชุบ'} <b>${pd}</b> วัน</span>`:''}${ld!=null?`<span>Lead Time <b>${ld}</b> วัน</span>`:''}</div>`:''}${j.status===GS.CANCEL&&j.cancelReason?`<div class="gal-age cx">ยกเลิก: ${esc(j.cancelReason)}</div>`:''}
    ${act.length?`<div class="gal-ca">${act.join('')}</div>`:''}</div>`}
 function galCopy(){const q=$('#galQ').value.trim(),ls=GJ.filter(j=>(!GMINE||j.creatorEmp===ME.emp)&&galTabOk(GTAB,j)&&galMatch(j,q));if(!ls.length)return toast('ไม่มีรายการให้คัดลอก','bad');
-  const H=['วันที่ได้รับเอกสาร','PR No.','PO No.','SO.','Item','ลูกค้า','Material','Description','น้ำหนักสเปค','จำนวน','น้ำหนัก','Sloc.','Batch','รายละเอียด','วันที่ของถึงโรงชุบ','Dummy ออก ไปชุบ','GR.','วันที่สินค้าถึง WN','Dummy เข้า','เลขที่เอกสาร','สถานะ','รับเข้าแล้ว'];
+  const H=['วันที่ได้รับเอกสาร','PR No.','PO No.','SO.','Item','ลูกค้า','Material','Description','จำนวน','น้ำหนักรวม','Sloc.','Batch','รายละเอียด','วันที่ของถึงโรงชุบ','Dummy ออก ไปชุบ','GR.','วันที่สินค้าถึง WN','Dummy เข้า','ระยะเวลาชุบ / ค้าง (วัน)','สถานะงาน','รวม Lead Time (วัน)','เลขที่เอกสาร','สถานะในระบบ','รับเข้าแล้ว'];
   const c=v=>String(v==null?'':v).replace(/[\t\r\n]+/g,' ');
-  copyText([H,...ls.map(j=>[galDT(j.docDate),j.pr,j.po,j.so,j.item,j.cust,j.material,j.desc,j.wspec,j.qty,j.weight,j.sloc,j.batch,j.detail,galDT(j.vendorDate),j.dummy,j.gr,galDT(j.wnDate),j.dummy,j.docNo,j.status,j.recvQty])].map(r=>r.map(c).join('\t')).join('\n'),`คัดลอก <b>${ls.length}</b> รายการแล้ว — วางใน Excel ได้เลย`)}
+  copyText([H,...ls.map(j=>[galDT(j.docDate),j.pr,j.po,j.so,j.item,j.cust,j.material,j.desc,j.qty,j.weight,j.sloc,j.batch,j.detail,galDT(j.vendorDate),j.dummy,j.gr,galDT(j.wnDate),j.dummy,galPlateD(j),(galPh(j)||['ยกเลิก'])[0],galLeadD(j),j.docNo,j.status,j.recvQty])].map(r=>r.map(c).join('\t')).join('\n'),`คัดลอก <b>${ls.length}</b> รายการแล้ว — วางใน Excel ได้เลย`)}
 
 /* ---------- รายละเอียด / การทำงาน ---------- */
 function galOpen(doc){const j=GJ.find(x=>x.docNo===doc);if(!j)return;const st=GS_CLS[j.status]||'',f=galFac(j.sloc),acts=galActs(j);
   const F=[...(j.reqNo?[['ใบขอ PR/PO',j.reqNo]]:[]),['วันที่ได้รับเอกสาร',galDT(j.docDate)],['PR No.',j.pr],['PO No.',j.po],['SO. / Item',j.so+' / '+j.item],['ลูกค้า',j.cust],['Material',j.material],['Description',j.desc],
-    ['น้ำหนักสเปค',j.wspec==null?'':fmtN(j.wspec)],['จำนวน',fmtN(j.qty)],['น้ำหนัก (สเปค × จำนวน)',fmtN(j.weight)],['Sloc.',(j.sloc||'')+(f?' · '+f:'')],['Batch',j.batch],['รายละเอียด',j.detail,1],
-    ['วันที่ของถึงโรงชุบ',galDT(j.vendorDate)],['Dummy (ออก / เข้า)',j.dummy],['GR.',j.gr],['วันที่สินค้าถึง WN',galDT(j.wnDate)]];
+    ['จำนวน',fmtN(j.qty)],['น้ำหนักรวม (กก.)',fmtN(j.weight)],['น้ำหนัก / ชิ้น',j.wspec==null?'':fmtN(Math.round(j.wspec*1000)/1000)],['Sloc.',(j.sloc||'')+(f?' · '+f:'')],['Batch',j.batch],['รายละเอียด',j.detail,1],
+    ['วันที่ของถึงโรงชุบ',galDT(j.vendorDate)],['Dummy (ออก / เข้า)',j.dummy],['GR.',j.gr],['วันที่สินค้าถึง WN',galDT(j.wnDate)],
+    ['สถานะงาน',(galPh(j)||['ยกเลิก'])[0]],['ระยะเวลาชุบ / ค้าง',galPlateD(j)==null?'':galPlateD(j)+' วัน'],['รวม Lead Time',galLeadD(j)==null?'':galLeadD(j)+' วัน']];
   const tl=[[`${j.reqNo?'ขอ PR/PO':'บันทึก (นำเข้าจาก Excel)'} โดย ${j.creator||'-'}${j.team?' · '+j.team:''}`,j.createdAt,'n'],
     ...(j.stockAt?[[`เปิด PR/PO → ส่งชุบ โดย ${esc(j.stockBy||'-')} · PR ${esc(j.pr||'-')} · PO ${esc(j.po||'-')}`,j.stockAt,'p',1]]:[]),...(j.recv||[]).map(r=>[`รับเข้า <b>${fmtN(r.qty)}</b> โดย ${esc(r.by||'-')}${r.note?' · '+esc(r.note):''}`,r.at,'o',1]),
     ...(j.doneAt?[[`เตรียมเสร็จ โดย ${esc(j.doneBy||'-')}`,j.doneAt,'g',1]]:[]),...(j.cancelAt?[[`ยกเลิก โดย ${esc(j.cancelBy||'-')} · ${esc(j.cancelReason||'')}`,j.cancelAt,'x',1]]:[])];
@@ -4289,7 +4312,7 @@ const GAL_COLS=[['docDate','วันที่ได้รับเอกสา�
   ['wnDate','วันที่สินค้าถึง WN','วว/ดด/ปปปป'],['dummyIn','Dummy เข้า','เลขเดียวกับ Dummy ออก']];
 const GAL_HN=s=>String(s||'').toLowerCase().replace(/[\s.()\/_\-]/g,'');
 const GAL_HDR={'วันที่ได้รับเอกสาร':'docDate','prno':'pr','pr':'pr','pono':'po','po':'po','so':'so','item':'item','ลูกค้า':'cust','material':'material','description':'desc',
-  'น้ำหนักสเปค':'wspec','จำนวน':'qty','น้ำหนัก':'weight','sloc':'sloc','batch':'batch','รายละเอียด':'detail','วันที่ของถึงโรงชุบ':'vendorDate','dummyออกไปชุบ':'dummy','dummyออก':'dummy',
+  'น้ำหนักสเปค':'wspec','จำนวน':'qty','น้ำหนัก':'weight','น้ำหนักรวม':'weight','sloc':'sloc','batch':'batch','รายละเอียด':'detail','วันที่ของถึงโรงชุบ':'vendorDate','dummyออกไปชุบ':'dummy','dummyออก':'dummy',
   'gr':'gr','วันที่สินค้าถึงwn':'wnDate','dummyเข้า':'dummyIn'};
 /** แยกข้อความที่คัดลอกจาก Excel (Tab / ขึ้นบรรทัด · รองรับช่องที่มีขึ้นบรรทัดในเครื่องหมาย ") */
 function galTSV(t){const rows=[];let row=[],cell='',q=false;t=String(t||'').replace(/\r\n?/g,'\n');
@@ -4301,7 +4324,8 @@ function galDate(s){s=String(s||'').trim();if(!s)return '';if(/^\d{5}(\.\d+)?$/.
 function galNorm(o){const dg=s=>String(s==null?'':s).replace(/\s/g,''),nm=s=>{s=String(s==null?'':s).trim();if(!s)return '';const n=toNum(s);return isNaN(n)?'BAD:'+s:String(n)},tx=s=>String(s==null?'':s).replace(/\s+/g,' ').trim();
   const v={docDate:galDate(o.docDate),pr:dg(o.pr),po:dg(o.po),so:dg(o.so),item:dg(o.item).replace(/^0+(?=\d)/,''),cust:tx(o.cust),material:tx(o.material).toUpperCase(),desc:tx(o.desc),
     wspec:nm(o.wspec),qty:nm(o.qty),sloc:tx(o.sloc).toUpperCase(),batch:tx(o.batch),detail:tx(o.detail),vendorDate:galDate(o.vendorDate),dummy:dg(o.dummy)||dg(o.dummyIn),gr:dg(o.gr),wnDate:galDate(o.wnDate)};
-  const x={};if(dg(o.dummy)&&dg(o.dummyIn)&&dg(o.dummy)!==dg(o.dummyIn))x.dmis=dg(o.dummyIn);if(tx(o.weight))x.wIn=toNum(o.weight);return {v,x}}
+  const x={};if(dg(o.dummy)&&dg(o.dummyIn)&&dg(o.dummy)!==dg(o.dummyIn))x.dmis=dg(o.dummyIn);if(tx(o.weight))x.wIn=toNum(o.weight);
+  if(v.wspec===''&&x.wIn>0&&+v.qty>0)v.wspec=String(Math.round(x.wIn/+v.qty*1e6)/1e6);return {v,x}}
 function galParse(text){const rs=galTSV(text);if(!rs.length)return {rows:[],hdr:false};let map=GAL_COLS.map(c=>c[0]),hdr=false;
   const h=rs[0].map(x=>GAL_HDR[GAL_HN(x)]);if(h.filter(Boolean).length>=3){map=h;hdr=true;rs.shift()}
   return {hdr,rows:rs.map(r=>{const o={};map.forEach((k,i)=>{if(k&&r[i]!=null&&o[k]==null)o[k]=r[i]});return galNorm(o)})}}
@@ -4371,7 +4395,7 @@ async function galSubmit(){const ch=galChecks(),ok=GDR.filter((d,i)=>!ch[i].e.le
   if(sk.size)toast(`ไม่ได้บันทึก <b>${sk.size}</b> แถว — ดูเหตุผลในตาราง`,'bad');else if(!GDR.length){GTAB='out';go('gl')}}
 /* ---------- ขอ PR/PO (gr · SV) — ใบคำขอ = 1 SO หลายรายการ · หน้าตาตามใบสั่งขาย (S-FM-SM-35) ที่ SV จองไว้ ---------- */
 let GRQ=null;
-const grBlank=()=>({item:'',material:'',desc:'',wspec:'',qty:''});
+const grBlank=()=>({item:'',material:'',desc:'',wspec:'',qty:'',tw:'',detail:''});
 /** ข้อมูลจากใบสั่งขาย: หัวใบ (ลูกค้า) · บรรทัดบริการชุบ (KTAC) · การจัดส่ง */
 const grInfo0=()=>({soDate:todayISO(),custCode:'',custPo:'',sales:'',svc:'',vendor:'',spec:'',price:'',shipDate:'',cert:false,mill:false,place:'',contact:''});
 const grNew=()=>({so:'',cust:'',note:'',info:grInfo0(),lines:[grBlank(),grBlank()]});
@@ -4379,7 +4403,9 @@ const grSave=()=>{if(ME&&GRQ)LS.set('gal_req_'+ME.emp,GRQ)};
 const grUsed=l=>!!(String(l.item||'').trim()||String(l.material||'').trim()||String(l.qty||'').trim());
 const grItem=v=>String(v||'').replace(/\s/g,'').replace(/^0+(?=\d)/,'');
 const grNumOk=v=>/^(\d[\d,]*(\.\d+)?|\.\d+)$/.test(String(v==null?'':v).trim());
-const grTW=l=>String(l.wspec||'').trim()!==''&&grNumOk(l.wspec)&&toNum(l.qty)>0?Math.round(toNum(l.wspec)*toNum(l.qty)*1000)/1000:null;
+/** น้ำหนักรวม (ข้อ 10 · ตาม SO) — กรอกเอง หรือ คิดจาก นน./ชิ้น × จำนวน (ใบเก่า) · นน./ชิ้น = น้ำหนักรวม ÷ จำนวน (ส่งเป็นน้ำหนักสเปคให้ Service Stock) */
+const grTW=l=>{const tw=String(l.tw==null?'':l.tw).trim();if(tw!=='')return grNumOk(tw)?toNum(tw):null;return String(l.wspec||'').trim()!==''&&grNumOk(l.wspec)&&toNum(l.qty)>0?Math.round(toNum(l.wspec)*toNum(l.qty)*1000)/1000:null};
+const grWS=l=>{const tw=String(l.tw==null?'':l.tw).trim(),q=toNum(l.qty);if(tw!=='')return grNumOk(tw)&&q>0?Math.round(toNum(tw)/q*1e6)/1e6:null;return String(l.wspec||'').trim()!==''&&grNumOk(l.wspec)?toNum(l.wspec):null};
 /** รายการใน Link-Order ที่มี SO นี้ (ใช้เติมลูกค้า / ดึงรายการ) */
 const grLO=so=>/^\d{10}$/.test(so)?R.filter(r=>String(r.so||'')===so&&r.status!=='ยกเลิก'):[];
 function grFillCust(name,code){if(name&&!String(GRQ.cust||'').trim()){GRQ.cust=name;$('#grCu').value=name}
@@ -4390,7 +4416,7 @@ function grCheck(){const q=GRQ,f=q.info,h=[],rows=[],seen={},so=String(q.so||'')
   if(String(f.price||'').trim()&&!grNumOk(f.price))h.push('ค่าชุบต่อหน่วยไม่ถูกต้อง');
   q.lines.forEach((l,i)=>{const e=[];if(!grUsed(l)){rows.push(null);return}const it=grItem(l.item);
     if(!/^\d{1,6}$/.test(it))e.push('Item ต้องเป็นตัวเลข');if(!String(l.material||'').trim())e.push('ไม่มีรหัสสินค้า');if(!(toNum(l.qty)>0)||!grNumOk(l.qty))e.push('จำนวนต้องมากกว่า 0');
-    if(String(l.wspec||'').trim()&&!grNumOk(l.wspec))e.push('นน./ชิ้น ไม่ถูกต้อง');
+    if(String(l.wspec||'').trim()&&!grNumOk(l.wspec))e.push('นน./ชิ้น ไม่ถูกต้อง');if(String(l.tw==null?'':l.tw).trim()&&!grNumOk(l.tw))e.push('น้ำหนักรวมไม่ถูกต้อง');
     if(it&&seen[it]!=null)e.push(`Item ซ้ำกับรายการที่ ${seen[it]+1}`);else seen[it]=i;
     const ex=GJ.find(j=>j.status===GS.REQ&&j.so===so&&j.item===it);if(ex)e.push(`มีคำขอค้างอยู่แล้ว (${ex.reqNo||ex.docNo})`);
     rows.push(e)});
@@ -4399,16 +4425,17 @@ function grLinesHTML(){return GRQ.lines.map((l,i)=>`<tr data-i="${i}"><td class=
    <td><input class="in" data-k="item" inputmode="numeric" maxlength="6" value="${esc(l.item)}" placeholder="Item"></td>
    <td><input class="in" data-k="material" maxlength="40" value="${esc(l.material)}" placeholder="รหัสสินค้า" autocapitalize="characters"></td>
    <td><input class="in" data-k="desc" maxlength="300" value="${esc(l.desc)}" placeholder="ระบบเติมจากรหัสสินค้า"></td>
-   <td><input class="in r" data-k="wspec" inputmode="decimal" value="${esc(l.wspec||'')}" placeholder="กก."></td>
    <td><input class="in r" data-k="qty" inputmode="decimal" value="${esc(l.qty)}" placeholder="จำนวน"></td>
+   <td><input class="in r" data-k="tw" inputmode="decimal" value="${esc(l.tw!=null&&l.tw!==''?l.tw:(grTW(l)??''))}" placeholder="กก."></td>
    <td class="r gal-rtw" data-tw></td>
    <td><button type="button" class="btn sm ghost" data-del="${i}" title="ลบรายการนี้" aria-label="ลบรายการ ${i+1}">✕</button></td></tr>
+   <tr class="gal-rdt" data-d="${i}"><td></td><td colspan="7"><input class="in" data-k="detail" maxlength="1000" value="${esc(l.detail||'')}" placeholder="รายละเอียด — ข้อมูลใน SO ที่ลูกค้าเน้น (Texts / Material sales text)"></td></tr>
    <tr class="gal-rmsg" data-m="${i}" hidden><td></td><td colspan="7"></td></tr>`).join('')}
 function grSync(){const c=grCheck(),so=String(GRQ.so||'').trim(),lo=grLO(so);
   $('#grSoH').innerHTML=lo.length?`พบใน Link-Order <b>${lo.length}</b> รายการ · <button type="button" class="lnk" id="grPull">ดึงรายการมาใส่</button>`:so&&!/^\d{10}$/.test(so)?'<span class="gal-bad">ต้องเป็นตัวเลข 10 หลัก</span>':'ระบบหาลูกค้า / รายการจาก Link-Order ให้';
   if($('#grPull'))$('#grPull').onclick=grPull;
   c.rows.forEach((e,i)=>{const tr=$(`#grLines tr[data-i="${i}"]`),m=$(`#grLines tr[data-m="${i}"]`);if(!tr)return;tr.classList.toggle('e',!!(e&&e.length));
-    const tw=grTW(GRQ.lines[i]);$('[data-tw]',tr).textContent=tw==null?'':fmtN(tw);
+    const ws=grUsed(GRQ.lines[i])?grWS(GRQ.lines[i]):null;$('[data-tw]',tr).textContent=ws==null?'':fmtN(Math.round(ws*1000)/1000);
     m.hidden=!(e&&e.length);if(e&&e.length)m.lastElementChild.innerHTML=e.map(x=>`<span class="e">✕ ${esc(x)}</span>`).join('')});
   const ls=GRQ.lines.filter(grUsed),tq=ls.reduce((a,l)=>a+(toNum(l.qty)||0),0),tw=ls.reduce((a,l)=>a+(grTW(l)||0),0);
   $('#grTot').innerHTML=ls.length?`รวม <b>${fmtN(Math.round(tq*1000)/1000)}</b> ชิ้น${tw?` · <b>${fmtN(Math.round(tw*1000)/1000)}</b> กก.`:''}`:'';
@@ -4422,7 +4449,7 @@ function grPull(){const lo=grLO(String(GRQ.so).trim());if(!lo.length)return;cons
   if(!GRQ.lines.length)GRQ.lines.push(grBlank());grSave();grRedraw();toast(n?`ดึงมา <b>${n}</b> รายการ — แก้จำนวนให้ตรงกับที่จะส่งชุบ`:'รายการจาก Link-Order มีอยู่ในใบแล้ว',n?'okk':'')}
 /** แยกข้อความที่วาง → รายการ: อ่านตามหัวตาราง (ถ้ามี) หรือเดาจากรูปแบบ (Item ⇥ Material ⇥ [Description] ⇥ จำนวน) */
 const GR_HDR={'materialdescription':'desc','qty':'qty','quantity':'qty','orderquantity':'qty','customer':'cust','soldtoparty':'cust','salesdocument':'so','saleorder':'so','soitem':'item',
-  'soldtopt':'custCode','รหัสลูกค้า':'custCode','ชื่อลูกค้า':'cust','รหัสสินค้า':'material','รายการ':'desc','นนชิ้น':'wspec','กกชิ้น':'wspec'};
+  'soldtopt':'custCode','รหัสลูกค้า':'custCode','ชื่อลูกค้า':'cust','รหัสสินค้า':'material','รายการ':'desc','นนชิ้น':'wspec','กกชิ้น':'wspec','น้ำหนักรวม':'tw','นนรวม':'tw','รายละเอียด':'detail'};
 function grParse(text){const rs=galTSV(text);if(!rs.length)return [];
   const h=rs[0].map(x=>{const k=GAL_HN(x);return GAL_HDR[k]||GR_HDR[k]});
   if(h.filter(Boolean).length>=2){rs.shift();return rs.map(r=>{const o={};h.forEach((k,i)=>{if(k&&o[k]==null)o[k]=String(r[i]==null?'':r[i]).trim()});return o}).filter(o=>o.material||o.item)}
@@ -4437,7 +4464,8 @@ function grPaste(text){if(curView!=='gr')go('gr');const rs=grParse(text);if(!rs.
   const r0=rs.find(r=>r.cust||r.custCode)||{},l0=grLO(so0)[0]||{};grFillCust(r0.cust||l0.custName||'',r0.custCode||l0.custCode||'');
   GRQ.lines=GRQ.lines.filter(grUsed);
   rs.forEach(r=>{if(r.so&&so0&&r.so!==so0){skip++;return}const m=String(r.material||'').toUpperCase();
-    GRQ.lines.push({item:grItem(r.item),material:m,desc:r.desc||((D.mat[m]||[])[0])||'',wspec:r.wspec&&grNumOk(r.wspec)?String(toNum(r.wspec)):'',qty:r.qty?String(toNum(r.qty)):''})});
+    GRQ.lines.push(Object.assign(grBlank(),{item:grItem(r.item),material:m,desc:r.desc||((D.mat[m]||[])[0])||'',wspec:r.wspec&&grNumOk(r.wspec)?String(toNum(r.wspec)):'',qty:r.qty?String(toNum(r.qty)):'',
+      tw:r.tw&&grNumOk(r.tw)?String(toNum(r.tw)):(r.weight&&grNumOk(r.weight)?String(toNum(r.weight)):''),detail:r.detail||''}))});
   if(!GRQ.lines.length)GRQ.lines.push(grBlank());grSave();grRedraw();
   toast(`เพิ่ม <b>${rs.length-skip}</b> รายการ${skip?` · ข้าม ${skip} รายการที่เป็น SO อื่น (1 ใบ = 1 SO)`:''}`,skip?'bad':'okk')}
 function grMineHTML(){const ST=['ขอ PR/PO','เปิด PR/PO · ส่งชุบ','WH รับเข้า','เตรียมเสร็จ'],stg=j=>({[GS.REQ]:0,[GS.OUT]:1,[GS.PART]:2,[GS.FULL]:2,[GS.DONE]:3})[j.status];
@@ -4464,7 +4492,7 @@ function renderGalReq(){const box=$('#galReq');if(!box||!ME)return;
        ${gf('custPo','PO No. ลูกค้า','maxlength="60" autocomplete="off" placeholder="เช่น PO2026120041"')}
        ${gf('soDate','วันที่ SO','type="date"')}${gf('sales','พนักงานขาย','maxlength="100" autocomplete="off"')}</div>
       <div class="gal-sec"><b>รายการสินค้า</b><small>Item ที่จะส่งชุบ ตามใบสั่งขาย (ไม่ต้องใส่บรรทัดค่าชุบ KTAC)</small><span class="gal-sect" id="grTot"></span></div>
-      <div class="gal-rl"><table class="gal-rt"><thead><tr><th>#</th><th>Item <span class="rq">*</span></th><th>รหัสสินค้า <span class="rq">*</span></th><th>รายการ</th><th class="r">นน./ชิ้น</th><th class="r">จำนวน <span class="rq">*</span></th><th class="r">นน.รวม (กก.)</th><th></th></tr></thead><tbody id="grLines"></tbody></table></div>
+      <div class="gal-rl"><table class="gal-rt"><thead><tr><th>#</th><th>Item <span class="rq">*</span></th><th>รหัสสินค้า <span class="rq">*</span></th><th>รายการ</th><th class="r">จำนวน <span class="rq">*</span></th><th class="r">น้ำหนักรวม (กก.)</th><th class="r">นน./ชิ้น</th><th></th></tr></thead><tbody id="grLines"></tbody></table></div>
       <div class="gal-rla"><button type="button" class="btn sm" id="grAdd">＋ เพิ่มรายการ</button><span class="hint">วางจาก Excel / SAP ได้เลย (Ctrl+V) — คอลัมน์ Item ⇥ รหัสสินค้า ⇥ จำนวน · มีหัวตารางก็ได้</span></div>
       <div class="gal-sec"><b>งานชุบ</b><small>จากบรรทัดบริการ (KTAC) ในใบสั่งขาย</small></div>
       <div class="gal-sog">${gf('svc','บรรทัดบริการ','maxlength="60" autocomplete="off" placeholder="เช่น No.10/1200/KTAC"')}
@@ -4486,11 +4514,11 @@ function renderGalReq(){const box=$('#galReq');if(!box||!ME)return;
       if(/^\d{10}$/.test(v)){const lo=grLO(v);if(lo.length)grFillCust(lo[0].custName,lo[0].custCode)}grSave();grSync()});
     $('#grCu').addEventListener('input',e=>{GRQ.cust=e.target.value;grSave();grSync()});
     $('#grNt').addEventListener('input',e=>{GRQ.note=e.target.value;grSave()});
-    $('#grLines').addEventListener('input',e=>{const i=e.target.dataset.k&&e.target.closest('tr[data-i]');if(!i)return;const l=GRQ.lines[+i.dataset.i];if(!l)return;l[e.target.dataset.k]=e.target.value;grSave();grSync()});
+    $('#grLines').addEventListener('input',e=>{const i=e.target.dataset.k&&e.target.closest('tr[data-i],tr[data-d]');if(!i)return;const l=GRQ.lines[+(i.dataset.i??i.dataset.d)];if(!l)return;l[e.target.dataset.k]=e.target.value;grSave();grSync()});
     $('#grLines').addEventListener('change',e=>{const k=e.target.dataset.k,tr=e.target.closest('tr[data-i]');if(!tr)return;const l=GRQ.lines[+tr.dataset.i];if(!l)return;
       if(k==='material'){l.material=e.target.value.trim().toUpperCase();e.target.value=l.material;const m=D.mat[l.material];if(m&&m[0]&&!String(l.desc||'').trim()){l.desc=m[0];$('[data-k=desc]',tr).value=m[0]}}
       if(k==='item'){l.item=grItem(e.target.value);e.target.value=l.item}grSave();grSync()});
-    $('#grLines').addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.dataset.k)return;e.preventDefault();const tr=e.target.closest('tr[data-i]'),i=+tr.dataset.i;
+    $('#grLines').addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.dataset.k||!e.target.closest('tr[data-i]'))return;e.preventDefault();const tr=e.target.closest('tr[data-i]'),i=+tr.dataset.i;
       if(i===GRQ.lines.length-1){GRQ.lines.push(grBlank());grRedraw()}const n=$(`#grLines tr[data-i="${i+1}"] [data-k=${e.target.dataset.k}]`);if(n)n.focus()});
     $('#grLines').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;GRQ.lines.splice(+b.dataset.del,1);if(!GRQ.lines.length)GRQ.lines.push(grBlank());grSave();grRedraw()});
     $('#grAdd').onclick=()=>{GRQ.lines.push(grBlank());grRedraw();const n=$(`#grLines tr[data-i="${GRQ.lines.length-1}"] [data-k=item]`);if(n)n.focus()};
@@ -4506,7 +4534,7 @@ async function grSubmit(ok){const c=grCheck();if(!c.ok)return toast('ยัง�
   const info=Object.assign({},f,{price:String(f.price||'').trim()===''?null:toNum(f.price)});
   const r=await task('ส่งคำขอ PR/PO',['ตรวจข้อมูล','บันทึก'],async LD=>{LD.step(1);
     return await spApi('spRequest',{so:GRQ.so.trim(),cust:GRQ.cust.trim(),detail:GRQ.note.trim(),info,
-      lines:ls.map(l=>({item:grItem(l.item),material:l.material.trim().toUpperCase(),desc:l.desc.trim(),wspec:String(l.wspec||'').trim()===''?null:toNum(l.wspec),qty:toNum(l.qty)}))})},x=>`ส่งคำขอ ${esc(x.reqNo)} แล้ว`);
+      lines:ls.map(l=>({item:grItem(l.item),material:l.material.trim().toUpperCase(),desc:l.desc.trim(),wspec:grWS(l),qty:toNum(l.qty),detail:[String(l.detail||'').trim(),String(GRQ.note||'').trim()].filter(Boolean).join(' · ').slice(0,1000)}))})},x=>`ส่งคำขอ ${esc(x.reqNo)} แล้ว`);
   if(!r)return;(r.jobs||[]).slice().reverse().forEach(galPut);GAL_AT=GAL_AT||Date.now();GRQ=grNew();grSave();$('#galReq').dataset.k='';renderGalReq();renderCounts()}
 /* ---------- อ่านใบสั่งขาย (PDF / รูป) → ใบขอ PR/PO · SV วางไฟล์ → ตรวจ/ยืนยัน → ส่งคำขอ
  *  PDF ที่มีข้อความ (ส่งออกจาก SAP) อ่านตรง · PDF สแกน / รูปถ่าย อ่านด้วย OCR (Tesseract ไทย+อังกฤษ) ในเครื่องผู้ใช้
@@ -4549,48 +4577,67 @@ const SO_DT=/(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})/;
 const soNum=s=>{s=String(s||'').replace(/[\s']/g,'');if(/^\d{1,3}\.\d{3}$/.test(s))s=s.replace('.','');s=s.replace(/,/g,'');return /^\d+(\.\d+)?$/.test(s)?+s:NaN};
 const SO_UNIT=/(\d[\d,]*\.\d{2,3})\s*(P\s?[CQOG0]|PCS|EA|KG|ST|SET|TON|BDL|ROL|M)(?![A-Z])/i;
 function soMat(tok){const t=String(tok||'').toUpperCase().replace(/[^A-Z0-9\-\/._]/g,'');if(D.mat[t])return t;for(const v of [t.replace(/O/g,'0'),t.replace(/[IL]/g,'1'),t.replace(/O/g,'0').replace(/[IL]/g,'1'),t.replace(/S/g,'5')])if(D.mat[v])return v;return t}
+/** บรรทัดสินค้า: รหัสสินค้า (อาจตัดบรรทัด "2HSSF1408-020-" / "0047") · รายการ · บาท/กก. · น้ำหนักรวม · จำนวน หน่วย · ราคา */
+function soMatLine(L,i){const s=L[i].trim(),u=s.match(SO_UNIT);let t=s.match(/^([0-9A-Z][0-9A-Z]{1,}(?:[-\/.][0-9A-Z]{2,})+)\s*[|\]\[!l]?\s+(.*)$/i),mat,skip=0,cont='';
+  // รหัสสินค้าตัดบรรทัด (คอลัมน์แคบ): "2HSSF1408-" / "020-" / "0047" → ต่อจนรหัสไม่ลงท้ายด้วย - / . · ข้อความท้ายบรรทัดต่อ = รายการ (เช่น SS400 / HDG)
+  const w=!t&&u&&s.match(/^([0-9A-Z][0-9A-Z]{2,}(?:[-\/.][0-9A-Z]+)*[-\/.])\s+(.*)$/i);
+  if(w){let m=w[1],k=i+1;const cs=[];while(/[-\/.]$/.test(m)&&k<L.length&&k<=i+3){const y=L[k].trim(),x=y.match(/^([0-9A-Z][0-9A-Z\-\/.]*)(?:\s+(.*))?$/i);if(!x||/^N[o0]\.?\s*\d|^0\.\d/i.test(y))break;m+=x[1];if(x[2])cs.push(soT(x[2]));k++}
+    if(m!==w[1]){while(k<L.length&&k<=i+4&&/^[A-Z][A-Z0-9\/\-.]{1,14}$/i.test(L[k].trim())&&!/^N[o0]\./i.test(L[k].trim())){cs.push(L[k].trim());k++}
+      t=[s,m,w[2]];skip=k-1-i;cont=cs.join(' ')}}
+  if(!t||!/[A-Z]/i.test(t[1])||!/\d/.test(t[1]))return null;mat=soMat(t[1]);if(!u&&!D.mat[mat])return null;
+  const rest=t[2],q=rest.match(SO_UNIT),before=q?rest.slice(0,q.index):rest,after=q?rest.slice(q.index+q[0].length):'';
+  const tk=before.trim().split(/\s+/),nums=[];while(tk.length&&nums.length<2&&/^[\d][\d,.']*$/.test(tk[tk.length-1]))nums.unshift(tk.pop());
+  const qty=q?soNum(q[1]):NaN,tw=nums.length?soNum(nums[nums.length-1]):NaN,pu=(after.match(/([\d,]+\.\d{2})/)||[])[1];let ws=NaN;
+  if(!(tw>0&&qty>0)&&nums.length>=2&&pu){const b=soNum(nums[0]),p=soNum(pu);[b,b/100].some(v=>{if(v>0&&p>0){ws=p/v;return true}})}
+  let desc=soT(tk.join(' '));if(cont&&/[A-Za-zก-๙]/.test(cont))desc=soJ(desc,cont);else if(!skip){const n2=L[i+1];if(n2&&!/\d/.test(n2)&&soT(n2).length<=12)desc=soJ(desc,soT(n2))}
+  return {i,skip,material:mat,desc:soFix(desc).replace(/(\d)\s*%\s*(?=\d)/g,'$1 X ').replace(/(^|\s)55([3-5]\d0)(?=\s|$)/g,'$1SS$2'),qty,tw,ws}}
 function soParse(raw){const L=soN(raw).split('\n').map(s=>s.replace(/\s+$/,'')).filter(s=>s.trim()),all=L.join('\n'),P={so:'',cust:'',note:'',info:Object.assign(grInfo0(),{soDate:''}),lines:[],warn:[]},f=P.info;let m;
   // หัวใบ: SO (10 หลัก · ขึ้นต้น 13 ก่อน) · ลูกค้า · PO ลูกค้า · วันที่ · พนักงานขาย
   const sos=[...all.matchAll(/(?<![\d,.\/])(\d{4})\s?(\d{6})(?![\d,.\/])/g)].map(x=>x[1]+x[2]);P.so=sos.find(s=>/^13/.test(s))||sos.find(s=>/^[12]/.test(s))||'';
   if(m=all.match(/รหัส\s*ลูกค้?า\s*[:.]?\s*(\d{5,12})(?!\d)/)||all.match(/(?<!\d)(\d{6,10})\s+PO\s*No/i))f.custCode=m[1];
+  // ใบไม่มีหัวข้อ (W-FM-PL-01): บรรทัดที่ขึ้นต้นด้วยรหัสลูกค้า 8 หลัก ตามด้วย PO ลูกค้า แล้ววันที่
+  const hl=L.find(s=>/^\s*1\d{7}(?!\d)/.test(s)&&!SO_DT.test(s.slice(0,12)));if(hl){if(!f.custCode)f.custCode=hl.trim().slice(0,8);
+    if(!/PO\s*No/i.test(all)){const x=hl.trim().slice(8).split(/\s+/).find(w=>w&&!SO_DT.test(w)&&/^[A-Z0-9][A-Z0-9\-\/_.]{2,40}$/i.test(w));if(x)f.custPo=x.toUpperCase()}}
   if(m=all.match(/PO\s*No\.?\s*[:.]?\s*([A-Z0-9][A-Z0-9\-\/_.]{2,40})/i))f.custPo=m[1].toUpperCase().replace(/^P0/,'PO').replace(/[.]+$/,'');
-  const dl=L.find(s=>SO_DT.test(s)&&/Date|วันที่|เวลา/i.test(s))||L.find(s=>SO_DT.test(s));if(dl)f.soDate=soISO(dl.match(SO_DT));
+  const dl=(hl&&SO_DT.test(hl)?hl:null)||L.find(s=>SO_DT.test(s)&&/Date|วันที่|เวลา/i.test(s)&&!/Print/i.test(s))||L.find(s=>SO_DT.test(s));if(dl)f.soDate=soISO(dl.match(SO_DT));
   if(m=all.match(/พนักงาน\s*ขาย\s*[:.]?\s*([^\d\n:]+?)(?=\s{2,}|\s\d|\n|$)/))f.sales=soT(m[1]);
   for(const s of L){const x=s.match(/(?:ชื่อ|ชือ|ซื้อ|ซือ|ชื้อ)\s*ลูกค้?า\s*[:.]?\s*(.+)/);if(x){P.cust=soT(x[1].split(/\s{3,}|พนักงาน/)[0]);break}}
-  if(!P.cust){const s=L.find(s=>/(บริษัท|บจก|หจก|ห้างหุ้นส่วน)/.test(s)&&!/ทีเอ็มที|TMT|สยาม|ชุบ/.test(s));if(s)P.cust=soT(s.slice(s.search(/บริษัท|บจก|หจก|ห้างหุ้นส่วน/)).split(/\s{3,}|พนักงาน/)[0])}
-  // บรรทัดสินค้า / บรรทัดบริการชุบ (KTAC)
-  const mats=[],refs=[];let kt=-1,tot=NaN;
-  L.forEach((s,i)=>{const k=s.match(/No\.?\s*(\d{1,6})\s*\/\s*(\d{3,4})\s*\/\s*([A-Z0-9]{3,6})/i);
-    if(k){refs.push({i,item:k[1]});if(kt<0){kt=i;f.svc=`No.${k[1]}/${k[2]}/${k[3].toUpperCase().replace(/^KTA[CO0G]$/,'KTAC')}`}
-      const z=s.match(/ZPR[O0Q]?\s+([\d,]+\.\d{2})/i);if(z&&!f.price)f.price=String(soNum(z[1]));return}
-    const t=s.trim().match(/^([0-9A-Z][0-9A-Z]{1,}(?:[-\/.][0-9A-Z]{2,})+)\s*[|\]\[!l]?\s+(.*)$/i),u=s.match(SO_UNIT);
-    if(t&&/[A-Z]/i.test(t[1])&&/\d/.test(t[1])&&(u||D.mat[soMat(t[1])])){const rest=t[2],q=rest.match(SO_UNIT),before=q?rest.slice(0,q.index):rest,after=q?rest.slice(q.index+q[0].length):'';
-      const tk=before.trim().split(/\s+/),nums=[];while(tk.length&&nums.length<3&&/^[\d][\d,.']*$/.test(tk[tk.length-1]))nums.unshift(tk.pop());
-      const qty=q?soNum(q[1]):NaN,tw=nums.length?soNum(nums[nums.length-1]):NaN,pu=(after.match(/([\d,]+\.\d{2})/)||[])[1];
-      let ws=qty>0&&tw>0?Math.round(tw/qty*1000)/1000:NaN;
-      if(!(ws>0)&&nums.length>=2&&pu){const b=soNum(nums[nums.length-2]),p=soNum(pu);[b,b/100].some(v=>{if(v>0&&p>0){ws=Math.round(p/v*1000)/1000;return true}})}
-      let desc=soT(tk.join(' '));const nx=L[i+1];if(nx&&!/\d/.test(nx)&&soT(nx).length<=12)desc=soJ(desc,soT(nx));
-      mats.push({i,material:soMat(t[1]),desc:soFix(desc),qty:qty>0?String(qty):'',wspec:ws>0?String(ws):'',tw})}
-    const tt=s.match(/^\s*Total\s+([\d,.]+)/i);if(tt)tot=soNum(tt[1])});
+  if(!P.cust){const s=L.find(s=>/(บริษัท|บจก|หจก|ห้างหุ้นส่วน)/.test(s)&&!/ทีเอ็มที|TMT|สยาม|ชุบ/.test(s));if(s){const sg=s.slice(s.search(/บริษัท|บจก|หจก|ห้างหุ้นส่วน/)).split(/\s{3,}|พนักงาน/);P.cust=soT(sg[0]);
+    if(!f.sales&&sg[1]&&/^[ก-๙]/.test(sg[1].trim()))f.sales=soT(sg[1].replace(/\s+\d+\s*$/,''))}}
+  // บรรทัดสินค้า → บรรทัดบริการ No.xx/1200/KTAC (หรือ TAC) → ข้อความงานชุบของ Item นั้น (รายละเอียด · ข้อ 13) → "dd/mm/yyyy ส่ง จำนวน PC" (จำนวน · ข้อ 9)
+  const mats=[],refs=[];let kt=-1,tot=NaN,cur=null;
+  for(let i=0;i<L.length;i++){const s=L[i];
+    // บรรทัดบริการ: No.10/1200/KTAC (หรือ TAC) · OCR อาจอ่าน "No." เป็น "0." / รหัสบริการเพี้ยน → ใช้ Item + Plant 4 หลักเป็นหลัก
+    const k=s.match(/(?:^|\s)(?:N[o0]\.?|0\.)\s*(\d{1,6})\s*\/\s*(\d{4})\s*\/\s*([A-Z]{2,5})?/i);
+    if(k){refs.push({i,item:k[1]});const c=String(k[3]||'').toUpperCase(),cd=/^KT/.test(c)?'KTAC':/^T/.test(c)?'TAC':'';if(kt<0||(cd&&!/\/[A-Z]+$/.test(f.svc))){if(kt<0)kt=i;f.svc=`No.${k[1]}/${k[2]}${cd?'/'+cd:''}`}
+      const z=s.match(/ZPR[O0Q]?\s+([\d,]+\.\d{2})/i);if(z&&!f.price)f.price=String(soNum(z[1]));if(cur&&!cur.blk){cur.blk=[];cur.on=true}continue}
+    const tt=s.match(/^\s*Total\s+([\d,.]+)/i);if(tt)tot=soNum(tt[1]);if(tt||/Note\s*to/i.test(s)){if(cur)cur.on=false;continue}
+    const ml=soMatLine(L,i);if(ml){cur=ml;mats.push(ml);i+=ml.skip;continue}
+    if(cur&&cur.on){const d=s.match(SO_DT);if(d&&/ส่?ง/.test(s)){cur.ship=soISO(d);const q=s.slice(d.index+d[0].length).match(/([\d,]+\.\d{2,3})/);if(q&&soNum(q[1])>0)cur.sq=soNum(q[1]);cur.on=false;continue}
+      if(cur.blk.length<10)cur.blk.push(soFix(s))}}
   // Item: อ้างจากบรรทัดบริการ "No.10/..." ที่ตามหลังสินค้านั้น · ไม่พบ = 10, 20, 30 …
   mats.forEach((x,j)=>{const nx=refs.find(r=>r.i>x.i&&(!mats[j+1]||r.i<mats[j+1].i));x.item=nx?nx.item:refs.length===mats.length?refs[j].item:String((j+1)*10)});
-  P.lines=mats.map(x=>({item:x.item,material:x.material,desc:((D.mat[x.material]||[])[0])||x.desc,wspec:x.wspec,qty:x.qty}));
+  P.lines=mats.map(x=>{const q=x.sq>0?x.sq:x.qty,ws=x.tw>0&&x.qty>0?x.tw/x.qty:x.ws,tw=ws>0&&q>0?Math.round(ws*q*1000)/1000:(x.tw>0?x.tw:NaN);
+    const det=(x.blk||[]).map(s=>soT(s.split(/\s{3,}/)[0])).filter(Boolean).reduce(soJ,'').replace(/\*+/g,'').replace(/\s{2,}/g,' ').trim();
+    return {item:x.item,material:x.material,desc:((D.mat[x.material]||[])[0])||x.desc,qty:q>0?String(q):'',tw:tw>0?String(tw):'',detail:det.slice(0,1000)}});
   const sw=mats.reduce((a,x)=>a+(x.tw>0?x.tw:0),0);if(tot>0&&sw>0&&Math.abs(tot-sw)>1)P.warn.push(`น้ำหนักรวมในใบ (${fmtN(tot)}) ไม่ตรงกับผลรวมรายการ (${fmtN(sw)}) — ตรวจจำนวน/น้ำหนัก`);
+  const ships=mats.map(x=>x.ship).filter(Boolean);if(ships.length)f.shipDate=ships.sort()[0];
   // งานชุบ: บรรทัดหลัง KTAC จนถึง Total / Note
   if(kt>=0){const blk=[];for(let i=kt+1;i<L.length&&!/^\s*Total\b|Note\s*to/i.test(L[i])&&blk.length<12;i++)blk.push(soFix(L[i]));
     const vi=blk.findIndex(s=>/ชุบ/.test(s)&&/(บริษัท|บจก|หจก|ห้างหุ้นส่วน|โรงงาน|โรงชุบ)/.test(s));
     if(vi>=0){let v=soT(blk[vi].slice(blk[vi].search(/บริษัท|บจก|หจก|ห้างหุ้นส่วน|โรงงาน|โรงชุบ/)).split(/\s{3,}/)[0]);const n2=soT((blk[vi+1]||'').split(/\s{3,}/)[0]);
       if(n2&&!/ไมครอน|micron|ค่า|Cert|การันตี|เอกสาร|ส่ง|\d{1,2}\/\d/i.test(n2)&&n2.length<=40)v=soJ(v,n2);f.vendor=v.slice(0,200)}
-    const sp=blk.find(s=>/ไมครอน|micron|\d\s*(?:um|µm)\b/i.test(s));if(sp)f.spec=soT(sp.split(/\s{3,}/)[0]);
-    const sd=blk.find(s=>SO_DT.test(s)&&/ส่?ง/.test(s));if(sd)f.shipDate=soISO(sd.match(SO_DT));
+    const sp=blk.filter(s=>/ไมครอน|micron|\d\s*(?:um|µm)\b|ASTM|TIS|มอก|มาตรฐาน/i.test(s)).map(s=>soT(s.split(/\s{3,}/)[0]));if(sp.length)f.spec=[...new Set(sp)].join(' · ').slice(0,300);
+    const sd=blk.find(s=>SO_DT.test(s)&&/ส่?ง/.test(s));if(sd&&!f.shipDate)f.shipDate=soISO(sd.match(SO_DT));
     if(blk.some(s=>/Cert|การันตี/i.test(s)))f.cert=true;
     if(!f.price){const z=blk.join(' ').match(/ZPR[O0Q]?\s+([\d,]+\.\d{2})/i);if(z)f.price=String(soNum(z[1]))}}
   if(!f.shipDate&&(m=all.match(/(\d{1,2}\s*\/\s*\d{1,2}\s*\/\s*\d{4})\s*ส่?ง/)))f.shipDate=soISO(m[1].match(SO_DT));
   if(/Mill'?\s*s?\s*Cert/i.test(all))f.mill=true;
   // Note to Operation → หมายเหตุถึง Service Stock
   const ni=L.findIndex(s=>/Note\s*to\s*Op/i.test(s));if(ni>=0){const nt=[L[ni].replace(/^.*?Note\s*to\s*Op\w*\s*[:.]?/i,'')];
-    for(let i=ni+1;i<L.length&&nt.length<8&&!/Note\s*to\s*Bill|น้ำหนักที่ขาย|นําหนัก|^\s*\d\s*[.,]\s*\S*หนัก|รูปแบบการ/i.test(L[i]);i++)nt.push(L[i]);
-    P.note=soFix(nt.map(s=>soT(s.split(/\s{3,}/)[0])).filter(Boolean).reduce(soJ,'')).slice(0,500)}
+    for(let i=ni+1;i<L.length&&nt.length<8&&!/Note\s*to\s*Bill|^\s*ปกติ\s*$|จัดส่งให้ลูกค้า|รถขนส่ง|น้ำหนักที่ขาย|นําหนัก|^\s*\d\s*[.,]\s*\S*หนัก|รูปแบบการ/i.test(L[i]);i++)nt.push(L[i]);
+    const dk=soKey(P.lines.map(l=>l.detail).join(' '));
+    P.note=soFix(nt.map(s=>soT(s.split(/\s{3,}/)[0])).filter(s=>s&&!(dk&&soKey(s).length>=6&&dk.includes(soKey(soFix(s))))).reduce(soJ,'')).replace(/\*+/g,'').trim().slice(0,500)}
   // การจัดส่ง
   const pi=L.findIndex(s=>/สถานที่?\s*ส่?ง\s*สินค้?า/.test(s));if(pi>=0){let v=soT(L[pi].replace(/^.*?สถานที่?\s*ส่?ง\s*สินค้?า\s*[:.]?/,'').split(/\s{3,}/)[0]);
     const n2=(L[pi+1]||'').split(/\s{3,}/).map(soT).filter(Boolean),last=n2[n2.length-1];if(last&&n2.length>1&&!/ผู้ติดต่อ|โทร|เอกสาร|:/.test(last))v+=' '+last;f.place=v.slice(0,200)}
@@ -4618,7 +4665,7 @@ async function soReadFile(file){if(!galSV())return;if(!soIsF(file))return toast(
     const P=soParse(text);P.file=file.name||'ไฟล์';P.ocr=ocr;P.conf=conf.length?Math.round(conf.reduce((a,b)=>a+b,0)/conf.length):null;P.more=more;
     P.urls=blobs.map(b=>URL.createObjectURL(b));P.ratio=pages.map(p=>p.cv.height/p.cv.width);P.ms=performance.now()-t0;P.raw=text;
     P.loc={};if(lines.length){const L2=(k,v)=>{const x=soLoc(lines,v);if(x)P.loc[k]=x};L2('so',P.so);L2('cust',P.cust);Object.keys(P.info).forEach(k=>{const v=P.info[k];if(typeof v==='string'&&v)L2('i.'+k,k==='soDate'||k==='shipDate'?v.split('-').reverse().join('/'):v)});
-      P.lines.forEach((l,j)=>L2('l'+j,l.material));L2('note',P.note.slice(0,14))}
+      P.lines.forEach((l,j)=>{L2('l'+j,l.material);L2('d'+j,l.detail.slice(0,14))});L2('note',P.note.slice(0,14))}
     return P},P=>P.lines.length?`อ่านได้ ${P.lines.length} รายการ`:'อ่านไฟล์เสร็จ');
   SOW_LOG=null;if(!r)return;SOP=r;if(!r.so&&!r.lines.length&&!r.cust)toast('อ่านข้อมูลจากไฟล์ไม่ได้ — ตรวจว่าเป็นใบสั่งขาย และสแกนชัด ไม่เอียง','bad');soReview()}
 /** ข้อมูลที่อ่านได้ → ใบขอ PR/PO (รูปแบบเดียวกับ GRQ) */
@@ -4628,8 +4675,9 @@ function soCheck(){const keep=GRQ;GRQ=soReq(SOP);try{return grCheck()}finally{GR
 function soReview(){const P=SOP;if(!P)return;const f=P.info;
   const ip=(k,l,v,a,w)=>`<div class="fld${w?' '+w:''}"><label>${l}</label><input class="in${String(v==null?'':v).trim()===''?' sor-miss':''}" data-sp="${k}" value="${esc(v==null?'':v)}" ${a||''} placeholder="${a&&/type="date"/.test(a)?'':'ไม่พบในไฟล์ — กรอกเอง'}"></div>`;
   const rows=()=>P.lines.map((l,i)=>`<tr data-sl="${i}"><td><input class="in" data-k="item" inputmode="numeric" maxlength="6" value="${esc(l.item)}"></td><td><input class="in" data-k="material" maxlength="40" value="${esc(l.material)}"></td>
-    <td><input class="in" data-k="desc" maxlength="300" value="${esc(l.desc)}"></td><td><input class="in r" data-k="wspec" inputmode="decimal" value="${esc(l.wspec)}"></td><td><input class="in r" data-k="qty" inputmode="decimal" value="${esc(l.qty)}"></td>
-    <td><button type="button" class="btn sm ghost" data-sdel="${i}" aria-label="ลบรายการ ${i+1}">✕</button></td></tr>`).join('');
+    <td><input class="in" data-k="desc" maxlength="300" value="${esc(l.desc)}"></td><td><input class="in r" data-k="qty" inputmode="decimal" value="${esc(l.qty)}"></td><td><input class="in r" data-k="tw" inputmode="decimal" value="${esc(l.tw||'')}" placeholder="กก."></td>
+    <td><button type="button" class="btn sm ghost" data-sdel="${i}" aria-label="ลบรายการ ${i+1}">✕</button></td></tr>
+    <tr class="sor-drw" data-sd="${i}"><td colspan="6"><label>รายละเอียด Item ${esc(l.item||i+1)}</label><textarea class="in" data-k="detail" rows="2" maxlength="1000" placeholder="ข้อมูลใน SO ที่ลูกค้าเน้น">${esc(l.detail||'')}</textarea></td></tr>`).join('');
   const had=GRQ&&(String(GRQ.so||'').trim()||GRQ.lines.some(grUsed));
   $('#modal').className='modal form sor';$('#modal').innerHTML=`<div class="sor-h"><div><small>📄 ${esc(short(P.file,48))} · ${P.ocr?`อ่านจากภาพสแกน${P.conf!=null?` (ความชัด ${P.conf}%)`:''}`:'อ่านข้อความใน PDF'} · ${(P.ms/1000).toFixed(1)} วินาที</small>
       <h3>ตรวจข้อมูลใบสั่งขายก่อนขอ PR/PO</h3><p>เทียบกับต้นฉบับ${matchMedia('(max-width:860px)').matches?'ด้านบน':'ทางซ้าย'} — แตะช่องเพื่อดูจุดที่อ่านมา · แก้ช่องที่ผิดได้เลย</p></div></div>
@@ -4639,8 +4687,8 @@ function soReview(){const P=SOP;if(!P)return;const f=P.info;
         <div class="gal-sec"><b>ใบสั่งขาย &amp; ลูกค้า</b></div>
         <div class="gal-sog">${ip('so','SO. <span class="rq">*</span>',P.so,'inputmode="numeric" maxlength="10" autocomplete="off"')}${ip('i.custCode','รหัสลูกค้า',f.custCode,'inputmode="numeric" maxlength="12"')}
           ${ip('cust','ชื่อลูกค้า <span class="rq">*</span>',P.cust,'maxlength="200"','w2')}${ip('i.custPo','PO No. ลูกค้า',f.custPo,'maxlength="60"')}${ip('i.soDate','วันที่ SO',f.soDate,'type="date"')}${ip('i.sales','พนักงานขาย',f.sales,'maxlength="100"','w2')}</div>
-        <div class="gal-sec"><b>รายการที่จะส่งชุบ</b><small>Item อ้างจากบรรทัดบริการ No.xx/…/KTAC — ตรวจให้ตรงกับ SAP</small></div>
-        <div class="gal-rl sor-tl"><table class="gal-rt"><thead><tr><th>Item <span class="rq">*</span></th><th>รหัสสินค้า <span class="rq">*</span></th><th>รายการ</th><th class="r">นน./ชิ้น</th><th class="r">จำนวน <span class="rq">*</span></th><th></th></tr></thead><tbody id="sorL">${rows()}</tbody></table></div>
+        <div class="gal-sec"><b>รายการที่จะส่งชุบ</b><small>Item อ้างจากบรรทัดบริการ No.xx/…/KTAC · จำนวนจากบรรทัด "ส่ง" · น้ำหนักรวมตาม SO</small></div>
+        <div class="gal-rl sor-tl"><table class="gal-rt"><thead><tr><th>Item <span class="rq">*</span></th><th>รหัสสินค้า <span class="rq">*</span></th><th>รายการ</th><th class="r">จำนวน <span class="rq">*</span></th><th class="r">น้ำหนักรวม</th><th></th></tr></thead><tbody id="sorL">${rows()}</tbody></table></div>
         <div class="gal-rla"><button type="button" class="btn sm" id="sorAdd">＋ เพิ่มรายการ</button></div>
         <div class="gal-sec"><b>งานชุบ</b><small>บรรทัดบริการ (KTAC)</small></div>
         <div class="gal-sog">${ip('i.svc','บรรทัดบริการ',f.svc,'maxlength="60"')}${ip('i.price','ค่าชุบ / หน่วย (ZPR0)',f.price,'inputmode="decimal"')}${ip('i.vendor','ชุบที่ (โรงชุบ)',f.vendor,'maxlength="200"','w2')}
@@ -4659,10 +4707,10 @@ function soReview(){const P=SOP;if(!P)return;const f=P.info;
   const hl=k=>{$$('.sor-hl',M).forEach(x=>x.hidden=true);const x=P.loc[k];if(!x)return;const pi=$(`.sor-pi[data-pg="${x.pg}"]`,M),h=$('.sor-hl',pi),[x0,y0,x1,y1]=x.b,pd=.006;
     Object.assign(h.style,{left:(x0-pd)*100+'%',top:(y0-pd)*100+'%',width:(x1-x0+pd*2)*100+'%',height:(y1-y0+pd*2)*100+'%'});h.hidden=false;
     const box=$('#sorPg'),im=$('img',pi),y=pi.offsetTop+im.offsetHeight*y0-box.clientHeight*.35,xx=im.offsetWidth*x0-box.clientWidth*.15;box.scrollTo({top:Math.max(0,y),left:Math.max(0,xx),behavior:RM?'auto':'smooth'})};
-  $('#sorF').addEventListener('focusin',e=>{const t=e.target,sp=t.dataset.sp,tr=t.closest('tr[data-sl]');hl(sp||(tr?'l'+tr.dataset.sl:''))});
+  $('#sorF').addEventListener('focusin',e=>{const t=e.target,sp=t.dataset.sp,tr=t.closest('tr[data-sl],tr[data-sd]');hl(sp||(tr?(tr.dataset.sd!=null?'d':'l')+(tr.dataset.sl??tr.dataset.sd):''))});
   $('#sorF').addEventListener('input',e=>{const t=e.target,sp=t.dataset.sp,tr=t.closest('tr[data-sl]');
     if(sp){const v=t.type==='checkbox'?t.checked:t.value;if(sp.startsWith('i.'))P.info[sp.slice(2)]=v;else P[sp]=v;if(t.type!=='checkbox')t.classList.toggle('sor-miss',String(v).trim()==='')}
-    else if(tr&&t.dataset.k){const l=P.lines[+tr.dataset.sl];if(l)l[t.dataset.k]=t.value}sync()});
+    else if(t.dataset.k){const r=t.closest('tr[data-sl],tr[data-sd]'),l=r&&P.lines[+(r.dataset.sl??r.dataset.sd)];if(l)l[t.dataset.k]=t.value}sync()});
   $('#sorF').addEventListener('change',e=>{const t=e.target,tr=t.closest('tr[data-sl]');if(!tr||t.dataset.k!=='material')return;const l=P.lines[+tr.dataset.sl];l.material=t.value.trim().toUpperCase();t.value=l.material;
     const d=(D.mat[l.material]||[])[0];if(d){l.desc=d;$('[data-k=desc]',tr).value=d}sync()});
   $('#sorF').addEventListener('click',e=>{const b=e.target.closest('[data-sdel]');if(b){P.lines.splice(+b.dataset.sdel,1);$('#sorL').innerHTML=rows();sync()}});
@@ -5292,7 +5340,7 @@ function renderCounts(){if(!ME)return;const t=todayISO();
     ['ok','ปิดวันนี้',RB.filter(r=>(r.whTime||'').startsWith(t)&&r.status==='Complete').length,'#E3F6EE','#11A26C',()=>{tkPreset={status:'Complete',scope:'all',date:'w0'};go('tk')}]];
   const box=$('#pills');if(box.dataset.g!==ME.group+P.length){box.dataset.g=ME.group+P.length;box.innerHTML=''}if(!box.children.length)box.innerHTML=P.map((p,i)=>`<div class="pill" data-p="${i}" title="${p[1]}"><span class="ic" style="background:${p[3]};color:${p[4]}">${ic(p[0])}</span><span><div class="v">0</div><div class="t">${p[1]}</div></span></div>`).join('');
   P.forEach((p,i)=>{const el=$(`.pill[data-p="${i}"]`);el.onclick=p[5];el.classList.toggle('hot',(i===1||i===2)&&p[2]>0);const v=$('.v',el);if(v.textContent!==String(p[2])){countTo(v,p[2])}});
-  const np=bellData().notices.length;$('#bellN').textContent=np||'';moveInd()}
+  bellCount();moveInd()}
 /** นับตัวเลขขึ้น/ลงแบบนุ่ม ๆ · เรียกซ้ำระหว่างนับ = ยกเลิกรอบเก่า (ไม่กระพริบ) · ลดการเคลื่อนไหว = แสดงทันที */
 /* ---- โหมดประหยัด (เครื่องสเปคต่ำ): ตัดเบลอฉากหลัง / แอนิเมชัน / เงาใหญ่ / พื้นหลังเคลื่อนไหว · แสดงการ์ดทีละ 30
  *  ค่าในเครื่อง svwh_lite = 'on' | 'off' | ไม่มี = อัตโนมัติ (มือถือ RAM ≤ 4 GB หรือ CPU ≤ 4 คอร์ · เครื่องใดก็ตาม RAM ≤ 2 GB) ---- */
@@ -5323,16 +5371,23 @@ const myNoPass=()=>{const wk=addDays(-7);return R.filter(r=>r.creatorEmp===ME.em
 /** แจ้งเตือนตามแผนก: SV = QA ไม่ผ่าน / No stock ของฉัน · WH = งานที่มอบหมายให้ฉัน */
 function bellData(){const wk=addDays(-7);
   if(ME.group==='WH'){const asg=R.filter(r=>r.status==='รอเตรียม'&&r.whPrep===ME.emp).sort((a,b)=>(a.shipDate||'9').localeCompare(b.shipDate||'9'));
-    return {title:'👤 งานที่มอบหมายให้คุณ',recentTitle:'🕘 งาน WH ล่าสุดของฉัน',notices:asg.map(r=>({doc:r.docNo,ic:'👤',h:`<b>${esc(r.docNo)}</b> · ${soK(r.so)} ${esc(r.so)} · ${esc(r.material)}<br><span>${esc(short(r.custName,30))} — ${dueText(r.shipDate)}</span>`})),
+    return {title:'👤 งานที่มอบหมายให้คุณ',recentTitle:'🕘 งาน WH ล่าสุดของฉัน',notices:asg.map(r=>({doc:r.docNo,id:[r.docNo,r.status,r.whPrep].join('|'),ic:'👤',h:`<b>${esc(r.docNo)}</b> · ${soK(r.so)} ${esc(r.so)} · ${esc(r.material)}<br><span>${esc(short(r.custName,30))} — ${dueText(r.shipDate)}</span>`})),
       recent:R.filter(r=>isMineWH(r)&&!whOpen(r)||r.status==='กำลังเตรียม'&&r.whPrep===ME.emp).sort((a,b)=>(b.whTime||b.startTime||'').localeCompare(a.whTime||a.startTime||''))}}
   const bad=R.filter(r=>r.creatorEmp===ME.emp&&((r.status==='No pass'&&(r.qaTime||'').slice(0,10)>=wk)||(['No stock','WH Cancel'].includes(r.status)&&(r.whTime||'').slice(0,10)>=wk)));
   return {title:'🔔 QA ไม่ผ่าน / No stock / WH ยกเลิก (7 วันล่าสุด)',recentTitle:'🕘 ใบสั่งงานล่าสุดของฉัน',
-    notices:bad.map(r=>({doc:r.docNo,ic:'✕',h:r.status==='No pass'?`<b>${esc(r.docNo)}</b> QA ไม่ผ่าน · ${esc(r.material)}<br><span>${esc(r.qaRemark)} — ${esc(r.qaBy)}</span>`:r.status==='WH Cancel'?`<b>${esc(r.docNo)}</b> WH ยกเลิกงาน · ${esc(r.material)}<br><span>${esc(r.cancelReason)} — ${esc(r.cancelBy||'')}</span>`:`<b>${esc(r.docNo)}</b> WH: No stock · ${esc(r.material)}<br><span>${esc(r.whRemark)} — ${esc(r.checkBy||'')}</span>`})),
+    notices:bad.map(r=>({doc:r.docNo,id:[r.docNo,r.status,r.status==='No pass'?r.qaTime:r.whTime].join('|'),ic:'✕',h:r.status==='No pass'?`<b>${esc(r.docNo)}</b> QA ไม่ผ่าน · ${esc(r.material)}<br><span>${esc(r.qaRemark)} — ${esc(r.qaBy)}</span>`:r.status==='WH Cancel'?`<b>${esc(r.docNo)}</b> WH ยกเลิกงาน · ${esc(r.material)}<br><span>${esc(r.cancelReason)} — ${esc(r.cancelBy||'')}</span>`:`<b>${esc(r.docNo)}</b> WH: No stock · ${esc(r.material)}<br><span>${esc(r.whRemark)} — ${esc(r.checkBy||'')}</span>`})),
     recent:R.filter(r=>r.creatorEmp===ME.emp).sort((a,b)=>docSort(b.docNo).localeCompare(docSort(a.docNo)))}}
-function renderBell(){const b=bellData();$('#noticeBox').hidden=!b.notices.length;$('#noticeH').textContent=b.title;$('#recentH').textContent=b.recentTitle;
-  $('#notices').innerHTML=b.notices.map(n=>`<div class="notice" data-doc="${esc(n.doc)}"><b>${n.ic}</b><div>${n.h}</div></div>`).join('');
+/** แจ้งเตือนที่อ่านแล้ว (ต่อผู้ใช้ · เก็บในเครื่อง) — กดแจ้งเตือน = อ่านแล้ว หายจากกล่องแจ้งเตือน + ตัวเลขบนกระดิ่ง · เก็บ 14 วัน */
+const bellRdK=()=>'svwh_bell_rd_'+(ME&&ME.emp||'');
+function bellRd(){const o=LS.get(bellRdK(),{})||{},lim=Date.now()-14*864e5;Object.keys(o).forEach(k=>{if(!(o[k]>lim))delete o[k]});return o}
+function bellMark(ids){const o=bellRd();ids.forEach(i=>{if(i)o[i]=Date.now()});LS.set(bellRdK(),o);bellCount()}
+const bellUnread=()=>{const o=bellRd();return bellData().notices.filter(n=>!o[n.id])};
+function bellCount(){const n=bellUnread().length;$('#bellN').textContent=n||''}
+function renderBell(){const b=bellData(),o=bellRd(),un=b.notices.filter(n=>!o[n.id]);$('#noticeBox').hidden=!un.length;$('#noticeH').innerHTML=`<span>${esc(b.title)}</span><button class="bl-all" data-bell-all>อ่านทั้งหมด</button>`;$('#recentH').textContent=b.recentTitle;
+  $('#notices').innerHTML=un.map(n=>`<div class="notice" data-doc="${esc(n.doc)}" data-nid="${esc(n.id)}"><b>${n.ic}</b><div>${n.h}</div></div>`).join('');
   $('#recentSV').innerHTML=b.recent.length?b.recent.slice(0,15).map(x=>`<div class="it" data-doc="${esc(x.docNo)}"><div class="d"><div><b>${esc(x.docNo)}</b> · ${esc(x.material)}</div><div class="hint">${esc(short(x.custName,34))}</div></div>${stTag(x.status)}</div>`).join(''):'<div class="hint" style="padding:6px">ยังไม่มีรายการ</div>'}
-$('#bellPanel').addEventListener('click',e=>{const it=e.target.closest('[data-doc]');if(it){$('#bellPanel').classList.remove('on');openDetail(it.dataset.doc)}});
+$('#bellPanel').addEventListener('click',e=>{if(e.target.closest('[data-bell-all]')){e.stopPropagation();bellMark(bellData().notices.map(n=>n.id));renderBell();return}
+  const it=e.target.closest('[data-doc]');if(it){if(it.dataset.nid)bellMark([it.dataset.nid]);$('#bellPanel').classList.remove('on');openDetail(it.dataset.doc)}});
 // ripple
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.pill,.nav-it');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='rp';sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(sp);setTimeout(()=>sp.remove(),650)});
 
