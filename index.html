@@ -3265,7 +3265,7 @@ body.phone .ph-sfb .sfb-all{height:34px}body.phone .ph-sfb .sfb-c{height:28px}
 .job-li.on .fac-r .fac-t.lay{background:#FFF4E8}
 
 /* ===================== Project 2 · Special-Ops — งานจ้างชุบ (prefix gal-) ===================== */
-body[data-proj=p2] #pills,body[data-proj=p2] #bellBtn,body[data-proj=p2] #btnTour{display:none}
+body[data-proj=p2] #pills,body[data-proj=p2] #bellBtn,body[data-proj=p2] #btnTour,body[data-proj=p3] #pills,body[data-proj=p3] #bellBtn,body[data-proj=p3] #btnTour{display:none}
 .gal-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .gal-k{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;box-shadow:var(--sh1);transition:transform .2s,box-shadow .2s;min-width:0}
 .gal-k:hover{transform:translateY(-2px)}.gal-k b{font-size:calc(26px*var(--fz,1));font-weight:600;line-height:1.1}.gal-k span{font-size:calc(13px*var(--fz,1));color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3405,7 +3405,7 @@ table.gal-st2{min-width:720px}.gal-st2 td{vertical-align:top}.gal-st2 td:first-c
 .gal-st2 td:nth-child(4) .in{width:80px}.gal-st2 td:nth-child(5) .in{width:96px}.gal-st2 td:nth-child(6) .in{width:84px;text-align:right}
 .gal-st2 td:nth-child(7){width:auto}.gal-st2 td:nth-child(7) .in{width:100%;min-width:120px}
 .gal-st2 small[data-w]{display:block;font-size:calc(11.5px*var(--fz,1));color:var(--muted);margin-top:2px}.gal-st2 small[data-w]:not(:empty)::before{content:'= '}.gal-st2 small[data-w]:not(:empty)::after{content:' กก.'}
-body[data-proj=p2] #dock{display:none!important}
+body[data-proj=p2] #dock,body[data-proj=p3] #dock{display:none!important}
 .gal-no{white-space:nowrap}
 /* ===== Project 2 · ใบขอ PR/PO ตามแบบใบสั่งขาย (S-FM-SM-35) ===== */
 .gal-sof .gal-soh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:16px 18px 14px;border-bottom:2px solid var(--n8,#0F1E36)}
@@ -3640,7 +3640,7 @@ body.phone .p-nav,body.phone .p-nav.n3{grid-template-columns:none;grid-auto-flow
 }
 /* ค้นหาเร็ว Ctrl+K */
 .kq-b.ibtn{width:auto;display:inline-flex;flex-direction:row;align-items:center;gap:8px;padding:0 12px;white-space:nowrap}.kq-b kbd{font:600 11px/1 ui-monospace,monospace;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 5px}
-body.phone .kq-b,body[data-proj=p2] .kq-b{display:none}
+body.phone .kq-b,body[data-proj=p2] .kq-b,body[data-proj=p3] .kq-b{display:none}
 @media (max-width:1100px){.kq-b kbd{display:none}.kq-b.ibtn{padding:0;width:40px;justify-content:center}}
 .kq{position:fixed;inset:0;z-index:250;background:rgba(7,24,48,.38);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px}
 .kq-b{width:min(640px,100%);background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(7,24,48,.35);overflow:hidden;display:flex;flex-direction:column;max-height:76vh}
@@ -3652,6 +3652,56 @@ body.phone .kq-b,body[data-proj=p2] .kq-b{display:none}
 .kq-i b{grid-row:1/3;font-size:calc(15px*var(--fz,1))}.kq-i span{font-size:calc(13px*var(--fz,1));color:#33405A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kq-i code{font-size:calc(12px*var(--fz,1));color:var(--muted);justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis}.kq-i .tag{grid-column:3;grid-row:1/3}
 .kq-i.on,.kq-i:hover{background:#FFF4EB}
 .kq-e,.kq-h{margin:0;padding:14px 16px;font-size:calc(13px*var(--fz,1));color:var(--muted)}.kq-h{border-top:1px solid var(--line);padding:9px 16px;font-size:calc(12px*var(--fz,1))}
+
+/* ===================== Project 3 · Night-Prep — แจ้งเตรียมสินค้า (15 ธ.ค. 2569 · prefix np-) ===================== */
+.np-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.np-k{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 16px;cursor:pointer;font:inherit;color:var(--n8);box-shadow:var(--sh1);border-left:5px solid var(--c,var(--sx-wait2));transition:transform .2s,box-shadow .2s}
+.np-k:hover{transform:translateY(-1px)}.np-k.on{box-shadow:0 0 0 2px var(--c,var(--sx-wait2)) inset,var(--sh1)}
+.np-k b{font-size:calc(28px*var(--fz,1));line-height:1;font-weight:700;color:var(--c,var(--n8))}.np-k span{display:flex;flex-direction:column;font-size:calc(14px*var(--fz,1));font-weight:600}.np-k small{font-size:calc(12px*var(--fz,1));font-weight:400;color:var(--muted)}
+.np-k.o{--c:var(--sx-att2)}.np-k.n{--c:var(--sx-prog2)}.np-k.b{--c:var(--sx-wait2)}
+.np-tabs{flex:0 1 auto}
+.np-g{padding:0;margin-bottom:14px;overflow:hidden}
+.np-gh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 18px;background:var(--sx-prog1);color:var(--sx-prog);border-bottom:1px solid #D6E2F8}
+.np-gh b{font-size:calc(15px*var(--fz,1))}.np-gh span{font-size:calc(13px*var(--fz,1));font-weight:600}
+.np-r{display:grid;grid-template-columns:minmax(160px,1.2fr) minmax(200px,1.6fr) 118px minmax(140px,1.3fr) 130px 84px;gap:8px 16px;align-items:start;padding:12px 18px;border-top:1px solid #EEF1F6}
+.np-g .np-r:first-of-type{border-top:0}
+.np-c b{display:block;font-size:calc(15px*var(--fz,1));color:var(--n8);line-height:1.35}.np-c span{display:block;font-size:calc(13px*var(--fz,1));color:#33405A;margin-top:2px}
+.np-do{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.np-do small{width:100%;font-size:calc(11.5px*var(--fz,1));color:var(--muted)}
+.np-d{font:600 12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--sx-prog);background:var(--sx-prog1);border:1px solid #CFDCF6;border-radius:7px;padding:5px 7px;cursor:pointer}
+button.np-d:hover{background:#D6E3FB}
+.np-d.dup{color:var(--sx-att);background:var(--sx-att1);border-color:#F6C9A6}.np-d.bad{color:var(--sx-stop);background:var(--sx-stop1);border-color:#F3B8B2;text-decoration:line-through}
+.np-dt{display:flex;flex-direction:column;gap:3px;font-size:calc(12.5px*var(--fz,1));color:var(--muted)}.np-dt b{color:var(--n8);font-size:calc(14px*var(--fz,1))}
+.np-rm{font-size:calc(13.5px*var(--fz,1));color:#1F2A3D;white-space:pre-line;overflow-wrap:anywhere}.np-rm i{color:var(--muted2);font-style:normal}
+.np-by{display:flex;flex-direction:column;font-size:calc(12px*var(--fz,1));color:var(--muted)}.np-by b{font-size:calc(13px*var(--fz,1));color:var(--n8)}
+.np-a{display:flex;gap:6px;justify-content:flex-end}.np-a .btn{padding:0 10px}
+.np-empty{padding:28px;text-align:center;color:var(--muted)}.np-empty .btn{margin-top:12px}
+@media (max-width:1180px){.np-r{grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) 118px auto;grid-template-areas:"c do dt a" "rm rm by by"}.np-c{grid-area:c}.np-do{grid-area:do}.np-dt{grid-area:dt}.np-a{grid-area:a}.np-rm{grid-area:rm}.np-by{grid-area:by;text-align:right}}
+@media (max-width:760px){.np-kp{gap:8px}.np-k{padding:10px 12px;gap:8px}.np-k b{font-size:calc(22px*var(--fz,1))}.np-k span{font-size:calc(12.5px*var(--fz,1))}
+  .np-r{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"c a" "do do" "dt dt" "rm rm" "by by";padding:12px 14px}.np-dt{flex-direction:row;gap:14px;align-items:baseline}.np-by{flex-direction:row;gap:8px;text-align:left}.np-rm:has(>i){display:none}}
+body.phone .np-kp{grid-template-columns:repeat(3,minmax(0,1fr))}body.phone .np-k{flex-direction:column;align-items:flex-start;gap:4px}body.phone .np-k small{display:none}
+body.phone .np-d{font-size:calc(14px*var(--fz,1));padding:8px 9px}
+/* ฟอร์มแจ้งเตรียม */
+.modal.np-m{width:min(640px,calc(100vw - 24px))}
+.np-no{font-size:calc(13px*var(--fz,1));color:var(--muted);font-weight:500}
+.np-fm{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.np-f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.np-l{display:flex;flex-direction:column;gap:5px;font-size:calc(13.5px*var(--fz,1));font-weight:600;color:var(--n8)}.np-l em{color:var(--sx-stop);font-style:normal}.np-l small{font-weight:400;color:var(--muted);font-size:calc(12px*var(--fz,1))}
+.np-l textarea{resize:vertical;min-height:44px;font:inherit}
+.np-dop{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:-4px}.np-dop>b{font-size:calc(12.5px*var(--fz,1));color:var(--sx-prog);margin-right:4px}.np-dop .np-d{cursor:default}
+.np-w{width:100%;margin:2px 0 0;font-size:calc(12.5px*var(--fz,1));color:var(--sx-att)}.np-w.bad{color:var(--sx-stop)}
+.np-who{margin:0;font-size:calc(13px*var(--fz,1));color:var(--muted)}.np-who b{color:var(--n8)}
+.np-dq{font-size:calc(14.5px*var(--fz,1));line-height:1.6}
+@media (max-width:560px){.np-f3{grid-template-columns:1fr 1fr}.np-f3 .np-l:first-child{grid-column:1/-1}}
+
+/* Night-Prep: กลุ่มลูกค้า + สาขา + ปุ่มคัดลอก DO ทีละสาขา (15 ธ.ค. 2569) */
+.np-br{border-top:1px solid #E3E8F0}.np-g .np-br:first-of-type{border-top:0}
+.np-bh{display:flex;align-items:center;gap:12px;padding:12px 18px 4px}.np-bh .np-c{flex:1;min-width:0}
+.np-cp{flex:none;min-width:132px;justify-content:center;font-weight:600}
+.np-cp.done{background:var(--sx-done1);border-color:#B7E0C5;color:var(--sx-done)}
+.np-br .np-r{border-top:0;padding-top:6px;padding-bottom:10px}
+.np-no2 span{font-size:calc(11.5px*var(--fz,1));color:var(--muted)}.np-no2 b{font:600 12.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:#33405A}
+body.phone .np-bh{flex-wrap:wrap}body.phone .np-cp{width:100%;min-height:46px;font-size:calc(15px*var(--fz,1))}
+@media (max-width:760px){.np-bh{flex-wrap:wrap}.np-cp{width:100%;min-height:44px}}
 
 </style>
 </head>
@@ -3930,6 +3980,7 @@ body.phone .kq-b,body[data-proj=p2] .kq-b{display:none}
       <section class="page" id="p-gt"><div id="gtBox"></div></section>
       <!-- ================= Project 2 · Special-Ops (งานจ้างชุบ) ================= -->
       <section class="page" id="p-gl"><div id="galList"></div></section>
+      <section class="page" id="p-nl"><div id="npList"></div></section>
       <section class="page" id="p-gr"><div id="galReq"></div></section>
       <section class="page" id="p-gs"><div id="galStock"></div></section>
       <section class="page" id="p-cf">
@@ -4063,7 +4114,7 @@ function topline(on){const t=$('#topline');if(on){t.className='topline';void t.o
 /* ================= API ================= */
 let SNAPDAYS=0,TOKEN=LS.get('svwh_tok',''),ME=null,CFG={refreshSec:45,listDays:30,itemCats:['TAC','KTAC','TAN']},R=[],ROLES={},lastSync=0,syncing=false,DV='';
 /** หน้าเว็บนี้ต้องใช้ Code.gs เวอร์ชันนี้ขึ้นไป — ถ้าเซิร์ฟเวอร์เก่ากว่า แจ้งให้ Deploy ใหม่ */
-const NEED_GS='2.6.5';let GSV='';
+const NEED_GS='2.6.6';let GSV='';
 const verGE=(v,w)=>{const n=x=>String(x||'0').split('.').map(Number),a=n(v),b=n(w);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)}return true};
 function verCheck(v){if(!v)return;GSV=v;const n=x=>String(x).split('.').map(Number),a=n(v),b=n(NEED_GS);for(let i=0;i<3;i++){if((a[i]||0)>(b[i]||0))return;if((a[i]||0)<(b[i]||0)){setTimeout(()=>toast(`⚠️ Code.gs บนเซิร์ฟเวอร์ยังเป็นเวอร์ชัน ${esc(v)} — ต้องเป็น ${NEED_GS} ขึ้นไป · แจ้งผู้ดูแลให้ Deploy → New version`,'bad'),800);return}}}
 /** เรียก API · ถ้าเซิร์ฟเวอร์กำลังบันทึกงานของคนอื่น (BUSY) ลองใหม่ให้เองสูงสุด 3 ครั้ง */
@@ -4100,7 +4151,7 @@ const QA_ACK_RE=/\n?\[QA รับทราบ · ([^\]]*?) · ([^\]]*?)\]\s*([\
 function qaAckN(r){if(r&&!r.qaAck&&typeof r.qaRemark==='string'){const m=r.qaRemark.match(QA_ACK_RE);if(m){r.qaAck={by:m[1].trim(),at:m[2].trim(),note:m[3].trim()};r.qaRemark=r.qaRemark.slice(0,m.index).trim()}}return r}
 function merge(recs){(recs||[]).forEach(r=>{qaAckN(r);const i=R.findIndex(x=>x.docNo===r.docNo);if(i>=0)R[i]=r;else R.push(r)})}
 const rfBusy=on=>$$('#btnRefresh,[data-p=refresh]').forEach(b=>b.classList.toggle('rf-on',on));
-async function refresh(silent){if(PROJ==='p2'&&TOKEN&&ME)galLoad(silent);if(syncing||!TOKEN||!ME)return;syncing=true;setSync('ing');rfBusy(true);topline(true);
+async function refresh(silent){if(PROJ==='p2'&&TOKEN&&ME)galLoad(silent);if(PROJ==='p3'&&TOKEN&&ME)npLoad(silent);if(syncing||!TOKEN||!ME)return;syncing=true;setSync('ing');rfBusy(true);topline(true);
   try{const j=await api('list',{days:CFG.listDays,dv:DV,delta:R.length?1:0});lastSync=Date.now();setSync('');
     if(j.same)saveSnap();                                                       // ข้อมูลไม่เปลี่ยน → ไม่ต้องโหลด/วาดใหม่
     else if(j.delta){merge(j.records);if(j.gone&&j.gone.length){const g=new Set(j.gone);R=R.filter(r=>!g.has(r.docNo))}DV=j.dv||'';saveSnap();afterSync()}   // รับเฉพาะรายการที่เปลี่ยน
@@ -4169,7 +4220,7 @@ const canUndo=r=>has('qaUndo')&&['รอเตรียม','No pass'].includes(
 const PROJECTS=[
   {k:'wo',t:'Link-Order',d:'SAP → QA Inspection → WH Prepare',live:true,ic:'<path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/>'},
   {k:'p2',t:'Special-Ops',d:'Vendor & Claim',live:true,ic:'<path d="M3 15.5c2 0 2 1.8 4.5 1.8S9.5 15.5 12 15.5s2 1.8 4.5 1.8 2.5-1.8 4.5-1.8"/><path d="M3 19.5c2 0 2 1.8 4.5 1.8S9.5 19.5 12 19.5s2 1.8 4.5 1.8 2.5-1.8 4.5-1.8"/><path d="M7 3v9M12 3v9M17 3v9"/>'},
-  {k:'p3',t:'Night-Prep',d:'Planning',live:false},
+  {k:'p3',t:'Night-Prep',d:'Prep Request → WH Loading',live:true,ic:'<path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/><path d="M16.5 3.5v3M15 5h3"/>'},
   {k:'p4',t:'Spec-Lock',d:'Planning',live:false}];
 function renderLxApps(){const el=$('#lxApps');if(!el)return;const live=PROJECTS.filter(p=>p.live),soon=PROJECTS.filter(p=>!p.live);
   el.innerHTML=live.map(p=>`<div class="lx-app on"><span class="ai"><svg viewBox="0 0 24 24">${p.ic||''}</svg></span><div class="at"><b>${esc(p.t)}</b><small>${esc(p.d)}</small></div><em class="lv">LIVE</em></div>`).join('')
@@ -4178,7 +4229,8 @@ renderLxApps();
 /* ===================== HUB · เลือก Project หลังเข้าสู่ระบบ =====================
  * SV / WH / Admin → เลือก Project ก่อน · QA ใช้ได้แค่ Link-Order → เข้าตรงเลย
  * เปิดแท็บเดิมซ้ำ (รีโหลด) → จำ Project ที่เลือกไว้ในแท็บนี้ ไม่ถามซ้ำ */
-const hubOK=()=>!!ME&&ME.group!=='QA';
+const hubOK=()=>!!ME&&ME.group!=='QA'&&ME.group!=='TP';   // QA = Link-Order อย่างเดียว · ขนส่ง (TP) = Night-Prep อย่างเดียว → ไม่มีหน้าเลือก Project
+const tpUser=()=>!!ME&&ME.group==='TP';
 const HUBK='swl_proj';let HUBWANT=false;   // true = กำลังรอเลือก Project → ยังไม่เปิดตัวเลือก Gate / Section
 function hubStats(){const t=todayISO(),c=s=>R.filter(r=>r.status===s).length;
   if(ME.group==='WH')return [[c('รอเตรียม'),'รอจัดเตรียม'],[c('กำลังเตรียม'),'กำลังเตรียม'],[R.filter(r=>r.status==='Complete'&&(r.whTime||'').startsWith(t)).length,'เสร็จวันนี้']];
@@ -4189,10 +4241,10 @@ function renderHub(){const h=new Date().getHours();
   $('#hbAv').innerHTML=AV_IC;$('#hbNick').textContent=ME.nickname||'';$('#hbRole').innerHTML=(ME.roleLabel?`<span class="r">${esc(ME.roleLabel)}</span>`:'')+(ME.roleLabel&&ME.dep?'<span class="r"> · </span>':'')+esc(ME.dep||'');
   $('#hbGrid').innerHTML=PROJECTS.map((p,i)=>{const n=String(i+1).padStart(2,'0');
     if(!p.live)return `<div class="hb-card soon" aria-disabled="true"><div class="hb-ct"><span class="hb-n">${n}</span><span class="hb-lk">${LOCK_IC}</span></div><span class="hb-ic"><svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5" stroke-dasharray="3 3"/></svg></span><b>${esc(p.t)}</b><small>${esc(p.d)}</small><div class="hb-cf"><em>Coming soon</em></div></div>`;
-    return `<button type="button" class="hb-card on" data-proj="${p.k}"><div class="hb-ct"><span class="hb-n">${n}</span><em class="lv">LIVE</em></div><span class="hb-ic"><svg viewBox="0 0 24 24">${p.ic||''}</svg></span><b>${esc(p.t)}</b><small>${esc(p.d)}</small><div class="hb-st">${(p.k==='p2'?galHubStats():hubStats()).map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}</div><div class="hb-cf"><span>เข้าใช้งาน</span><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div></button>`}).join('')}
-function showHub(){if(!hubOK())return false;HUBWANT=true;renderHub();if(Date.now()-GAL_AT>15000)galLoad(true);const el=$('#hub');el.hidden=false;requestAnimationFrame(()=>el.classList.add('on'));document.body.classList.add('hub-on');
+    return `<button type="button" class="hb-card on" data-proj="${p.k}"><div class="hb-ct"><span class="hb-n">${n}</span><em class="lv">LIVE</em></div><span class="hb-ic"><svg viewBox="0 0 24 24">${p.ic||''}</svg></span><b>${esc(p.t)}</b><small>${esc(p.d)}</small><div class="hb-st">${(p.k==='p2'?galHubStats():p.k==='p3'?npHubStats():hubStats()).map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}</div><div class="hb-cf"><span>เข้าใช้งาน</span><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div></button>`}).join('')}
+function showHub(){if(!hubOK())return false;HUBWANT=true;renderHub();if(Date.now()-GAL_AT>15000)galLoad(true);if(Date.now()-NP_AT>15000)npLoad(true);const el=$('#hub');el.hidden=false;requestAnimationFrame(()=>el.classList.add('on'));document.body.classList.add('hub-on');
   setTimeout(()=>{const b=$('#hbGrid [data-proj]');b&&b.focus({preventScroll:true})},350);return true}
-function hubEnter(k){try{sessionStorage.setItem(HUBK,k)}catch(e){}HUBWANT=false;const chg=(k==='p2'?'p2':'wo')!==PROJ;projApply(k,chg);if(PROJ==='wo'&&curView==='wh')setTimeout(()=>renderWH(),480);const el=$('#hub');el.classList.remove('on');document.body.classList.remove('hub-on');setTimeout(()=>{if(!el.classList.contains('on'))el.hidden=true},450);
+function hubEnter(k){try{sessionStorage.setItem(HUBK,k)}catch(e){}HUBWANT=false;const chg=projK(k)!==PROJ;projApply(k,chg);if(PROJ==='wo'&&curView==='wh')setTimeout(()=>renderWH(),480);const el=$('#hub');el.classList.remove('on');document.body.classList.remove('hub-on');setTimeout(()=>{if(!el.classList.contains('on'))el.hidden=true},450);
   setTimeout(()=>{if(ME&&PROJ==='wo'&&!$('#secp.on')&&!navigator.webdriver)startTour()},700)}
 function hubHide(){HUBWANT=false;const el=$('#hub');el.classList.remove('on');el.hidden=true;document.body.classList.remove('hub-on')}
 const hubPicked=()=>{try{return !!sessionStorage.getItem(HUBK)}catch(e){return false}};
@@ -4205,7 +4257,12 @@ $('#hbOut').onclick=()=>$('#btnOut').click();
  * SV แก้ข้อมูลหลัก / ยกเลิกได้ก่อน WH รับเข้า · ช่องติดตาม (ถึงโรงชุบ / Dummy / GR / ถึง WN) แก้ได้ตลอด · หัวหน้า WH ย้อนได้ 1 ขั้น
  * หน้า: gr = ขอ PR/PO (SV) · gs = คิวเปิด PR/PO (Service Stock) · gl = ติดตามงาน (SV + WH) · ระบบจำลอง: dev/gasmock/spmock.js · CSS prefix gal- */
 let PROJ='wo';
-const projSaved=()=>{if(!ME||!hubOK())return 'wo';try{const k=sessionStorage.getItem(HUBK);return PROJECTS.some(p=>p.k===k&&p.live)?k:'wo'}catch(e){return 'wo'}};
+let NJ=[],NP_AT=0,NP_LOADING=null,NTAB='up',NMINE=false,NDUP='',NBR=[];   // Project 3 · Night-Prep (ประกาศก่อนใช้ใน Hub / projApply)
+const projK=k=>k==='p2'||k==='p3'?k:'wo';
+/** หน้าแรกของแต่ละ Project · คีย์จำหน้าที่เปิดล่าสุด */
+const projFirst=()=>PROJ==='p2'?galFirst():PROJ==='p3'?'nl':has('create')?'sv':ME.group==='QA'?'qa':has('whView')?'wh':'tk';
+const projVK=()=>(PROJ==='p2'?'gal_view_':PROJ==='p3'?'np_view_':'svwh_view_')+ME.emp;
+const projSaved=()=>{if(tpUser())return 'p3';if(!ME||!hubOK())return 'wo';try{const k=sessionStorage.getItem(HUBK);return PROJECTS.some(p=>p.k===k&&p.live)?k:'wo'}catch(e){return 'wo'}};
 const projName=()=>(PROJECTS.find(p=>p.k===PROJ)||PROJECTS[0]).t;
 const SP_URL=/\/functions\/v1\/api$/.test(API_URL)?API_URL.replace(/\/api$/,'/sw-special'):API_URL;
 const GS={REQ:'ขอ PR/PO',OUT:'ส่งชุบ',PART:'รับเข้าบางส่วน',FULL:'รับเข้าครบ',DONE:'เตรียมเสร็จ',CANCEL:'ยกเลิก'};
@@ -4249,13 +4306,14 @@ function galHubStats(){const sv=galSV();if(!GAL_AT)return [['—',sv?'รอ PR/
   if(sv)return [[galReqOpenN(),'รอ PR/PO'],[GJ.filter(GAL_TABS[0][2]).length,'ที่โรงชุบ'],[GJ.filter(GAL_TABS[1][2]).length,'รอเตรียม']];
   return [[GJ.filter(GAL_TABS[0][2]).length,'ที่โรงชุบ'],[GJ.filter(GAL_TABS[1][2]).length,'รอเตรียม'],[GJ.filter(j=>j.status===GS.DONE&&(j.doneAt||'').startsWith(t)).length,'เสร็จวันนี้']]}
 /** เปลี่ยน Project ที่ใช้งาน → เมนู / หัวเมนู / แถบล่างมือถือ ตาม Project */
-function projApply(k,goFirst){PROJ=k==='p2'?'p2':'wo';document.body.dataset.proj=PROJ;const sm=$('.sb-bt small');if(sm)sm.textContent=PROJ==='p2'?'SPECIAL-OPS':'LINK-ORDER';
-  $('#brandT').textContent=PROJ==='p2'?'งานจ้างชุบ':ME.group==='WH'?'WH Prepare':ME.group==='QA'?'QA':'SV → WH';
+function projApply(k,goFirst){PROJ=projK(k);document.body.dataset.proj=PROJ;const sm=$('.sb-bt small');if(sm)sm.textContent=PROJ==='p2'?'SPECIAL-OPS':PROJ==='p3'?'NIGHT-PREP':'LINK-ORDER';
+  $('#brandT').textContent=PROJ==='p2'?'งานจ้างชุบ':PROJ==='p3'?'แจ้งเตรียม':ME.group==='WH'?'WH Prepare':ME.group==='QA'?'QA':'SV → WH';
   const pn=$('#pNav [data-n]');if(PROJ==='p2'){pn.dataset.n='gl';$('i',pn).textContent='🏭';$('span',pn).textContent='งานจ้างชุบ'}
+  else if(PROJ==='p3'){pn.dataset.n='nl';$('i',pn).textContent=tpUser()?'🚚':'🌙';$('span',pn).textContent=tpUser()?'Urgent':'แจ้งเตรียม'}
   else{pn.dataset.n=ME.group==='QA'?'qa':'wh';$('i',pn).textContent=ME.group==='QA'?'🔍':'📦';$('span',pn).textContent='งานของฉัน'}
   {const g=PROJ==='wo'&&gtShow();$('#pNav [data-n=gt]').hidden=!g;$('#pNav').classList.toggle('n3',g)}scanVis();
-  buildNav();if(goFirst)go(PROJ==='p2'?galFirst():has('create')?'sv':ME.group==='QA'?'qa':ME.group==='WH'?'wh':'tk');
-  if(PROJ==='p2'&&Date.now()-GAL_AT>15000)galLoad(true)}
+  buildNav();if(goFirst)go(projFirst());
+  if(PROJ==='p2'&&Date.now()-GAL_AT>15000)galLoad(true);if(PROJ==='p3'&&Date.now()-NP_AT>15000)npLoad(true)}
 function galFirst(){return galStock()?'gs':galSV()?'gr':'gl'}
 setInterval(()=>{if(PROJ==='p2'&&ME&&TOKEN&&document.visibilityState==='visible'&&Date.now()-GAL_AT>30000)galLoad(true)},5000);
 
@@ -4956,9 +5014,9 @@ function startApp(){$('#login').classList.add('hide');$('#shell').hidden=false;s
   const bt=ME.group==='WH'?'WH Prepare':ME.group==='QA'?'QA':'SV → WH';$('#brandT').textContent=bt;document.title='SW-LINK';
   if(LS.get('svwh_mini',false))document.body.classList.add('navmini');navMiniUI();
   $('#fzSide').innerHTML=fzSeg();
-  GJ=[];GAL_AT=0;PROJ=projSaved();projApply(PROJ,false);   // Project ที่เลือกไว้ในแท็บนี้ (รีโหลด) · ไม่เคยเลือก = Link-Order
+  GJ=[];GAL_AT=0;NJ=[];NP_AT=0;PROJ=projSaved();projApply(PROJ,false);   // Project ที่เลือกไว้ในแท็บนี้ (รีโหลด) · ไม่เคยเลือก = Link-Order
   loadDraft();buildNav();syncLabel();offRestore();quotaPeek();setTimeout(()=>{if(ME&&PROJ==='wo'&&!$('#secp.on')&&!HUBWANT&&!navigator.webdriver)startTour()},1400);   // ชุดทดสอบอัตโนมัติ (webdriver) ไม่เปิดเอง
-  const first=PROJ==='p2'?galFirst():has('create')?'sv':ME.group==='QA'?'qa':ME.group==='WH'?'wh':'tk';go(PROJ==='p2'?LS.get('gal_view_'+ME.emp,first):LS.get('svwh_view_'+ME.emp,first),true);
+  go(LS.get(projVK(),projFirst()),true);
 }
 /* ===================== กันข้อมูลหาย (สัญญาณอ่อน / แอปรีโหลด) =====================
  * 1) ร่างของ WH และ QA (ข้อมูล + รูป) เก็บลงเครื่อง (IndexedDB) ทุก 2 วินาทีที่มีการเปลี่ยน → เปิดใหม่ กู้คืนให้เอง
@@ -5337,11 +5395,13 @@ function gas(action,data={}){if(typeof GAS_URL==='undefined'||!GAS_URL)return Pr
 
 /* ================= nav / shell ================= */
 let curView='sv';
-const PAGES={gr:['ขอ PR/PO','งานจ้างชุบ · กรอก SO + รายการ แล้วส่งให้ Service Stock เปิด PR/PO ใน SAP'],gs:['คิวเปิด PR/PO','Service Stock · ใส่ PR / PO จาก SAP + ข้อมูลส่งชุบ แล้วกดส่งชุบ'],
+const PAGES={nl:['แจ้งเตรียมสินค้า','Night-Prep · SV แจ้งเตรียม (วันที่ขึ้น / วันที่ส่ง / ลูกค้า / สาขา / DO) → WH เห็นรายการ'],gr:['ขอ PR/PO','งานจ้างชุบ · กรอก SO + รายการ แล้วส่งให้ Service Stock เปิด PR/PO ใน SAP'],gs:['คิวเปิด PR/PO','Service Stock · ใส่ PR / PO จาก SAP + ข้อมูลส่งชุบ แล้วกดส่งชุบ'],
   gl:['ติดตามงานจ้างชุบ','Special-Ops · ขอ PR/PO → ส่งชุบ → รับสินค้าเข้า → เตรียมสินค้าเสร็จ'],gt:['ระบุ Gate','Material ที่ยังไม่มี Gate / ทีม ในชีท Mat.Gate — WH ที่ดูแล Sloc ระบุให้'],sv:['สร้างใบสั่งงาน','บันทึกข้อมูลจาก SAP แล้วส่งให้ QA / Warehouse'],qa:['QA คัดสภาพ','ตรวจสภาพสินค้าก่อนส่ง Warehouse จัดเตรียม'],wh:['Warehouse','จัดเตรียมตามเลขที่เอกสาร · บันทึกผลและแนบรูป'],tk:['ติดตามงาน','สถานะใบสั่งงานทุกขั้นตอน'],us:['ผู้ใช้งาน','จัดการผู้ใช้และบทบาท'],cf:['ข้อมูล Config','ผู้ใช้ ลูกค้า สินค้า โรงงาน ค่าตั้งค่า · อัปโหลดจาก Excel หรือแก้ในหน้าเว็บ · ย้ายงานเก่าไปคลัง'],db:['สรุปภาพรวม','ระยะเวลาแต่ละช่วง · งานล่าช้า · No stock / QA ไม่ผ่าน แยกตามทีมและโรงงาน']};
 /** เมนูตั้งค่าระบบ — ใช้ร่วมทุก Project (สิทธิ์ users / config = ADMIN) */
 const navSet=()=>[{v:'us',g:'s',t:'ผู้ใช้งาน',ic:'us',show:has('users')},{v:'cf',g:'s',t:'ข้อมูล Config',ic:'cf_cfg',show:has('config')}];
-function navDefs(){if(PROJ==='p2')return [
+function navDefs(){if(PROJ==='p3')return [
+  {v:'nl',g:'w',t:tpUser()?'Urgent':'แจ้งเตรียมสินค้า',ic:'doc',show:true,n:()=>NJ.filter(NP_TABS[0][2]).length||''},...navSet()].filter(x=>x.show);
+  if(PROJ==='p2')return [
   {v:'gr',g:'p',t:'ขอ PR/PO',ic:'doc',show:galSV(),n:()=>galReqs(j=>j.status===GS.REQ&&j.creatorEmp===ME.emp).length||''},
   {v:'gs',g:'p',t:'คิวเปิด PR/PO',ic:'edit',show:galStock(),n:()=>galReqOpenN()||''},
   {v:'gl',g:galSV()?'r':'w',t:galSV()?'ติดตามงาน':'งานจ้างชุบ',ic:'tk',show:true,n:()=>galOpenN()||''},...navSet()].filter(x=>x.show);
@@ -5357,9 +5417,9 @@ const NAV_G={w:'งานประจำวัน',p:'ขอ / เปิด PR/P
 function buildNav(){let lg='';$('#navItems').innerHTML='<span class="nav-ind" id="navInd"></span>'+navDefs().map(d=>`${d.g!==lg?(lg=d.g,`<div class="nav-grp" role="presentation"><i></i><span>${NAV_G[d.g]}</span></div>`):''}<button class="nav-it" data-v="${d.v}" data-tip="${d.t}" aria-label="${d.t}"><span class="sb-ic">${ic(d.ic)}</span><span class="sb-tx">${d.t}</span>${d.soon?'<em class="soon">เร็ว ๆ นี้</em>':''}${d.n?`<b class="n" data-n="${d.v}"></b>`:''}</button>`).join('');
   $$('.nav-it').forEach(b=>b.onclick=()=>{go(b.dataset.v);document.body.classList.remove('navopen')})}
 function moveInd(){const b=$('.nav-it.on'),i=$('#navInd');if(!b||!i){if(i)i.style.opacity=0;return}i.style.opacity=1;i.style.transform=`translateY(${b.offsetTop}px)`}
-function go(v,first){closeOverlays();$('#bellPanel').classList.remove('on');if(!$(`.nav-it[data-v="${v}"]`))v=PROJ==='p2'?galFirst():has('create')?'sv':ME.group==='QA'?'qa':has('whView')?'wh':'tk';curView=v;document.body.dataset.v=v;$$('#pNav [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));LS.set(PROJ==='p2'?'gal_view_'+ME.emp:'svwh_view_'+ME.emp,v);
+function go(v,first){closeOverlays();$('#bellPanel').classList.remove('on');if(!$(`.nav-it[data-v="${v}"]`))v=projFirst();curView=v;document.body.dataset.v=v;$$('#pNav [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));LS.set(projVK(),v);
   $$('.nav-it').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+v));
-  $('#pgTitle').textContent=PAGES[v][0];$('#pgSub').textContent=PAGES[v][1];
+  $('#pgTitle').textContent=v==='nl'&&tpUser()?'Urgent':PAGES[v][0];$('#pgSub').textContent=v==='nl'&&tpUser()?'Night-Prep · แจ้งเตรียมด่วน (วันที่ขึ้น / วันที่ส่ง / ลูกค้า / สาขา / DO) → WH เห็นรายการ':PAGES[v][1];
   moveInd();renderView();if(v!=='us'&&(CFU&&CFU.t==='users'||CFE&&CFE.t==='users')){CFU=null;CFE=null;renderCfUp()}if(v==='us'){loadUsers();usCfInfo()}if(v==='cf')loadCfg();if(!first)window.scrollTo({top:0,behavior:'smooth'})}
 function navMiniUI(){const m=document.body.classList.contains('navmini'),t=$('#navToggle');if(t){t.dataset.tip=m?'ขยายเมนู':'ย่อเมนู';t.setAttribute('aria-label',t.dataset.tip);t.setAttribute('aria-expanded',String(!m))}}
 /* ย่อ/ขยายเมนูแบบลื่น: เนื้อหาเลื่อนด้วย transform (ไม่คำนวณหน้าใหม่ทุกเฟรม) แล้วคืนค่าเป็น none ตอนจบ → ตัวอักษรคมเหมือนเดิม */
@@ -5385,7 +5445,7 @@ $('#hamb').onclick=()=>document.body.classList.add('navopen');
 $('#sync').onclick=()=>refresh(false);$('#btnRefresh').onclick=()=>refresh(false);
 $('#bellBtn').onclick=e=>{e.stopPropagation();renderBell();$('#bellPanel').classList.toggle('on')};
 document.addEventListener('click',e=>{if(!e.target.closest('#bellPanel,#bellBtn'))$('#bellPanel').classList.remove('on')});
-function renderView(){if(!ME)return;if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='sv')renderSV();if(curView==='qa')renderQA();if(curView==='wh')renderWH();if(curView==='tk')renderTK();if(curView==='us')renderUsers();if(curView==='gt')renderGT();if(curView==='cf')renderCfg();if(curView==='db')renderDash();renderDock();renderCounts()}
+function renderView(){if(!ME)return;if(curView==='nl')renderNp();if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='sv')renderSV();if(curView==='qa')renderQA();if(curView==='wh')renderWH();if(curView==='tk')renderTK();if(curView==='us')renderUsers();if(curView==='gt')renderGT();if(curView==='cf')renderCfg();if(curView==='db')renderDash();renderDock();renderCounts()}
 function afterSync(){renderCounts();if(curView==='gt')renderGT();if(curView==='sv')renderSum();if(curView==='qa')renderQA(true);if(curView==='wh')renderWH(true);if(curView==='tk')renderTK(true);if(curView==='db')renderDash(true);if($('#drawer').classList.contains('on')&&DRDOC)openDetail(DRDOC)}
 function renderCounts(){if(!ME)return;const t=todayISO();
   {const pg=$('#pnGt');if(pg){const n=gtShow()?gtOpenN():0;pg.textContent=n||'';pg.hidden=!n}}
@@ -7353,6 +7413,121 @@ function openSecPicker(force){const el=$('#secp');if(el.classList.contains('on')
   el.onclick=e=>{if(e.target.closest('[data-sec-x]')||(e.target===el&&!force)){el.classList.remove('on');return}
     const b=e.target.closest('[data-sec]');if(!b)return;secSave(b.dataset.sec);el.classList.remove('on');WSEL.clear();renderWH();toast(`ส่วนงาน: <b>${esc(secLabel(WFAC))}</b>`,'okk')}}
 
+/* ===================== Project 3 · Night-Prep — แจ้งเตรียมสินค้า (Edge Function night-prep 1.0.0 · 15 ธ.ค. 2569) =====================
+ * ผู้ใช้ตัดสิน: SV กรอก · ไม่มีสถานะ (รายการแจ้ง + Excel) · ผู้แจ้งเตรียม = ผู้ล็อกอิน · 1 ร้าน 1 สาขา มีหลาย DO
+ * ช่อง: วันที่สั่งงาน / วันที่ขึ้น / วันที่ส่ง / ชื่อลูกค้า / สาขา / DO / Remark · SV + WH เห็นทุกรายการ · แก้/ลบ: ผู้แจ้ง · SV_SUP/SV_LEAD/ADMIN
+ * หน้า: nl = รายการแจ้งเตรียม (จัดกลุ่มตามวันที่ขึ้น) · ฟอร์มเป็นหน้าต่าง · ระบบจำลอง: dev/gasmock/npmock.js · CSS prefix np- */
+const NP_URL=/\/functions\/v1\/api$/.test(API_URL)?API_URL.replace(/\/api$/,'/night-prep'):API_URL;
+/** แจ้งเตรียมได้: ขนส่ง (TRANSPORT · เมนู Urgent) · SV ทีม Dealer 1 · SV_SUP / SV_LEAD / ADMIN — SV ทีมอื่น + WH ดูอย่างเดียว (ตรงกับ canAdd ใน night-prep) */
+const npSV=()=>!!ME&&(['SV_SUP','SV_LEAD','ADMIN','TRANSPORT'].includes(ME.role)||(ME.role==='SV'&&String(ME.dep||'').replace(/\s+/g,' ').trim().toLowerCase()==='dealer 1'));
+const npEdit=j=>npSV()&&(['SV_SUP','SV_LEAD','ADMIN'].includes(ME.role)||j.byEmp===ME.emp);
+const npDoN=ls=>new Set(ls.flatMap(j=>(j.dos||[]).map(d=>j.loadDate+'|'+d))).size;   // DO ไม่ซ้ำ (ต่อวันที่ขึ้น) — ใบแจ้งหลายใบอาจมี DO เดียวกัน
+const npDayL=iso=>{const d=new Date(iso+'T00:00:00');if(isNaN(d))return iso;const t=todayISO(),r=iso===t?'วันนี้ · ':iso===addDays(1)?'พรุ่งนี้ · ':iso===addDays(-1)?'เมื่อวาน · ':'';return `${r}${TH_D[d.getDay()]}. ${d.getDate()} ${TH_MS[d.getMonth()]} ${d.getFullYear()+543}`};
+const NP_TABS=[['today','ขึ้นวันนี้',j=>j.loadDate===todayISO()],['tmr','ขึ้นพรุ่งนี้',j=>j.loadDate===addDays(1)],['up','ที่จะขึ้นทั้งหมด',j=>j.loadDate>=todayISO()],['past','ย้อนหลัง',j=>j.loadDate<todayISO()]];
+const npTabOk=(t,j)=>(NP_TABS.find(x=>x[0]===t)||NP_TABS[2])[2](j);
+async function npApi(a,d={}){for(let i=0;;i++){try{return await api1(a,d,null,NP_URL)}
+  catch(e){if(a==='npList'&&(e.code==='RETRY'||e.code==='NET')&&i<2){await sleep(800*2**i);continue}throw e}}}
+function npLoad(silent){if(!ME||!(hubOK()||tpUser()))return Promise.resolve();if(NP_LOADING)return NP_LOADING;
+  NP_LOADING=(async()=>{try{const j=await npApi('npList',{days:60});NJ=j.jobs||[];NP_AT=Date.now();npAfter()}
+    catch(e){if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}finally{NP_LOADING=null}})();return NP_LOADING}
+function npAfter(){if(PROJ==='p3'&&ME){renderCounts();if(curView==='nl')renderNp()}
+  const c=$('#hbGrid [data-proj=p3] .hb-st');if(c)c.innerHTML=npHubStats().map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}
+function npHubStats(){if(!NP_AT)return [['—','ขึ้นวันนี้'],['—','ขึ้นพรุ่งนี้'],['—','DO พรุ่งนี้']];const t1=NJ.filter(NP_TABS[1][2]);
+  return [[NJ.filter(NP_TABS[0][2]).length,'ขึ้นวันนี้'],[t1.length,'ขึ้นพรุ่งนี้'],[npDoN(t1),'DO พรุ่งนี้']]}
+function npPut(j){if(!j)return;const i=NJ.findIndex(x=>x.docNo===j.docNo);if(i>=0)NJ[i]=j;else NJ.unshift(j)}
+function npMatch(j,q){if(!q)return true;q=q.toLowerCase();return [j.docNo,j.cust,j.branch,(j.dos||[]).join(' '),j.remark,j.by,j.team].some(x=>String(x||'').toLowerCase().includes(q))}
+function npRows(){const q=($('#npQ')||{}).value||'';return NJ.filter(j=>(!NMINE||j.byEmp===ME.emp)&&npTabOk(NTAB,j)&&npMatch(j,q.trim()))
+  .sort((a,b)=>NTAB==='past'?(b.loadDate.localeCompare(a.loadDate)||b.docNo.localeCompare(a.docNo)):(a.loadDate.localeCompare(b.loadDate)||a.cust.localeCompare(b.cust,'th')||a.docNo.localeCompare(b.docNo)))}
+function renderNp(){const box=$('#npList');if(!box||!ME)return;
+  if(box.dataset.k!==ME.emp+'|'+ME.role){box.dataset.k=ME.emp+'|'+ME.role;NMINE=false;
+    box.innerHTML=`<div class="np-kp fx" id="npKp"></div>
+     <div class="card gal-tool fx" style="--i:1"><div class="seg np-tabs" id="npTabs"></div>
+      <div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="npQ" placeholder="ค้นหา ลูกค้า / สาขา / DO / Remark / ผู้แจ้ง" autocomplete="off" enterkeyhint="search"></div>
+      <div class="gal-tbar">${npSV()?'<button type="button" class="btn sm" id="npMine">👤 ของฉัน</button>':''}<button type="button" class="btn sm" id="npXls" title="ดาวน์โหลดเป็นไฟล์ Excel (1 แถว = 1 DO)">Excel</button>${npSV()?'<button type="button" class="btn sm pri" id="npAdd">＋ แจ้งเตรียม</button>':''}</div></div>
+     <div id="npDocs"></div><p class="hint gal-foot" id="npFoot"></p>`;
+    $('#npQ').addEventListener('input',deb(()=>renderNp(),120));
+    const tab=e=>{const b=e.target.closest('[data-t]');if(b){NTAB=b.dataset.t;renderNp()}};$('#npTabs').onclick=tab;$('#npKp').onclick=tab;
+    if($('#npMine'))$('#npMine').onclick=()=>{NMINE=!NMINE;renderNp()};
+    if($('#npAdd'))$('#npAdd').onclick=()=>npForm();
+    $('#npXls').onclick=npXlsx;
+    $('#npDocs').onclick=e=>{const cb=e.target.closest('[data-cp]');if(cb)return npCopyBr(+cb.dataset.cp,cb);const d=e.target.closest('[data-do]');if(d){e.stopPropagation();return npCopy(d.dataset.do)}
+      const a=e.target.closest('[data-a]'),c=e.target.closest('[data-doc]');if(!a||!c)return;if(a.dataset.a==='edit')npForm(c.dataset.doc);if(a.dataset.a==='del')npDelAsk(c.dataset.doc)}}
+  const base=NJ.filter(j=>!NMINE||j.byEmp===ME.emp),cnt=t=>base.filter(j=>npTabOk(t,j));
+  $('#npKp').innerHTML=[['today','ขึ้นวันนี้','o'],['tmr','ขึ้นพรุ่งนี้','n'],['up','ที่จะขึ้นทั้งหมด','b']].map(([k,l,c])=>{const ls=cnt(k);return `<button type="button" class="np-k ${c} ${NTAB===k?'on':''}" data-t="${k}"><b>${ls.length}</b><span>${l}<small>DO ${npDoN(ls)} ใบ</small></span></button>`}).join('');
+  $('#npTabs').innerHTML=NP_TABS.map(([k,l])=>`<button type="button" data-t="${k}" class="${NTAB===k?'on':''}">${l} <b>${cnt(k).length}</b></button>`).join('');
+  if($('#npMine'))$('#npMine').classList.toggle('on',NMINE);
+  const ls=npRows(),show=ls.slice(0,400),grp=[];show.forEach(j=>{const g=grp[grp.length-1];if(g&&g.d===j.loadDate)g.ls.push(j);else grp.push({d:j.loadDate,ls:[j]})});
+  NBR=[];const cp=npCpGet();
+  $('#npDocs').innerHTML=!NP_AT?'<div class="card np-empty">กำลังโหลด…</div>':grp.length?grp.map(g=>{const bs=npBranches(g.ls);return `<section class="card np-g"><header class="np-gh"><b>ขึ้น ${esc(npDayL(g.d))}</b><span>${bs.length} สาขา · DO ${bs.reduce((s,b)=>s+b.dos.length,0)} ใบ</span></header>${bs.map(b=>npBrHTML(g.d,b,cp)).join('')}</section>`}).join('')
+    :`<div class="card np-empty">${$('#npQ').value.trim()?'ไม่พบรายการที่ตรงกับคำค้น':NTAB==='past'?'ไม่มีรายการย้อนหลัง':'ยังไม่มีรายการแจ้งเตรียม'}${npSV()&&NTAB!=='past'?'<br><button type="button" class="btn pri" onclick="npForm()">＋ แจ้งเตรียม</button>':''}</div>`;
+  $('#npFoot').textContent=ls.length?`แสดง ${show.length} จาก ${ls.length} ใบแจ้ง · ปุ่ม "คัดลอก DO" = ทุก DO ของสาขานั้นในวันที่ขึ้นเดียวกัน (1 DO ต่อบรรทัด) · แตะเลข DO เดี่ยวเพื่อคัดลอกเลขเดียว · ข้อมูลย้อนหลัง 60 วัน`:''}
+/** รวมใบแจ้งของลูกค้า + สาขาเดียวกัน (ในวันที่ขึ้นเดียวกัน) → DO ไม่ซ้ำ ตามลำดับใบแจ้ง */
+function npBranches(ls){const m=new Map();ls.forEach(j=>{const k=(j.cust+'|'+(j.branch||'')).toLowerCase().replace(/\s+/g,' ').trim();let b=m.get(k);
+    if(!b)m.set(k,b={k,cust:j.cust,branch:j.branch||'',ls:[],dos:[]});b.ls.push(j);(j.dos||[]).forEach(d=>{if(!b.dos.includes(d))b.dos.push(d)})});return [...m.values()]}
+/** คัดลอกแล้ว (จำในเครื่อง 30 วัน) — ถ้า DO ของสาขาเปลี่ยนหลังคัดลอก ปุ่มกลับเป็น "คัดลอก" ให้เห็นว่ามีของใหม่ */
+const npCpK=()=>'np_cp_'+(ME?ME.emp:'');
+function npCpGet(){return LS.get(npCpK(),{})||{}}
+function npCpSet(sig,on){const o=npCpGet(),lim=addDays(-30);Object.keys(o).forEach(k=>{if(k.slice(0,10)<lim)delete o[k]});if(on)o[sig]=1;else delete o[sig];LS.set(npCpK(),o)}
+function npBrHTML(d,b,cp){const sig=d+'|'+b.k+'|'+b.dos.join(','),i=NBR.push({sig,dos:b.dos,label:b.cust+(b.branch?' · '+b.branch:'')})-1,done=!!cp[sig];
+  return `<div class="np-br"><div class="np-bh"><div class="np-c"><b>${esc(b.cust)}</b><span>${b.branch?'สาขา '+esc(b.branch):'ไม่มีสาขา'} · ${b.ls.length} ใบแจ้ง (${esc([...new Set(b.ls.map(j=>j.by))].join(', '))})</span></div>
+    <button type="button" class="btn sm np-cp ${done?'done':''}" data-cp="${i}" title="คัดลอก DO ทั้งหมดของสาขานี้ (1 DO ต่อบรรทัด)">${done?'✓ คัดลอกแล้ว':'📋 คัดลอก '+b.dos.length+' DO'}</button></div>${b.ls.map(npRow).join('')}</div>`}
+function npCopyBr(i,btn){const x=NBR[i];if(!x)return;copyText(x.dos.join('\n'),`คัดลอก DO ${x.dos.length} ใบ · ${esc(x.label)}`);npCpSet(x.sig,true);if(btn){btn.classList.add('done');btn.textContent='✓ คัดลอกแล้ว'}}
+function npRow(j){const own=npEdit(j);
+  return `<article class="np-r" data-doc="${esc(j.docNo)}"><div class="np-c np-no2"><span>ใบแจ้ง</span><b>${esc(j.docNo)}</b></div>
+   <div class="np-do"><small>DO ${j.dos.length} ใบ</small>${j.dos.map(d=>`<button type="button" class="np-d" data-do="${esc(d)}" title="คัดลอก ${esc(d)}">${esc(d)}</button>`).join('')}</div>
+   <div class="np-dt"><span>ส่ง <b>${esc(fmtD(j.shipDate))}</b></span><span>สั่งงาน ${esc(fmtD(j.orderDate))}</span></div>
+   <div class="np-rm">${j.remark?esc(j.remark):'<i>—</i>'}</div>
+   <div class="np-by"><b>${esc(j.by)}</b><span>${esc(fmtDT(j.createdAt))}${j.updatedAt&&j.updatedAt!==j.createdAt?` · แก้ ${esc(j.updatedBy||'')}`:''}</span></div>
+   <div class="np-a">${own?'<button type="button" class="btn sm" data-a="edit" title="แก้ไข">✎</button><button type="button" class="btn sm" data-a="del" title="ลบ">🗑</button>':''}</div></article>`}
+function npCopy(d){const ok=()=>toast(`คัดลอก DO ${esc(d)} แล้ว`,'okk');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(d).then(ok,()=>toast('คัดลอกไม่ได้ — กดค้างที่เลขเพื่อคัดลอกเอง','bad'));else toast('คัดลอกไม่ได้ — กดค้างที่เลขเพื่อคัดลอกเอง','bad')}
+/** DO หลายเลข: คั่นด้วยเว้นวรรค / , / ขึ้นบรรทัด (วางจาก Excel ได้) → ตัวเลขล้วน ไม่ซ้ำ · ตรงกับ dosOf() ใน night-prep */
+function npDos(s){const out=[],bad=[];String(s||'').split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!/^\d{1,20}$/.test(x)){if(!bad.includes(x))bad.push(x)}else if(!out.includes(x))out.push(x)});return {out,bad}}
+function npDupOf(dos,doc){const m={};NJ.forEach(j=>{if(j.docNo===doc)return;(j.dos||[]).forEach(d=>{if(dos.includes(d))m[d]=j})});return m}
+function npForm(doc){if(!npSV())return;const j=doc?NJ.find(x=>x.docNo===doc):null;if(doc&&!j)return;NDUP='';
+  const v=j||{orderDate:todayISO(),loadDate:addDays(1),shipDate:addDays(1),cust:'',branch:'',dos:[],remark:''};
+  const custs=[...new Set([...NJ.map(x=>x.cust),...Object.values(D.cust||{}).map(c=>c[0])].filter(Boolean))].slice(0,4000);
+  openForm(`<h3>${j?'✎ แก้ไขรายการแจ้งเตรียม <small class="np-no">'+esc(j.docNo)+'</small>':'🌙 แจ้งเตรียมสินค้า'}</h3>
+   <div class="np-fm">
+    <div class="np-f3"><label class="np-l">วันที่สั่งงาน<input class="in" type="date" id="npOd" value="${esc(v.orderDate)}"></label>
+     <label class="np-l">วันที่ขึ้น<input class="in" type="date" id="npLd" value="${esc(v.loadDate)}"></label>
+     <label class="np-l">วันที่ส่ง<input class="in" type="date" id="npSd" value="${esc(v.shipDate)}"></label></div>
+    <label class="np-l"><span>ชื่อลูกค้า <em>*</em></span><input class="in" id="npCu" list="npCuL" value="${esc(v.cust)}" autocomplete="off" placeholder="พิมพ์ชื่อ หรือเลือกจากรายการ"></label><datalist id="npCuL">${custs.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+    <label class="np-l">สาขา<input class="in" id="npBr" list="npBrL" value="${esc(v.branch)}" autocomplete="off" placeholder="ไม่มีสาขา เว้นว่างได้"></label><datalist id="npBrL"></datalist>
+    <label class="np-l"><span>DO <em>*</em> <small>หลายเลขได้ — คั่นด้วยเว้นวรรค / ขึ้นบรรทัด หรือวางจาก Excel</small></span><textarea class="in" id="npDo" rows="3" inputmode="numeric" placeholder="เช่น 2300123456 2300123457">${esc((v.dos||[]).join('\n'))}</textarea></label>
+    <div class="np-dop" id="npDoP" aria-live="polite"></div>
+    <label class="np-l">Remark<textarea class="in" id="npRm" rows="2" placeholder="เช่น ลูกค้ามารับเอง · ขึ้นรถคันแรก">${esc(v.remark||'')}</textarea></label>
+    <p class="np-who">ผู้แจ้งเตรียม: <b>${esc(j?j.by:ME.nickname)}</b>${j?'':' <small>(ระบบใส่ชื่อผู้ล็อกอินให้)</small>'}</p></div>`,j?'💾 บันทึก':'🌙 แจ้งเตรียม',npSave);
+  $('#modal').classList.add('np-m');$('#modal').dataset.doc=doc||'';
+  let shipT=!!j;$('#npSd').addEventListener('input',()=>{shipT=true});
+  $('#npLd').addEventListener('input',()=>{if(!shipT)$('#npSd').value=$('#npLd').value});
+  const br=()=>{const c=$('#npCu').value.trim();$('#npBrL').innerHTML=[...new Set(NJ.filter(x=>x.cust===c&&x.branch).map(x=>x.branch))].map(b=>`<option value="${esc(b)}">`).join('')};
+  $('#npCu').addEventListener('input',br);br();
+  const pv=()=>{const {out,bad}=npDos($('#npDo').value),dup=npDupOf(out,doc);NDUP='';
+    $('#npDoP').innerHTML=(out.length||bad.length)?`<b>DO ${out.length} ใบ</b>${out.map(d=>`<span class="np-d ${dup[d]?'dup':''}" title="${dup[d]?'มีในรายการ '+esc(dup[d].docNo):''}">${esc(d)}</span>`).join('')}${bad.map(d=>`<span class="np-d bad">${esc(d)}</span>`).join('')}
+      ${bad.length?'<p class="np-w bad">DO ต้องเป็นตัวเลขเท่านั้น</p>':''}${Object.keys(dup).length?`<p class="np-w">DO ซ้ำกับรายการอื่น: ${Object.entries(dup).slice(0,4).map(([d,x])=>`${esc(d)} (${esc(x.cust)} · ขึ้น ${esc(fmtD(x.loadDate))})`).join(', ')}</p>`:''}`:''};
+  $('#npDo').addEventListener('input',pv);pv();if(!j)setTimeout(()=>$('#npCu').focus(),80)}
+async function npSave(btn){const doc=$('#modal').dataset.doc||'',{out,bad}=npDos($('#npDo').value);
+  const f={orderDate:$('#npOd').value,loadDate:$('#npLd').value,shipDate:$('#npSd').value,cust:$('#npCu').value.trim().replace(/\s+/g,' '),branch:$('#npBr').value.trim().replace(/\s+/g,' '),dos:out,remark:$('#npRm').value.trim()};
+  const e=[];if(!f.orderDate||!f.loadDate||!f.shipDate)e.push('ใส่วันที่ให้ครบ 3 ช่อง');else{if(f.loadDate<f.orderDate)e.push('วันที่ขึ้นต้องไม่ก่อนวันที่สั่งงาน');if(f.shipDate<f.loadDate)e.push('วันที่ส่งต้องไม่ก่อนวันที่ขึ้น')}
+  if(!f.cust)e.push('ใส่ชื่อลูกค้า');if(bad.length)e.push('DO ต้องเป็นตัวเลข: '+bad.slice(0,3).join(', '));if(!out.length)e.push('ใส่ DO อย่างน้อย 1 เลข');
+  if(e.length)return toast(esc(e.join(' · ')),'bad');
+  const orig=doc?((NJ.find(x=>x.docNo===doc)||{}).dos||[]):[],dup=Object.keys(npDupOf(out,doc)).filter(d=>!orig.includes(d));if(dup.length&&NDUP!==dup.join()){NDUP=dup.join();return toast(`DO ${esc(dup.slice(0,3).join(', '))} มีในรายการอื่นแล้ว — ถ้าถูกต้อง กดบันทึกอีกครั้ง`,'wh')}
+  btn.disabled=true;try{const r=await npApi('npSave',{docNo:doc||undefined,f});npPut(r.job);closeOverlays();if(!doc&&!npTabOk(NTAB,r.job))NTAB=r.job.loadDate>=todayISO()?'up':'past';npAfter();
+    toast(`${doc?'บันทึกการแก้ไข':'แจ้งเตรียม'} ${esc(r.job.cust)} · ขึ้น ${esc(fmtD(r.job.loadDate))} · DO ${r.job.dos.length} ใบ`,'okk')}
+  catch(x){if(x.code!=='AUTH')toast(esc(x.message),'bad');if(x.code==='GONE')npLoad(true)}finally{btn.disabled=false}}
+function npDelAsk(doc){const j=NJ.find(x=>x.docNo===doc);if(!j||!npEdit(j))return;
+  openForm(`<h3>🗑 ลบรายการแจ้งเตรียม?</h3><p class="np-dq"><b>${esc(j.cust)}</b>${j.branch?' · สาขา '+esc(j.branch):''}<br>ขึ้น ${esc(fmtD(j.loadDate))} · DO ${j.dos.length} ใบ (${esc(j.dos.slice(0,4).join(', '))}${j.dos.length>4?' …':''})</p><p class="hint">WH จะไม่เห็นรายการนี้อีก</p>`,'🗑 ลบรายการ',async btn=>{btn.disabled=true;
+    try{await npApi('npDel',{docNo:doc});NJ=NJ.filter(x=>x.docNo!==doc);closeOverlays();npAfter();toast(`ลบรายการ ${esc(j.cust)} แล้ว`,'okk')}
+    catch(x){if(x.code!=='AUTH')toast(esc(x.message),'bad');if(x.code==='GONE'){NJ=NJ.filter(y=>y.docNo!==doc);closeOverlays();npAfter()}}finally{btn.disabled=false}},'bad')}
+/** Excel: 1 แถว = 1 DO (กรอง / Pivot ใน Excel ได้ทันที) · DO เป็นข้อความ · วันที่เป็นวันที่จริงของ Excel */
+async function npXlsx(){const ls=npRows();if(!ls.length)return toast('ไม่มีรายการให้ Export','bad');const b=$('#npXls');b.disabled=true;
+  const H=['เลขที่','วันที่สั่งงาน','วันที่ขึ้น','วันที่ส่ง','ชื่อลูกค้า','สาขา','DO','Remark','ผู้แจ้งเตรียม','แจ้งเมื่อ'],dt=v=>{const n=xSerial(v,false);return n==null?{t:'s',v:''}:{t:'n',v:n,z:'dd/mm/yyyy'}},s=v=>({t:'s',v:String(v||''),z:'@'});
+  const rows=[];ls.forEach(j=>(j.dos.length?j.dos:['']).forEach(d=>rows.push([s(j.docNo),dt(j.orderDate),dt(j.loadDate),dt(j.shipDate),s(j.cust),s(j.branch),s(d),s(j.remark),s(j.by),j.createdAt?{t:'n',v:xSerial(j.createdAt,true),z:'dd/mm/yyyy hh:mm'}:s('')])));
+  try{const X=await cfXLSX(),ws=X.utils.aoa_to_sheet([H.map(h=>({t:'s',v:h})),...rows]);ws['!cols']=[14,12,12,12,34,20,14,40,14,17].map(w=>({wch:w}));
+    ws['!autofilter']={ref:X.utils.encode_range({s:{r:0,c:0},e:{r:rows.length,c:H.length-1}})};const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Night-Prep');
+    X.writeFile(wb,`Night-Prep_${todayISO()}.xlsx`,{compression:true});toast(`Export Excel ${ls.length} รายการ · DO ${rows.length} แถว`,'okk')}
+  catch(e){toast('โหลดตัวสร้าง Excel ไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วลองใหม่','bad')}finally{b.disabled=false}}
+setInterval(()=>{if(PROJ==='p3'&&ME&&TOKEN&&document.visibilityState==='visible'&&Date.now()-NP_AT>30000)npLoad(true)},5000);
 /* ===================== UI ใหม่ (15 ธ.ค. 2569 · แนว Operational clarity ที่ผู้ใช้อนุมัติ) =====================
  * มือถือ: ปุ่ม "สแกน" กลางแถบล่าง (WH · Link-Order) → กล้องอ่าน Code128 บนใบงาน/ป้าย → whFind (เลขเอกสาร หรือ SO+Item ของบาร์โค้ด)
  *   ใช้ BarcodeDetector ของเบราว์เซอร์ถ้ามี (Android Chrome) ไม่งั้นโหลด ZXing จาก CDN ตอนกดครั้งแรก (iPhone) · ไม่มีสิทธิ์กล้อง → ไปช่องพิมพ์แทน
@@ -7428,7 +7603,7 @@ $('#pNav').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n
   if(n==='scan')return openScan();if(n==='me')return openMe();if(n==='qa'&&curView==='qa'){window.scrollTo({top:0,behavior:'smooth'});return}if(n==='find'){if(curView!=='wh')go('wh');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#pSearch').focus(),250);return}go(n)};
 function openMe(){const t=todayISO(),mine=R.filter(r=>(r.whPrep===ME.emp||r.whCheck===ME.emp));
   const dn=mine.filter(r=>(r.whTime||'').startsWith(t)),pg=mine.filter(r=>r.status==='กำลังเตรียม'),isQ=ME.group==='QA',qd=R.filter(r=>r.qaEmp===ME.emp&&(r.qaTime||'').startsWith(t));
-  const t2=todayISO(),stats=PROJ==='p2'?[[GJ.filter(j=>(j.recv||[]).some(x=>x.emp===ME.emp&&(x.at||'').startsWith(t2))).length,'รับเข้าวันนี้'],[GJ.filter(j=>j.status===GS.DONE&&(j.doneAt||'').startsWith(t2)).length,'เตรียมเสร็จวันนี้'],[GJ.filter(GAL_TABS[0][2]).length,'ที่โรงชุบ']]:isQ?[[R.filter(r=>r.status==='รอ QA').length,'รอ QA'],[qd.filter(r=>r.status!=='No pass').length,'ผ่านวันนี้'],[qd.filter(r=>r.status==='No pass').length,'ไม่ผ่านวันนี้']]
+  const t2=todayISO(),stats=PROJ==='p3'?npHubStats():PROJ==='p2'?[[GJ.filter(j=>(j.recv||[]).some(x=>x.emp===ME.emp&&(x.at||'').startsWith(t2))).length,'รับเข้าวันนี้'],[GJ.filter(j=>j.status===GS.DONE&&(j.doneAt||'').startsWith(t2)).length,'เตรียมเสร็จวันนี้'],[GJ.filter(GAL_TABS[0][2]).length,'ที่โรงชุบ']]:isQ?[[R.filter(r=>r.status==='รอ QA').length,'รอ QA'],[qd.filter(r=>r.status!=='No pass').length,'ผ่านวันนี้'],[qd.filter(r=>r.status==='No pass').length,'ไม่ผ่านวันนี้']]
     :[[pg.length,'กำลังเตรียม'],[dn.filter(r=>r.status==='Complete').length,'เสร็จวันนี้'],[dn.filter(r=>r.status==='No stock').length,'No stock วันนี้']];
   $('#modal').className='modal whm pme';$('#modal').innerHTML=`<div class="pme-h"><span class="av">${AV_IC}</span><b>${esc(ME.nickname)}</b><span>${esc(ME.name||'')}</span><small>${esc((ROLES[ME.role]||{}).label||ME.role)} · ${esc(ME.dep||'')} · EMP ${esc(ME.emp)}</small></div>
    <div class="pme-st">${stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
@@ -7834,8 +8009,8 @@ $('#btnTSV').onclick=()=>{const c=v=>/[\t\n"]/.test(v)?'"'+v.replace(/"/g,'""')+
 
 /* ================= Users (Admin) ================= */
 let USERS=[];
-const PERM_ROWS=[['สร้างใบสั่งงาน (Service)',{SV:'y',SV_SUP:'y',SV_LEAD:'y',ADMIN:'y'}],['ยกเลิกใบสั่งงาน (SV Cancel)',{SV:'ของตัวเอง',SV_SUP:'ทีมตัวเอง (Dep. Service = ทุกทีม)',SV_LEAD:'ทุกทีม',ADMIN:'ทุกทีม'}],['ตรวจ QA ผ่าน / ไม่ผ่าน',{QA:'y',QA_LEAD:'y'}],['ย้อนผล QA',{QA_LEAD:'y'}],['ดูหน้าติดตามงาน + Export',{SV:'ของฉัน (กดดูทีม / ทั้งหมดได้)',SV_SUP:'ทีม (กดดูทั้งหมดได้)',SV_LEAD:'ทั้งหมด',ADMIN:'ทั้งหมด',QA:'งานที่ต้อง QA',QA_LEAD:'งานที่ต้อง QA',WH:'ส่วนงานตัวเอง',WH_OP:'ส่วนงานตัวเอง',WH_SUP:'ทุกส่วนงาน',WH_LEAD:'ทุกส่วนงาน'}],['จัดการผู้ใช้ (เพิ่ม / เปลี่ยนบทบาท / ปิดใช้งาน)',{ADMIN:'y'}],['ดูหน้า Warehouse',{WH:'ส่วนงานตัวเอง',WH_OP:'ส่วนงานตัวเอง · หน้าจอมือถือ',WH_SUP:'ทุกโรงงาน',WH_LEAD:'ทุกโรงงาน',ADMIN:'ทุกโรงงาน'}],['เริ่มเตรียม / บันทึกผล + รูป / No stock (WH)',{WH:'y',WH_OP:'y',WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}],['มอบหมายงาน + ย้อนสถานะ WH',{WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}]];
-const ROLE_ORDER=['ADMIN','SV_LEAD','SV_SUP','SV','QA_LEAD','QA','WH_LEAD','WH_SUP','WH','WH_OP'];
+const PERM_ROWS=[['Night-Prep: แจ้งเตรียม (ขนส่ง = เมนู Urgent)',{SV:'ทีม Dealer 1',SV_SUP:'y',SV_LEAD:'y',ADMIN:'y',TRANSPORT:'y'}],['สร้างใบสั่งงาน (Service)',{SV:'y',SV_SUP:'y',SV_LEAD:'y',ADMIN:'y'}],['ยกเลิกใบสั่งงาน (SV Cancel)',{SV:'ของตัวเอง',SV_SUP:'ทีมตัวเอง (Dep. Service = ทุกทีม)',SV_LEAD:'ทุกทีม',ADMIN:'ทุกทีม'}],['ตรวจ QA ผ่าน / ไม่ผ่าน',{QA:'y',QA_LEAD:'y'}],['ย้อนผล QA',{QA_LEAD:'y'}],['ดูหน้าติดตามงาน + Export',{SV:'ของฉัน (กดดูทีม / ทั้งหมดได้)',SV_SUP:'ทีม (กดดูทั้งหมดได้)',SV_LEAD:'ทั้งหมด',ADMIN:'ทั้งหมด',QA:'งานที่ต้อง QA',QA_LEAD:'งานที่ต้อง QA',WH:'ส่วนงานตัวเอง',WH_OP:'ส่วนงานตัวเอง',WH_SUP:'ทุกส่วนงาน',WH_LEAD:'ทุกส่วนงาน'}],['จัดการผู้ใช้ (เพิ่ม / เปลี่ยนบทบาท / ปิดใช้งาน)',{ADMIN:'y'}],['ดูหน้า Warehouse',{WH:'ส่วนงานตัวเอง',WH_OP:'ส่วนงานตัวเอง · หน้าจอมือถือ',WH_SUP:'ทุกโรงงาน',WH_LEAD:'ทุกโรงงาน',ADMIN:'ทุกโรงงาน'}],['เริ่มเตรียม / บันทึกผล + รูป / No stock (WH)',{WH:'y',WH_OP:'y',WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}],['มอบหมายงาน + ย้อนสถานะ WH',{WH_SUP:'y',WH_LEAD:'y',ADMIN:'y'}]];
+const ROLE_ORDER=['ADMIN','SV_LEAD','SV_SUP','SV','QA_LEAD','QA','WH_LEAD','WH_SUP','WH','WH_OP','TRANSPORT'];
 function renderRoleTbl(){const rl=k=>(ROLES[k]||{}).label||k;
   $('#roleTbl').innerHTML=`<table class="rt"><thead><tr><th>สิทธิ์</th>${ROLE_ORDER.map(k=>`<th>${esc(rl(k))}<div class="hint" style="font-weight:300">${k}</div></th>`).join('')}</tr></thead><tbody>${PERM_ROWS.map(([t,m])=>`<tr><td>${t}</td>${ROLE_ORDER.map(k=>{const v=m[k];return `<td>${v==='y'?'<span class="y">✓</span>':v?`<span class="p">${v}</span>`:'<span class="n">—</span>'}</td>`}).join('')}</tr>`).join('')}</tbody></table>`}
 let PINON=false;
