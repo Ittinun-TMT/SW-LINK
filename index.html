@@ -3758,6 +3758,85 @@ body.phone .np-fm2{grid-template-columns:minmax(0,1fr)}body.phone .np-ov{positio
 body.phone .np-q{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"m n" "do do" "rm rm" "qs a";padding:12px 14px}body.phone .np-qs{align-items:flex-start}
 body.phone .np-ba{width:100%}body.phone .np-ba>*{flex:1;justify-content:center;min-height:46px}body.phone .np-rmx{margin:2px 14px 4px}body.phone .np-bdo{padding:6px 14px 2px}body.phone .np-bm{padding:4px 14px 12px}
 
+/* ===== Night-Prep 1.3.0 (15 ธ.ค. 2569): สถานะทีละส่วนงาน WH · รายการ SAP · หน้า Center SAP — prefix np- ===== */
+.np-scs{display:flex;flex-wrap:wrap;gap:6px;padding:4px 18px 6px}
+.np-sc{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:2px 10px;border-radius:999px;font:600 12px/1.2 inherit;border:1px dashed #CBD3E1;background:#F7F9FC;color:var(--muted);white-space:nowrap}
+.np-sc b{font-size:calc(11.5px*var(--fz,1))}
+.np-sc.print{border:1px solid #B7E0C5;background:var(--sx-done1);color:var(--sx-done)}
+.np-sc.none{border:1px solid #D6DCE6;background:var(--sx-wait1);color:var(--sx-wait)}
+.np-sc.part{border:1px solid #F6C9A6;background:var(--sx-att1);color:var(--sx-att)}
+.np-sc.my{box-shadow:0 0 0 2px rgba(243,112,33,.35);font-weight:800}
+button.np-sc{cursor:pointer}button.np-sc:hover{filter:brightness(.97)}
+.np-my{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin:2px 18px 6px;padding:8px 12px;border-radius:12px;border:1px solid #E3E8F0;background:#F8FAFD}
+.np-my.print{background:var(--sx-done1);border-color:#B7E0C5}.np-my.none{background:var(--sx-wait1);border-color:#D6DCE6}.np-my.part{background:var(--sx-att1);border-color:#F6C9A6}
+.np-myt{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:calc(13px*var(--fz,1));color:#1F2A3D}.np-myt small{font-size:calc(12px*var(--fz,1));color:var(--muted)}
+.np-myt em{font-style:normal;font-weight:700;color:var(--sx-stop)}.np-myt em.w{color:var(--sx-att)}
+.np-myb{display:flex;gap:6px;flex-wrap:wrap}
+.np-myb .btn{min-height:34px;font-weight:600}
+.np-mkp.on{background:var(--sx-done2);border-color:var(--sx-done2);color:#fff}
+.np-mkn.on{background:#5B6B84;border-color:#5B6B84;color:#fff}
+.np-d.nos{background:#fff;border-style:dashed;color:#5B6B84}
+.np-sapd{margin:4px 18px 2px}
+.np-sapd summary{cursor:pointer;font-size:calc(13px*var(--fz,1));font-weight:600;color:var(--sx-prog);padding:5px 0;user-select:none}
+.np-sapd summary em{font-style:normal;color:var(--sx-stop)}.np-sapd summary em.w{color:var(--sx-att)}
+.np-sapn{margin:4px 18px 2px;font-size:calc(12.5px*var(--fz,1));font-weight:600;color:var(--sx-att)}
+.np-sapt{border:1px solid #E3E8F0;border-radius:10px;overflow:auto;max-height:360px;background:#fff}
+.np-sl{display:grid;grid-template-columns:96px 178px minmax(160px,1fr) 104px 94px 74px 84px;gap:4px 12px;align-items:center;padding:6px 10px;font-size:calc(12.5px*var(--fz,1));color:#1F2A3D;border-top:1px solid #EEF1F5}
+.np-sl.h{position:sticky;top:0;z-index:1;background:#F5F7FB;border-top:0;font-size:calc(11.5px*var(--fz,1));font-weight:700;color:var(--muted)}
+.np-sl>span{min-width:0;overflow-wrap:anywhere}
+.np-sl .np-xd,.np-sl .np-xm,.np-sl .np-xb{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:calc(12px*var(--fz,1))}
+.np-sl .np-xn{text-align:right;font-variant-numeric:tabular-nums}
+.np-sl .np-xsl{display:flex;flex-direction:column;line-height:1.25}.np-sl .np-xsl small{font-size:calc(11px*var(--fz,1));color:var(--muted)}
+.np-sl.mine{background:#FFF6EC;box-shadow:inset 3px 0 0 #F37021}.np-sl.mine .np-xsl b{color:#C2560F}
+.np-sl.oth{opacity:.5}
+.np-sl.blank{background:var(--sx-stop1)}.np-sl.blank .np-xsl>b{color:var(--sx-stop)}
+.np-sl.unk .np-xsl small{color:var(--sx-att);font-weight:600}
+.np-sle{display:flex;gap:6px;align-items:center}.np-sle .in{width:92px;min-height:32px;padding:4px 8px}
+.np-sl .np-xsl>.in{width:100%;min-height:32px;padding:4px 8px}
+.np-sapw,.np-sapok{display:inline-block;font-size:calc(11.5px*var(--fz,1));font-weight:700;padding:2px 8px;border-radius:999px}
+.np-sapw{background:var(--sx-att1);color:var(--sx-att)}.np-sapok{background:var(--sx-done1);color:var(--sx-done)}
+.np-mk{position:fixed;z-index:250;display:none;flex-direction:column;min-width:190px;padding:6px;border-radius:14px;background:#fff;box-shadow:0 14px 40px rgba(10,30,60,.18),0 0 0 1px #E3E8F0}
+.np-mk.on{display:flex}
+.np-mk b{padding:6px 10px 4px;font-size:calc(13px*var(--fz,1))}.np-mk b small{font-weight:500;color:var(--muted)}
+.np-mk button{border:0;background:none;text-align:left;font:inherit;font-size:calc(13.5px*var(--fz,1));padding:9px 10px;border-radius:9px;cursor:pointer}
+.np-mk button:hover{background:#F3F5F9}.np-mk button.on{background:var(--sx-done1);color:var(--sx-done);font-weight:700}
+/* หน้า Center SAP */
+.np-sin{display:flex;flex-direction:column;gap:10px;padding:14px 18px;margin-bottom:14px}
+.np-sint{display:flex;flex-direction:column;gap:3px}.np-sint b{font-size:calc(15px*var(--fz,1));color:var(--n8)}.np-sint small{font-size:calc(12.5px*var(--fz,1));color:var(--muted)}
+#nsIn{min-height:58px;resize:vertical;border:2px dashed #CBD3E1;background:#FAFBFD;font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
+#nsIn:focus{border-color:#F37021;background:#fff}
+.np-wbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;border-radius:14px;background:var(--sx-att1);color:var(--sx-att);font-size:calc(13.5px*var(--fz,1))}
+.np-wl{padding:6px 18px 12px}
+.np-wr{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid #EEF1F5;font-size:calc(13.5px*var(--fz,1))}
+.np-wl .np-wr:first-child{border-top:0}.np-wr small{font-size:calc(12px*var(--fz,1));color:var(--muted)}.np-wr span{min-width:0;overflow-wrap:anywhere}
+.np-dc{padding:0;margin-bottom:12px;overflow:hidden}
+.np-dch{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;padding:12px 16px;background:#F7F9FC;border-bottom:1px solid #E3E8F0}
+.np-dct{display:flex;flex-direction:column;gap:2px;min-width:0}.np-dct b{font:700 15px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--n8)}.np-dct span{font-size:calc(12.5px*var(--fz,1));color:#33405A;overflow-wrap:anywhere}
+.np-dcm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}.np-dcm small{font-size:calc(12px*var(--fz,1));color:var(--muted)}
+.np-dcm em,.np-spl header em{font-style:normal;font-size:calc(12px*var(--fz,1));font-weight:600;padding:2px 9px;border-radius:999px;background:var(--sx-prog1);color:var(--sx-prog)}
+.np-dcm em.w,.np-spl header em.w{background:var(--sx-att1);color:var(--sx-att)}.np-dcm em.bad{background:var(--sx-stop1);color:var(--sx-stop)}
+.np-dc .np-sapt{border:0;border-radius:0;max-height:none}
+.modal.form.np-m.np-spm{width:min(1120px,calc(100vw - 24px))}
+.np-spv{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.np-spv span{font-size:calc(12.5px*var(--fz,1));padding:4px 11px;border-radius:999px;background:#F3F5F9;color:#33405A}.np-spv b{font-size:calc(14.5px*var(--fz,1));margin-right:2px}
+.np-spv .w{background:var(--sx-att1);color:var(--sx-att)}.np-spv .bad{background:var(--sx-stop1);color:var(--sx-stop)}.np-spv .ok{background:var(--sx-done1);color:var(--sx-done)}
+.np-spl{display:flex;flex-direction:column;gap:12px;margin-top:12px;max-height:calc(94vh - 250px);overflow:auto;padding-right:2px}
+.np-spl section{border:1px solid #E3E8F0;border-radius:12px;overflow:hidden;flex:none}
+.np-spl header{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:#F7F9FC;font-size:calc(13px*var(--fz,1))}.np-spl header b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.np-spl .np-sapt{border:0;border-radius:0;max-height:none}
+/* จอแคบ / มือถือ: ตาราง SAP เป็นบัตรซ้อนบรรทัด */
+@media (max-width:1100px){.np-sl{display:flex;flex-wrap:wrap;gap:2px 10px}.np-sl.h{display:none}.np-sl .np-xm{order:1;font-weight:700}.np-sl .np-xsl{order:2;margin-left:auto;flex-direction:row;gap:6px;align-items:baseline}
+  .np-sl .np-xds{order:3;flex-basis:100%}.np-sl .np-xd,.np-sl .np-xb,.np-sl .np-xq,.np-sl .np-xw{order:4;font-size:calc(11.5px*var(--fz,1));color:var(--muted)}
+  .np-sl .np-xd::before{content:"DO "}.np-sl .np-xb::before{content:"Batch "}.np-sl .np-xq::before{content:"จำนวน "}.np-sl .np-xw::before{content:"นน. "}.np-sl .np-xn{text-align:left}}
+body.phone .np-sl{display:flex;flex-wrap:wrap;gap:2px 10px}body.phone .np-sl.h{display:none}body.phone .np-sl .np-xm{order:1;font-weight:700}body.phone .np-sl .np-xsl{order:2;margin-left:auto;flex-direction:row;gap:6px;align-items:baseline}
+body.phone .np-sl .np-xds{order:3;flex-basis:100%}body.phone .np-sl .np-xd,body.phone .np-sl .np-xb,body.phone .np-sl .np-xq,body.phone .np-sl .np-xw{order:4;font-size:calc(11.5px*var(--fz,1));color:var(--muted)}
+body.phone .np-sl .np-xd::before{content:"DO "}body.phone .np-sl .np-xb::before{content:"Batch "}body.phone .np-sl .np-xq::before{content:"จำนวน "}body.phone .np-sl .np-xw::before{content:"นน. "}body.phone .np-sl .np-xn{text-align:left}
+@media (max-width:760px){.np-scs{padding:4px 14px 6px}.np-my{margin:2px 14px 6px}.np-myb{width:100%}.np-myb .btn{flex:1;min-height:44px}.np-sapd,.np-sapn{margin-left:14px;margin-right:14px}
+  .np-wl{padding:6px 14px 12px}.np-wr{grid-template-columns:auto minmax(0,1fr)}.np-wr small{grid-column:1/-1}.np-dcm{justify-content:flex-start}}
+body.phone .np-scs{padding:4px 14px 6px}body.phone .np-my{margin:2px 14px 6px}body.phone .np-myb{width:100%}body.phone .np-myb .btn{flex:1;min-height:46px}
+body.phone .np-sapd,body.phone .np-sapn{margin-left:14px;margin-right:14px}body.phone .np-sapt{max-height:300px}
+body.phone .np-wl{padding:6px 14px 12px}body.phone .np-wr{grid-template-columns:auto minmax(0,1fr)}body.phone .np-wr small{grid-column:1/-1}body.phone .np-dcm{justify-content:flex-start}
+
 </style>
 </head>
 <body>
@@ -4037,6 +4116,7 @@ body.phone .np-ba{width:100%}body.phone .np-ba>*{flex:1;justify-content:center;m
       <section class="page" id="p-gl"><div id="galList"></div></section>
       <section class="page" id="p-nm"><div id="npReq"></div></section>
       <section class="page" id="p-nl"><div id="npList"></div></section>
+      <section class="page" id="p-ns"><div id="npSap"></div></section>
       <section class="page" id="p-gr"><div id="galReq"></div></section>
       <section class="page" id="p-gs"><div id="galStock"></div></section>
       <section class="page" id="p-cf">
@@ -4313,7 +4393,7 @@ $('#hbOut').onclick=()=>$('#btnOut').click();
  * SV แก้ข้อมูลหลัก / ยกเลิกได้ก่อน WH รับเข้า · ช่องติดตาม (ถึงโรงชุบ / Dummy / GR / ถึง WN) แก้ได้ตลอด · หัวหน้า WH ย้อนได้ 1 ขั้น
  * หน้า: gr = ขอ PR/PO (SV) · gs = คิวเปิด PR/PO (Service Stock) · gl = ติดตามงาน (SV + WH) · ระบบจำลอง: dev/gasmock/spmock.js · CSS prefix gal- */
 let PROJ='wo';
-let NJ=[],NP_AT=0,NP_LOADING=null,NTAB='up',NRTAB='up',NRALL=false,NDUP='',NBR=[];   // Project 3 · Night-Prep (ประกาศก่อนใช้ใน Hub / projApply)
+let NJ=[],NP_AT=0,NP_LOADING=null,NTAB='up',NRTAB='up',NRALL=false,NDUP='',NBR=[],NSAP=new Map(),NFAC=[],NSC=null,NCANSAP=false,NSTAB='wait',NOPEN=new Set(),NSP=null;   // Project 3 · Night-Prep (ประกาศก่อนใช้ใน Hub / projApply)
 const projK=k=>k==='p2'||k==='p3'?k:'wo';
 /** หน้าแรกของแต่ละ Project · คีย์จำหน้าที่เปิดล่าสุด */
 const projFirst=()=>PROJ==='p2'?galFirst():PROJ==='p3'?(npSV()&&ME.group!=='WH'?'nm':'nl'):has('create')?'sv':ME.group==='QA'?'qa':has('whView')?'wh':'tk';
@@ -5451,13 +5531,14 @@ function gas(action,data={}){if(typeof GAS_URL==='undefined'||!GAS_URL)return Pr
 
 /* ================= nav / shell ================= */
 let curView='sv';
-const PAGES={nm:['แจ้งเตรียมสินค้า','Night-Prep · แจ้งเตรียม (วันที่ขึ้น / วันที่ส่ง / ลูกค้า / สาขา / DO) → WH เตรียม + ติ๊ก Print'],nl:['งานเตรียม (WH)','Night-Prep · วันที่ขึ้น → ลูกค้า + สาขา · คัดลอก DO ไป SAP · ติ๊ก Print เรียบร้อย'],gr:['ขอ PR/PO','งานจ้างชุบ · กรอก SO + รายการ แล้วส่งให้ Service Stock เปิด PR/PO ใน SAP'],gs:['คิวเปิด PR/PO','Service Stock · ใส่ PR / PO จาก SAP + ข้อมูลส่งชุบ แล้วกดส่งชุบ'],
+const PAGES={nm:['แจ้งเตรียมสินค้า','Night-Prep · แจ้งเตรียม (วันที่ขึ้น / วันที่ส่ง / ลูกค้า / สาขา / DO) → WH เตรียม + ติ๊ก Print'],ns:['Center SAP','Night-Prep · วางข้อมูล DO จาก SAP (รายการ / Sloc / Batch) → จำคู่กับ DO ในใบแจ้ง · แก้ Sloc ว่าง → WH แต่ละส่วนงานรู้ว่ามีงานอะไร'],nl:['งานเตรียม (WH)','Night-Prep · วันที่ขึ้น → ลูกค้า + สาขา · ทุกส่วนงานติ๊ก Print เรียบร้อย / ไม่มีงาน · รายการ SAP · คัดลอก DO'],gr:['ขอ PR/PO','งานจ้างชุบ · กรอก SO + รายการ แล้วส่งให้ Service Stock เปิด PR/PO ใน SAP'],gs:['คิวเปิด PR/PO','Service Stock · ใส่ PR / PO จาก SAP + ข้อมูลส่งชุบ แล้วกดส่งชุบ'],
   gl:['ติดตามงานจ้างชุบ','Special-Ops · ขอ PR/PO → ส่งชุบ → รับสินค้าเข้า → เตรียมสินค้าเสร็จ'],gt:['ระบุ Gate','Material ที่ยังไม่มี Gate / ทีม ในชีท Mat.Gate — WH ที่ดูแล Sloc ระบุให้'],sv:['สร้างใบสั่งงาน','บันทึกข้อมูลจาก SAP แล้วส่งให้ QA / Warehouse'],qa:['QA คัดสภาพ','ตรวจสภาพสินค้าก่อนส่ง Warehouse จัดเตรียม'],wh:['Warehouse','จัดเตรียมตามเลขที่เอกสาร · บันทึกผลและแนบรูป'],tk:['ติดตามงาน','สถานะใบสั่งงานทุกขั้นตอน'],us:['ผู้ใช้งาน','จัดการผู้ใช้และบทบาท'],cf:['ข้อมูล Config','ผู้ใช้ ลูกค้า สินค้า โรงงาน ค่าตั้งค่า · อัปโหลดจาก Excel หรือแก้ในหน้าเว็บ · ย้ายงานเก่าไปคลัง'],db:['สรุปภาพรวม','ระยะเวลาแต่ละช่วง · งานล่าช้า · No stock / QA ไม่ผ่าน แยกตามทีมและโรงงาน']};
 /** เมนูตั้งค่าระบบ — ใช้ร่วมทุก Project (สิทธิ์ users / config = ADMIN) */
 const navSet=()=>[{v:'us',g:'s',t:'ผู้ใช้งาน',ic:'us',show:has('users')},{v:'cf',g:'s',t:'ข้อมูล Config',ic:'cf_cfg',show:has('config')}];
 function navDefs(){if(PROJ==='p3')return [
   {v:'nm',g:'w',t:tpUser()?'Urgent':'แจ้งเตรียม',ic:'doc',show:npSV(),n:()=>NJ.filter(j=>j.byEmp===ME.emp&&npTabOk('up',j)).length||''},
-  {v:'nl',g:'w',t:'งานเตรียม (WH)',ic:'wh',show:npWhPage(),n:()=>npUnpr(NJ.filter(j=>npTabOk('up',j)))||''},...navSet()].filter(x=>x.show);
+  {v:'nl',g:'w',t:'งานเตรียม (WH)',ic:'wh',show:npWhPage(),n:()=>npUndone(NJ.filter(j=>npTabOk('up',j)))||''},
+  {v:'ns',g:'w',t:'Center SAP',ic:'tk',show:npSapUser(),n:()=>(npWaitDos().size+npBlankN())||''},...navSet()].filter(x=>x.show);
   if(PROJ==='p2')return [
   {v:'gr',g:'p',t:'ขอ PR/PO',ic:'doc',show:galSV(),n:()=>galReqs(j=>j.status===GS.REQ&&j.creatorEmp===ME.emp).length||''},
   {v:'gs',g:'p',t:'คิวเปิด PR/PO',ic:'edit',show:galStock(),n:()=>galReqOpenN()||''},
@@ -5502,7 +5583,7 @@ $('#hamb').onclick=()=>document.body.classList.add('navopen');
 $('#sync').onclick=()=>refresh(false);$('#btnRefresh').onclick=()=>refresh(false);
 $('#bellBtn').onclick=e=>{e.stopPropagation();renderBell();$('#bellPanel').classList.toggle('on')};
 document.addEventListener('click',e=>{if(!e.target.closest('#bellPanel,#bellBtn'))$('#bellPanel').classList.remove('on')});
-function renderView(){if(!ME)return;if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='sv')renderSV();if(curView==='qa')renderQA();if(curView==='wh')renderWH();if(curView==='tk')renderTK();if(curView==='us')renderUsers();if(curView==='gt')renderGT();if(curView==='cf')renderCfg();if(curView==='db')renderDash();renderDock();renderCounts()}
+function renderView(){if(!ME)return;if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='ns')renderNpSap();if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='sv')renderSV();if(curView==='qa')renderQA();if(curView==='wh')renderWH();if(curView==='tk')renderTK();if(curView==='us')renderUsers();if(curView==='gt')renderGT();if(curView==='cf')renderCfg();if(curView==='db')renderDash();renderDock();renderCounts()}
 function afterSync(){renderCounts();if(curView==='gt')renderGT();if(curView==='sv')renderSum();if(curView==='qa')renderQA(true);if(curView==='wh')renderWH(true);if(curView==='tk')renderTK(true);if(curView==='db')renderDash(true);if($('#drawer').classList.contains('on')&&DRDOC)openDetail(DRDOC)}
 function renderCounts(){if(!ME)return;const t=todayISO();
   {const pg=$('#pnGt');if(pg){const n=gtShow()?gtOpenN():0;pg.textContent=n||'';pg.hidden=!n}}
@@ -5677,6 +5758,7 @@ function custAC(q,byName){q=q.trim().toLowerCase();if(!q)return [];const out=[];
   return out.sort((a,b)=>a[0]-b[0]).slice(0,30).map(([,c,n])=>byName?{v:n,t:n,sub:c,tag:groupTxt(c),code:c}:{v:c,t:c,sub:n,tag:groupTxt(c),code:c})}
 const AC={batch:(q,el)=>batchAC(q,el),lcust:q=>custAC(q,true),custDept:q=>listAC(DEPTS,q),custTeam:q=>listAC(TEAMS,q),cust:q=>custAC(q,false),custName:q=>custAC(q,true),type:q=>listAC(TYPES,q),gsale:q=>listAC(GSL,q),gprod:q=>listAC(GPL,q),dep:q=>listAC(DEPS,q)};
 function acPick(it,el){const k=el.dataset.ac;
+  if(k==='npSloc'){el.value=it.v;el.dispatchEvent(new Event('input',{bubbles:true}));return}
   if(k==='npCust'||k==='npBr'){const ch=el.value.trim()!==it.v;el.value=it.v;el.dispatchEvent(new Event('change',{bubbles:true}));const nx=$(k==='npCust'?'#npBr':'#npDo');if(nx){if(k==='npCust'&&ch)nx.value='';nx.focus()}return}   // Night-Prep: เลือกแล้วไปช่องถัดไป (สาขา → DO)
   if(k==='lcust'){const tr=el.closest('tr[data-id]'),l=tr&&L.find(x=>x.id===+tr.dataset.id);if(l){l.custCode=it.code;l.custName=it.v;if(l.custName===H.custName&&l.custCode===H.custCode){l.custName='';l.custCode=''}renderItemsKeepFocus();checkDups()}return}
   if(k==='cust'||k==='custName'){setCust(it.code);el.value=k==='cust'?H.custCode:H.custName;renderHeader();renderSum();return}
@@ -7474,6 +7556,7 @@ function openSecPicker(force){const el=$('#secp');if(el.classList.contains('on')
 /* ===================== Project 3 · Night-Prep — แจ้งเตรียมสินค้า (Edge Function night-prep 1.0.0 · 15 ธ.ค. 2569) =====================
  * ผู้ใช้ตัดสิน: SV กรอก · ไม่มีสถานะ (รายการแจ้ง + Excel) · ผู้แจ้งเตรียม = ผู้ล็อกอิน · 1 ร้าน 1 สาขา มีหลาย DO
  * ช่อง: วันที่สั่งงาน / วันที่ขึ้น / วันที่ส่ง / ชื่อลูกค้า / สาขา / DO / Remark · SV + WH เห็นทุกรายการ · แก้/ลบ: ผู้แจ้ง · SV_SUP/SV_LEAD/ADMIN
+ * 1.3.0: ns = Center SAP (ขนส่ง/ADMIN วางข้อมูล DO จาก SAP · NSAP) · WH ติ๊กทีละส่วนงาน (npMark · marks · npSecSt) — npPrint/printedAt เลิกใช้ในหน้าเว็บ
  * หน้า: nm = ผู้แจ้ง (ขนส่ง "Urgent" / SV) รายการที่ฉันแจ้ง + สถานะ WH Print · nl = WH งานเตรียม (วันที่ขึ้น → ลูกค้า+สาขา · คัดลอก DO · ติ๊ก Print) · ฟอร์ม 2 คอลัมน์ (กรอก | ภาพรวม) · ระบบจำลอง: dev/gasmock/npmock.js · CSS prefix np- */
 const NP_URL=/\/functions\/v1\/api$/.test(API_URL)?API_URL.replace(/\/api$/,'/night-prep'):API_URL;
 /** แจ้งเตรียมได้: ขนส่ง (TRANSPORT · เมนู Urgent) · SV ทีม Dealer 1 · SV_SUP / SV_LEAD / ADMIN — SV ทีมอื่น + WH ดูอย่างเดียว (ตรงกับ canAdd ใน night-prep) */
@@ -7488,9 +7571,9 @@ const npTabOk=(t,j)=>(NP_TABS.find(x=>x[0]===t)||NP_TABS[2])[2](j);
 async function npApi(a,d={}){for(let i=0;;i++){try{return await api1(a,d,null,NP_URL)}
   catch(e){if(a==='npList'&&(e.code==='RETRY'||e.code==='NET')&&i<2){await sleep(800*2**i);continue}throw e}}}
 function npLoad(silent){if(!ME||!(hubOK()||tpUser()))return Promise.resolve();if(NP_LOADING)return NP_LOADING;
-  NP_LOADING=(async()=>{try{const j=await npApi('npList',{days:60});NJ=(j.jobs||[]).map(npFix);NP_AT=Date.now();npAfter()}
+  NP_LOADING=(async()=>{try{const j=await npApi('npList',{days:60});NJ=(j.jobs||[]).map(npFix);npSapSet(j.sapRows||[],true);NFAC=j.fac||[];NSC=j.scope===undefined?null:j.scope;NCANSAP=!!j.canSap;NP_AT=Date.now();npAfter()}
     catch(e){if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}finally{NP_LOADING=null}})();return NP_LOADING}
-function npAfter(){if(PROJ==='p3'&&ME){renderCounts();if(curView==='nl')renderNp();if(curView==='nm')renderNpReq()}
+function npAfter(){if(PROJ==='p3'&&ME){renderCounts();if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='ns')renderNpSap()}
   const c=$('#hbGrid [data-proj=p3] .hb-st');if(c)c.innerHTML=npHubStats().map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}
 function npHubStats(){if(!NP_AT)return [['—','ขึ้นวันนี้'],['—','ขึ้นพรุ่งนี้'],['—','DO พรุ่งนี้']];const t1=NJ.filter(NP_TABS[1][2]);
   return [[NJ.filter(NP_TABS[0][2]).length,'ขึ้นวันนี้'],[t1.length,'ขึ้นพรุ่งนี้'],[npDoN(t1),'DO พรุ่งนี้']]}
@@ -7499,58 +7582,101 @@ function npXq(s){s=String(s==null?'':s);const m=s.match(/^\s*"([\s\S]*)"\s*$/);r
 const npFix=j=>j?Object.assign(j,{remark:npXq(j.remark).trim(),branch:npXq(j.branch).trim(),cust:npXq(j.cust).trim()}):j;
 function npPut(j){if(!j)return;npFix(j);NPAC=null;const i=NJ.findIndex(x=>x.docNo===j.docNo);if(i>=0)NJ[i]=j;else NJ.unshift(j)}
 function npMatch(j,q){if(!q)return true;q=q.toLowerCase();return [j.docNo,j.cust,j.branch,(j.dos||[]).join(' '),j.remark,j.by,j.team].some(x=>String(x||'').toLowerCase().includes(q))}
-/* ---- หน้า WH "งานเตรียม" (nl): วันที่ขึ้น → ลูกค้า + สาขา · คัดลอก DO ไป SAP · ติ๊ก Print เรียบร้อย (ทีละสาขา) ---- */
+/* ---- ส่วนงาน WH (night-prep 1.3.0 · ผู้ใช้ตัดสิน 15 ธ.ค. 2569): ส่วนงาน = โรงงานใน wh.factories (Sloc → โรงงาน) ·
+ *  แต่ละส่วนงานติ๊ก "Print เรียบร้อย" หรือ "ไม่มีงาน" เอง ทีละสาขา · ยังไม่มี SAP ก็ติ๊กได้ (ป้าย "รอ Center วาง SAP") · เห็นรายการ SAP ทุกส่วนงาน ไฮไลต์ของตัวเอง ---- */
+const npSecs=()=>[...new Set(NFAC.map(x=>x.f))];
+const npSl2f=s=>{s=String(s||'').trim().toUpperCase();const x=s&&NFAC.find(y=>y.sloc===s);return x?x.f:''};
+/** ส่วนงานที่ฉันติ๊กได้ (WH ตาม Dep. · หัวหน้า WH / ADMIN = ทุกส่วนงาน · คนอื่น = ไม่มี) — เซิร์ฟเวอร์ตรวจซ้ำ */
+const npMySecs=()=>!ME||!(ME.group==='WH'||ME.role==='ADMIN')?[]:NSC===null?npSecs():(NSC||[]).filter(s=>npSecs().includes(s));
+const npDoneSt=x=>x==='print'||x==='none';
+/** สถานะของส่วนงาน s ในกลุ่มใบแจ้ง: wait · part (ติ๊กแล้วแต่มีใบแจ้งใหม่/แก้ไข) · print · none */
+function npSecSt(ls,s){const ms=ls.map(j=>(j.marks||{})[s]),n=ms.filter(Boolean).length;if(!n)return {st:'wait'};
+  const last=ms.filter(Boolean).sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];if(n<ls.length)return {st:'part',by:last.by,at:last.at};
+  return {st:ms.some(m=>m.m==='print')?'print':'none',by:last.by,at:last.at}}
+/** ครบหรือยัง: ผู้ที่ติ๊กได้ = ดูเฉพาะส่วนงานของตัวเอง · คนอื่น = ทุกส่วนงาน */
+function npBrDone(ls){const S=npSecs(),my=npMySecs(),use=my.length?my:S;return !!use.length&&use.every(s=>npDoneSt(npSecSt(ls,s).st))}
+const npJobDone=j=>{const S=npSecs();return !!S.length&&S.every(s=>npDoneSt(npSecSt([j],s).st))};
+const npBrKey=j=>j.loadDate+'|'+(j.cust+'|'+(j.branch||'')).toLowerCase().replace(/\s+/g,' ').trim();
+/** จำนวนสาขา (ต่อวันที่ขึ้น) ที่ยังไม่ครบ */
+function npUndone(ls){const m=new Map();ls.forEach(j=>{const k=npBrKey(j);m.set(k,(m.get(k)||[]).concat(j))});return [...m.values()].filter(g=>!npBrDone(g)).length}
+const npBranchN=ls=>new Set(ls.map(npBrKey)).size;
+/** ข้อมูล SAP (Center วาง) — NSAP: DO → รายการ */
+function npSapSet(rows,reset){if(reset)NSAP=new Map();const g=new Map();(rows||[]).forEach(r=>{if(!g.has(r.do))g.set(r.do,[]);g.get(r.do).push(r)});g.forEach((ls,d)=>NSAP.set(d,ls.sort((a,b)=>a.line-b.line)))}
+/** ตารางรายการ SAP (ใช้ทั้งหน้า WH / Center / หน้าตรวจก่อนบันทึก) · o.my = ส่วนงานที่ไฮไลต์ · o.edit = แก้ Sloc ว่างได้ · o.pv = หน้าตรวจ */
+function npSapRows(ls,o={}){const S=npSecs(),my=o.my||[],hl=my.length&&my.length<S.length;
+  return `<div class="np-sl h"><span>DO</span><span>Material</span><span>Description</span><span>Sloc</span><span>Batch</span><span class="np-xn">จำนวน</span><span class="np-xn">น้ำหนัก</span></div>`+ls.map(l=>{const f=npSl2f(l.sloc);
+    const cls=[!l.sloc?'blank':'',l.sloc&&!f?'unk':'',hl?(my.includes(f)?'mine':'oth'):''].join(' ').trim();
+    const sl=l.sloc?`<b>${esc(l.sloc)}</b><small>${f?esc(f):'ไม่อยู่ในส่วนงาน WH'}</small>`
+      :o.pv?`<input class="in" data-ac="npSloc" data-pv="${l._i}" autocomplete="off" placeholder="Sloc ว่าง — ใส่">`
+      :o.edit?`<span class="np-sle"><input class="in" data-ac="npSloc" data-sl="${esc(l.do)}|${l.line}" autocomplete="off" placeholder="Sloc ว่าง"><button type="button" class="btn sm pri" data-sls="${esc(l.do)}|${l.line}">บันทึก</button></span>`
+      :'<b>ว่าง</b><small>รอ Center แก้</small>';
+    return `<div class="np-sl ${cls}"><span class="np-xd">${esc(l.do)}</span><span class="np-xm">${esc(l.mat)}</span><span class="np-xds">${esc(l.desc)}</span><span class="np-xsl">${sl}</span><span class="np-xb">${esc(l.batch)}</span><span class="np-xn np-xq">${esc(l.qty)}</span><span class="np-xn np-xw">${esc(l.wt)}</span></div>`}).join('')}
+
+/* ---- หน้า WH "งานเตรียม" (nl): วันที่ขึ้น → ลูกค้า + สาขา · สถานะทุกส่วนงาน · ส่วนงานของฉันติ๊ก Print / ไม่มีงาน · รายการ SAP · คัดลอก DO ---- */
 function renderNp(){const box=$('#npList');if(!box||!ME)return;
   if(box.dataset.k!==ME.emp+'|'+ME.role){box.dataset.k=ME.emp+'|'+ME.role;
     box.innerHTML=`<div class="np-kp fx" id="npKp"></div>
      <div class="card gal-tool fx" style="--i:1"><div class="seg np-tabs" id="npTabs"></div>
-      <div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="npQ" placeholder="ค้นหา ลูกค้า / สาขา / DO / Remark / ผู้แจ้ง" autocomplete="off" enterkeyhint="search"></div></div>
+      <div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="npQ" placeholder="ค้นหา ลูกค้า / สาขา / DO / Material / Remark" autocomplete="off" enterkeyhint="search"></div></div>
      <div id="npDocs"></div><p class="hint gal-foot" id="npFoot"></p>`;
     $('#npQ').addEventListener('input',deb(()=>renderNp(),120));
     const tab=e=>{const b=e.target.closest('[data-t]');if(b){NTAB=b.dataset.t;renderNp()}};$('#npTabs').onclick=tab;$('#npKp').onclick=tab;
-    $('#npDocs').onclick=e=>{const cb=e.target.closest('[data-cp]');if(cb)return npCopyBr(+cb.dataset.cp,cb);const d=e.target.closest('[data-do]');if(d){e.stopPropagation();return npCopy(d.dataset.do)}};
-    $('#npDocs').onchange=e=>{const p=e.target.closest('[data-pr]');if(p)npPrintBr(+p.dataset.pr,p)}}
-  const cnt=t=>NJ.filter(j=>npTabOk(t,j));
-  $('#npKp').innerHTML=[['today','ขึ้นวันนี้','o'],['tmr','ขึ้นพรุ่งนี้','n'],['up','ที่จะขึ้นทั้งหมด','b']].map(([k,l,c])=>{const ls=cnt(k),u=npUnpr(ls);return `<button type="button" class="np-k ${c} ${NTAB===k?'on':''}" data-t="${k}"><b>${ls.length?npBranchN(ls):0}</b><span>${l}<small>${ls.length?`DO ${npDoN(ls)} ใบ · ยังไม่ Print ${u}`:'ไม่มีรายการ'}</small></span></button>`}).join('');
+    $('#npDocs').onclick=e=>{const cb=e.target.closest('[data-cp]');if(cb)return npCopyBr(+cb.dataset.cp,cb);const d=e.target.closest('[data-do]');if(d){e.stopPropagation();return npCopy(d.dataset.do)}
+      const mk=e.target.closest('[data-mk]');if(mk)return npMarkBr(mk.dataset.mk,mk);const sm=e.target.closest('[data-sm]');if(sm)return npMkMenu(sm)};
+    $('#npDocs').addEventListener('toggle',e=>{const x=e.target;if(x.matches&&x.matches('details[data-op]')){if(x.open)NOPEN.add(x.dataset.op);else NOPEN.delete(x.dataset.op)}},true)}
+  const cnt=t=>NJ.filter(j=>npTabOk(t,j)),my=npMySecs(),S=npSecs(),who=my.length&&my.length<S.length?'ส่วนงานฉัน':'';
+  $('#npKp').innerHTML=[['today','ขึ้นวันนี้','o'],['tmr','ขึ้นพรุ่งนี้','n'],['up','ที่จะขึ้นทั้งหมด','b']].map(([k,l,c])=>{const ls=cnt(k),u=npUndone(ls);return `<button type="button" class="np-k ${c} ${NTAB===k?'on':''}" data-t="${k}"><b>${ls.length?npBranchN(ls):0}</b><span>${l}<small>${ls.length?`DO ${npDoN(ls)} ใบ · ${u?`ยังไม่ครบ ${u}`:'ครบแล้ว'}`:'ไม่มีรายการ'}</small></span></button>`}).join('');
   $('#npTabs').innerHTML=NP_TABS.map(([k,l])=>`<button type="button" data-t="${k}" class="${NTAB===k?'on':''}">${l} <b>${npBranchN(cnt(k))}</b></button>`).join('');
-  const q=$('#npQ').value.trim(),ls=NJ.filter(j=>npTabOk(NTAB,j)&&npMatch(j,q)).sort((a,b)=>NTAB==='past'?(b.loadDate.localeCompare(a.loadDate)||a.docNo.localeCompare(b.docNo)):(a.loadDate.localeCompare(b.loadDate)||a.cust.localeCompare(b.cust,'th')||a.docNo.localeCompare(b.docNo)));
+  const q=$('#npQ').value.trim(),ql=q.toLowerCase(),sapHit=j=>!!q&&(j.dos||[]).some(d=>(NSAP.get(d)||[]).some(l=>[l.mat,l.desc,l.sloc,l.batch].some(x=>String(x||'').toLowerCase().includes(ql))));
+  const ls=NJ.filter(j=>npTabOk(NTAB,j)&&(npMatch(j,q)||sapHit(j))).sort((a,b)=>NTAB==='past'?(b.loadDate.localeCompare(a.loadDate)||a.docNo.localeCompare(b.docNo)):(a.loadDate.localeCompare(b.loadDate)||a.cust.localeCompare(b.cust,'th')||a.docNo.localeCompare(b.docNo)));
   const show=ls.slice(0,600),grp=[];show.forEach(j=>{const g=grp[grp.length-1];if(g&&g.d===j.loadDate)g.ls.push(j);else grp.push({d:j.loadDate,ls:[j]})});
   NBR=[];const cp=npCpGet();
-  $('#npDocs').innerHTML=!NP_AT?'<div class="card np-empty">กำลังโหลด…</div>':grp.length?grp.map(g=>{const bs=npBranches(g.ls).sort((a,b)=>npPrSt(a.ls)==='all'?(npPrSt(b.ls)==='all'?0:1):npPrSt(b.ls)==='all'?-1:0),u=bs.filter(b=>npPrSt(b.ls)!=='all').length;
-      return `<section class="card np-g"><header class="np-gh"><b>ขึ้น ${esc(npDayL(g.d))}</b><span>${bs.length} สาขา · DO ${bs.reduce((s,b)=>s+b.dos.length,0)} ใบ · ${u?`<i class="np-gu">ยังไม่ Print ${u}</i>`:'<i class="np-gok">Print ครบ</i>'}</span></header>${bs.map(b=>npBrHTML(g.d,b,cp)).join('')}</section>`}).join('')
+  $('#npDocs').innerHTML=!NP_AT?'<div class="card np-empty">กำลังโหลด…</div>':grp.length?grp.map(g=>{const bs=npBranches(g.ls).map(b=>Object.assign(b,{done:npBrDone(b.ls)})).sort((a,b)=>a.done-b.done),u=bs.filter(b=>!b.done).length;
+      return `<section class="card np-g"><header class="np-gh"><b>ขึ้น ${esc(npDayL(g.d))}</b><span>${bs.length} สาขา · DO ${bs.reduce((s,b)=>s+b.dos.length,0)} ใบ · ${u?`<i class="np-gu">${who?who+' ':''}ยังไม่ครบ ${u}</i>`:`<i class="np-gok">${who?who+' ':''}ครบแล้ว</i>`}</span></header>${bs.map(b=>npBrHTML(g.d,b,cp)).join('')}</section>`}).join('')
     :`<div class="card np-empty">${q?'ไม่พบรายการที่ตรงกับคำค้น':NTAB==='past'?'ไม่มีรายการย้อนหลัง':'ยังไม่มีรายการแจ้งเตรียม'}</div>`;
-  $$('#npDocs input[data-part]').forEach(x=>{x.indeterminate=true});
-  $('#npFoot').textContent=ls.length?`"คัดลอก DO" = ทุก DO ของสาขานั้นในวันที่ขึ้นเดียวกัน (1 DO ต่อบรรทัด · วางใน SAP ได้ทันที) · แตะเลข DO เดี่ยวเพื่อคัดลอกเลขเดียว · ข้อมูลย้อนหลัง 60 วัน`:''}
+  $('#npFoot').textContent=ls.length?`ทุกส่วนงานของ WH ต้องติ๊ก "Print เรียบร้อย" หรือ "ไม่มีงาน" ทุกสาขา · "คัดลอก DO" = ทุก DO ของสาขา (1 DO ต่อบรรทัด · วางใน SAP ได้ทันที) · DO เส้นประ = ยังไม่มีข้อมูล SAP · ข้อมูลย้อนหลัง 60 วัน`:''}
 /** รวมใบแจ้งของลูกค้า + สาขาเดียวกัน (ในวันที่ขึ้นเดียวกัน) → DO ไม่ซ้ำ ตามลำดับใบแจ้ง */
 function npBranches(ls){const m=new Map();ls.forEach(j=>{const k=(j.cust+'|'+(j.branch||'')).toLowerCase().replace(/\s+/g,' ').trim();let b=m.get(k);
     if(!b)m.set(k,b={k,cust:j.cust,branch:j.branch||'',ls:[],dos:[]});b.ls.push(j);(j.dos||[]).forEach(d=>{if(!b.dos.includes(d))b.dos.push(d)})});return [...m.values()]}
-const npBranchN=ls=>new Set(ls.map(j=>j.loadDate+'|'+(j.cust+'|'+(j.branch||'')).toLowerCase().replace(/\s+/g,' ').trim())).size;
-/** สถานะ Print ของกลุ่มใบแจ้ง: all = Print ครบ · part = มีใบแจ้งใหม่/แก้หลัง Print · none */
-const npPrSt=ls=>{const n=ls.filter(j=>j.printedAt).length;return n&&n===ls.length?'all':n?'part':'none'};
-/** จำนวนสาขา (ต่อวันที่ขึ้น) ที่ยังไม่ Print ครบ */
-function npUnpr(ls){const m=new Map();ls.forEach(j=>{const k=j.loadDate+'|'+(j.cust+'|'+(j.branch||'')).toLowerCase().replace(/\s+/g,' ').trim();m.set(k,(m.get(k)||[]).concat(j))});return [...m.values()].filter(g=>npPrSt(g)!=='all').length}
-const npCanPrint=()=>!!ME&&(ME.group==='WH'||ME.role==='ADMIN');
-/** ป้ายสถานะ Print (ผู้แจ้ง / ผู้ที่ติ๊กไม่ได้เห็น) */
-function npPrBadge(ls){const st=npPrSt(ls),p=ls.filter(j=>j.printedAt).sort((a,b)=>b.printedAt.localeCompare(a.printedAt))[0];
-  return st==='all'?`<span class="np-ps ok">🖨 WH Print แล้ว<small>${esc(p.printedBy)} · ${esc(fmtDT(p.printedAt))}</small></span>`:st==='part'?'<span class="np-ps part">🖨 Print แล้วบางส่วน<small>มีใบแจ้งใหม่ / แก้หลัง Print</small></span>':'<span class="np-ps">รอ WH Print</span>'}
+/** ป้ายสถานะในหน้าผู้แจ้ง: ทุกส่วนงาน WH ครบหรือยัง + SAP */
+function npReqBadge(j){const S=npSecs(),st=S.map(s=>npSecSt([j],s).st),p=st.filter(x=>x==='print').length,n=st.filter(x=>x==='none').length,w=S.length-p-n,ns=(j.dos||[]).filter(d=>!NSAP.has(d)).length;
+  const b=!S.length?'<span class="np-ps">รอ WH Print</span>':`<span class="np-ps ${!w?'ok':p+n?'part':''}">${!w?'✓ WH ครบทุกส่วนงาน':p+n?`WH ทำแล้ว ${p+n}/${S.length} ส่วนงาน`:'รอ WH Print'}<small>${p+n?[p?`Print ${p}`:'',n?`ไม่มีงาน ${n}`:''].filter(Boolean).join(' · '):`${S.length} ส่วนงาน`}</small></span>`;
+  return b+(ns?`<span class="np-sapw">รอ Center วาง SAP ${ns} DO</span>`:'<span class="np-sapok">SAP ครบ</span>')}
 /** คัดลอกแล้ว (จำในเครื่อง 30 วัน) — ถ้า DO ของสาขาเปลี่ยนหลังคัดลอก ปุ่มกลับเป็น "คัดลอก" ให้เห็นว่ามีของใหม่ */
 const npCpK=()=>'np_cp_'+(ME?ME.emp:'');
 function npCpGet(){return LS.get(npCpK(),{})||{}}
 function npCpSet(sig,on){const o=npCpGet(),lim=addDays(-30);Object.keys(o).forEach(k=>{if(k.slice(0,10)<lim)delete o[k]});if(on)o[sig]=1;else delete o[sig];LS.set(npCpK(),o)}
-function npBrHTML(d,b,cp){const sig=d+'|'+b.k+'|'+b.dos.join(','),label=b.cust+(b.branch?' · '+b.branch:''),i=NBR.push({sig,dos:b.dos,label,ls:b.ls})-1,done=!!cp[sig],st=npPrSt(b.ls);
-  const rms=[...new Set(b.ls.map(j=>j.remark).filter(Boolean))],by=[...new Set(b.ls.map(j=>j.by))].join(', ');
-  const pr=npCanPrint()?`<label class="np-pt ${st}" title="ติ๊กเมื่อ Print ใบเตรียมของสาขานี้แล้ว"><input type="checkbox" data-pr="${i}" ${st==='all'?'checked':''} ${st==='part'?'data-part':''}><span>${st==='part'?'Print ใหม่ — มีใบแจ้งเพิ่ม/แก้':'Print เรียบร้อย'}</span></label>`:npPrBadge(b.ls);
-  return `<div class="np-br ${st==='all'?'pr':''}"><div class="np-bh"><div class="np-c"><b>${esc(b.cust)}</b><span>${b.branch?esc(b.branch):'ไม่มีสาขา'}</span></div>
-    <div class="np-ba"><button type="button" class="btn sm np-cp ${done?'done':''}" data-cp="${i}" title="คัดลอก DO ทั้งหมดของสาขานี้ (1 DO ต่อบรรทัด)">${done?'✓ คัดลอกแล้ว':'📋 คัดลอก '+b.dos.length+' DO'}</button>${pr}</div></div>
+const NP_STL={print:'Print เรียบร้อย',none:'ไม่มีงาน',part:'มีใบแจ้งใหม่ / แก้ไข — ดูใหม่',wait:'ยังไม่ติ๊ก'};
+function npBrHTML(d,b,cp){const sig=d+'|'+b.k+'|'+b.dos.join(','),label=b.cust+(b.branch?' · '+b.branch:''),i=NBR.push({sig,dos:b.dos,label,ls:b.ls})-1,done=!!cp[sig];
+  const S=npSecs(),my=npMySecs(),many=my.length>1,lines=b.dos.flatMap(x=>NSAP.get(x)||[]),noSap=b.dos.filter(x=>!NSAP.has(x)),cnt=s=>lines.filter(l=>npSl2f(l.sloc)===s).length,blank=lines.filter(l=>!l.sloc).length;
+  const rms=[...new Set(b.ls.map(j=>j.remark).filter(Boolean))],by=[...new Set(b.ls.map(j=>j.by))].join(', '),op=d+'|'+b.k;
+  const chips=S.map(s=>{const x=npSecSt(b.ls,s),t=`${s} · ${NP_STL[x.st]}${x.by?` · ${x.by} ${fmtDT(x.at)}`:''}`,ic=x.st==='print'?'🖨':x.st==='none'?'—':x.st==='part'?'!':'';
+    return many&&my.includes(s)?`<button type="button" class="np-sc ${x.st} my" data-sm="${i}|${esc(s)}" title="${esc(t)} — แตะเพื่อติ๊ก">${esc(s)}${ic?`<b>${ic}</b>`:''}</button>`:`<span class="np-sc ${x.st}${my.includes(s)?' my':''}" title="${esc(t)}">${esc(s)}${ic?`<b>${ic}</b>`:''}</span>`}).join('');
+  let mine='';if(my.length===1){const s=my[0],x=npSecSt(b.ls,s),hint=noSap.length===b.dos.length?'<em class="w">รอ Center วาง SAP</em>':cnt(s)?`SAP: <b>${cnt(s)}</b> รายการของ ${esc(s)}`:`SAP: <em>ไม่มีรายการของ ${esc(s)}</em>`;
+    mine=`<div class="np-my ${x.st}"><div class="np-myt"><span>ส่วนงาน <b>${esc(s)}</b>${x.st==='part'?' · <em class="w">มีใบแจ้งใหม่ / แก้ไข — ติ๊กใหม่</em>':x.by?` · ${esc(x.by)} ${esc(fmtDT(x.at))}`:''}</span><small>${hint}${noSap.length&&noSap.length<b.dos.length?` · <em class="w">รอ SAP ${noSap.length} DO</em>`:''}</small></div>
+      <div class="np-myb"><button type="button" class="btn sm np-mkp ${x.st==='print'?'on':''}" data-mk="${i}|${esc(s)}|${x.st==='print'?'':'print'}">${x.st==='print'?'✓ ':'🖨 '}Print เรียบร้อย</button><button type="button" class="btn sm np-mkn ${x.st==='none'?'on':''}" data-mk="${i}|${esc(s)}|${x.st==='none'?'':'none'}">${x.st==='none'?'✓ ':''}ไม่มีงาน</button></div></div>`}
+  const sap=lines.length?`<details class="np-sapd" data-op="${esc(op)}" ${NOPEN.has(op)?'open':''}><summary>รายการ SAP <b>${lines.length}</b> รายการ${my.length===1?` · ของ ${esc(my[0])} <b>${cnt(my[0])}</b>`:''}${blank?` · <em class="bad">Sloc ว่าง ${blank}</em>`:''}${noSap.length?` · <em class="w">รอ SAP ${noSap.length} DO</em>`:''}</summary><div class="np-sapt">${npSapRows(lines,{my})}</div></details>`
+    :`<p class="np-sapn">รอ Center วาง SAP (${noSap.length} DO) — ยังไม่รู้ว่ามีรายการ / Sloc อะไร</p>`;
+  return `<div class="np-br ${b.done?'pr':''}"><div class="np-bh"><div class="np-c"><b>${esc(b.cust)}</b><span>${b.branch?esc(b.branch):'ไม่มีสาขา'}</span></div>
+    <div class="np-ba"><button type="button" class="btn sm np-cp ${done?'done':''}" data-cp="${i}" title="คัดลอก DO ทั้งหมดของสาขานี้ (1 DO ต่อบรรทัด)">${done?'✓ คัดลอกแล้ว':'📋 คัดลอก '+b.dos.length+' DO'}</button></div></div>
+    <div class="np-scs" aria-label="สถานะแต่ละส่วนงาน WH">${chips}</div>${mine}
     ${rms.length?`<div class="np-rmx">${rms.map(r=>`<p>${esc(r)}</p>`).join('')}</div>`:''}
-    <div class="np-do np-bdo"><small>DO ${b.dos.length} ใบ</small>${b.dos.map(x=>`<button type="button" class="np-d" data-do="${esc(x)}" title="คัดลอก ${esc(x)}">${esc(x)}</button>`).join('')}</div>
-    <p class="np-bm">${b.ls.length} ใบแจ้ง · ${esc(by)} · ส่ง ${esc([...new Set(b.ls.map(j=>fmtD(j.shipDate)))].join(', '))}${st!=='none'?` · ${[...new Set(b.ls.filter(j=>j.printedAt).map(j=>`🖨 ${esc(j.printedBy)} ${esc(fmtDT(j.printedAt))}`))].slice(0,2).join(' · ')}`:''}</p></div>`}
+    <div class="np-do np-bdo"><small>DO ${b.dos.length} ใบ</small>${b.dos.map(x=>`<button type="button" class="np-d ${NSAP.has(x)?'':'nos'}" data-do="${esc(x)}" title="คัดลอก ${esc(x)}${NSAP.has(x)?'':' · ยังไม่มีข้อมูล SAP'}">${esc(x)}</button>`).join('')}</div>
+    ${sap}<p class="np-bm">${b.ls.length} ใบแจ้ง · ${esc(by)} · ส่ง ${esc([...new Set(b.ls.map(j=>fmtD(j.shipDate)))].join(', '))}</p></div>`}
 function npCopyBr(i,btn){const x=NBR[i];if(!x)return;copyText(x.dos.join('\r\n'),`คัดลอก DO ${x.dos.length} ใบ · ${esc(x.label)}`);npCpSet(x.sig,true);if(btn){btn.classList.add('done');btn.textContent='✓ คัดลอกแล้ว'}}
-/** ติ๊ก / เอาติ๊ก Print ทั้งสาขา (ใบแจ้งทุกใบของลูกค้า + สาขา ในวันที่ขึ้นนั้น) */
-async function npPrintBr(i,el){const x=NBR[i];if(!x)return;const on=npPrSt(x.ls)!=='all',docs=(on?x.ls.filter(j=>!j.printedAt):x.ls).map(j=>j.docNo);el.disabled=true;
-  try{const r=await npApi('npPrint',{docNos:docs,on});(r.jobs||[]).forEach(npPut);npAfter();toast(on?`🖨 Print เรียบร้อย · ${esc(x.label)}`:`เอาติ๊ก Print ออก · ${esc(x.label)}`,'okk')}
+/** หัวหน้า WH / ADMIN (หลายส่วนงาน): แตะป้ายส่วนงาน → เลือกสถานะ */
+function npMkMenu(btn){const [i,s]=btn.dataset.sm.split('|');let m=$('#npMk');
+  if(!m){m=document.createElement('div');m.id='npMk';m.className='np-mk';document.body.appendChild(m);const off=e=>{if(!e.target.closest||!e.target.closest('#npMk,[data-sm]'))m.classList.remove('on')};
+    document.addEventListener('click',off,true);addEventListener('scroll',()=>m.classList.remove('on'),true);m.onclick=e=>{const k=e.target.closest('[data-mk]');if(k){m.classList.remove('on');npMarkBr(k.dataset.mk)}}}
+  const x=NBR[+i],st=x?npSecSt(x.ls,s).st:'wait';
+  m.innerHTML=`<b>${esc(s)} <small>${esc(NP_STL[st])}</small></b><button type="button" data-mk="${i}|${esc(s)}|print" class="${st==='print'?'on':''}">🖨 Print เรียบร้อย</button><button type="button" data-mk="${i}|${esc(s)}|none" class="${st==='none'?'on':''}">ไม่มีงาน</button><button type="button" data-mk="${i}|${esc(s)}|">ล้างสถานะ</button>`;
+  const r=btn.getBoundingClientRect();m.classList.add('on');m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.left))+'px';m.style.top=(r.bottom+6+m.offsetHeight>innerHeight?Math.max(8,r.top-6-m.offsetHeight):r.bottom+6)+'px'}
+/** ติ๊กสถานะของส่วนงาน (ใบแจ้งทุกใบของลูกค้า + สาขา ในวันที่ขึ้นนั้น) · mark '' = ล้าง */
+async function npMarkBr(spec,el){const [i,s,mk]=spec.split('|'),x=NBR[+i];if(!x)return;if(el)el.disabled=true;
+  try{const r=await npApi('npMark',{docNos:x.ls.map(j=>j.docNo),sec:s,mark:mk});(r.jobs||[]).forEach(npPut);npAfter();
+    toast(mk==='print'?`🖨 ${esc(s)} Print เรียบร้อย · ${esc(x.label)}`:mk==='none'?`${esc(s)} ไม่มีงาน · ${esc(x.label)}`:`ล้างสถานะ ${esc(s)} · ${esc(x.label)}`,'okk')}
   catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad');renderNp()}}
-/* ---- หน้าผู้แจ้ง "แจ้งเตรียม" / "Urgent" (nm): รายการที่ฉันแจ้ง (หรือทุกคน) + สถานะ WH Print ---- */
+/* ---- หน้าผู้แจ้ง "แจ้งเตรียม" / "Urgent" (nm): รายการที่ฉันแจ้ง (หรือทุกคน) + สถานะ WH ทุกส่วนงาน + SAP ---- */
 function renderNpReq(){const box=$('#npReq');if(!box||!ME)return;const lead=['SV_SUP','SV_LEAD','ADMIN'].includes(ME.role);
   if(box.dataset.k!==ME.emp+'|'+ME.role){box.dataset.k=ME.emp+'|'+ME.role;NRALL=lead;
     box.innerHTML=`<div class="np-kp fx" id="nrKp"></div>
@@ -7567,20 +7693,87 @@ function renderNpReq(){const box=$('#npReq');if(!box||!ME)return;const lead=['SV
       if(!e.target.closest('button,a,input'))c.classList.toggle('open')}}
   const base=NJ.filter(j=>NRALL||j.byEmp===ME.emp),cnt=t=>base.filter(j=>npTabOk(t,j));
   if($('#nrAll')){$('#nrAll').classList.toggle('on',NRALL);$('#nrAll').textContent=NRALL?'👤 เฉพาะของฉัน':'👥 ดูของทุกคน'}
-  $('#nrKp').innerHTML=[['today','ขึ้นวันนี้','o'],['tmr','ขึ้นพรุ่งนี้','n'],['up','ที่จะขึ้นทั้งหมด','b']].map(([k,l,c])=>{const ls=cnt(k),p=ls.filter(j=>j.printedAt).length;return `<button type="button" class="np-k ${c} ${NRTAB===k?'on':''}" data-t="${k}"><b>${ls.length}</b><span>${l}<small>${ls.length?`DO ${npDoN(ls)} ใบ · WH Print ${p}/${ls.length}`:'ไม่มีรายการ'}</small></span></button>`}).join('');
+  $('#nrKp').innerHTML=[['today','ขึ้นวันนี้','o'],['tmr','ขึ้นพรุ่งนี้','n'],['up','ที่จะขึ้นทั้งหมด','b']].map(([k,l,c])=>{const ls=cnt(k),p=ls.filter(npJobDone).length;return `<button type="button" class="np-k ${c} ${NRTAB===k?'on':''}" data-t="${k}"><b>${ls.length}</b><span>${l}<small>${ls.length?`DO ${npDoN(ls)} ใบ · WH ครบ ${p}/${ls.length}`:'ไม่มีรายการ'}</small></span></button>`}).join('');
   $('#nrTabs').innerHTML=NP_TABS.map(([k,l])=>`<button type="button" data-t="${k}" class="${NRTAB===k?'on':''}">${l} <b>${cnt(k).length}</b></button>`).join('');
   const q=$('#nrQ').value.trim(),ls=base.filter(j=>npTabOk(NRTAB,j)&&npMatch(j,q)).sort((a,b)=>NRTAB==='past'?(b.loadDate.localeCompare(a.loadDate)||b.docNo.localeCompare(a.docNo)):(a.loadDate.localeCompare(b.loadDate)||b.docNo.localeCompare(a.docNo)));
   const show=ls.slice(0,400),grp=[];show.forEach(j=>{const g=grp[grp.length-1];if(g&&g.d===j.loadDate)g.ls.push(j);else grp.push({d:j.loadDate,ls:[j]})});
-  $('#nrDocs').innerHTML=!NP_AT?'<div class="card np-empty">กำลังโหลด…</div>':grp.length?grp.map(g=>`<section class="card np-g"><header class="np-gh"><b>ขึ้น ${esc(npDayL(g.d))}</b><span>${g.ls.length} ใบแจ้ง · DO ${npDoN(g.ls)} ใบ · WH Print ${g.ls.filter(j=>j.printedAt).length}/${g.ls.length}</span></header>${g.ls.map(npReqRow).join('')}</section>`).join('')
+  $('#nrDocs').innerHTML=!NP_AT?'<div class="card np-empty">กำลังโหลด…</div>':grp.length?grp.map(g=>`<section class="card np-g"><header class="np-gh"><b>ขึ้น ${esc(npDayL(g.d))}</b><span>${g.ls.length} ใบแจ้ง · DO ${npDoN(g.ls)} ใบ · WH ครบ ${g.ls.filter(npJobDone).length}/${g.ls.length}</span></header>${g.ls.map(npReqRow).join('')}</section>`).join('')
     :`<div class="card np-empty">${q?'ไม่พบรายการที่ตรงกับคำค้น':NRTAB==='past'?'ไม่มีรายการย้อนหลัง':NRALL?'ยังไม่มีรายการแจ้งเตรียม':'คุณยังไม่มีรายการแจ้งเตรียม'}${NRTAB!=='past'?'<br><button type="button" class="btn pri" onclick="npForm()">＋ แจ้งเตรียม</button>':''}</div>`;
-  $('#nrFoot').textContent=ls.length?`แสดง ${show.length} จาก ${ls.length} ใบแจ้ง · แตะรายการเพื่อดู DO / Remark ทั้งหมด · แก้ไขหลัง WH Print แล้ว → สถานะกลับเป็น "รอ WH Print"`:''}
+  $('#nrFoot').textContent=ls.length?`แสดง ${show.length} จาก ${ls.length} ใบแจ้ง · แตะรายการเพื่อดู DO / Remark ทั้งหมด · WH ทุกส่วนงานติ๊ก Print / ไม่มีงาน · แก้ไขหลัง WH ติ๊กแล้ว → ทุกส่วนงานต้องดูใหม่`:''}
 function npReqRow(j){const own=npEdit(j),N=8;
   return `<article class="np-q" data-doc="${esc(j.docNo)}"><div class="np-qm"><b>${esc(j.cust)}</b><span>${j.branch?esc(j.branch):'ไม่มีสาขา'}</span><small>${esc(j.docNo)} · แจ้งโดย ${esc(j.by)} · ${esc(fmtDT(j.createdAt))}${j.updatedAt&&j.updatedAt!==j.createdAt?` · แก้ ${esc(j.updatedBy||'')}`:''}</small></div>
    <div class="np-qn"><b>${j.dos.length}</b><span>DO</span></div>
-   <div class="np-do">${j.dos.map((d,k)=>`<button type="button" class="np-d ${k>=N?'x':''}" data-do="${esc(d)}" title="คัดลอก ${esc(d)}">${esc(d)}</button>`).join('')}${j.dos.length>N?`<span class="np-more">+${j.dos.length-N}</span>`:''}</div>
+   <div class="np-do">${j.dos.map((d,k)=>`<button type="button" class="np-d ${k>=N?'x':''} ${NSAP.has(d)?'':'nos'}" data-do="${esc(d)}" title="คัดลอก ${esc(d)}${NSAP.has(d)?'':' · ยังไม่มีข้อมูล SAP'}">${esc(d)}</button>`).join('')}${j.dos.length>N?`<span class="np-more">+${j.dos.length-N}</span>`:''}</div>
    <div class="np-rm">${j.remark?esc(j.remark):'<i>—</i>'}</div>
-   <div class="np-qs">${npPrBadge([j])}<small>ส่ง ${esc(fmtD(j.shipDate))} · สั่งงาน ${esc(fmtD(j.orderDate))}</small></div>
+   <div class="np-qs">${npReqBadge(j)}<small>ส่ง ${esc(fmtD(j.shipDate))} · สั่งงาน ${esc(fmtD(j.orderDate))}</small></div>
    <div class="np-a">${own?'<button type="button" class="btn sm" data-a="edit" title="แก้ไข">✎</button><button type="button" class="btn sm" data-a="del" title="ลบ">🗑</button>':''}</div></article>`}
+/* ---- หน้า "Center SAP" (ns · ขนส่ง (Dep. Center) + ADMIN): วางข้อมูล DO จาก SAP → จำคู่กับ DO ในใบแจ้ง · แก้ Sloc ว่าง ---- */
+const npSapUser=()=>!!ME&&(ME.role==='TRANSPORT'||ME.role==='ADMIN');
+/** DO ในใบแจ้งที่ยังไม่ขึ้น (วันนี้เป็นต้นไป) ที่ยังไม่มีข้อมูล SAP → DO → ใบแจ้ง */
+function npWaitDos(){const m=new Map();NJ.filter(j=>npTabOk('up',j)).sort((a,b)=>a.loadDate.localeCompare(b.loadDate)||a.docNo.localeCompare(b.docNo)).forEach(j=>(j.dos||[]).forEach(d=>{if(!NSAP.has(d)&&!m.has(d))m.set(d,j)}));return m}
+const npBlankN=()=>[...NSAP.values()].reduce((s,ls)=>s+ls.filter(l=>!l.sloc).length,0);
+function renderNpSap(){const box=$('#npSap');if(!box||!ME)return;
+  if(box.dataset.k!==ME.emp){box.dataset.k=ME.emp;
+    box.innerHTML=`<div class="np-kp fx" id="nsKp"></div>
+     <div class="card np-sin fx" style="--i:1"><div class="np-sint"><b>📥 วางข้อมูล DO จาก SAP</b><small>คัดลอกตารางจาก SAP / Excel (Picking Slip · Delivery · Sold-to party · Material · Description · SLoc · Batch · Delivery quantity · Net weight) → คลิกกรอบด้านล่าง → Ctrl+V · มีหัวตารางหรือไม่มีก็ได้ · DO ที่วางซ้ำ = แทนที่ข้อมูลเดิม</small></div>
+      <textarea class="in" id="nsIn" rows="2" placeholder="คลิกที่นี่แล้วกด Ctrl+V (วางข้อมูลจาก SAP)" spellcheck="false"></textarea></div>
+     <div class="card gal-tool fx" style="--i:2"><div class="seg np-tabs" id="nsTabs"></div>
+      <div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="nsQ" placeholder="ค้นหา DO / ลูกค้า / Material / Sloc" autocomplete="off" enterkeyhint="search"></div></div>
+     <div id="nsDocs"></div><p class="hint gal-foot" id="nsFoot"></p>`;
+    $('#nsIn').addEventListener('paste',e=>{const t=e.clipboardData&&e.clipboardData.getData('text');if(!t)return;e.preventDefault();npSapPreview(t)});
+    $('#nsIn').addEventListener('input',deb(()=>{const v=$('#nsIn').value;if(/\t|\n/.test(v.trim())){$('#nsIn').value='';npSapPreview(v)}},400));
+    $('#nsQ').addEventListener('input',deb(()=>renderNpSap(),150));
+    const tab=e=>{const b=e.target.closest('[data-t]');if(b){NSTAB=b.dataset.t;renderNpSap()}};$('#nsTabs').onclick=tab;$('#nsKp').onclick=tab;
+    $('#nsDocs').onclick=e=>{const s=e.target.closest('[data-sls]');if(s)return nsSaveSl(s.dataset.sls,s);const dl=e.target.closest('[data-sd]');if(dl)return nsDelAsk(dl.dataset.sd);
+      const w=e.target.closest('#nsCpW');if(w){const ds=[...npWaitDos().keys()];if(ds.length)copyText(ds.join('\r\n'),`คัดลอก DO ที่รอ SAP ${ds.length} ใบ`);return}const d=e.target.closest('[data-do]');if(d)return npCopy(d.dataset.do)};
+    $('#nsDocs').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-sl]')&&!(POP.el&&POP.el.classList.contains('on'))){e.preventDefault();const b=e.target.parentElement.querySelector('[data-sls]');if(b)nsSaveSl(b.dataset.sls,b)}})}
+  const W=npWaitDos(),BL=npBlankN(),ALL=NSAP.size;
+  $('#nsKp').innerHTML=[['wait','รอวาง SAP','o',W.size,'DO ในใบแจ้งที่ยังไม่มีข้อมูล'],['blank','Sloc ว่าง','n',BL,'รายการที่ต้องแก้'],['all','วางแล้ว','b',ALL,'DO ที่มีข้อมูล SAP']].map(([k,l,c,n,s])=>`<button type="button" class="np-k ${c} ${NSTAB===k?'on':''}" data-t="${k}"><b>${n}</b><span>${l}<small>${s}</small></span></button>`).join('');
+  $('#nsTabs').innerHTML=[['wait','รอวาง SAP',W.size],['blank','Sloc ว่าง',BL],['all','วางแล้วทั้งหมด',ALL]].map(([k,l,n])=>`<button type="button" data-t="${k}" class="${NSTAB===k?'on':''}">${l} <b>${n}</b></button>`).join('');
+  const q=$('#nsQ').value.trim().toLowerCase(),hit=(...a)=>!q||a.some(x=>String(x||'').toLowerCase().includes(q));let html='',foot='';
+  if(!NP_AT)html='<div class="card np-empty">กำลังโหลด…</div>';
+  else if(NSTAB==='wait'){const ls=[...W].filter(([d,j])=>hit(d,j.cust,j.branch,j.docNo)),grp=[];ls.forEach(([d,j])=>{const g=grp[grp.length-1];if(g&&g.d===j.loadDate)g.ls.push([d,j]);else grp.push({d:j.loadDate,ls:[[d,j]]})});
+    html=ls.length?`<div class="np-wbar"><span>DO ที่แจ้งเตรียมแล้วแต่ยังไม่มีข้อมูล SAP <b>${W.size}</b> ใบ — คัดลอกไปเปิดใน SAP แล้ววางผลกลับมาที่กรอบด้านบน</span><button type="button" class="btn sm pri" id="nsCpW">📋 คัดลอก DO ที่รอ ${W.size} ใบ</button></div>`
+      +grp.map(g=>`<section class="card np-g"><header class="np-gh"><b>ขึ้น ${esc(npDayL(g.d))}</b><span>${g.ls.length} DO</span></header><div class="np-wl">${g.ls.map(([d,j])=>`<div class="np-wr"><button type="button" class="np-d nos" data-do="${esc(d)}" title="คัดลอก ${esc(d)}">${esc(d)}</button><span><b>${esc(j.cust)}</b>${j.branch?' · '+esc(j.branch):''}</span><small>${esc(j.docNo)} · ${esc(j.by)}</small></div>`).join('')}</div></section>`).join('')
+      :`<div class="card np-empty">${q?'ไม่พบรายการที่ตรงกับคำค้น':'✓ DO ในใบแจ้งที่จะขึ้น มีข้อมูล SAP ครบแล้ว'}</div>`;
+    foot=ls.length?'แสดงเฉพาะใบแจ้งที่ขึ้นวันนี้เป็นต้นไป':''}
+  else{const ds=[...NSAP].filter(([d,ls])=>(NSTAB==='all'||ls.some(l=>!l.sloc))&&hit(d,...ls.flatMap(l=>[l.sold,l.mat,l.desc,l.sloc,l.slip]),...NJ.filter(j=>(j.dos||[]).includes(d)).flatMap(j=>[j.cust,j.branch])))
+      .sort((a,b)=>String(b[1][0].at).localeCompare(String(a[1][0].at))||a[0].localeCompare(b[0])),show=ds.slice(0,150);
+    html=show.length?show.map(([d,ls])=>nsCard(d,NSTAB==='blank'?ls:ls)).join(''):`<div class="card np-empty">${q?'ไม่พบรายการที่ตรงกับคำค้น':NSTAB==='blank'?'✓ ไม่มี Sloc ว่าง':'ยังไม่มีข้อมูล SAP — วางที่กรอบด้านบน'}</div>`;
+    foot=ds.length?`แสดง ${show.length} จาก ${ds.length} DO · ใหม่สุดก่อน · ข้อมูลย้อนหลัง 60 วัน`:''}
+  $('#nsDocs').innerHTML=html;$('#nsFoot').textContent=foot}
+function nsCard(d,ls){const js=NJ.filter(j=>(j.dos||[]).includes(d)),bl=ls.filter(l=>!l.sloc).length,h=ls[0]||{};
+  return `<article class="card np-dc" data-sdo="${esc(d)}"><header class="np-dch"><div class="np-dct"><b>DO ${esc(d)}</b><span>${esc(h.sold||'')}${h.slip?` · Picking ${esc(h.slip)}`:''}</span></div>
+    <div class="np-dcm">${js.length?js.map(j=>`<em>${esc(j.cust)}${j.branch?' · '+esc(j.branch):''} · ขึ้น ${esc(fmtD(j.loadDate))}</em>`).join(''):'<em class="w">ไม่อยู่ในใบแจ้งเตรียม</em>'}${bl?`<em class="bad">Sloc ว่าง ${bl}</em>`:''}<small>${ls.length} รายการ · ${esc(h.by||'')} ${esc(fmtDT(h.at||''))}</small>${NCANSAP?`<button type="button" class="btn sm" data-sd="${esc(d)}" title="ลบข้อมูล SAP ของ DO นี้ (วางผิด)">🗑</button>`:''}</div></header>
+    <div class="np-sapt">${npSapRows(ls,{edit:NCANSAP})}</div></article>`}
+async function nsSaveSl(key,btn){const inp=$(`#nsDocs input[data-sl="${key}"]`);if(!inp)return;const v=inp.value.trim().toUpperCase(),[d,l]=key.split('|');
+  if(!v){toast('ใส่ Sloc ก่อน','bad');return inp.focus()}btn.disabled=true;
+  try{const r=await npApi('npSapSloc',{do:d,line:+l,sloc:v});const ls=NSAP.get(d)||[],k=ls.findIndex(x=>x.line===r.row.line);if(k>=0)ls[k]=r.row;npAfter();
+    toast(`บันทึก Sloc ${esc(v)} · DO ${esc(d)}${npSl2f(v)?' · '+esc(npSl2f(v)):' · ⚠ Sloc นี้ไม่อยู่ในส่วนงาน WH'}`,npSl2f(v)?'okk':'wh')}
+  catch(e){btn.disabled=false;if(e.code!=='AUTH')toast(esc(e.message),'bad');if(e.code==='GONE')npLoad(true)}}
+function nsDelAsk(d){const ls=NSAP.get(d)||[];openForm(`<h3>ลบข้อมูล SAP ของ DO ${esc(d)}?</h3><p class="np-dq">${ls.length} รายการ · ใช้เมื่อวางผิด — DO นี้จะกลับไปอยู่ใน "รอวาง SAP" (ถ้าอยู่ในใบแจ้ง)</p>`,'🗑 ลบข้อมูล SAP',async btn=>{btn.disabled=true;
+  try{await npApi('npSapDel',{do:d});NSAP.delete(d);closeOverlays();npAfter();toast(`ลบข้อมูล SAP · DO ${esc(d)}`,'okk')}catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad')}finally{btn.disabled=false}},'bad')}
+/** แยกตารางที่วางจาก SAP / Excel → แถว {slip, do, sold, mat, desc, sloc, batch, qty, wt} · มีหัวตาราง = จับคอลัมน์ตามชื่อ · ไม่มี = ตามลำดับคอลัมน์ A–I */
+function npSapParse(t){const K=['slip','do','sold','mat','desc','sloc','batch','qty','wt'],H={slip:/picking/i,do:/^(delivery|do)$/i,sold:/sold/i,mat:/material/i,desc:/desc/i,sloc:/s\.?\s?loc/i,batch:/batch/i,qty:/quantity|qty|จำนวน/i,wt:/weight|น้ำหนัก/i};
+  let map=K.map((k,i)=>i),skip=0;const out=[];
+  String(t||'').replace(/\r\n?/g,'\n').split('\n').map(r=>r.split('\t').map(c=>npXq(c).replace(/[\u00a0\u200b\u200c\u200d\u2060\ufeff]/g,' ').replace(/\s+/g,' ').trim())).filter(r=>r.some(Boolean)).forEach(r=>{
+    if(r.some(c=>/^(delivery|do)$/i.test(c))){map=K.map(k=>r.findIndex(c=>H[k].test(c)));return}
+    const o={};K.forEach((k,i)=>{o[k]=map[i]>=0?(r[map[i]]||''):''});o.do=o.do.replace(/\s/g,'');o.sloc=o.sloc.toUpperCase();
+    if(!/^\d{6,20}$/.test(o.do)){skip++;return}out.push(o)});
+  return {rows:out,skip}}
+function npSapPreview(t){if(!npSapUser())return;const {rows,skip}=npSapParse(t);if(!rows.length)return toast('ไม่พบข้อมูล DO — คัดลอกตารางจาก SAP ให้มีคอลัมน์ Delivery (เลข DO)','bad');
+  if(rows.length>3000)return toast(`วางได้ไม่เกิน 3,000 แถวต่อครั้ง (วางมา ${rows.length} แถว) — แบ่งวางทีละส่วน`,'bad');
+  NSP=rows;rows.forEach((r,i)=>{r._i=i});const by=new Map();rows.forEach(r=>{if(!by.has(r.do))by.set(r.do,[]);by.get(r.do).push(r)});
+  const bl=rows.filter(r=>!r.sloc).length,unk=rows.filter(r=>r.sloc&&!npSl2f(r.sloc)).length,ins=[...by.keys()].filter(d=>NJ.some(j=>(j.dos||[]).includes(d))).length,rep=[...by.keys()].filter(d=>NSAP.has(d)).length;
+  openForm(`<h3>📥 ตรวจข้อมูล SAP ก่อนบันทึก</h3>
+   <div class="np-spv"><span><b>${by.size}</b> DO</span><span><b>${rows.length}</b> รายการ</span><span class="${ins<by.size?'w':'ok'}"><b>${ins}</b> DO อยู่ในใบแจ้ง</span>${rep?`<span class="w"><b>${rep}</b> DO แทนที่ข้อมูลเดิม</span>`:''}${bl?`<span class="bad"><b>${bl}</b> Sloc ว่าง — ใส่ในตารางได้เลย</span>`:''}${unk?`<span class="w"><b>${unk}</b> Sloc ไม่อยู่ในส่วนงาน WH</span>`:''}${skip?`<span><b>${skip}</b> แถวข้าม (หัวตาราง / ไม่มี DO)</span>`:''}</div>
+   <div class="np-spl">${[...by].map(([d,ls])=>{const js=NJ.filter(j=>(j.dos||[]).includes(d));return `<section><header><b>DO ${esc(d)}</b><span>${esc(ls[0].sold)}</span>${js.length?`<em>${esc(js[0].cust)}${js[0].branch?' · '+esc(js[0].branch):''} · ขึ้น ${esc(fmtD(js[0].loadDate))}</em>`:'<em class="w">ไม่อยู่ในใบแจ้งเตรียม</em>'}${NSAP.has(d)?'<em class="w">แทนที่ข้อมูลเดิม</em>':''}</header><div class="np-sapt">${npSapRows(ls,{pv:1})}</div></section>`}).join('')}</div>`,`💾 บันทึก ${by.size} DO`,npSapSave);
+  $('#modal').classList.add('np-m','np-spm')}
+async function npSapSave(btn){if(!NSP)return;$$('#modal input[data-pv]').forEach(x=>{const r=NSP[+x.dataset.pv];if(r)r.sloc=x.value.trim().toUpperCase()});
+  const bl=NSP.filter(r=>!r.sloc).length;btn.disabled=true;
+  try{const r=await npApi('npSapSave',{rows:NSP.map(({_i,...x})=>x)});npSapSet(r.sapRows||[]);(r.dos||[]).forEach(d=>{if(!(r.sapRows||[]).some(x=>x.do===d))NSAP.delete(d)});NSP=null;closeOverlays();
+    if(bl&&NSTAB==='wait')NSTAB='blank';npAfter();toast(`บันทึกข้อมูล SAP ${(r.dos||[]).length} DO${bl?` · ⚠ Sloc ว่าง ${bl} รายการ — แก้ในแท็บ "Sloc ว่าง"`:''}`,bl?'wh':'okk')}
+  catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad')}finally{btn.disabled=false}}
 function npCopy(d){const ok=()=>toast(`คัดลอก DO ${esc(d)} แล้ว`,'okk');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(d).then(ok,()=>toast('คัดลอกไม่ได้ — กดค้างที่เลขเพื่อคัดลอกเอง','bad'));else toast('คัดลอกไม่ได้ — กดค้างที่เลขเพื่อคัดลอกเอง','bad')}
 /** DO หลายเลข: คั่นด้วยเว้นวรรค / , / ขึ้นบรรทัด (วางจาก Excel ได้) → ตัวเลขล้วน ไม่ซ้ำ · ตรงกับ dosOf() ใน night-prep */
 /** ข้อความ DO ที่วางมา: ตัด "" ที่ Excel ใส่ครอบเซลล์หลายบรรทัด + อัญประกาศโค้ง + อักษรมองไม่เห็น (NBSP / zero-width / BOM) */
@@ -7591,7 +7784,7 @@ function npDupOf(dos,doc){const m={};NJ.forEach(j=>{if(j.docNo===doc)return;(j.d
 function npForm(doc){if(!npSV())return;const j=doc?NJ.find(x=>x.docNo===doc):null;if(doc&&!j)return;NDUP='';
   const v=j||{orderDate:todayISO(),loadDate:addDays(1),shipDate:addDays(1),cust:'',branch:'',dos:[],remark:''},okL=j?'💾 บันทึก':tpUser()?'🚚 แจ้งเตรียม':'🌙 แจ้งเตรียม';
   openForm(`<h3>${j?'✎ แก้ไขรายการแจ้งเตรียม <small class="np-no">'+esc(j.docNo)+'</small>':tpUser()?'🚚 แจ้งเตรียม (Urgent)':'🌙 แจ้งเตรียมสินค้า'}</h3>
-   ${j&&j.printedAt?`<p class="np-pw">🖨 WH Print รายการนี้แล้ว (${esc(j.printedBy)} · ${esc(fmtDT(j.printedAt))}) — ถ้าแก้ไข สถานะจะกลับเป็น "รอ WH Print" ให้ WH Print ใหม่</p>`:''}
+   ${j&&Object.keys(j.marks||{}).length?`<p class="np-pw">🖨 WH ติ๊กรายการนี้แล้ว ${Object.keys(j.marks).length} ส่วนงาน (${esc(Object.entries(j.marks).map(([k,v])=>k+' '+(v.m==='print'?'Print':'ไม่มีงาน')).join(', '))}) — ถ้าแก้ไข ทุกส่วนงานต้องดูใหม่</p>`:''}
    <div class="np-fm2"><div class="np-fm">
     <div class="np-f3"><label class="np-l">วันที่สั่งงาน<input class="in" type="date" id="npOd" value="${esc(v.orderDate)}"></label>
      <label class="np-l">วันที่ขึ้น<input class="in" type="date" id="npLd" value="${esc(v.loadDate)}"></label>
@@ -7639,13 +7832,14 @@ function npBrAC(q){const c=($('#npCu')||{}).value||'',cn=npNorm(c),m=new Map();
   const qn=npNorm(q);return [...m.values()].filter(o=>!qn||npNorm(o.b).includes(qn)).sort((a,b)=>(qn?npNorm(b.b).startsWith(qn)-npNorm(a.b).startsWith(qn):0)||b.last.localeCompare(a.last)||b.use-a.use).slice(0,20)
     .map(o=>({v:o.b,t:o.b,sub:`ใช้ ${o.use} ครั้ง · ขึ้นล่าสุด ${fmtD(o.last)}`}))}
 AC.npCust=q=>npCustAC(q);AC.npBr=q=>npBrAC(q);
+AC.npSloc=q=>{q=String(q||'').trim().toLowerCase();return NFAC.filter(x=>!q||x.sloc.toLowerCase().includes(q)||String(x.f).toLowerCase().includes(q)).map(x=>({v:x.sloc,t:x.sloc,sub:x.f+' · '+x.d}))};
 async function npSave(btn){const doc=$('#modal').dataset.doc||'',{out,bad}=npDos($('#npDo').value);
   const f={orderDate:$('#npOd').value,loadDate:$('#npLd').value,shipDate:$('#npSd').value,cust:npXq($('#npCu').value).trim().replace(/\s+/g,' '),branch:npXq($('#npBr').value).trim().replace(/\s+/g,' '),dos:out,remark:npXq($('#npRm').value).trim()};
   const e=[];if(!f.orderDate||!f.loadDate||!f.shipDate)e.push('ใส่วันที่ให้ครบ 3 ช่อง');else{if(f.loadDate<f.orderDate)e.push('วันที่ขึ้นต้องไม่ก่อนวันที่สั่งงาน');if(f.shipDate<f.loadDate)e.push('วันที่ส่งต้องไม่ก่อนวันที่ขึ้น')}
   if(!f.cust)e.push('ใส่ชื่อลูกค้า');if(bad.length)e.push('DO ต้องเป็นตัวเลข: '+bad.slice(0,3).join(', '));if(!out.length)e.push('ใส่ DO อย่างน้อย 1 เลข');
   if(e.length)return toast(esc(e.join(' · ')),'bad');
   const orig=doc?((NJ.find(x=>x.docNo===doc)||{}).dos||[]):[],dup=Object.keys(npDupOf(out,doc)).filter(d=>!orig.includes(d));if(dup.length&&NDUP!==dup.join()){NDUP=dup.join();return toast(`DO ${esc(dup.slice(0,3).join(', '))} มีในรายการอื่นแล้ว — ถ้าถูกต้อง กดบันทึกอีกครั้ง`,'wh')}
-  btn.disabled=true;try{const r=await npApi('npSave',{docNo:doc||undefined,f});npPut(r.job);closeOverlays();if(!doc&&!npTabOk(NTAB,r.job))NTAB=r.job.loadDate>=todayISO()?'up':'past';npAfter();
+  btn.disabled=true;try{const r=await npApi('npSave',{docNo:doc||undefined,f});npPut(r.job);closeOverlays();if(!doc&&!npTabOk(NTAB,r.job))NTAB=r.job.loadDate>=todayISO()?'up':'past';if(!doc&&!npTabOk(NRTAB,r.job))NRTAB=r.job.loadDate>=todayISO()?'up':'past';npAfter();
     toast(`${doc?'บันทึกการแก้ไข':'แจ้งเตรียม'} ${esc(r.job.cust)} · ขึ้น ${esc(fmtD(r.job.loadDate))} · DO ${r.job.dos.length} ใบ`,'okk')}
   catch(x){if(x.code!=='AUTH')toast(esc(x.message),'bad');if(x.code==='GONE')npLoad(true)}finally{btn.disabled=false}}
 function npDelAsk(doc){const j=NJ.find(x=>x.docNo===doc);if(!j||!npEdit(j))return;
