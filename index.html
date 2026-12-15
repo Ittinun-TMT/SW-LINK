@@ -3573,6 +3573,43 @@ body.phone .gal-rt tr.gal-rdt{display:block}body.phone .gal-rt tr.gal-rdt td:fir
 #noticeH{display:flex;align-items:center;gap:8px}#noticeH>span{flex:1;min-width:0}
 .bl-all{background:none;border:0;padding:2px 4px;color:var(--o6,#D65F12);font:inherit;font-size:calc(12px*var(--fz,1));font-weight:500;cursor:pointer;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
 
+/* ===================== ระบบสถานะกลาง (15 ธ.ค. 2569 · ผู้ใช้อนุมัติจากภาพตัวอย่าง "Operational clarity") =====================
+ * 6 กลุ่ม ใช้เหมือนกันทุกหน้า ทุก Project · ต่างกันทั้งเฉดและความสว่าง · ตัวอักษรบนพื้นผ่าน 4.5:1
+ * รอ/ยังไม่เริ่ม = เทา · รอตรวจ = ม่วง · กำลังทำ = น้ำเงิน · ต้องดู = ส้ม · หยุด/ไม่ผ่าน/ยกเลิก = แดง · เสร็จ = เขียว
+ * เพิ่มสถานะใหม่ → ใช้ตัวแปร --sx-* ด้านล่าง ห้ามตั้งสีเอง */
+:root{--sx-wait:#334155;--sx-wait1:#EEF1F5;--sx-wait2:#64748B;--sx-chk:#4C3DA8;--sx-chk1:#EDEBFB;--sx-chk2:#6A5AD0;
+  --sx-prog:#1E40AF;--sx-prog1:#E3ECFD;--sx-prog2:#2F5FD0;--sx-att:#9A3D07;--sx-att1:#FFF1E6;--sx-att2:#E8640F;
+  --sx-stop:#B42318;--sx-stop1:#FDECEA;--sx-stop2:#D23B2F;--sx-done:#166534;--sx-done1:#E4F4EA;--sx-done2:#1F8A4C}
+/* Link-Order: ป้ายสถานะ (stTag) */
+.tag{font-weight:600}
+.tag.wh{background:var(--sx-wait1);color:var(--sx-wait)}
+.tag.qa{background:var(--sx-chk1);color:var(--sx-chk)}
+.tag.prog{background:var(--sx-prog1);color:var(--sx-prog)}
+.tag.ret{background:var(--sx-att1);color:var(--sx-att);box-shadow:none}
+.tag.bad,.tag.muted{background:var(--sx-stop1);color:var(--sx-stop)}
+.tag.ok{background:var(--sx-done1);color:var(--sx-done)}
+.dr-hs .tag{box-shadow:0 2px 8px rgba(0,0,0,.12)}
+/* ผล QA (qaResTag) */
+.qres.ok{background:var(--sx-done1);color:var(--sx-done);border-color:#BFE3CB}
+.qres.bad{background:var(--sx-stop1);color:var(--sx-stop);border-color:#F4C3BE}
+.qres.ack{background:var(--sx-att1);color:var(--sx-att);border-color:#F7B987}
+/* แถบสีการ์ด / ตัวเลขในแถบขั้นตอน */
+.dc.st-w,.pd-hero.st-w{--c:var(--sx-wait2)}.dc.st-q,.pd-hero.st-q{--c:var(--sx-chk2)}.dc.st-p,.pd-hero.st-p{--c:var(--sx-prog2)}
+.dc.st-c,.pd-hero.st-c{--c:var(--sx-done2)}.dc.st-x,.pd-hero.st-x{--c:var(--sx-stop2)}
+.jc.st-w::before{background:var(--sx-wait2)}.jc.st-p::before{background:var(--sx-prog2)}
+.tf.wh{--c:var(--sx-wait2)}.tf.qa{--c:var(--sx-chk2)}.tf.prog{--c:var(--sx-prog2)}.tf.ok{--c:var(--sx-done2)}.tf.bad{--c:var(--sx-stop2)}.tf.muted{--c:var(--sx-wait2)}
+/* Project 2: สถานะงานจ้างชุบ (GS_CLS) + ขั้นของงาน (galPh) */
+.gal-st,.gal-st.out,.gal-st.part{background:var(--sx-prog1);color:var(--sx-prog);font-weight:600}
+.gal-st.rqs{background:var(--sx-wait1);color:var(--sx-wait)}.gal-c.rqs{border-left-color:var(--sx-wait2)}.gal-k.p b{color:var(--sx-wait)}
+.gal-st.full,.gal-st.done{background:var(--sx-done1);color:var(--sx-done)}
+.gal-st.cx{background:var(--sx-stop1);color:var(--sx-stop)}
+.gal-phs.rq{color:var(--sx-wait);background:var(--sx-wait1);border-color:#D5DBE5}
+.gal-phs.o{color:var(--sx-att);background:var(--sx-att1);border-color:#F7B987}
+.gal-phs.y{color:var(--sx-prog);background:var(--sx-prog1);border-color:#BFD1F7}
+.gal-phs.g{color:var(--sx-done);background:var(--sx-done1);border-color:#BFE3CB}
+.gal-c.out,.gal-c.part{border-left-color:var(--sx-prog2)}.gal-c.full,.gal-c.done{border-left-color:var(--sx-done2)}.gal-c.cx{border-left-color:var(--sx-stop2)}
+.gal-k.n b{color:var(--sx-prog)}.gal-k.o b{color:var(--sx-wait)}.gal-k.g b,.gal-k.b b{color:var(--sx-done)}
+
 </style>
 </head>
 <body>
@@ -4924,10 +4961,10 @@ function obxUI(){const b=$('#obx');if(!b)return;const off=navigator.onLine===fal
 $('#obx').onclick=()=>obxFlush(true);
 window.addEventListener('online',()=>{obxUI();setTimeout(()=>obxFlush(),600)});window.addEventListener('offline',obxUI);
 setInterval(()=>{if(OBX.length&&navigator.onLine!==false)obxFlush()},20000);
-/* ===================== สรุปภาพรวม (หัวหน้า) =====================
+/* ===================== สรุปภาพรวม (ทุก User · ยกเว้นหน้าจอมือถือ — 15 ธ.ค. 2569) =====================
  * ช่วงเวลา = ใบสั่งงานที่สร้างใน 7 / 14 / 30 วันล่าสุด · "ตอนนี้" (ค้าง / เลยกำหนด) = สถานะปัจจุบัน ไม่ขึ้นกับช่วงเวลา
  * เวลาแต่ละช่วงใช้ "มัธยฐาน" (ไม่เพี้ยนเพราะงานค้างนานผิดปกติไม่กี่ใบ) — ค่าเฉลี่ยอยู่ใน tooltip / ตาราง */
-const isDashRole=()=>!!ME&&['ADMIN','SV_LEAD','SV_SUP','QA_LEAD','WH_LEAD','WH_SUP'].includes(ME.role);
+const isDashRole=()=>!!ME&&!isPhone();   // เดิมเฉพาะหัวหน้า → ผู้ใช้สั่งเปิดให้ทุกคน (ข้อมูลตามสิทธิ์ที่แต่ละคนเห็นอยู่แล้ว) · หน้าจอมือถือ (WH_OP / QA ที่เลือกมือถือ) ไม่มีเมนูนี้
 let DBP=7,DBG=null,DBS=null;
 const tms=v=>{if(!v)return NaN;const t=new Date(String(v).replace(' ','T')).getTime();return t};
 const hrsBetween=(a,b)=>{const x=tms(a),y=tms(b);return isFinite(x)&&isFinite(y)&&y>=x?(y-x)/36e5:null};
@@ -5202,7 +5239,7 @@ function tourSteps(){const S=[],ph=isPhone(),lead=isDashRole(),g=ME.group,add=(s
     add('#whList .dc','แตะการ์ดเพื่อทำงาน','▶ เริ่ม → กรอกจำนวน / Heat No. / ตำแหน่ง → แนบรูป (ไม่บังคับ) → ✓ เตรียมเสร็จ','wh')}
   if(g==='WH'&&!ph){add('#whKpis','ภาพรวมงาน','ซ้าย = งานค้าง (ยกไปจนกว่าจะปิด) · ขวา = ปิดงานวันนี้ (นับใหม่ทุกวัน) — กดตัวเลขเพื่อกรอง กดซ้ำเพื่อยกเลิก','wh');add('#whTabs','แท็บตามขั้นตอน','QA คัดสภาพ → รอเตรียม → กำลังเตรียม → เสร็จวันนี้','wh');
     add('#whSearch','ค้นหา / สแกน','สแกน Barcode หรือพิมพ์เลขที่เอกสาร แล้วกด Enter','wh');add('#whList .dc','การ์ด 1 ใบ = 1 เลขที่เอกสาร','กดเพื่อเปิด · ติ๊กหลายใบแล้วเริ่มพร้อมกันได้','wh')}
-  if(lead)add('.nav-it[data-v=db]','สรุปภาพรวม (หัวหน้า)','เวลาแต่ละช่วง งานล่าช้า No stock / QA ไม่ผ่าน แยกตามทีมและโรงงาน',null);
+  if(lead)add('.nav-it[data-v=db]','สรุปภาพรวม','เวลาแต่ละช่วง งานล่าช้า No stock / QA ไม่ผ่าน แยกตามทีมและโรงงาน',null);
   if(ph)add('#pNav [data-n=me]','เมนู "ฉัน"','ขยายตัวอักษร · อัปเดตข้อมูล · ดูคำแนะนำนี้อีกครั้ง · ออกจากระบบ',null);
   else add('#fzRow','ขนาดตัวอักษร','อ่านไม่ถนัด กด ก ใหญ่ขึ้นได้ · ดูคำแนะนำนี้อีกครั้งได้จากปุ่มด้านล่าง',null);
   return S}
@@ -5235,7 +5272,7 @@ function shakeEl(el){el.classList.remove('shake');void el.offsetWidth;el.classLi
 const uiKey=()=>'svwh_ui_'+ME.emp,uiFlex=()=>!!ME&&ME.group==='QA';
 function uiPhone(){if(ME.role==='WH_OP')return true;if(!uiFlex())return false;const v=LS.get(uiKey(),'');return v?v==='phone':window.innerWidth<=820}
 function applyUI(){document.body.classList.toggle('phone',uiPhone());const b=$('#btnUI');if(b){b.hidden=!uiFlex();const ph=isPhone();b.dataset.tip=ph?'ใช้หน้าจอคอม':'ใช้หน้าจอมือถือ';b.innerHTML=`<span class="sb-ic">${ph?'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>':'<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>'}</span><span class="sb-tx">${ph?'ใช้หน้าจอคอม':'ใช้หน้าจอมือถือ'}</span>`}}
-function switchUI(){LS.set(uiKey(),isPhone()?'desk':'phone');closeOverlays();QDOC=null;document.body.classList.remove('navopen');applyUI();renderView();window.scrollTo(0,0);toast(isPhone()?'📱 เปลี่ยนเป็นหน้าจอมือถือแล้ว':'🖥️ เปลี่ยนเป็นหน้าจอคอมแล้ว','okk')}
+function switchUI(){LS.set(uiKey(),isPhone()?'desk':'phone');closeOverlays();QDOC=null;document.body.classList.remove('navopen');applyUI();buildNav();go(curView,true);window.scrollTo(0,0);toast(isPhone()?'📱 เปลี่ยนเป็นหน้าจอมือถือแล้ว':'🖥️ เปลี่ยนเป็นหน้าจอคอมแล้ว','okk')}
 $('#btnUI').onclick=switchUI;$('#btnTour').onclick=()=>startTour(true);
 $('#btnOut').onclick=async()=>{if(!await uiConfirm('ออกจากระบบ?',L.length?`มี ${L.length} รายการที่ยังไม่ได้ส่ง — บันทึกเป็นร่างไว้แล้ว เข้าระบบครั้งหน้ายังอยู่`:'',{ok:'ออกจากระบบ'}))return;api('logout').catch(()=>{});toLogin('ออกจากระบบแล้ว')};
 
