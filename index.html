@@ -1144,7 +1144,7 @@ em.qa{background:var(--qa1);color:var(--qa)}em.wh{background:var(--o1);color:var
 .tki .m{min-width:0;display:flex;flex-direction:column}.tki .m code{font-size:calc(12px*var(--fz,1));color:var(--n7)}.tki .m small{font-size:calc(11.5px*var(--fz,1));color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tki .q{text-align:right;font-weight:500;color:var(--n8)}.tki .q small{font-weight:300;font-size:calc(11px*var(--fz,1));color:var(--muted);margin-left:3px}
 .tki .sl{font-size:calc(12.5px*var(--fz,1));color:var(--n7);display:flex;flex-direction:column;line-height:1.3}.tki .sl small{font-size:calc(11px*var(--fz,1));color:var(--muted)}
-.tki .s{display:flex}.tki .a{display:flex;align-items:center;justify-content:flex-end;gap:4px}.tki .a i{font-style:normal;color:var(--muted2);font-size:calc(18px*var(--fz,1))}
+.tki .s{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}.tki .s .qres{margin-left:0}.tki .a{display:flex;align-items:center;justify-content:flex-end;gap:4px}.tki .a i{font-style:normal;color:var(--muted2);font-size:calc(18px*var(--fz,1))}
 .stp{display:flex;align-items:center}
 .stp b{width:12px;height:12px;border-radius:50%;border:2px solid #CFD8E5;background:#fff;flex:none;position:relative}
 .stp b.d{background:var(--ok);border-color:var(--ok)}.stp b.c{background:var(--o4);border-color:var(--o4);box-shadow:0 0 0 4px rgba(243,112,33,.18);animation:blink 2s infinite}
@@ -1444,7 +1444,7 @@ body.phone .wd-bc{margin-left:14px;margin-right:14px;flex-wrap:wrap}body.phone .
 .pd-mat>div:first-child{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.pd-mat code{align-self:flex-start;font-size:calc(12.5px*var(--fz,1));color:var(--n7);background:var(--n05);border-radius:7px;padding:1px 8px}.pd-mat span{font-size:calc(14px*var(--fz,1));line-height:1.35}
 .pd-q{display:flex;align-items:baseline;gap:3px;flex:none}.pd-q b{font-size:calc(34px*var(--fz,1));font-weight:600;color:var(--n8);line-height:1}.pd-q small{color:var(--muted)}
 .pd-bc{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border-radius:12px;background:#fff;border:1px solid var(--line2);cursor:zoom-in}
-.pd-bc .bc{width:100%;height:56px}.pd-bc span{font-size:calc(14px*var(--fz,1));letter-spacing:2px;font-variant-numeric:tabular-nums;color:#000}
+.pd-bc.pd-bc2{margin-top:0}.pd-bc .bc{width:100%;height:56px}.pd-bc span{font-size:calc(14px*var(--fz,1));letter-spacing:2px;font-variant-numeric:tabular-nums;color:#000}
 .pd-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pd-chips>div{background:#fff;border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;min-width:0}.pd-chips small{font-size:calc(11px*var(--fz,1));color:var(--muted)}.pd-chips b{font-size:calc(14px*var(--fz,1));font-weight:500;color:var(--n8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pd-rm{background:#FFF4EA;border-left:4px solid var(--o4);border-radius:12px;padding:10px 12px;font-size:calc(14px*var(--fz,1));color:#7A3A0C;white-space:pre-line}.pd-rm small{display:block;font-size:calc(11.5px*var(--fz,1));color:#B65310;margin-bottom:2px}
@@ -1966,6 +1966,12 @@ body.phone.navmini .sb .nav-it,body.phone.navmini .sb-row{width:224px}
 /* ===== 1.11 · ผล QA + WH ยกเลิกงาน ===== */
 .qres{display:inline-flex;align-items:center;gap:3px;font-size:calc(11px*var(--fz,1));font-weight:600;line-height:1;padding:3px 7px;border-radius:999px;white-space:nowrap;margin-left:4px;flex:0 0 auto;border:1px solid transparent}
 .qres.ok{background:#E3F6EC;color:#13804B;border-color:#BFE6CF}
+.qres.ack{background:#FFF1E2;color:#B4520C;border-color:#F7C48A}
+.qak{display:flex;flex-direction:column;gap:3px;background:#FFF4E5;border:1px solid #F7C48A;border-left:4px solid #F37021;border-radius:12px;padding:9px 12px;color:#7A3A0C;font-size:calc(13px*var(--fz,1));line-height:1.45}
+.qak b{font-size:calc(13.5px*var(--fz,1));color:#B4520C}.qak span{white-space:pre-line}.qak small{color:#A0643A}
+.qak.wd-qak{margin:10px 22px 0}.qak.dc-qak{margin-top:8px}.qak.qak-pv{margin:8px 0 12px}
+body.phone .qak.wd-qak{margin-left:14px;margin-right:14px}@media(max-width:600px){.qak.wd-qak{margin-left:14px;margin-right:14px}}
+.qak-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qak-btn{margin-top:8px;width:100%}.pd-fin .qak-f{display:block;margin-top:4px;font-size:calc(12px*var(--fz,1));color:#B4520C;white-space:normal}
 .qres.bad{background:#FDE8E8;color:#B42323;border-color:#F5C2C2}
 .wcx{background:#FFF1F1!important;border:1px solid #F3C5C5!important;color:#8E1F1F!important}
 .wcx b{color:#B42323}.wcx small{color:#8A6A6A}
@@ -2785,7 +2791,7 @@ body.phone .tki-ret>span{flex-basis:100%;min-width:0}body.phone .tki-ret .btn{fl
 .rf-cuh{margin:8px 0 0;font-size:calc(12px*var(--fz,1));color:var(--muted)}.rf-cuh b{color:var(--n8)}
 /* หน้าติดตามงาน: รายการเรียงตามเลขที่เอกสาร (ไม่จัดกลุ่มตาม SO) */
 .tk-flat{padding:0;overflow:hidden}.tk-flat .tkc-l{border-top:0}
-.tkf-h,.tki.tkf{display:grid;grid-template-columns:118px minmax(170px,1.15fr) minmax(0,1.5fr) 64px 78px 112px 132px 40px;gap:10px;align-items:center;padding:8px 16px}
+.tkf-h,.tki.tkf{display:grid;grid-template-columns:118px minmax(170px,1.15fr) minmax(0,1.5fr) 64px 78px 112px 214px 40px;gap:10px;align-items:center;padding:8px 16px}
 .tkf-h{background:var(--n05,#F5F7FB);border-bottom:1px solid var(--line);font-size:calc(11.5px*var(--fz,1));font-weight:600;color:var(--muted)}
 .tkf-h .r{text-align:right}
 .tkf-sort{border:0;background:none;padding:0;font:inherit;color:var(--n7);cursor:pointer;text-align:left;display:flex;flex-direction:column;line-height:1.2}
@@ -2805,7 +2811,7 @@ body.phone .tki-ret>span{flex-basis:100%;min-width:0}body.phone .tki-ret .btn{fl
   .tki.tkf{grid-template-columns:minmax(0,1fr) auto;row-gap:5px;padding:10px 12px}
   .tki.tkf .d{grid-column:1;flex-direction:row;align-items:center;gap:8px}.tki.tkf .q{grid-column:2;grid-row:1}
   .tki.tkf .so{grid-column:1/3}.tki.tkf .m{grid-column:1/3}.tki.tkf .sl{display:none}
-  .tki.tkf .stp{grid-column:1;justify-self:start}.tki.tkf .s{grid-column:2;justify-self:end}.tki.tkf .a{display:none}
+  .tki.tkf .stp{grid-column:1;justify-self:start}.tki.tkf .s{grid-column:2;justify-self:end;justify-content:flex-end}.tki.tkf .a{display:none}
 }
 .tk-flat+.tk-more{margin-top:12px}
 /* WH มือถือ: ปุ่มท้ายเอกสารไม่ตัดคำ */
@@ -4007,13 +4013,17 @@ async function api1(action,data={},onBytes,url){const U=url||API_URL;
   return j}
 /** เรียงเลขเอกสารได้ทั้งแบบเดิม 2612000001 และแบบใหม่ 26-12-0001 */
 const docSort=d=>{d=String(d||'');const m=d.match(/^(\d{2})-(\d{2})-(\d+)$/);return m?m[1]+m[2]+m[3].padStart(6,'0'):d};
-function merge(recs){(recs||[]).forEach(r=>{const i=R.findIndex(x=>x.docNo===r.docNo);if(i>=0)R[i]=r;else R.push(r)})}
+/** QA รับทราบ (15 ธ.ค. 2569): เซิร์ฟเวอร์ต่อท้าย qaRemark ด้วย "\n[QA รับทราบ · ชื่อ · เวลา] ข้อความ" (ไม่มีฟิลด์ใหม่ในฐานข้อมูล)
+ *  → แยกเป็น r.qaAck {by, at, note} · r.qaRemark เหลือเหตุผลที่ไม่ผ่าน · งานกลับไป "รอเตรียม" แต่ qaResult ยังเป็น "ไม่ผ่าน" */
+const QA_ACK_RE=/\n?\[QA รับทราบ · ([^\]]*?) · ([^\]]*?)\]\s*([\s\S]*)$/;
+function qaAckN(r){if(r&&!r.qaAck&&typeof r.qaRemark==='string'){const m=r.qaRemark.match(QA_ACK_RE);if(m){r.qaAck={by:m[1].trim(),at:m[2].trim(),note:m[3].trim()};r.qaRemark=r.qaRemark.slice(0,m.index).trim()}}return r}
+function merge(recs){(recs||[]).forEach(r=>{qaAckN(r);const i=R.findIndex(x=>x.docNo===r.docNo);if(i>=0)R[i]=r;else R.push(r)})}
 const rfBusy=on=>$$('#btnRefresh,[data-p=refresh]').forEach(b=>b.classList.toggle('rf-on',on));
 async function refresh(silent){if(PROJ==='p2'&&TOKEN&&ME)galLoad(silent);if(syncing||!TOKEN||!ME)return;syncing=true;setSync('ing');rfBusy(true);topline(true);
   try{const j=await api('list',{days:CFG.listDays,dv:DV,delta:R.length?1:0});lastSync=Date.now();setSync('');
     if(j.same)saveSnap();                                                       // ข้อมูลไม่เปลี่ยน → ไม่ต้องโหลด/วาดใหม่
     else if(j.delta){merge(j.records);if(j.gone&&j.gone.length){const g=new Set(j.gone);R=R.filter(r=>!g.has(r.docNo))}DV=j.dv||'';saveSnap();afterSync()}   // รับเฉพาะรายการที่เปลี่ยน
-    else{R=j.records;DV=j.dv||'';saveSnap();afterSync()}
+    else{R=(j.records||[]).map(qaAckN);DV=j.dv||'';saveSnap();afterSync()}
     if(!silent)toast('อัปเดตข้อมูลล่าสุดแล้ว','okk')}
   catch(e){setSync('err');if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}
   finally{syncing=false;syncLabel();topline(false);rfBusy(false)}}
@@ -4059,7 +4069,7 @@ const RM_CHIPS=['เน้นเหล็กไทย','เรียบสวย
 const COLS=[['เลขที่เอกสาร','docNo'],['สถานะ','status'],['SO / DO','so'],['SO Item','item'],['Sold-to pt','custCode'],['ชื่อลูกค้า','custName'],['Material','material'],['Material Description','desc'],['จำนวน (PC.)','qty'],['เกรด','grade'],['Batch','batch'],['Sloc','sloc'],['Item Cat.','itemCat'],['Group Sale','gsale'],['Group Product','gprod'],['Product Type','type'],['วันที่ขึ้นของ','shipDate'],['Remark SV','remark'],['ต้อง QA','qaReq'],['ผล QA','qaResult'],['ผู้จัดทำ','creator'],['ทีม','team'],['เวลาสั่งงาน','svTime'],['Remark QA','qaRemark'],['ผู้ตรวจ QA','qaBy'],['เวลาตรวจ QA','qaTime'],['ผู้จัดเตรียม WH','whPrep'],['ผู้ตรวจสอบ WH','whCheck'],['หมายเหตุ WH','whRemark'],['เวลาเตรียมเสร็จ WH','whTime'],['ผู้ยกเลิก','cancelBy'],['เหตุผลยกเลิก','cancelReason'],['เวลายกเลิก','cancelTime']];
 const ST={'รอ QA':['รอ QA คัดสภาพ','qa'],'รอเตรียม':['รอ WH จัดเตรียม','wh'],'กำลังเตรียม':['กำลังจัดเตรียม','prog'],'Complete':['Complete','ok'],'No pass':['No pass','bad'],'No stock':['No stock','bad'],'SV Cancel':['SV Cancel','muted'],'WH Cancel':['WH Cancel','muted'],'รอ SV แก้ไข':['ส่งกลับ SV แก้ไข','ret']};
 /** ป้ายผล QA (ผ่าน / ไม่ผ่าน) — แสดงคู่กับสถานะ */
-const qaResTag=r=>r&&r.qaResult?`<span class="qres ${r.qaResult==='ผ่าน'?'ok':'bad'}">${r.qaResult==='ผ่าน'?'✓ QA ผ่าน':'✕ QA ไม่ผ่าน'}</span>`:'';
+const qaResTag=r=>r&&r.qaAck?'<span class="qres ack" title="QA ไม่ผ่าน แต่ QA รับทราบแล้ว — WH จัดเตรียมได้">✋ QA ไม่ผ่าน · รับทราบ</span>':r&&r.qaResult?`<span class="qres ${r.qaResult==='ผ่าน'?'ok':'bad'}">${r.qaResult==='ผ่าน'?'✓ QA ผ่าน':'✕ QA ไม่ผ่าน'}</span>`:'';
 const OPEN=['รอ QA','รอเตรียม','กำลังเตรียม','รอ SV แก้ไข'];
 const stTag=s=>{const x=ST[s]||[s||'-','muted'];return `<span class="tag ${x[1]}">${esc(x[0])}</span>`};
 const has=p=>!!ME&&ME.perms.includes(p);
@@ -4806,7 +4816,7 @@ const OPEN_ST=['รอ QA','รอเตรียม','กำลังเตร�
 function pruneOld(days){const since=addDays(-(+days||30));R=R.filter(r=>OPEN_ST.includes(r.status)||recLast(r).slice(0,10)>=since)}
 function applyBoot(j){if(j.bats){BATS={v:j.bv||'',l:j.bats};LS.set('svwh_bat',BATS)}ME=j.user;DV=j.dv||'';verCheck(j.version);WSTAFF=j.whStaff||[];CFG=Object.assign(CFG,j.cfg||{});ROLES=CFG.roles||{};
   if(j.delta){merge(j.records);if(j.gone&&j.gone.length){const g=new Set(j.gone);R=R.filter(r=>!g.has(r.docNo))}pruneOld(CFG.listDays)}   // เปิดแอปซ้ำ: รับเฉพาะใบที่เปลี่ยน
-  else R=j.records||[];PREFS=j.prefs||{me:{},team:{}};renderChips();
+  else R=(j.records||[]).map(qaAckN);PREFS=j.prefs||{me:{},team:{}};renderChips();
   if(j.master){setMaster(j.master);saveMaster(j.mv,j.master)}
   else if(!MATKEYS.length&&!Object.keys(D.cust).length){const mc=MASTERC||LS.get('svwh_master');setMaster(mc&&mc.d)}
   lastSync=Date.now();saveSnap()}
@@ -4843,7 +4853,7 @@ $('#lgForm').addEventListener('submit',async e=>{e.preventDefault();if(LGBUSY)re
 async function resume(){
   const s=(await IDB.get('snap'))||LS.get('svwh_snap'),mc=MASTERC=(await IDB.get('master'))||LS.get('svwh_master')||null;
   if(s&&s.ME&&mc&&mc.d){                         // เปิดทันทีจากข้อมูลในเครื่อง แล้วอัปเดตเบื้องหลัง
-    ME=s.ME;CFG=Object.assign(CFG,s.CFG||{});ROLES=CFG.roles||{};R=s.R||[];DV=s.dv||'';SNAPDAYS=(s.CFG||{}).listDays||0;PREFS=s.PREFS||{me:{},team:{}};WSTAFF=s.WSTAFF||[];renderChips();setMaster(mc.d);lastSync=s.t||0;HUBWANT=hubOK()&&!hubPicked();startApp();if(HUBWANT)showHub();bgBoot();return}
+    ME=s.ME;CFG=Object.assign(CFG,s.CFG||{});ROLES=CFG.roles||{};R=(s.R||[]).map(qaAckN);DV=s.dv||'';SNAPDAYS=(s.CFG||{}).listDays||0;PREFS=s.PREFS||{me:{},team:{}};WSTAFF=s.WSTAFF||[];renderChips();setMaster(mc.d);lastSync=s.t||0;HUBWANT=hubOK()&&!hubPicked();startApp();if(HUBWANT)showHub();bgBoot();return}
   LD.show('กำลังโหลดข้อมูล','',['เชื่อมต่อเซิร์ฟเวอร์','รับข้อมูลลูกค้า · Material · ใบสั่งงาน','จัดเตรียมหน้าจอ'],[.62,.3,.08]);
   try{const j=await api('bootstrap',{days:CFG.listDays,mv:''},byteProg(LD,1));LD.step(2);await frame();applyBoot(j);HUBWANT=hubOK()&&!hubPicked();startApp();if(HUBWANT)showHub();await LD.ok('พร้อมใช้งาน')}
   catch(e){LD.hide();if(e.code!=='AUTH')showLogin(e.message)}}
@@ -6449,6 +6459,19 @@ $('#qaDetail').addEventListener('click',async e=>{const b=e.target.closest('[dat
   els.forEach(q=>{if(j.records.some(r=>r.docNo===q.dataset.doc))q.classList.add('leaving')});
   setTimeout(()=>{renderQA(true);renderCounts();const nx=$('#qaDetail [data-rm]');nx&&nx.focus()},320);
   if(j.conflicts&&j.conflicts.length)toast('บางรายการไม่ได้บันทึก: '+j.conflicts.map(c=>`#${c.docNo} ${esc(c.msg)}`).join(', '),'bad')});
+/** QA รับทราบงานที่ไม่ผ่าน → กลับไปรอ WH จัดเตรียม (Edge Function wh-gate · สำรอง = Code.gs) · ต้องมีหมายเหตุ */
+const QAK_CHIPS=['ลูกค้ายืนยันรับตามสภาพ','SV แจ้งลูกค้าแล้ว ลูกค้าต้องการสินค้า','ลูกค้ายอมรับตำหนิ'];
+function qaAckOpen(doc){const r=rec(doc);if(!r||r.status!=='No pass')return;QDOC=null;
+  openForm(`<h3>✋ QA รับทราบ · #${esc(doc)}</h3><p class="hint">ใช้เมื่อ QA ไม่ผ่าน แต่ลูกค้ายังต้องการสินค้านี้ — งานจะกลับไป <b>รอ WH จัดเตรียม</b> พร้อมป้าย "QA ไม่ผ่าน · รับทราบแล้ว" ให้ WH เห็นเหตุผล</p>
+    ${r.qaRemark?`<div class="qak qak-pv"><b>เหตุผลที่ไม่ผ่าน</b><span>${esc(r.qaRemark)}</span></div>`:''}
+    <div class="fld" style="margin-top:4px"><label>หมายเหตุการรับทราบ <span class="rq">*</span></label><textarea class="in" id="qakNote" rows="2" maxlength="300" placeholder="เช่น ลูกค้ายืนยันรับตามสภาพ"></textarea></div>
+    <div class="qak-ch">${QAK_CHIPS.map(c=>`<button type="button" class="chip" data-qk="${esc(c)}">${esc(c)}</button>`).join('')}</div>`,'✋ รับทราบ · ส่งต่อ WH',async btn=>{
+    const note=$('#qakNote').value.trim();if(!note){toast('กรุณาใส่หมายเหตุการรับทราบ','bad');return $('#qakNote').focus()}
+    btn.disabled=true;let j=null;
+    try{for(let i=0;;i++){try{j=await api1('qaAck',{docNo:doc,note},null,GATE_URL);break}catch(e){if(i<2&&['RETRY','NET','BUSY'].includes(e.code)){await new Promise(z=>setTimeout(z,900*(i+1)));continue}throw e}}}
+    catch(e){btn.disabled=false;return toast(esc(e.message),'bad')}
+    merge(j.records);saveSnap();closeOverlays();renderView();renderCounts();toast(`✋ #${esc(doc)} QA รับทราบแล้ว → ส่งให้ WH จัดเตรียม`,'okk')});
+  $('#modal').addEventListener('click',e=>{const c=e.target.closest('[data-qk]');if(!c)return;const t=$('#qakNote');t.value=t.value.trim()?t.value.trim()+' · '+c.dataset.qk:c.dataset.qk;t.focus()})}
 async function undoQA(doc){if(!await uiConfirm('ย้อนผล QA?',`เอกสาร #${doc} จะกลับไปเป็น "รอ QA" และล้างผลตรวจเดิม`,{ok:'ย้อนผล',danger:true}))return;
   const j=await task('กำลังย้อนผล QA',['ส่งคำขอ','บันทึกลงฐานข้อมูล'],async ld=>{const r=await api('qaUndo',{docNo:doc});ld.step(1);return r},'ย้อนกลับไปรอ QA แล้ว');
   if(j){merge(j.records);renderView();if(DRDOC)openDetail(DRDOC)}}
@@ -6458,7 +6481,7 @@ $('#qaList').addEventListener('click',e=>{if(e.target.closest('[data-slclr]')){Q
 /* ---- QA: หน้าเอกสาร (Remark QA + รูป 1–2 รูป → ผ่าน / ไม่ผ่าน) · Role QA ใช้หน้าจอแบบมือถือ ---- */
 let QDOC=null,QLIST=[],QDR={},QDUE='',QPTAB='wait';   // QDR = ร่างที่ยังไม่บันทึก {rm, im:{11:{data,kb}|{del:true}}}
 const QNOS=[11,12];   // รูป QA = ช่อง 11, 12 ในชีท WH_Images (รูป WH = 1, 2)
-const qaImgN=r=>+r.qaImg||0,canQA=()=>has('qa');
+const qaImgN=r=>+r.qaImg||0,canQA=()=>has('qa'),qaFailed=r=>r.status==='No pass'||r.qaResult==='ไม่ผ่าน';
 function qaImgs(doc){const sv={};(IMGC[doc]||[]).forEach(x=>{if(x.no>10)sv[x.no]=x});const im=(QDR[doc]&&QDR[doc].im)||{};
   return QNOS.map(no=>{const d=im[no];if(d)return d.del?null:Object.assign({no,isNew:true},d);return sv[no]||null})}
 const qaRm=doc=>{const d=QDR[doc];return d&&'rm' in d?d.rm:((rec(doc)||{}).qaRemark||'')};
@@ -6469,7 +6492,7 @@ function openQADoc(doc){const r=rec(doc);if(!r)return;closePop();QDOC=doc;$('#mo
 function qaFoot(){const doc=QDOC,r=rec(doc),st=r.status,w=st==='รอ QA',rm=qaRm(doc).trim(),n=qaImgs(doc).filter(Boolean).length,dirty=!!QDR[doc];
   if(w&&canQA())return `<div class="pd-f">${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':''}<div class="pd-acts"><button class="btn ghost" data-a="qsave" ${dirty?'':'disabled'}>💾 บันทึก</button><button class="btn bad" data-a="qfail">✕ ไม่ผ่าน</button></div>
     <button class="btn ok pd-main" data-a="qpass">✓ ผ่าน QA${!rm&&!n?' (ใส่ Remark + แนบรูปก่อน)':!rm?' (ใส่ Remark ก่อน)':!n?' (แนบรูปก่อน)':''}</button></div>`;
-  if(!w&&r.qaTime)return `<div class="pd-f"><div class="pd-fin">${st==='No pass'?'⛔ QA ไม่ผ่าน':'✅ ผ่าน QA'} · ${esc(r.qaBy||'')} · ${fmtDT(r.qaTime)}</div>${canUndo(r)?'<button class="btn ghost" data-a="qundo">↺ ย้อนผล QA</button>':''}</div>`;
+  if(!w&&r.qaTime)return `<div class="pd-f"><div class="pd-fin">${r.qaAck?'⛔ QA ไม่ผ่าน → ✋ รับทราบแล้ว':st==='No pass'?'⛔ QA ไม่ผ่าน':'✅ ผ่าน QA'} · ${esc(r.qaBy||'')} · ${fmtDT(r.qaTime)}${r.qaAck?`<small class="qak-f">✋ ${esc(r.qaAck.by)} · ${fmtDT(r.qaAck.at)} — ${esc(r.qaAck.note)}</small>`:''}</div>${st==='No pass'&&canQA()?'<button class="btn pri qak-btn" data-a="qack" title="ลูกค้ายังต้องการสินค้านี้ — ส่งกลับให้ WH จัดเตรียม">✋ QA รับทราบ · ส่งต่อ WH</button>':''}${canUndo(r)?'<button class="btn ghost" data-a="qundo">↺ ย้อนผล QA</button>':''}</div>`;
   return `<div class="pd-f"><div class="pd-fin">ดูอย่างเดียว</div></div>`}
 function qaSteps(){const doc=QDOC,r=rec(doc),st=r.status,w=st==='รอ QA',S=[['Remark QA',!!qaRm(doc).trim()],['แนบรูป',qaImgs(doc).some(Boolean)],[st==='No pass'?'ไม่ผ่าน':'ผลตรวจ',!w]];
   return `<div class="pd-stp">${S.map(([t,ok],k)=>`<div class="${ok?'ok':''} ${!ok&&S.slice(0,k).every(x=>x[1])?'cur':''} ${st==='No pass'&&k===2?'x':''}"><b>${ok?'✓':k+1}</b><span>${t}</span></div>`).join('<i></i>')}</div>`}
@@ -6533,7 +6556,8 @@ $('#modal').addEventListener('click',async e=>{if(!inQA())return;const t=e.targe
   if(a==='bczoom'){const r=rec(doc),s=soBar(r),zz=document.createElement('div');zz.className='zoom bcz';zz.innerHTML=`<div class="bcz-b">${code128svg(s,120)}<b>${esc(s)}</b><small>${soK(r.so)} ${esc(r.so)} · Item ${esc(r.item||'')} · #${esc(r.docNo)}</small></div><button>✕</button>`;zz.onclick=()=>zz.remove();document.body.appendChild(zz);return}
   if(a==='dlall'){qaImgs(doc).forEach((x,i)=>{if(x)setTimeout(()=>dlData(x.data,`${doc}_QA_รูป${x.no-10}.jpg`),i*400)});return}
   if(a==='qsave')return qaSaveDoc(b,'');if(a==='qpass')return qaSaveDoc(b,'pass');if(a==='qfail')return qaSaveDoc(b,'fail');
-  if(a==='qundo'){closeOverlays();QDOC=null;return undoQA(doc)}});
+  if(a==='qundo'){closeOverlays();QDOC=null;return undoQA(doc)}
+  if(a==='qack')return qaAckOpen(doc)});
 /** วางรูป (Ctrl+V) ในหน้าตรวจ QA */
 document.addEventListener('paste',e=>{if(!inQA())return;const r=rec(QDOC);if(!r||r.status!=='รอ QA'||!canQA())return;
   const f=[...((e.clipboardData&&e.clipboardData.items)||[])].find(i=>i.type.startsWith('image/'));if(!f)return;e.preventDefault();e.stopPropagation();
@@ -6549,10 +6573,10 @@ function qaCard(r,i,ani){const w=r.status==='รอ QA',n=w?qaImgs(r.docNo).filt
    <div class="dc-f"><span class="pp ${w?'mut':''}">${w?(rm?'✎ ใส่ Remark แล้ว':'ยังไม่ตรวจ'):'🔍 '+esc(r.qaBy||'-')}</span><span class="ph ${n?'ok':''}">📷 ${n}/2</span>${QDR[r.docNo]?'<span class="dr">● ร่าง</span>':''}<span class="sp"></span>${w&&canQA()?'<button class="btn sm pri">🔍 ตรวจ</button>':''}</div></article>`}
 function renderQAPhone(fromSync){if(!ME)return;const t=todayISO(),wt=R.filter(r=>r.status==='รอ QA'),dn=R.filter(r=>r.qaTime&&r.qaTime.startsWith(t));
   $('#qpAv').innerHTML=AV_IC;$('#qpName').textContent=ME.nickname||'';
-  const tabs=[['wait','🔍','รอตรวจ',wt.length],['pass','✅','ผ่านวันนี้',dn.filter(r=>r.status!=='No pass').length],['fail','⛔','ไม่ผ่านวันนี้',dn.filter(r=>r.status==='No pass').length]];
+  const tabs=[['wait','🔍','รอตรวจ',wt.length],['pass','✅','ผ่านวันนี้',dn.filter(r=>!qaFailed(r)).length],['fail','⛔','ไม่ผ่านวันนี้',dn.filter(qaFailed).length]];
   $('#qpTabs').innerHTML=tabs.map(([k,ic2,l,n])=>`<button data-t="${k}" class="${QPTAB===k?'on':''}"><i>${ic2}</i><b>${n}</b><span>${l}</span></button>`).join('');
   const q=$('#qpSearch').value.trim().toLowerCase();$('#qpClr').hidden=!q;
-  slInit();let base=(QPTAB==='wait'?wt:dn.filter(r=>(r.status==='No pass')===(QPTAB==='fail'))).filter(r=>matchQ(r,q));
+  slInit();let base=(QPTAB==='wait'?wt:dn.filter(r=>qaFailed(r)===(QPTAB==='fail'))).filter(r=>matchQ(r,q));
   $('#qpSloc').innerHTML=slocBar(base,QSLOC);base=base.filter(r=>slOk(r,QSLOC));
   if(QPTAB==='wait'){const D2=[['','ทั้งหมด',base.length],['late','เลยกำหนด',base.filter(r=>r.shipDate&&r.shipDate<t).length],['today','ขึ้นวันนี้',base.filter(r=>r.shipDate===t).length],['tmr','พรุ่งนี้',base.filter(r=>r.shipDate===addDays(1)).length]];
     $('#qpDue').innerHTML=D2.map(([k,l,n])=>`<button class="${QDUE===k?'on':''} ${k==='late'&&n?'hot':''}" data-d="${k}">${l}<b>${n}</b></button>`).join('');
@@ -6833,7 +6857,7 @@ function docCard(r,i,ani){const st=r.status,sel=WSEL.has(r.docNo),w=st==='รอ
    <div class="dc-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div>
    <div class="dc-q"><b>${fmtN(r.qty)}</b><small>PC.</small>${r.whQty!==''&&r.whQty!=null&&String(r.whQty)!==String(r.qty)?`<em class="wq">จ่ายจริง ${fmtN(r.whQty)}</em>`:''}${facTag(r)}${gateTag(r)}<span class="sl">${esc(r.sloc||'-')}</span>${r.itemCat?`<span class="ic">${esc(r.itemCat)}</span>`:''}${r.grade?`<span class="ic">${esc(r.grade)}</span>`:''}</div>
    ${WH_CX.includes(st)?`<div class="dc-cx">⛔ ${st==='SV Cancel'?'SV ยกเลิก':'WH ยกเลิก'}${r.cancelBy?' โดย '+esc(r.cancelBy):''}${r.cancelReason?' · '+esc(r.cancelReason):''}</div>`:st==='No stock'&&r.whRemark?`<div class="dc-cx ns">⚠️ No stock · ${esc(r.whRemark)}</div>`:''}
-   ${r.remark?`<div class="dc-rm" title="${esc(r.remark)}">💬 ${esc(r.remark)}</div>`:''}${np?`<div class="dc-qx"><b>⛔ QA ไม่ผ่าน · ไม่ต้องจัดเตรียม</b>${r.qaRemark?`<span>${esc(r.qaRemark)}</span>`:''}</div>`:qp?`<div class="dc-qok"><b>✅ QA ผ่าน · จัดเตรียมได้</b>${r.qaRemark?`<span>${esc(r.qaRemark)}</span>`:''}</div>`:r.qaRemark?`<div class="dc-qa">QA: ${esc(r.qaRemark)}</div>`:''}
+   ${r.remark?`<div class="dc-rm" title="${esc(r.remark)}">💬 ${esc(r.remark)}</div>`:''}${r.qaAck?qaAckBox(r,'dc-qak'):np?`<div class="dc-qx"><b>⛔ QA ไม่ผ่าน · ไม่ต้องจัดเตรียม</b>${r.qaRemark?`<span>${esc(r.qaRemark)}</span>`:''}</div>`:qp?`<div class="dc-qok"><b>✅ QA ผ่าน · จัดเตรียมได้</b>${r.qaRemark?`<span>${esc(r.qaRemark)}</span>`:''}</div>`:r.qaRemark?`<div class="dc-qa">QA: ${esc(r.qaRemark)}</div>`:''}
    <div class="dc-f">${np?`<span class="pp">🔍 ตรวจโดย ${esc(r.qaBy||'-')}</span>`:qw?'<span class="pp qwait">🔍 รอ QA คัดสภาพ · เตรียมของให้ QA ตรวจ</span>':r.startTime||r.whPrep?`<span class="pp">${r.startTime?`👷 ${esc(r.prepBy||'-')} · 🔍 ${esc(r.checkBy||'-')}`:`📌 ${esc(r.prepBy)}`}</span>`:'<span class="pp mut">ยังไม่เริ่ม</span>'}
      ${!w&&!qw&&!np?`<span class="ph ${imgN(r)?'ok':''}">📷 ${imgN(r)}/2</span>`:''}${dr?'<span class="dr" title="มีข้อมูลที่ยังไม่บันทึก">● ร่าง</span>':''}<span class="sp"></span>${btn}</div></article>`}
 function renderWH(fromSync){if(!ME||!has('whView'))return;if(isSecRole()&&curView==='wh'&&!secChosen()&&!HUBWANT)openSecPicker(true);renderWHKpis();renderWHFac();renderGate();if(isPhone())renderPhone();if(isPhone()&&curView==='wh'&&!GPK&&!HUBWANT&&needGatePick())openGatePick(true);
@@ -6925,14 +6949,14 @@ function renderDoc(keep){$('#modal').classList.remove('st2m');const doc=WDOC,r=r
      <button class="whm-x" data-a="close" title="ปิด (Esc)">✕</button></div>
    <div class="whm-b">
     <div class="wd-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span><b>${fmtN(r.qty)}<small> PC.</small></b></div>
-    ${r.so?`<div class="wd-bc" data-a="bczoom" title="แตะเพื่อขยายให้สแกนง่าย"><div class="bcw">${code128svg(soBar(r),64)}</div><div class="bct"><small>Barcode · SO + Item</small><b>${esc(soBar(r))}</b><span>${soK(r.so)} ${esc(r.so)} · Item ${esc(String('000000'+(r.item||'')).slice(-6))}</span></div><button type="button" class="ech" data-a="lbl" title="ปริ้นป้ายติดสินค้า">🖨</button><button type="button" class="ech" data-a="bcdl" title="ดาวน์โหลดรูป Barcode">⤓</button></div>`:''}
+    ${r.remark?`<div class="req"><small>ความต้องการลูกค้า (Remark SV)</small>${esc(r.remark)}</div>`:''}${r.qaAck?qaAckBox(r,'wd-qak'):''}
     <div class="whm-info wd-info">
       <div><small>Sloc · โรงงาน</small><b>${esc(r.sloc||'-')} · ${esc(facOf(r)||'ไม่ระบุ')}</b><span>${esc(divOf(r)||'')}</span></div>
       <div><small>Item Cat. · เกรด · Batch</small><b>${esc(r.itemCat||'-')} · ${esc(r.grade||'-')}</b><span>Batch ${esc(r.batch||'-')}</span></div>
       <div><small>วันขึ้นของ</small><b>${r.shipDate?fmtThai(r.shipDate):'-'}</b><span>${[r.gsale,r.gprod,r.type].filter(Boolean).map(esc).join(' · ')}</span></div>
       <div><small>สั่งโดย</small><b>${esc(r.creator||'-')} · ${esc(r.team||'-')}</b><span>${fmtDT(r.svTime)}${r.qaReq==='YES'?` · QA ${esc(r.qaBy||'')}`:''}</span></div>
     </div>
-    ${r.remark?`<div class="req"><small>ความต้องการลูกค้า (Remark SV)</small>${esc(r.remark)}</div>`:''}${refBox(r.docNo)}${r.qaRemark&&!np?`<div class="qa-n wd-qa">QA: ${esc(r.qaRemark)}</div>`:''}
+    ${r.so?`<div class="wd-bc" data-a="bczoom" title="แตะเพื่อขยายให้สแกนง่าย"><div class="bcw">${code128svg(soBar(r),64)}</div><div class="bct"><small>Barcode · SO + Item</small><b>${esc(soBar(r))}</b><span>${soK(r.so)} ${esc(r.so)} · Item ${esc(String('000000'+(r.item||'')).slice(-6))}</span></div><button type="button" class="ech" data-a="lbl" title="ปริ้นป้ายติดสินค้า">🖨</button><button type="button" class="ech" data-a="bcdl" title="ดาวน์โหลดรูป Barcode">⤓</button></div>`:''}${refBox(r.docNo)}${r.qaRemark&&!np&&!r.qaAck?`<div class="qa-n wd-qa">QA: ${esc(r.qaRemark)}</div>`:''}
     ${!canWH()?'<div class="cx-ro">ดูอย่างเดียว — การจัดเตรียมทำได้เฉพาะพนักงาน Warehouse</div>':''}
     ${wc?wcxBanner(r,'wd-wait'):''}${np?qfBanner(r,'wd-wait'):''}${r.status==='รอ SV แก้ไข'?retBanner(r,'wd-wait'):''}${np?'':qw?`<div class="wd-wait qwait">🔍 <b>อยู่ระหว่าง QA คัดสภาพ</b> — เตรียมของให้ QA ตรวจ · เริ่มเตรียมงานได้เมื่อ QA ผ่าน${r.qaRemark?`<br><small>QA: ${esc(r.qaRemark)}</small>`:''}</div>`:w?`<div class="wd-wait">${r.whPrep?`📌 มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>▶ เริ่มเตรียมงาน</b> แล้วพิมพ์ชื่อผู้จัดเตรียม — คนที่กดเริ่มงานเป็นผู้ตรวจสอบ</div>`:`
     <div class="whm-pp"><div class="pp"><i>👷</i><div><small>ผู้จัดเตรียม</small><b>${esc(r.prepBy||'-')}</b></div></div><div class="pp"><i>🔍</i><div><small>ผู้ตรวจสอบ</small><b>${esc(r.checkBy||'-')}</b></div></div>
@@ -6976,11 +7000,12 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
       <div class="pd-r1">${stTag(st)}${qaResTag(r)}${gateTag(r)}${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="pd-tm">${fmtDT(np?r.qaTime:r.whTime)}</span>`}</div>
       <div class="pd-so">${soK(r.so)} <b>${esc(r.so)}</b> · Item <b>${esc(r.item||'-')}</b></div><div class="pd-cu">${esc(r.custName)}</div>
       <div class="pd-mat"><div><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div><div class="pd-q"><b>${fmtN(r.qty)}</b><small>PC.</small></div></div>
-      ${r.so?`<div class="pd-bc" data-a="bczoom">${code128svg(soBar(r),56)}<span>${esc(soBar(r))}</span></div>`:''}<button type="button" class="btn sm plb-pd" data-a="lbl">🖨 ปริ้นป้ายติดสินค้า</button>
     </div>
+    ${r.remark?`<div class="pd-rm"><small>💬 ความต้องการลูกค้า</small>${esc(r.remark)}</div>`:''}${r.qaAck?qaAckBox(r,'pd-qak'):''}
     <div class="pd-chips"><div><small>Sloc · โรงงาน</small><b>${esc(r.sloc||'-')} · ${esc(facOf(r)||'-')}</b></div><div><small>Item Cat. · เกรด</small><b>${esc(r.itemCat||'-')} · ${esc(r.grade||'-')}</b></div>
       <div><small>วันขึ้นของ</small><b>${r.shipDate?fmtD(r.shipDate):'-'}</b></div><div><small>Batch</small><b>${esc(r.batch||'-')}</b></div></div>
-    ${r.remark?`<div class="pd-rm"><small>💬 ความต้องการลูกค้า</small>${esc(r.remark)}</div>`:''}${refBox(r.docNo)}${r.qaRemark&&!np?`<div class="pd-qa">QA: ${esc(r.qaRemark)}</div>`:''}
+    ${r.so?`<div class="pd-bc pd-bc2" data-a="bczoom">${code128svg(soBar(r),56)}<span>${esc(soBar(r))}</span></div>`:''}<button type="button" class="btn sm plb-pd" data-a="lbl">🖨 ปริ้นป้ายติดสินค้า</button>
+    ${refBox(r.docNo)}${r.qaRemark&&!np&&!r.qaAck?`<div class="pd-qa">QA: ${esc(r.qaRemark)}</div>`:''}
     </div><div class="pd-cr">
     ${qw||wc||np?'':`<div class="pd-stp">${S.map(([t,ok],k)=>`<div class="${ok?'ok':''} ${!ok&&S.slice(0,k).every(x=>x[1])?'cur':''} ${st==='No stock'&&k===3?'x':''}"><b>${ok?'✓':k+1}</b><span>${t}</span></div>`).join('<i></i>')}</div>`}
     ${wc?wcxBanner(r,'pd-wait'):''}${np?qfBanner(r,'pd-wait'):''}${r.status==='รอ SV แก้ไข'?retBanner(r,'pd-wait'):''}${np?'':qw?`<div class="pd-wait qwait">🔍 <b>อยู่ระหว่าง QA คัดสภาพ</b><br>เตรียมของให้ QA ตรวจ · เริ่มเตรียมงานได้เมื่อ QA ผ่าน${r.qaRemark?`<br><small>QA: ${esc(r.qaRemark)}</small>`:''}</div>`:w?`<div class="pd-wait">📌 ${r.whPrep?`มอบหมายให้ <b>${esc(r.prepBy)}</b> · `:''}กด <b>เริ่มเตรียมงาน</b> ด้านล่าง แล้วพิมพ์ชื่อผู้จัดเตรียม<br><small>คนที่กดเริ่มงาน (คุณ) เป็นผู้ตรวจสอบ</small></div>`:`
@@ -7131,6 +7156,8 @@ async function whCall(btn,action,payload,okMsg){if(btn){btn.disabled=true;btn.cl
   finally{topline(false);if(btn&&btn.isConnected){btn.disabled=false;btn.classList.remove('busy')}renderWH(true);renderCounts()}}
 const WCX_CHIPS=['ลูกค้ายกเลิก','สั่งซ้ำ','ข้อมูลไม่ถูกต้อง','SV ขอยกเลิก'];
 /** แถบ QA ไม่ผ่าน ในหน้าเอกสารของ WH: เหตุผล + ผู้ตรวจ + รูป QA (ถ้าโหลดแล้ว) */
+/** กล่อง "QA ไม่ผ่าน · รับทราบแล้ว" (WH / SV เห็นเหตุผลที่ไม่ผ่าน + หมายเหตุการรับทราบ) */
+const qaAckBox=(r,cls)=>r&&r.qaAck?`<div class="qak ${cls||''}"><b>✋ QA ไม่ผ่าน · QA รับทราบแล้ว — จัดเตรียมได้</b>${r.qaRemark?`<span>เหตุผลที่ไม่ผ่าน: ${esc(r.qaRemark)}</span>`:''}<span>รับทราบ: ${esc(r.qaAck.note)} <small>· ${esc(r.qaAck.by)} · ${fmtDT(r.qaAck.at)}</small></span></div>`:'';
 const qfBanner=(r,cls)=>{const im=(IMGC[r.docNo]||[]).filter(x=>x.no>10);return `<div class="${cls} qfail">⛔ <b>QA ไม่ผ่าน — ไม่ต้องจัดเตรียม</b>${r.qaRemark?`<br><span>เหตุผล: ${esc(r.qaRemark)}</span>`:''}<br><small>ตรวจโดย ${esc(r.qaBy||'-')} · ${fmtDT(r.qaTime)} · แจ้ง SV ผู้สั่งแล้ว</small>${im.length?`<div class="qf-im">${im.map(x=>`<img src="${x.thumb||x.data}" data-full="${x.data}" data-zoom="${x.no}" alt="รูป QA ${x.no-10}" loading="lazy">`).join('')}</div>`:''}</div>`};
 const wcxBanner=(r,cls)=>`<div class="${cls} wcx">⛔ <b>${r.status==='SV Cancel'?'SV ยกเลิกงานนี้แล้ว':'WH ยกเลิกงานนี้แล้ว'}</b> — ${esc(r.cancelReason||'-')}<br><small>โดย ${esc(r.cancelBy||'-')} · ${fmtDT(r.cancelTime||r.whTime)}</small></div>`;
 function whCancelDoc(doc){const r=rec(doc);if(!r)return;
@@ -7477,6 +7504,7 @@ function openDetail(doc){const r=rec(doc);if(!r)return;DRDOC=doc;
   const paid=r.whQty!==''&&r.whQty!=null,diff=paid&&String(r.whQty)!==String(r.qty);
   const notes=note('sv','💬 Remark SV · ความต้องการลูกค้า',r.remark,esc(r.creator||''))
     +note('qa','🔍 Remark QA',r.qaRemark,[esc(r.qaBy||''),r.qaTime?fmtDT(r.qaTime):''].filter(Boolean).join(' · '))
+    +(r.qaAck?note('qa','✋ QA รับทราบ (ไม่ผ่าน แต่ส่งให้ WH จัดเตรียม)',r.qaAck.note,[esc(r.qaAck.by),fmtDT(r.qaAck.at)].filter(Boolean).join(' · ')):'')
     +note('wh','📦 หมายเหตุ WH',r.whRemark,esc(r.checkBy||''))
     +(st==='WH Cancel'?note('x','⛔ เหตุผลที่ WH ยกเลิก',r.cancelReason,[esc(r.cancelBy||''),fmtDT(r.cancelTime||r.whTime)].join(' · ')):'')
     +(r.retReason?note(st==='รอ SV แก้ไข'?'ret':'ret old',st==='รอ SV แก้ไข'?'↩ WH ส่งกลับให้แก้ไข':'↩ เคยส่งกลับให้แก้ไข',r.retReason,[esc(retBy(r)),fmtDT(r.retTime)].join(' · ')):'')
