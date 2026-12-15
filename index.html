@@ -3610,6 +3610,49 @@ body.phone .gal-rt tr.gal-rdt{display:block}body.phone .gal-rt tr.gal-rdt td:fir
 .gal-c.out,.gal-c.part{border-left-color:var(--sx-prog2)}.gal-c.full,.gal-c.done{border-left-color:var(--sx-done2)}.gal-c.cx{border-left-color:var(--sx-stop2)}
 .gal-k.n b{color:var(--sx-prog)}.gal-k.o b{color:var(--sx-wait)}.gal-k.g b,.gal-k.b b{color:var(--sx-done)}
 
+/* ===================== UI ใหม่ (15 ธ.ค. 2569 · Operational clarity) ===================== */
+/* การ์ดงาน: มีกล่องผล QA แล้ว → ไม่ต้องมีป้าย QA ซ้ำที่หัวการ์ด (ป้ายต่อแถวไม่เกิน 2) */
+.dc:has(.dc-qok,.dc-qak,.dc-qx) .dc-h .qres{display:none}
+/* มือถือ: ปุ่มหลักใหญ่ กดได้แม้ใส่ถุงมือ · Remark ลูกค้าเด่นขึ้น */
+body.phone .dc-f .btn{min-height:48px;padding:0 20px;font-size:calc(16px*var(--fz,1));font-weight:600;border-radius:12px}
+body.phone .dc-rm{font-size:calc(14px*var(--fz,1));color:#1F2A3D;background:#EEF2F8;padding:7px 10px;border-radius:10px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+body.phone .pd-f .pd-main{min-height:54px;font-size:calc(17px*var(--fz,1));font-weight:700}
+/* แถบล่างมือถือ: จำนวนปุ่มตามที่แสดงจริง + ปุ่มสแกนกลาง */
+body.phone .p-nav,body.phone .p-nav.n3{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.p-nav .pn-scan{color:var(--n8)}
+.p-nav .pn-scan i{width:56px;height:56px;margin-top:-26px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--o4),var(--o5));color:#0F1E36;filter:none;opacity:1;box-shadow:0 8px 18px -6px rgba(243,112,33,.6);border:3px solid #fff}
+.p-nav .pn-scan i svg{width:28px;height:28px}.p-nav .pn-scan span{font-weight:600}
+/* หน้าต่างสแกนด้วยกล้อง */
+.scn{position:fixed;inset:0;z-index:300;background:#071830;display:flex;flex-direction:column}
+.scn-v{position:relative;flex:1;min-height:0;overflow:hidden}.scn-v video{width:100%;height:100%;object-fit:cover;display:block}
+.scn-f{position:absolute;left:8%;right:8%;top:50%;height:150px;transform:translateY(-50%);border:3px solid #FF8B3E;border-radius:18px;box-shadow:0 0 0 100vmax rgba(7,24,48,.55)}
+.scn-t{position:absolute;left:0;right:0;bottom:22px;margin:0;text-align:center;color:#fff;font-size:calc(15px*var(--fz,1));font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.scn-a{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 14px calc(14px + env(safe-area-inset-bottom));background:#0F1E36}
+.scn-a .btn{min-height:52px;justify-content:center;font-size:calc(16px*var(--fz,1))}
+/* คอม: หน้าติดตามงาน · รายละเอียดเป็นแผงขวา (จอ ≥ 1440px) */
+@media (min-width:1440px){
+  body.tkdock{--dk:clamp(420px,30vw,540px)}
+  body.tkdock #p-tk{margin-right:calc(var(--dk) + 18px);transition:margin-right .25s var(--out)}
+  body.tkdock .drawer{top:84px;bottom:16px;right:16px;left:auto;margin:0;width:var(--dk);height:auto;max-height:none;border-radius:18px;transform:none;box-shadow:0 18px 50px -12px rgba(7,24,48,.28),0 1px 3px rgba(7,24,48,.08)}
+  body.tkdock .dr-g{grid-template-columns:minmax(0,1fr)}
+  body.tkdock .dr-hero{grid-template-columns:1fr 1fr}body.tkdock .dh-mat{grid-column:1/-1;border-bottom:1px solid #EEF2F7}body.tkdock .dr-hero>.dh-st:nth-child(2){border-left:0}
+  body.tkdock .tki.sel{background:#FFF7F0;box-shadow:inset 4px 0 0 var(--o5)}
+}
+/* ค้นหาเร็ว Ctrl+K */
+.kq-b.ibtn{width:auto;display:inline-flex;flex-direction:row;align-items:center;gap:8px;padding:0 12px;white-space:nowrap}.kq-b kbd{font:600 11px/1 ui-monospace,monospace;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 5px}
+body.phone .kq-b,body[data-proj=p2] .kq-b{display:none}
+@media (max-width:1100px){.kq-b kbd{display:none}.kq-b.ibtn{padding:0;width:40px;justify-content:center}}
+.kq{position:fixed;inset:0;z-index:250;background:rgba(7,24,48,.38);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px}
+.kq-b{width:min(640px,100%);background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(7,24,48,.35);overflow:hidden;display:flex;flex-direction:column;max-height:76vh}
+.kq-in{display:flex;align-items:center;gap:10px;padding:0 16px;height:60px;border-bottom:1px solid var(--line)}.kq-in .i{width:20px;height:20px;color:var(--muted)}
+.kq-in input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:calc(17px*var(--fz,1));color:var(--n8);background:transparent}
+.kq-in kbd{font:600 11px/1 ui-monospace,monospace;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 5px}
+.kq-l{overflow-y:auto;padding:6px}
+.kq-i{width:100%;display:grid;grid-template-columns:110px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;border:0;background:none;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;color:var(--n8)}
+.kq-i b{grid-row:1/3;font-size:calc(15px*var(--fz,1))}.kq-i span{font-size:calc(13px*var(--fz,1));color:#33405A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kq-i code{font-size:calc(12px*var(--fz,1));color:var(--muted);justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis}.kq-i .tag{grid-column:3;grid-row:1/3}
+.kq-i.on,.kq-i:hover{background:#FFF4EB}
+.kq-e,.kq-h{margin:0;padding:14px 16px;font-size:calc(13px*var(--fz,1));color:var(--muted)}.kq-h{border-top:1px solid var(--line);padding:9px 16px;font-size:calc(12px*var(--fz,1))}
+
 </style>
 </head>
 <body>
@@ -3723,6 +3766,7 @@ body.phone .gal-rt tr.gal-rdt{display:block}body.phone .gal-rt tr.gal-rdt td:fir
       <button class="ibtn hamb" id="hamb"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div><h1 id="pgTitle"></h1><p id="pgSub"></p></div>
       <div class="pills" id="pills"></div>
+      <button class="ibtn kq-b" id="kqBtn" title="ค้นหาเร็ว (Ctrl+K)" aria-label="ค้นหาเร็ว"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>Ctrl K</kbd></button>
       <button class="ibtn" id="btnRefresh" title="ดึงข้อมูลล่าสุด"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
       <button class="ibtn" id="bellBtn" title="การแจ้งเตือน"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg><span class="dot" id="bellN"></span></button>
       <div class="panel" id="bellPanel">
@@ -3900,7 +3944,7 @@ body.phone .gal-rt tr.gal-rdt{display:block}body.phone .gal-rt tr.gal-rdt td:fir
   <button class="bk" data-bk="rmSet">💬 Remark…</button><button class="bk" data-bk="sloc">Sloc ▾</button><span class="bk-sep"></span>
   <button class="bk" data-bk="itemCat">Item Cat. ▾</button><button class="bk" data-bk="grade">เกรด…</button><button class="bk" data-bk="batch">Batch…</button><button class="bk" data-bk="qa">QA ▾</button><span class="bk-sep"></span>
   <button class="bk bad" data-bk="del">ลบ</button><button class="bk x" data-bk="clr" title="ยกเลิกการเลือก (Esc)">✕</button></div>
-<nav class="p-nav" id="pNav"><button data-n="wh"><i>📦</i><span>งานของฉัน</span></button><button data-n="gt" hidden><i>📍</i><span>ระบุ Gate</span><b class="pn-n" id="pnGt" hidden></b></button><button data-n="me"><i>👤</i><span>ฉัน</span></button></nav>
+<nav class="p-nav" id="pNav"><button data-n="wh"><i>📦</i><span>งานของฉัน</span></button><button data-n="gt" hidden><i>📍</i><span>ระบุ Gate</span><b class="pn-n" id="pnGt" hidden></b></button><button data-n="scan" class="pn-scan" hidden aria-label="สแกนบาร์โค้ดด้วยกล้อง"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M8 9v6M11 9v6M14 9v6M17 9v6"/></svg></i><span>สแกน</span></button><button data-n="me"><i>👤</i><span>ฉัน</span></button></nav>
 <div class="secp" id="secp"></div>
 <div class="gpk" id="gpk" hidden></div>
 <div class="dock" id="dock"><div class="cnt" id="dockN">1</div><div class="msg" id="dockMsg"></div><div class="sp row"><button class="btn ghost" id="btnBack" style="color:#C2D0E4"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>ย้อนกลับ</span></button><button class="btn pri lg" id="btnNext"><span>ถัดไป</span> <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn pri lg" id="btnSubmit">ส่งใบสั่งงาน <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
@@ -4209,7 +4253,7 @@ function projApply(k,goFirst){PROJ=k==='p2'?'p2':'wo';document.body.dataset.proj
   $('#brandT').textContent=PROJ==='p2'?'งานจ้างชุบ':ME.group==='WH'?'WH Prepare':ME.group==='QA'?'QA':'SV → WH';
   const pn=$('#pNav [data-n]');if(PROJ==='p2'){pn.dataset.n='gl';$('i',pn).textContent='🏭';$('span',pn).textContent='งานจ้างชุบ'}
   else{pn.dataset.n=ME.group==='QA'?'qa':'wh';$('i',pn).textContent=ME.group==='QA'?'🔍':'📦';$('span',pn).textContent='งานของฉัน'}
-  {const g=PROJ==='wo'&&gtShow();$('#pNav [data-n=gt]').hidden=!g;$('#pNav').classList.toggle('n3',g)}
+  {const g=PROJ==='wo'&&gtShow();$('#pNav [data-n=gt]').hidden=!g;$('#pNav').classList.toggle('n3',g)}scanVis();
   buildNav();if(goFirst)go(PROJ==='p2'?galFirst():has('create')?'sv':ME.group==='QA'?'qa':ME.group==='WH'?'wh':'tk');
   if(PROJ==='p2'&&Date.now()-GAL_AT>15000)galLoad(true)}
 function galFirst(){return galStock()?'gs':galSV()?'gr':'gl'}
@@ -7241,7 +7285,8 @@ $('#whSearch').addEventListener('input',deb(()=>renderWH(true)));$('#whDue').add
 /** พิมพ์ / สแกนเลขที่เอกสารแล้วกด Enter → เปิดเอกสารนั้นเลย */
 /** พิมพ์ / สแกนเลขที่เอกสาร → เปิดเอกสาร (สลับแท็บ / ส่วนงานให้เอง) */
 function whFind(v,inp){v=String(v||'').trim();if(!v)return;
-  const r=R.find(x=>x.docNo===v||x.docNo.replace(/-/g,'')===v.replace(/-/g,''))||(WLIST.length===1?rec(WLIST[0]):null);
+  const vb=v.replace(/\s/g,''),bh=R.filter(x=>x.so&&soBar(x)===vb);   // สแกนบาร์โค้ดป้าย/ใบงาน = SO + Item 6 หลัก
+  const r=R.find(x=>x.docNo===v||x.docNo.replace(/-/g,'')===v.replace(/-/g,''))||bh.find(x=>OPEN.includes(x.status)&&whMine(x))||bh.find(x=>whMine(x))||bh[0]||(WLIST.length===1?rec(WLIST[0]):null);
   if(!r)return toast(`ไม่พบเลขที่เอกสาร ${esc(v)}`,'wh');if(!whMine(r))return toast(`#${esc(r.docNo)} อยู่นอกส่วนงานของคุณ`,'wh');
   if(!secOk(r)){WFAC='';if(isSecRole())secSave('')}
   const t=r.status==='รอ QA'?'qa':r.status==='รอเตรียม'?'wait':r.status==='กำลังเตรียม'?'prog':WH_DONE.includes(r.status)?(perOk(r)?'done':(WPER='all','done')):WH_CX.includes(r.status)?(perOk(r)?'cx':(WPER='all','cx')):WTAB;
@@ -7308,6 +7353,56 @@ function openSecPicker(force){const el=$('#secp');if(el.classList.contains('on')
   el.onclick=e=>{if(e.target.closest('[data-sec-x]')||(e.target===el&&!force)){el.classList.remove('on');return}
     const b=e.target.closest('[data-sec]');if(!b)return;secSave(b.dataset.sec);el.classList.remove('on');WSEL.clear();renderWH();toast(`ส่วนงาน: <b>${esc(secLabel(WFAC))}</b>`,'okk')}}
 
+/* ===================== UI ใหม่ (15 ธ.ค. 2569 · แนว Operational clarity ที่ผู้ใช้อนุมัติ) =====================
+ * มือถือ: ปุ่ม "สแกน" กลางแถบล่าง (WH · Link-Order) → กล้องอ่าน Code128 บนใบงาน/ป้าย → whFind (เลขเอกสาร หรือ SO+Item ของบาร์โค้ด)
+ *   ใช้ BarcodeDetector ของเบราว์เซอร์ถ้ามี (Android Chrome) ไม่งั้นโหลด ZXing จาก CDN ตอนกดครั้งแรก (iPhone) · ไม่มีสิทธิ์กล้อง → ไปช่องพิมพ์แทน
+ * คอม: หน้าติดตามงานจอกว้าง ≥ 1440px → รายละเอียดเปิดเป็นแผงขวา (ไม่มีพื้นหลังทึบ · กดแถวอื่นเปลี่ยนได้ทันที) · Ctrl+K = ค้นหาเร็วทั้งระบบ */
+const ZX_SRC='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';let SCN=null;
+function scanVis(){const b=$('#pNav [data-n=scan]');if(b)b.hidden=!(ME&&PROJ==='wo'&&ME.group==='WH')}
+function scanTyped(){if(curView!=='wh')go('wh');setTimeout(()=>{const p=$('#pSearch');if(p)p.focus()},220)}
+async function openScan(){if(SCN)return;
+  const el=document.createElement('div');el.className='scn';el.setAttribute('role','dialog');el.setAttribute('aria-label','สแกนบาร์โค้ด');
+  el.innerHTML=`<div class="scn-v"><video playsinline muted></video><i class="scn-f"></i><p class="scn-t">เล็งบาร์โค้ดบนใบงาน หรือป้ายติดสินค้า</p></div><div class="scn-a"><button type="button" class="btn" data-s="type">พิมพ์เลขแทน</button><button type="button" class="btn pri" data-s="x">ปิด</button></div>`;
+  document.body.appendChild(el);SCN={el,stop:()=>{}};const v=$('video',el);
+  const hit=t=>{closeScan();if(!t)return;if(navigator.vibrate)navigator.vibrate(60);whFind(t)};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;closeScan();if(b.dataset.s==='type')scanTyped()});
+  try{
+    const bdOk='BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats().catch(()=>[])).includes('code_128');
+    if(bdOk){const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});if(!SCN||SCN.el!==el){st.getTracks().forEach(t=>t.stop());return}
+      v.srcObject=st;await v.play();const bd=new BarcodeDetector({formats:['code_128','qr_code']});let on=true;SCN.stop=()=>{on=false;st.getTracks().forEach(t=>t.stop())};
+      const tick=async()=>{if(!on)return;try{const r=await bd.detect(v);if(r&&r[0]&&r[0].rawValue)return hit(r[0].rawValue)}catch(e){}setTimeout(tick,160)};tick()}
+    else{if(!window.ZXing)await loadScript(ZX_SRC);if(!SCN||SCN.el!==el)return;
+      const h=new Map();h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.CODE_128,ZXing.BarcodeFormat.QR_CODE]);
+      const rd=new ZXing.BrowserMultiFormatReader(h);SCN.stop=()=>{try{rd.reset()}catch(e){}};
+      await rd.decodeFromConstraints({video:{facingMode:'environment'}},v,res=>{if(res&&SCN&&SCN.el===el)hit(res.getText())})}
+  }catch(e){if(!SCN||SCN.el!==el)return;closeScan();const n=String(e&&(e.name||e.message)||e);
+    toast(/NotAllowed|Permission|Security/i.test(n)?'ไม่ได้รับอนุญาตให้ใช้กล้อง — เปิดสิทธิ์กล้องในเบราว์เซอร์ หรือพิมพ์เลขที่เอกสารแทน':'เปิดกล้องไม่ได้ — พิมพ์เลขที่เอกสารแทน','wh');scanTyped()}}
+function closeScan(){if(!SCN)return;const s=SCN;SCN=null;try{s.stop()}catch(e){}if(s.el.parentNode)s.el.parentNode.removeChild(s.el)}
+/* แผงรายละเอียดด้านขวา (หน้าติดตามงาน · คอมจอกว้าง) */
+const dockOK=()=>curView==='tk'&&!isPhone()&&window.innerWidth>=1440;
+function dockSync(){const on=$('#drawer').classList.contains('on'),d=on&&dockOK();document.body.classList.toggle('tkdock',d);if(on)$('#scrim').classList.toggle('on',!d);
+  $$('#tkList .tki').forEach(e=>e.classList.toggle('sel',d&&e.dataset.doc===DRDOC))}
+window.addEventListener('resize',deb(()=>{if($('#drawer').classList.contains('on'))dockSync()}));
+/* ค้นหาเร็ว Ctrl+K (คอม · Link-Order) — เลขเอกสาร / SO / Material / ลูกค้า → เปิดงาน */
+let KQ=null;
+function kqHits(q){q=q.trim().toLowerCase().replace(/\s+/g,' ');if(!q)return [];const qd=q.replace(/-/g,'');
+  const sc=r=>{const d=r.docNo.toLowerCase();return d===q||d.replace(/-/g,'')===qd?0:(r.so&&soBar(r)===qd)?0:d.includes(q)||String(r.so||'').includes(q)?1:String(r.material||'').toLowerCase().includes(q)?2:String(r.custName||'').toLowerCase().includes(q)?3:-1};
+  return R.map(r=>[sc(r),r]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]||String(b[1].docNo).localeCompare(String(a[1].docNo))).slice(0,8).map(x=>x[1])}
+function kqOpenDoc(doc){kqClose();const r=rec(doc);if(!r)return;if(ME.group==='WH'&&has('whView')&&whMine(r)){if(curView!=='wh')go('wh');whFind(r.docNo)}else{if(curView!=='tk')go('tk');openDetail(doc)}}
+function kqDraw(){if(!KQ)return;const hs=kqHits($('input',KQ.el).value);KQ.sel=Math.min(KQ.sel,Math.max(hs.length-1,0));KQ.hs=hs;
+  $('.kq-l',KQ.el).innerHTML=hs.length?hs.map((r,i)=>`<button type="button" class="kq-i ${i===KQ.sel?'on':''}" data-doc="${esc(r.docNo)}"><b>${esc(r.docNo)}</b><span>${r.so?soK(r.so)+' '+esc(r.so)+' / '+esc(r.item||'-'):''} · ${esc(r.custName||'')}</span><code>${esc(r.material||'')}</code>${stTag(r.status)}</button>`).join('')
+    :`<p class="kq-e">${$('input',KQ.el).value.trim()?'ไม่พบงานที่ตรงกัน':'พิมพ์ หรือสแกน เลขที่เอกสาร · SO · Material · ชื่อลูกค้า'}</p>`}
+function kqOpen(){if(KQ||!ME||PROJ!=='wo'||isPhone())return;const el=document.createElement('div');el.className='kq';
+  el.innerHTML=`<div class="kq-b" role="dialog" aria-label="ค้นหาเร็ว"><label class="kq-in"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input placeholder="ค้นหางาน: เลขที่เอกสาร · SO · Material · ลูกค้า" autocomplete="off"><kbd>Esc</kbd></label><div class="kq-l"></div><p class="kq-h">↑ ↓ เลือก · Enter เปิดงาน · Esc ปิด</p></div>`;
+  document.body.appendChild(el);KQ={el,sel:0,hs:[]};const inp=$('input',el);
+  inp.addEventListener('input',()=>{KQ.sel=0;kqDraw()});
+  inp.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();return kqClose()}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();KQ.sel=Math.max(0,Math.min(KQ.hs.length-1,KQ.sel+(e.key==='ArrowDown'?1:-1)));kqDraw()}
+    if(e.key==='Enter'){e.preventDefault();const r=KQ.hs[KQ.sel];if(r)kqOpenDoc(r.docNo)}});
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(b)return kqOpenDoc(b.dataset.doc);if(e.target===el)kqClose()});
+  kqDraw();setTimeout(()=>inp.focus(),30)}
+function kqClose(){if(!KQ)return;const el=KQ.el;KQ=null;if(el.parentNode)el.parentNode.removeChild(el)}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){if(!ME||PROJ!=='wo'||isPhone()||$('#login:not(.hide)'))return;e.preventDefault();KQ?kqClose():kqOpen()}});
+$('#kqBtn').onclick=kqOpen;
 /* ---- WH_OP: หน้าจอแบบแอปมือถือ ---- */
 const isPhone=()=>document.body.classList.contains('phone');
 /** ชิปช่วงเวลา (แท็บ Completed / Cancel) — นับตามแท็บที่เลือก */
@@ -7330,7 +7425,7 @@ $('#pDue').onclick=e=>{const qf=e.target.closest('[data-qf]');if(qf){WQF=qf.data
 $('#pHead').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='refresh')refresh(false);if(b.dataset.p==='lbl')openLabels(WSEL.size?[...WSEL]:WLIST)});
 $('#whLbl').onclick=()=>openLabels(WSEL.size?[...WSEL]:WLIST);
 $('#pNav').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=b.dataset.n;
-  if(n==='me')return openMe();if(n==='qa'&&curView==='qa'){window.scrollTo({top:0,behavior:'smooth'});return}if(n==='find'){if(curView!=='wh')go('wh');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#pSearch').focus(),250);return}go(n)};
+  if(n==='scan')return openScan();if(n==='me')return openMe();if(n==='qa'&&curView==='qa'){window.scrollTo({top:0,behavior:'smooth'});return}if(n==='find'){if(curView!=='wh')go('wh');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#pSearch').focus(),250);return}go(n)};
 function openMe(){const t=todayISO(),mine=R.filter(r=>(r.whPrep===ME.emp||r.whCheck===ME.emp));
   const dn=mine.filter(r=>(r.whTime||'').startsWith(t)),pg=mine.filter(r=>r.status==='กำลังเตรียม'),isQ=ME.group==='QA',qd=R.filter(r=>r.qaEmp===ME.emp&&(r.qaTime||'').startsWith(t));
   const t2=todayISO(),stats=PROJ==='p2'?[[GJ.filter(j=>(j.recv||[]).some(x=>x.emp===ME.emp&&(x.at||'').startsWith(t2))).length,'รับเข้าวันนี้'],[GJ.filter(j=>j.status===GS.DONE&&(j.doneAt||'').startsWith(t2)).length,'เตรียมเสร็จวันนี้'],[GJ.filter(GAL_TABS[0][2]).length,'ที่โรงชุบ']]:isQ?[[R.filter(r=>r.status==='รอ QA').length,'รอ QA'],[qd.filter(r=>r.status!=='No pass').length,'ผ่านวันนี้'],[qd.filter(r=>r.status==='No pass').length,'ไม่ผ่านวันนี้']]
@@ -7493,7 +7588,7 @@ function renderTK(fromSync){
   $('#tkFoot').textContent=`แสดง ${shown.length} จาก ${rows.length} รายการ · งานค้างทั้งหมด + งานที่ปิดแล้วใน ${CFG.listDays} วันล่าสุด (เก่ากว่านั้นดูใน Google Sheet)`}
 /** แถวรายการ 1 เลขที่เอกสาร (หน้าติดตามงาน) */
 function tkRow(x,i,ani){const open=OPEN.includes(x.status);
-  return `<div class="tki tkf ${ani?'ani':''}" style="--i:${Math.min(i,14)}" data-doc="${esc(x.docNo)}" tabindex="0">
+  return `<div class="tki tkf ${ani?'ani':''} ${DRDOC===x.docNo&&document.body.classList.contains('tkdock')?'sel':''}" style="--i:${Math.min(i,14)}" data-doc="${esc(x.docNo)}" tabindex="0">
    <span class="d"><b>${esc(x.docNo)}</b><small class="due ${open?dueClass(x.shipDate):''}">${open?dueText(x.shipDate):'ขึ้นของ '+fmtD(x.shipDate)}</small></span>
    <span class="so"><b>${soK(x.so)} ${esc(x.so)}<i> / ${esc(x.item||'-')}</i></b><span class="cu" title="${esc(x.custName)}">${esc(x.custName||'-')}</span><small>👤 ${esc(x.creator||'-')} · ${fmtDT(x.svTime)}</small></span>
    <span class="m"><code>${esc(x.material)}</code><small>${esc(x.desc||'')}</small></span><span class="q">${fmtN(x.qty)}<small>PC.</small></span>
@@ -7586,7 +7681,7 @@ function openDetail(doc){const r=rec(doc);if(!r)return;DRDOC=doc;
     const ds=[...nt.querySelectorAll('.dn')],box1=$('.dr-notes',nt),nt2=nt.cloneNode(true);nt2.id='drNotes2';const box2=$('.dr-notes',nt2);box2.innerHTML='';c2.appendChild(nt2);
     ds.forEach(d=>d.remove());ds.forEach(d=>{(c1.offsetHeight<=c2.offsetHeight?box1:box2).appendChild(d)});
     if(!box2.children.length)nt2.remove();if(!box1.children.length)nt.remove()}
-  $('#drBody').scrollTop=0;$('#drawer').classList.add('on');$('#scrim').classList.add('on')}
+  $('#drBody').scrollTop=0;$('#drawer').classList.add('on');$('#scrim').classList.add('on');dockSync()}
 
 /* ---- เปลี่ยนวันขึ้นของ (รายเลขที่เอกสาร) ---- */
 const SHIP_WHY=['ลูกค้าขอเลื่อน','ลูกค้าขอเร็วขึ้น','รอของ / รอผลิต','เปลี่ยนรถ / ขนส่ง'];
@@ -8135,7 +8230,7 @@ async function cfeSave(){const c=CFE,x=CFI[c.t];const U=cfeUpd(),A=c.adds.map((a
 function openModal(){$('#modal').classList.add('on');$('#scrim').classList.add('on')}
 function openForm(html,okLabel,onOk,kind){$('#modal').className='modal form';$('#modal').innerHTML=html+`<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn" id="fmX">ยกเลิก</button><button class="btn ${kind==='bad'?'bad':'pri'}" id="fmOk">${okLabel}</button></div>`;
   openModal();$('#fmX').onclick=closeOverlays;$('#fmOk').onclick=()=>onOk($('#fmOk'));setTimeout(()=>{const f=$('#modal input,#modal textarea');f&&f.focus()},60)}
-function closeOverlays(){closePop();WSH=null;ED=null;WDOC=null;WSTART=null;$('#modal').classList.remove('on');$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');DRDOC=null}
+function closeOverlays(){closePop();WSH=null;ED=null;WDOC=null;WSTART=null;$('#modal').classList.remove('on');$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');DRDOC=null;document.body.classList.remove('tkdock');$$('#tkList .tki.sel').forEach(e=>e.classList.remove('sel'));closeScan();kqClose()}
 $('#scrim').onclick=()=>{closeOverlays();document.body.classList.remove('navopen')};$('#drX').onclick=closeOverlays;
 function toast(html,type=''){const old=$$('#toasts .toast:not(.out)');if(old.length>=3)old[0].remove();const t=document.createElement('div');t.className='toast '+type;t.innerHTML=`<div>${html}</div><button class="x">✕</button>`;$('#toasts').appendChild(t);
   const kill=()=>{t.classList.add('out');setTimeout(()=>t.remove(),440)};t.querySelector('.x').onclick=kill;setTimeout(kill,type==='bad'||/data-(undo|x)/.test(html)?6500:3800);return t}
