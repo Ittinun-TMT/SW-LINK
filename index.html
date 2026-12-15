@@ -4549,8 +4549,10 @@ async function soWorker(){clearTimeout(SOW_T);if(SOW)return SOW;
 /** ปิดตัวอ่านเมื่อไม่ใช้ 3 นาที (คืนหน่วยความจำให้มือถือ) */
 const soIdle=()=>{clearTimeout(SOW_T);SOW_T=setTimeout(()=>{if(SOW){SOW.terminate().catch(()=>{});SOW=null}},180000)};
 /** ข้อความจาก PDF (text layer) → บรรทัด เรียงบนลงล่าง ซ้ายไปขวา (ช่องว่างกว้าง = คนละคอลัมน์) */
-function soTC(items){const L=[];items.forEach(it=>{const s=it.str;if(!s||!s.trim())return;const x=it.transform[4],y=it.transform[5],h=Math.abs(it.transform[3])||10;
-    let l=L.find(l=>Math.abs(l.y-y)<h*.5);if(!l)L.push(l={y,h,it:[]});l.it.push({x,w:it.width||s.length*h*.5,s})});
+function soTC(items){const L=[];let pv=null;items.forEach(it=>{const s=it.str;if(!s||!s.trim())return;const x=it.transform[4],y=it.transform[5],h=Math.abs(it.transform[3])||10;
+    // PDF จาก SAP: วรรณยุกต์เป็นชิ้นแยกกว้าง 0 วางเลยตัวอักษรถัดไปนิดเดียว → ถ้าเรียงตามแกน x จะไปอยู่ผิดตัว ("เหลียม่") · ต่อท้ายชิ้นก่อนหน้าตามลำดับในไฟล์แทน
+    if(pv&&!(it.width>.01)&&s.length<=2&&Math.abs(pv.l.y-y)<h*.5){pv.t.s+=s;return}
+    let l=L.find(l=>Math.abs(l.y-y)<h*.5);if(!l)L.push(l={y,h,it:[]});const o={x,w:it.width||s.length*h*.5,s};l.it.push(o);pv={l,t:o}});
   return L.sort((a,b)=>b.y-a.y).map(l=>{l.it.sort((a,b)=>a.x-b.x);let o='',e=null;l.it.forEach(t=>{if(e!=null){const g=t.x-e;o+=g>l.h*1.5?'   ':g>l.h*.15?' ':''}o+=t.s;e=t.x+t.w});return o}).join('\n')}
 const soCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);return c};
 /** ไฟล์ → หน้า [{cv, text}] · text = ข้อความใน PDF (ว่าง = ต้อง OCR) */
@@ -4565,9 +4567,13 @@ async function soPages(file){const W=LITE?2000:2480;
   const k=Math.min(2.5,Math.max(W*.8,Math.min(W*1.3,im.naturalWidth))/im.naturalWidth),cv=soCanvas(im.naturalWidth*k,im.naturalHeight*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
   return {pages:[{cv,text:''}],more:0}}
 /* ---- แยกข้อมูลจากข้อความใบสั่งขาย S-FM-SM-35 (ทนต่อ OCR ผิดเล็กน้อย) ---- */
-const soN=t=>String(t||'').replace(/[๐-๙]/g,d=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(d)).replace(/\u0e4d\u0e32/g,'\u0e33').replace(/[|]/g,' ').replace(/[\r\x00-\x08\x0b\x0c\x0e-\x1f ]/g,'');
+/** ฟอนต์ไทยใน PDF จาก SAP เก็บบางตัวเป็นอักษรละติน: È-Í = ็ ่ ้ ๊ ๋ ์ · Ř-š = 0-9 · c (ระหว่างอักษรไทย) = ฐ */
+const soN=t=>String(t||'').replace(/[\u00c8-\u00cd]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xc8+0x0e47)).replace(/[\u0158-\u0161]/g,c=>String(c.charCodeAt(0)-0x158))
+  .replace(/(?<=[ก-ฮ])c(?=[ุู์่-๋])/g,'ฐ').replace(/[๐-๙]/g,d=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(d)).replace(/\u0e4d([\u0e48-\u0e4b])\u0e32/g,'$1\u0e33').replace(/\u0e4d\u0e32/g,'\u0e33').replace(/[|]/g,' ').replace(/[\r\x00-\x08\x0b\x0c\x0e-\x1f ]/g,'');
 /** ต่อบรรทัดที่ถูกตัด: คำไทยขาดกลางคำ (บรรทัดใหม่ขึ้นต้นด้วยสระ/วรรณยุกต์) ต่อชิดกัน */
 const soJ=(a,b)=>!a?b:!b?a:/[ก-ฮ]$/.test(a)&&/^[ะาำิีึืุู่้๊๋็์ั]/.test(b)?a+b:a+' '+b;
+/** ต่อบรรทัดข้อความ (Texts / Material sales text) · wrap=true (W-FM): บรรทัดก่อนหน้ายาว ≥ 62 ตัว = SAP ตัดบรรทัดเอง → ต่อชิด ("SS4"+"00", "กั"+"ลวาไนซิ่ง") */
+function soPara(ls,wrap){let o='',pl=0;ls.forEach(r=>{const s=String(r||'').split(/\s{3,}/)[0].trim();if(!s)return;o=!o?s:wrap&&pl>=62?o+s:soJ(o,s);pl=s.length});return soT(o)}
 const soT=s=>String(s||'').replace(/[|"“”*{}\[\]]/g,' ').replace(/\s{2,}/g,' ').replace(/^[\s:.,;'`\-_~!]+|[\s:.,;'`\-_~!}]+$/g,'').trim();
 /** คำที่ OCR อ่านผิดบ่อยในใบสั่งขาย (ชุบ / กัลวาไนซ์) */
 const soFix=s=>String(s||'').replace(/(?<=ไป|ค่า|การ|งาน|ที่|Cert\s?)[ซขชฃ]ุ[บมปน]|[ซขชฃ]ุ[บมปน](?=\s*กั[ลดงอ])/g,'ชุบ').replace(/กั[ลดงอ][วจงา]าไน[ซชฃ](?:ิ|ึ)?่?ง/g,'กัลวาไนซิ่ง').replace(/กั[ลดงอ][วจงา]าไน[ซชฃ]์?(?!ิ|ึ)/g,'กัลวาไนซ์');
@@ -4578,7 +4584,7 @@ const soNum=s=>{s=String(s||'').replace(/[\s']/g,'');if(/^\d{1,3}\.\d{3}$/.test(
 const SO_UNIT=/(\d[\d,]*\.\d{2,3})\s*(P\s?[CQOG0]|PCS|EA|KG|ST|SET|TON|BDL|ROL|M)(?![A-Z])/i;
 function soMat(tok){const t=String(tok||'').toUpperCase().replace(/[^A-Z0-9\-\/._]/g,'');if(D.mat[t])return t;for(const v of [t.replace(/O/g,'0'),t.replace(/[IL]/g,'1'),t.replace(/O/g,'0').replace(/[IL]/g,'1'),t.replace(/S/g,'5')])if(D.mat[v])return v;return t}
 /** บรรทัดสินค้า: รหัสสินค้า (อาจตัดบรรทัด "2HSSF1408-020-" / "0047") · รายการ · บาท/กก. · น้ำหนักรวม · จำนวน หน่วย · ราคา */
-function soMatLine(L,i){const s=L[i].trim(),u=s.match(SO_UNIT);let t=s.match(/^([0-9A-Z][0-9A-Z]{1,}(?:[-\/.][0-9A-Z]{2,})+)\s*[|\]\[!l]?\s+(.*)$/i),mat,skip=0,cont='';
+function soMatLine(L,i){const s=L[i].trim(),u=s.match(SO_UNIT);let t=s.match(/^([0-9A-Z][0-9A-Z]{1,}(?:[-\/.][0-9A-Z]{2,})+)\s*[|\]\[!l]?\s+(.*)$/i)||(u&&s.match(/^([0-9][0-9A-Z]{3,15})\s+(.*)$/)),mat,skip=0,cont='';
   // รหัสสินค้าตัดบรรทัด (คอลัมน์แคบ): "2HSSF1408-" / "020-" / "0047" → ต่อจนรหัสไม่ลงท้ายด้วย - / . · ข้อความท้ายบรรทัดต่อ = รายการ (เช่น SS400 / HDG)
   const w=!t&&u&&s.match(/^([0-9A-Z][0-9A-Z]{2,}(?:[-\/.][0-9A-Z]+)*[-\/.])\s+(.*)$/i);
   if(w){let m=w[1],k=i+1;const cs=[];while(/[-\/.]$/.test(m)&&k<L.length&&k<=i+3){const y=L[k].trim(),x=y.match(/^([0-9A-Z][0-9A-Z\-\/.]*)(?:\s+(.*))?$/i);if(!x||/^N[o0]\.?\s*\d|^0\.\d/i.test(y))break;m+=x[1];if(x[2])cs.push(soT(x[2]));k++}
@@ -4589,8 +4595,17 @@ function soMatLine(L,i){const s=L[i].trim(),u=s.match(SO_UNIT);let t=s.match(/^(
   const tk=before.trim().split(/\s+/),nums=[];while(tk.length&&nums.length<2&&/^[\d][\d,.']*$/.test(tk[tk.length-1]))nums.unshift(tk.pop());
   const qty=q?soNum(q[1]):NaN,tw=nums.length?soNum(nums[nums.length-1]):NaN,pu=(after.match(/([\d,]+\.\d{2})/)||[])[1];let ws=NaN;
   if(!(tw>0&&qty>0)&&nums.length>=2&&pu){const b=soNum(nums[0]),p=soNum(pu);[b,b/100].some(v=>{if(v>0&&p>0){ws=p/v;return true}})}
-  let desc=soT(tk.join(' '));if(cont&&/[A-Za-zก-๙]/.test(cont))desc=soJ(desc,cont);else if(!skip){const n2=L[i+1];if(n2&&!/\d/.test(n2)&&soT(n2).length<=12)desc=soJ(desc,soT(n2))}
+  let desc=soT(tk.join(' '));if(cont&&/[A-Za-zก-๙]/.test(cont))desc=soJ(desc,cont);else if(!skip){const n2=(L[i+1]||'').trim();if(n2&&((!/\d/.test(n2)&&soT(n2).length<=12)||/^[A-Z][A-Z0-9 .\/\-]{1,18}$/.test(n2))&&!/^N[o0]\.|Total|Note/i.test(n2))desc=soJ(desc,soT(n2))}
   return {i,skip,material:mat,desc:soFix(desc).replace(/(\d)\s*%\s*(?=\d)/g,'$1 X ').replace(/(^|\s)55([3-5]\d0)(?=\s|$)/g,'$1SS$2'),qty,tw,ws}}
+/** W-FM-PL-01: หัวใบ (ถึงบรรทัดเงื่อนไขชำระ C015 …) และท้ายใบ (ปกติ / จัดส่งให้ลูกค้า / สถานที่ …) พิมพ์ซ้ำทุกหน้า → ตัดออก ให้เนื้อหาต่อกันข้ามหน้า · ท้ายใบหน้าสุดท้าย = ข้อมูลการจัดส่ง */
+function soWFM(L){const st=[];L.forEach((s,i)=>{if(/^\s*W-FM-PL/i.test(s))st.push(i)});if(!st.length)return {body:L,foot:[]};const body=L.slice(0,st[0]);let foot=[];
+  st.forEach((a,k)=>{const pg=L.slice(a,k+1<st.length?st[k+1]:L.length);
+    let h=pg.findIndex((s,i)=>i<14&&/^\s*[A-Z]\d{3}(\s|$)/.test(s));h=h<0?Math.min(8,pg.length):h+1;
+    if(h<pg.length&&!/^\s*[0-9][0-9A-Z]{3,}[\s\-]|N[o0]\.\s*\d|Note\s*to|Total/i.test(pg[h]))h++;
+    let e=pg.findIndex((s,i)=>i>=h&&/^\s*(ตาม\s*Spec|ปกติ)(\s{2,}[\d,.]+)?\s*$/i.test(s)&&pg.slice(i+1,i+4).some(x=>/^\s*(จัดส่งให้ลูกค้า|ลูกค้ามารับเอง)/.test(x)));
+    if(e<0)e=pg.length;else if(e>h&&/^\s*[\d,]+\.\d{2}\s*$/.test(pg[e-1]))e--;
+    body.push(...pg.slice(h,e));if(k===st.length-1)foot=pg.slice(e)});
+  return {body,foot}}
 function soParse(raw){const L=soN(raw).split('\n').map(s=>s.replace(/\s+$/,'')).filter(s=>s.trim()),all=L.join('\n'),P={so:'',cust:'',note:'',info:Object.assign(grInfo0(),{soDate:''}),lines:[],warn:[]},f=P.info;let m;
   // หัวใบ: SO (10 หลัก · ขึ้นต้น 13 ก่อน) · ลูกค้า · PO ลูกค้า · วันที่ · พนักงานขาย
   const sos=[...all.matchAll(/(?<![\d,.\/])(\d{4})\s?(\d{6})(?![\d,.\/])/g)].map(x=>x[1]+x[2]);P.so=sos.find(s=>/^13/.test(s))||sos.find(s=>/^[12]/.test(s))||'';
@@ -4605,43 +4620,62 @@ function soParse(raw){const L=soN(raw).split('\n').map(s=>s.replace(/\s+$/,'')).
   if(!P.cust){const s=L.find(s=>/(บริษัท|บจก|หจก|ห้างหุ้นส่วน)/.test(s)&&!/ทีเอ็มที|TMT|สยาม|ชุบ/.test(s));if(s){const sg=s.slice(s.search(/บริษัท|บจก|หจก|ห้างหุ้นส่วน/)).split(/\s{3,}|พนักงาน/);P.cust=soT(sg[0]);
     if(!f.sales&&sg[1]&&/^[ก-๙]/.test(sg[1].trim()))f.sales=soT(sg[1].replace(/\s+\d+\s*$/,''))}}
   // บรรทัดสินค้า → บรรทัดบริการ No.xx/1200/KTAC (หรือ TAC) → ข้อความงานชุบของ Item นั้น (รายละเอียด · ข้อ 13) → "dd/mm/yyyy ส่ง จำนวน PC" (จำนวน · ข้อ 9)
+  const isW=/W-FM-PL/i.test(all),WF=isW?soWFM(L):{body:L,foot:[]},B=WF.body;
   const mats=[],refs=[];let kt=-1,tot=NaN,cur=null;
-  for(let i=0;i<L.length;i++){const s=L[i];
+  for(let i=0;i<B.length;i++){const s=B[i];
     // บรรทัดบริการ: No.10/1200/KTAC (หรือ TAC) · OCR อาจอ่าน "No." เป็น "0." / รหัสบริการเพี้ยน → ใช้ Item + Plant 4 หลักเป็นหลัก
     const k=s.match(/(?:^|\s)(?:N[o0]\.?|0\.)\s*(\d{1,6})\s*\/\s*(\d{4})\s*\/\s*([A-Z]{2,5})?/i);
     if(k){refs.push({i,item:k[1]});const c=String(k[3]||'').toUpperCase(),cd=/^KT/.test(c)?'KTAC':/^T/.test(c)?'TAC':'';if(kt<0||(cd&&!/\/[A-Z]+$/.test(f.svc))){if(kt<0)kt=i;f.svc=`No.${k[1]}/${k[2]}${cd?'/'+cd:''}`}
-      const z=s.match(/ZPR[O0Q]?\s+([\d,]+\.\d{2})/i);if(z&&!f.price)f.price=String(soNum(z[1]));if(cur&&!cur.blk){cur.blk=[];cur.on=true}continue}
-    const tt=s.match(/^\s*Total\s+([\d,.]+)/i);if(tt)tot=soNum(tt[1]);if(tt||/Note\s*to/i.test(s)){if(cur)cur.on=false;continue}
-    const ml=soMatLine(L,i);if(ml){cur=ml;mats.push(ml);i+=ml.skip;continue}
-    if(cur&&cur.on){const d=s.match(SO_DT);if(d&&/ส่?ง/.test(s)){cur.ship=soISO(d);const q=s.slice(d.index+d[0].length).match(/([\d,]+\.\d{2,3})/);if(q&&soNum(q[1])>0)cur.sq=soNum(q[1]);cur.on=false;continue}
+      const z=s.match(/ZPR[O0Q]?\s+([\d,]+\.\d{2})/i);if(z&&!f.price)f.price=String(soNum(z[1]));if(cur)cur.p2=false;
+      if(cur&&!cur.blk){cur.blk=[];cur.on=true;const rt=soN(s.slice(k.index+k[0].length)).replace(/\s{3,}/g,' ').trim();
+        // W-FM: หลัง No.10/1200/TAC = รายการเต็ม (ไม่ถูกตัดบรรทัด) → ใช้เป็น Description · ถ้าเป็นข้อความงานชุบ ("นำเหล็กไปชุบ…") → รายละเอียด
+        if(rt&&!SO_DT.test(rt)&&/[ก-๙A-Z]/i.test(rt)){const a=soKey(rt),b=soKey(cur.desc);if(a.length>=8&&b.length>=6&&a.slice(0,6)===b.slice(0,6))cur.desc2=soFix(soT(rt));else if(isW)cur.blk.push(soFix(rt))}}continue}
+    const tt=s.match(/^\s*Total\s+([\d,.]+)/i);if(tt)tot=soNum(tt[1]);if(tt||/Note\s*to/i.test(s)){if(cur){cur.on=false;cur.p2=false}continue}
+    const ml=soMatLine(B,i);if(ml){if(cur)cur.p2=false;cur=ml;mats.push(ml);i+=ml.skip;continue}
+    // W-FM: บรรทัดหลัง "ส่ง" จนถึงสินค้าถัดไป = Material sales text ของ Item นั้น (ขนาด / เกรด / สี …) · บรรทัดค่าบริการ (40002 … 1.00 TRP) = จบ
+    if(cur&&cur.p2){if(/^\s*\d[\dA-Z]{3,}\s.*\d\.\d{2}\s*[A-Z]{2,4}\b/i.test(s))cur.p2=false;else{if(cur.post.length<8)cur.post.push(soFix(s));continue}}
+    if(cur&&cur.on){const d=s.match(SO_DT);if(d&&/ส่?ง/.test(s)){cur.ship=soISO(d);const q=s.slice(d.index+d[0].length).match(/([\d,]+\.\d{2,3})/);if(q&&soNum(q[1])>0)cur.sq=soNum(q[1]);cur.on=false;if(isW){cur.post=[];cur.p2=true}continue}
       if(cur.blk.length<10)cur.blk.push(soFix(s))}}
   // Item: อ้างจากบรรทัดบริการ "No.10/..." ที่ตามหลังสินค้านั้น · ไม่พบ = 10, 20, 30 …
   mats.forEach((x,j)=>{const nx=refs.find(r=>r.i>x.i&&(!mats[j+1]||r.i<mats[j+1].i));x.item=nx?nx.item:refs.length===mats.length?refs[j].item:String((j+1)*10)});
   P.lines=mats.map(x=>{const q=x.sq>0?x.sq:x.qty,ws=x.tw>0&&x.qty>0?x.tw/x.qty:x.ws,tw=ws>0&&q>0?Math.round(ws*q*1000)/1000:(x.tw>0?x.tw:NaN);
-    const det=(x.blk||[]).map(s=>soT(s.split(/\s{3,}/)[0])).filter(Boolean).reduce(soJ,'').replace(/\*+/g,'').replace(/\s{2,}/g,' ').trim();
-    return {item:x.item,material:x.material,desc:((D.mat[x.material]||[])[0])||x.desc,qty:q>0?String(q):'',tw:tw>0?String(tw):'',detail:det.slice(0,1000)}});
+    const det=(isW?soPara([...(x.blk||[]),...(x.post||[])],true):(x.blk||[]).map(s=>soT(s.split(/\s{3,}/)[0])).filter(Boolean).reduce(soJ,'')).replace(/\*+/g,'').replace(/\s{2,}/g,' ').trim();
+    return {item:x.item,material:x.material,desc:x.desc2||((D.mat[x.material]||[])[0])||x.desc,qty:q>0?String(q):'',tw:tw>0?String(tw):'',detail:det.slice(0,1000)}});
   const sw=mats.reduce((a,x)=>a+(x.tw>0?x.tw:0),0);if(tot>0&&sw>0&&Math.abs(tot-sw)>1)P.warn.push(`น้ำหนักรวมในใบ (${fmtN(tot)}) ไม่ตรงกับผลรวมรายการ (${fmtN(sw)}) — ตรวจจำนวน/น้ำหนัก`);
   const ships=mats.map(x=>x.ship).filter(Boolean);if(ships.length)f.shipDate=ships.sort()[0];
   // งานชุบ: บรรทัดหลัง KTAC จนถึง Total / Note
-  if(kt>=0){const blk=[];for(let i=kt+1;i<L.length&&!/^\s*Total\b|Note\s*to/i.test(L[i])&&blk.length<12;i++)blk.push(soFix(L[i]));
+  if(kt>=0){const blk=[];for(let i=kt+1;i<B.length&&!/^\s*Total\b|Note\s*to/i.test(B[i])&&blk.length<12;i++)blk.push(soFix(B[i]));
     const vi=blk.findIndex(s=>/ชุบ/.test(s)&&/(บริษัท|บจก|หจก|ห้างหุ้นส่วน|โรงงาน|โรงชุบ)/.test(s));
-    if(vi>=0){let v=soT(blk[vi].slice(blk[vi].search(/บริษัท|บจก|หจก|ห้างหุ้นส่วน|โรงงาน|โรงชุบ/)).split(/\s{3,}/)[0]);const n2=soT((blk[vi+1]||'').split(/\s{3,}/)[0]);
-      if(n2&&!/ไมครอน|micron|ค่า|Cert|การันตี|เอกสาร|ส่ง|\d{1,2}\/\d/i.test(n2)&&n2.length<=40)v=soJ(v,n2);f.vendor=v.slice(0,200)}
-    const sp=blk.filter(s=>/ไมครอน|micron|\d\s*(?:um|µm)\b|ASTM|TIS|มอก|มาตรฐาน/i.test(s)).map(s=>soT(s.split(/\s{3,}/)[0]));if(sp.length)f.spec=[...new Set(sp)].join(' · ').slice(0,300);
+    if(vi>=0){const v0=blk[vi].slice(blk[vi].search(/บริษัท|บจก|หจก|ห้างหุ้นส่วน|โรงงาน|โรงชุบ/)).split(/\s{3,}/)[0];let v=soT(v0);const n2=soT((blk[vi+1]||'').split(/\s{3,}/)[0]);
+      if(n2&&!/ไมครอน|micron|ค่า|Cert|การันตี|เอกสาร|ส่ง|\d{1,2}\/\d/i.test(n2)&&n2.length<=40)v=isW&&blk[vi].split(/\s{3,}/)[0].trim().length>=62?soT(v0.trim()+n2):soJ(v,n2);f.vendor=v.slice(0,200)}
+    const sp=blk.filter(s=>/ไมครอน|micron|\d\s*(?:um|µm)\b|ASTM|TIS|มอก|มาตรฐาน/i.test(s)&&!/N[o0]\.\s*\d+\s*\/|^\s*[0-9][0-9A-Z]{3,}[-\s]|\d+(?:\.\d+)?\s*[xX×]\s*\d/.test(s)).map(s=>soT(s.split(/\s{3,}/)[0]));if(sp.length)f.spec=[...new Set(sp)].join(' · ').slice(0,300);
     const sd=blk.find(s=>SO_DT.test(s)&&/ส่?ง/.test(s));if(sd&&!f.shipDate)f.shipDate=soISO(sd.match(SO_DT));
     if(blk.some(s=>/Cert|การันตี/i.test(s)))f.cert=true;
     if(!f.price){const z=blk.join(' ').match(/ZPR[O0Q]?\s+([\d,]+\.\d{2})/i);if(z)f.price=String(soNum(z[1]))}}
   if(!f.shipDate&&(m=all.match(/(\d{1,2}\s*\/\s*\d{1,2}\s*\/\s*\d{4})\s*ส่?ง/)))f.shipDate=soISO(m[1].match(SO_DT));
   if(/Mill'?\s*s?\s*Cert/i.test(all))f.mill=true;
   // Note to Operation → หมายเหตุถึง Service Stock
-  const ni=L.findIndex(s=>/Note\s*to\s*Op/i.test(s));if(ni>=0){const nt=[L[ni].replace(/^.*?Note\s*to\s*Op\w*\s*[:.]?/i,'')];
-    for(let i=ni+1;i<L.length&&nt.length<8&&!/Note\s*to\s*Bill|^\s*ปกติ\s*$|จัดส่งให้ลูกค้า|รถขนส่ง|น้ำหนักที่ขาย|นําหนัก|^\s*\d\s*[.,]\s*\S*หนัก|รูปแบบการ/i.test(L[i]);i++)nt.push(L[i]);
-    const dk=soKey(P.lines.map(l=>l.detail).join(' '));
-    P.note=soFix(nt.map(s=>soT(s.split(/\s{3,}/)[0])).filter(s=>s&&!(dk&&soKey(s).length>=6&&dk.includes(soKey(soFix(s))))).reduce(soJ,'')).replace(/\*+/g,'').trim().slice(0,500)}
-  // การจัดส่ง
-  const pi=L.findIndex(s=>/สถานที่?\s*ส่?ง\s*สินค้?า/.test(s));if(pi>=0){let v=soT(L[pi].replace(/^.*?สถานที่?\s*ส่?ง\s*สินค้?า\s*[:.]?/,'').split(/\s{3,}/)[0]);
+  const ni=B.findIndex(s=>/Note\s*to\s*Op/i.test(s));if(ni>=0){const nt=[[B[ni].replace(/^.*?Note\s*to\s*Op\w*\s*[:.]?/i,''),B[ni].split(/\s{3,}/)[0].trim().length]];
+    for(let i=ni+1;i<B.length&&nt.length<(isW?16:8)&&!/Note\s*to\s*Bill|^\s*ปกติ\s*$|จัดส่งให้ลูกค้า|รถขนส่ง|น้ำหนักที่ขาย|นําหนัก|^\s*\d\s*[.,]\s*\S*หนัก|รูปแบบการ/i.test(B[i]);i++)nt.push([B[i],B[i].split(/\s{3,}/)[0].trim().length]);
+    const dk=soKey(P.lines.map(l=>l.detail).join(' ')),pa=[];let pl=0;
+    nt.forEach(([r,n])=>{const s=String(r).split(/\s{3,}/)[0].trim();if(!s)return;if(isW&&pa.length&&pl>=62)pa[pa.length-1]+=s;else pa.push(s);pl=n});
+    P.note=soFix(pa.map(soT).filter(s=>s&&!(dk&&soKey(s).length>=6&&dk.includes(soKey(soFix(s))))).reduce(soJ,'')).replace(/\*+/g,'').trim().slice(0,500)}
+  // การจัดส่ง · W-FM: ท้ายใบ = จัดส่งให้ลูกค้า/ลูกค้ามารับเอง → หมายเหตุรถ → สถานที่ (คอลัมน์ขวา) → "-  ผู้ติดต่อ  โทร" → "- เอกสาร" → อุปกรณ์ลงสินค้า
+  if(isW&&WF.foot.length){const F=WF.foot,seg=s=>String(s).split(/\s{3,}/).map(x=>x.trim()).filter(Boolean),amt=x=>/^[\d,]+\.\d{2}$/.test(x);
+    const mi=F.findIndex(s=>/^\s*(จัดส่งให้ลูกค้า|ลูกค้ามารับเอง)/.test(s)),pick=mi>=0&&/ลูกค้ามารับเอง/.test(F[mi]);let i=mi>=0?mi+1:0,rm='';
+    if(mi>=0&&F[i]&&!/^\s*-/.test(F[i])){rm=seg(F[i]).filter(x=>!amt(x)).join(' ');i++}
+    const pl=[],nm=[],tel=[];let eq='',dash=false;
+    for(;i<F.length;i++){const s=F[i].trim();if(!s)continue;
+      if(/^-{3,}/.test(s)){pl.push(...seg(s).slice(1));continue}
+      if(/^-/.test(s)){dash=true;seg(s).slice(1).forEach(x=>{const tm=x.match(/0[\d\- ]{7,13}\d/);if(tm)tel.push(tm[0]);else nm.push(x)});continue}
+      if(dash){if(!eq)eq=seg(s)[0];continue}
+      pl.push(...seg(s).filter(x=>!amt(x)))}
+    const name=nm.reduce((a,b)=>!a?b:/[ก-๙]$/.test(a)&&/^[ก-๙]/.test(b)?a+b:a+' '+b,'');
+    f.place=[pick?'ลูกค้ามารับเอง':'',soT(pl.join(' ')),rm&&!/^ปกติ$/.test(rm)?soT(rm):'',eq&&!/ไม่ระบุ/.test(eq)?'ลงสินค้าด้วย '+soT(eq):''].filter(Boolean).join(' · ').slice(0,200);
+    f.contact=[soT(name),tel.length?'โทร '+tel.join(', '):''].filter(Boolean).join(' ').slice(0,100)}
+  const pi=isW?-1:L.findIndex(s=>/สถานที่?\s*ส่?ง\s*สินค้?า/.test(s));if(pi>=0){let v=soT(L[pi].replace(/^.*?สถานที่?\s*ส่?ง\s*สินค้?า\s*[:.]?/,'').split(/\s{3,}/)[0]);
     const n2=(L[pi+1]||'').split(/\s{3,}/).map(soT).filter(Boolean),last=n2[n2.length-1];if(last&&n2.length>1&&!/ผู้ติดต่อ|โทร|เอกสาร|:/.test(last))v+=' '+last;f.place=v.slice(0,200)}
-  if(m=all.match(/ผู้?\s*ติดต่?อ\s*[:.]?\s*(.+?)(?=\s{2,}|โทร|\n|$)/)){const tel=(all.match(/โทรศัพท์\s*[:.]?\s*(0[\d\- ]{7,14}\d)/)||[])[1];f.contact=soT(m[1])+(tel?' โทร '+tel.replace(/\s/g,''):'')}
+  if(!isW&&(m=all.match(/ผู้?\s*ติดต่?อ\s*[:.]?\s*(.+?)(?=\s{2,}|โทร|\n|$)/))){const tel=(all.match(/โทรศัพท์\s*[:.]?\s*(0[\d\- ]{7,14}\d)/)||[])[1];f.contact=soT(m[1])+(tel?' โทร '+tel.replace(/\s/g,''):'')}
   if(!P.so)P.warn.push('ไม่พบเลข SO');if(!P.lines.length)P.warn.push('ไม่พบรายการสินค้า — เพิ่มเองในตาราง');
   return P}
 /** ตำแหน่งข้อความในรูป (จาก OCR) → ไว้เลื่อนภาพต้นฉบับไปยังจุดที่อ่านค่ามา */
