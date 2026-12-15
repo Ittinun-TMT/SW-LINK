@@ -3843,7 +3843,6 @@ body.phone .gal-rt tr.gal-rdt{display:block}body.phone .gal-rt tr.gal-rdt td:fir
       <section class="page" id="p-gt"><div id="gtBox"></div></section>
       <!-- ================= Project 2 · Special-Ops (งานจ้างชุบ) ================= -->
       <section class="page" id="p-gl"><div id="galList"></div></section>
-      <section class="page" id="p-gn"><div id="galNew"></div></section>
       <section class="page" id="p-gr"><div id="galReq"></div></section>
       <section class="page" id="p-gs"><div id="galStock"></div></section>
       <section class="page" id="p-cf">
@@ -4110,17 +4109,17 @@ $('#hbGrid').addEventListener('click',e=>{const b=e.target.closest('[data-proj]'
 $('#hbOut').onclick=()=>$('#btnOut').click();
 /* ===================== Project 2 · Special-Ops — ส่วน Vendor: งานจ้างชุบ (Edge Function sw-special 1.1.0) =====================
  * SV ขอ PR/PO (gr: ใบคำขอ = 1 SO หลายรายการ) → "ขอ PR/PO" → Service Stock (SV Dep. Stock) เปิด PR/PO ใน SAP + เติมข้อมูลส่งชุบ (gs) → "ส่งชุบ"
- * ทางเลือกรอง: SV วางข้อมูลจาก Excel (gn · คอลัมน์ A–S ตาม Special_OPS.xlsx · มี PR/PO แล้ว) → "ส่งชุบ" ทันที
+ * (หน้านำเข้าจาก Excel "gn" เอาออกแล้ว 15 ธ.ค. 2569 — ผู้ใช้ไม่ใช้ · spCreate ฝั่งเซิร์ฟเวอร์ยังอยู่)
  * WH "รับสินค้าเข้าแล้ว" (ใส่จำนวน · รับได้หลายครั้ง) → "รับเข้าบางส่วน" / "รับเข้าครบ" → "เตรียมสินค้าเสร็จแล้ว" = ปิดงาน
  * SV แก้ข้อมูลหลัก / ยกเลิกได้ก่อน WH รับเข้า · ช่องติดตาม (ถึงโรงชุบ / Dummy / GR / ถึง WN) แก้ได้ตลอด · หัวหน้า WH ย้อนได้ 1 ขั้น
- * หน้า: gr = ขอ PR/PO (SV) · gs = คิวเปิด PR/PO (Service Stock) · gl = ติดตามงาน (SV + WH) · gn = นำเข้าจาก Excel (SV) · ระบบจำลอง: dev/gasmock/spmock.js · CSS prefix gal- */
+ * หน้า: gr = ขอ PR/PO (SV) · gs = คิวเปิด PR/PO (Service Stock) · gl = ติดตามงาน (SV + WH) · ระบบจำลอง: dev/gasmock/spmock.js · CSS prefix gal- */
 let PROJ='wo';
 const projSaved=()=>{if(!ME||!hubOK())return 'wo';try{const k=sessionStorage.getItem(HUBK);return PROJECTS.some(p=>p.k===k&&p.live)?k:'wo'}catch(e){return 'wo'}};
 const projName=()=>(PROJECTS.find(p=>p.k===PROJ)||PROJECTS[0]).t;
 const SP_URL=/\/functions\/v1\/api$/.test(API_URL)?API_URL.replace(/\/api$/,'/sw-special'):API_URL;
 const GS={REQ:'ขอ PR/PO',OUT:'ส่งชุบ',PART:'รับเข้าบางส่วน',FULL:'รับเข้าครบ',DONE:'เตรียมเสร็จ',CANCEL:'ยกเลิก'};
 const GS_CLS={'ขอ PR/PO':'rqs','ส่งชุบ':'out','รับเข้าบางส่วน':'part','รับเข้าครบ':'full','เตรียมเสร็จ':'done','ยกเลิก':'cx'};
-let GJ=[],GAL_AT=0,GAL_LOADING=null,GTAB='out',GMINE=false,GDR=[],GSTOCK=null,GQPRE='';
+let GJ=[],GAL_AT=0,GAL_LOADING=null,GTAB='out',GMINE=false,GSTOCK=null,GQPRE='';
 const galSV=()=>!!ME&&['SV','SV_SUP','SV_LEAD','ADMIN'].includes(ME.role);
 const galWH=()=>!!ME&&['WH','WH_OP','WH_SUP','WH_LEAD','ADMIN'].includes(ME.role);
 const galLead=()=>!!ME&&['WH_SUP','WH_LEAD','ADMIN'].includes(ME.role);
@@ -4152,7 +4151,7 @@ async function spApi(a,d={}){for(let i=0;;i++){try{return await api1(a,d,null,SP
 function galLoad(silent){if(!ME||!hubOK())return Promise.resolve();if(GAL_LOADING)return GAL_LOADING;
   GAL_LOADING=(async()=>{try{const j=await spApi('spList',{days:90});GJ=j.jobs||[];if(j.stock!=null)GSTOCK=!!j.stock;GAL_AT=Date.now();galAfter()}
     catch(e){if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}finally{GAL_LOADING=null}})();return GAL_LOADING}
-function galAfter(){if(PROJ==='p2'&&ME){if(GSTOCK!=null&&!!$('.nav-it[data-v="gs"]')!==galStock())buildNav();renderCounts();if(curView==='gl')renderGal();if(curView==='gn')renderGalNew();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock()}
+function galAfter(){if(PROJ==='p2'&&ME){if(GSTOCK!=null&&!!$('.nav-it[data-v="gs"]')!==galStock())buildNav();renderCounts();if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock()}
   const c=$('#hbGrid [data-proj=p2] .hb-st');if(c)c.innerHTML=galHubStats().map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}
 function galPut(j){if(!j)return;const i=GJ.findIndex(x=>x.docNo===j.docNo);if(i>=0)GJ[i]=j;else GJ.unshift(j)}
 function galHubStats(){const sv=galSV();if(!GAL_AT)return [['—',sv?'รอ PR/PO':'ที่โรงชุบ'],['—',sv?'ที่โรงชุบ':'รอเตรียม'],['—',sv?'รอเตรียม':'เสร็จวันนี้']];const t=todayISO();
@@ -4305,7 +4304,7 @@ function galEdit(doc){const j=GJ.find(x=>x.docNo===doc);if(!j)return;const lock=
     await galRun('spEdit',{docNo:doc,f},btn,()=>`บันทึกการแก้ไข ${esc(doc)} (${Object.keys(f).length} ช่อง)`)});
   $('#modal').classList.add('gal-wide')}
 
-/* ---------- บันทึกงาน (gn) · วางจาก Excel ---------- */
+/* ---------- คอลัมน์ / อ่านข้อมูลแบบตาราง (ใช้ร่วม: แก้ไขงาน · วางในหน้าขอ PR/PO) ---------- */
 const GAL_COLS=[['docDate','วันที่ได้รับเอกสาร','วว/ดด/ปปปป'],['pr','PR No.','8 หลัก'],['po','PO No.','8 หลัก'],['so','SO.','10 หลัก · บังคับ'],['item','Item','บังคับ'],['cust','ลูกค้า',''],
   ['material','Material','บังคับ'],['desc','Description',''],['wspec','น้ำหนักสเปค','ต่อหน่วย'],['qty','จำนวน','บังคับ'],['weight','น้ำหนัก','ระบบคำนวณเอง (สเปค × จำนวน)'],['sloc','Sloc.','บังคับ'],
   ['batch','Batch','ตั้งเป็น Text กันเลข 0 หาย'],['detail','รายละเอียด',''],['vendorDate','วันที่ของถึงโรงชุบ','วว/ดด/ปปปป'],['dummy','Dummy ออก ไปชุบ','10 หลัก'],['gr','GR.','6 หลัก'],
@@ -4326,73 +4325,11 @@ function galNorm(o){const dg=s=>String(s==null?'':s).replace(/\s/g,''),nm=s=>{s=
     wspec:nm(o.wspec),qty:nm(o.qty),sloc:tx(o.sloc).toUpperCase(),batch:tx(o.batch),detail:tx(o.detail),vendorDate:galDate(o.vendorDate),dummy:dg(o.dummy)||dg(o.dummyIn),gr:dg(o.gr),wnDate:galDate(o.wnDate)};
   const x={};if(dg(o.dummy)&&dg(o.dummyIn)&&dg(o.dummy)!==dg(o.dummyIn))x.dmis=dg(o.dummyIn);if(tx(o.weight))x.wIn=toNum(o.weight);
   if(v.wspec===''&&x.wIn>0&&+v.qty>0)v.wspec=String(Math.round(x.wIn/+v.qty*1e6)/1e6);return {v,x}}
-function galParse(text){const rs=galTSV(text);if(!rs.length)return {rows:[],hdr:false};let map=GAL_COLS.map(c=>c[0]),hdr=false;
-  const h=rs[0].map(x=>GAL_HDR[GAL_HN(x)]);if(h.filter(Boolean).length>=3){map=h;hdr=true;rs.shift()}
-  return {hdr,rows:rs.map(r=>{const o={};map.forEach((k,i)=>{if(k&&r[i]!=null&&o[k]==null)o[k]=r[i]});return galNorm(o)})}}
-/** ตรวจ 1 แถว → e = ต้องแก้ก่อนสั่ง · w = คำเตือน (สั่งได้) */
-function galCheck(d){const v=d.v,x=d.x||{},e=[],w=[],bad=s=>/^BAD:/.test(String(s||''));
-  [['docDate','วันที่ได้รับเอกสาร'],['vendorDate','วันที่ของถึงโรงชุบ'],['wnDate','วันที่สินค้าถึง WN']].forEach(([k,l])=>{if(bad(v[k]))e.push(`${l} อ่านไม่ได้ (${v[k].slice(4)})`)});
-  if(!/^\d{10}$/.test(v.so))e.push('SO ต้องเป็นตัวเลข 10 หลัก');if(!/^\d{1,6}$/.test(v.item))e.push('Item ต้องเป็นตัวเลข');if(!v.material)e.push('ไม่มี Material');
-  if(bad(v.qty)||!(+v.qty>0))e.push('จำนวนต้องมากกว่า 0');if(bad(v.wspec)||(v.wspec!==''&&+v.wspec<0))e.push('น้ำหนักสเปคไม่ถูกต้อง');if(!v.sloc)e.push('ไม่มี Sloc.');
-  [['pr','PR No.',8],['po','PO No.',8],['dummy','Dummy',10],['gr','GR.',6]].forEach(([k,l,n])=>{if(!v[k])return;if(!/^\d+$/.test(v[k]))e.push(l+' ต้องเป็นตัวเลข');
-    else if(v[k].length!==n)w.push(`${l} ควรมี ${n} หลัก (ตอนนี้ ${v[k].length})${k==='gr'&&v[k].length<n?' — เลข 0 นำหน้าอาจหาย':''}`)});
-  if(v.sloc&&D.fac&&!galFac(v.sloc))w.push(`Sloc ${v.sloc} ไม่อยู่ในชีท Factory — WH จะเห็นเฉพาะหัวหน้า`);
-  if(x.dmis)w.push(`Dummy เข้า (${x.dmis}) ไม่ตรงกับ Dummy ออก — ใช้ Dummy ออก`);
-  if(x.wIn!=null&&!isNaN(x.wIn)&&v.wspec!==''&&!bad(v.wspec)&&+v.qty>0){const c=+v.wspec*+v.qty;if(Math.abs(c-x.wIn)>Math.max(.01*c,.5))w.push(`น้ำหนักในไฟล์ ${fmtN(x.wIn)} ≠ คำนวณ ${fmtN(Math.round(c*1000)/1000)} — ใช้ค่าที่คำนวณ`)}
-  return {e,w}}
-function galChecks(){const seen={},ex={};GJ.forEach(j=>{if(j.status!==GS.CANCEL)ex[galKey(j)]=j.docNo});
-  return GDR.map((d,i)=>{const c=galCheck(d),k=galKey(d.v);if(d.srv)c.e.unshift(d.srv);else if(ex[k])c.e.unshift(`มีในระบบแล้ว (${ex[k]})`);
-    if(seen[k]!=null)c.e.unshift(`ซ้ำกับแถวที่ ${seen[k]+1}`);else seen[k]=i;return c})}
-const galSave=()=>{if(ME)LS.set('gal_draft_'+ME.emp,GDR)};
-function galAddText(t){const {rows,hdr}=galParse(t);if(!rows.length)return toast('ไม่พบข้อมูลในสิ่งที่วาง','bad');
-  rows.forEach(r=>GDR.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),v:r.v,x:r.x,srv:''}));galSave();renderGalNew();renderCounts();
-  toast(`เพิ่ม <b>${rows.length}</b> แถว${hdr?' (อ่านตามหัวตาราง)':''} — ตรวจข้อมูลแล้วกด "สั่งงานจ้างชุบ"`,'okk')}
-/** วางข้อความ: หน้าขอ PR/PO → เพิ่มรายการ · หน้าอื่น → ข้อมูลกว้าง (≥ 8 คอลัมน์) ไปหน้านำเข้าจาก Excel, ที่เหลือไปหน้าขอ PR/PO */
+/** วาง (Ctrl+V) ใน Project 2: ไฟล์ใบสั่งขาย (PDF / รูป) → อ่านไฟล์ · ข้อความ → หน้าขอ PR/PO (ไม่มีหน้านำเข้าจาก Excel แล้ว · 15 ธ.ค. 2569) */
 document.addEventListener('paste',e=>{if(PROJ!=='p2'||!ME||!galSV()||e.defaultPrevented)return;if($('#modal').classList.contains('on')||curView==='gs')return;
-  const pf=[...(((e.clipboardData||{}).files)||[])].find(soIsF);if(pf&&curView!=='gn'){e.preventDefault();return soReadFile(pf)}
+  const pf=[...(((e.clipboardData||{}).files)||[])].find(soIsF);if(pf){e.preventDefault();return soReadFile(pf)}
   const t=e.target,s=(e.clipboardData||window.clipboardData).getData('text'),inF=t&&t.closest&&t.closest('input,textarea,select,[contenteditable]');
-  if(curView==='gr'){if(inF&&!/[\t\n]/.test(s.trim()))return;e.preventDefault();return grPaste(s)}
-  if(inF&&t.id!=='galTa')return;e.preventDefault();
-  const wide=curView==='gn'||galTSV(s).some(r=>r.length>=8);if(!wide){go('gr');return grPaste(s)}
-  if(curView!=='gn')go('gn');galAddText(s);if(t&&t.id==='galTa')t.value=''});
-function renderGalNew(){const box=$('#galNew');if(!box||!ME)return;
-  if(box.dataset.k!==ME.emp){box.dataset.k=ME.emp;GDR=LS.get('gal_draft_'+ME.emp,[])||[];
-    box.innerHTML=`<div class="card gal-pz fx"><div class="card-h"><span class="st o">1</span><div><h3>วางข้อมูลจาก Excel</h3><p>คัดลอกแถวจากไฟล์บันทึกงานจ้างชุบ (คอลัมน์ A–S) แล้วกด Ctrl+V — มีหัวตารางหรือไม่มีก็ได้</p></div></div>
-      <div class="gal-pb"><textarea class="in" id="galTa" rows="3" placeholder="คลิกที่นี่แล้วกด Ctrl+V (หรือวางที่ไหนก็ได้ในหน้านี้)"></textarea>
-       <div class="gal-pbb"><button type="button" class="btn navy" id="galClip">📋 วางจาก Clipboard</button><button type="button" class="btn" id="galClr">ล้างทั้งหมด</button></div></div>
-      <details class="gal-cols"><summary>ลำดับคอลัมน์ที่ระบบอ่าน (ตามไฟล์ Special_OPS.xlsx)</summary><ol>${GAL_COLS.map(c=>`<li><b>${c[1]}</b>${c[2]?`<small>${c[2]}</small>`:''}</li>`).join('')}</ol></details></div>
-     <div class="card gal-pv fx" style="--i:1"><div class="card-h"><span class="st o">2</span><div><h3>ตรวจข้อมูลก่อนสั่ง</h3><p id="galPvS"></p></div></div><div class="gal-tw" id="galPv"></div>
-      <div class="gal-pf"><span class="hint" id="galPvN"></span><button type="button" class="btn pri" id="galGo">สั่งงานจ้างชุบ</button></div></div>`;
-    $('#galClip').onclick=async()=>{try{const t=await navigator.clipboard.readText();galAddText(t)}catch(e){toast('เบราว์เซอร์ไม่อนุญาตให้อ่าน Clipboard — คลิกช่องด้านบนแล้วกด Ctrl+V แทน','bad')}};
-    $('#galClr').onclick=async()=>{if(!GDR.length)return;if(!await uiConfirm('ล้างข้อมูลที่วางทั้งหมด?',`${GDR.length} แถว (ยังไม่ได้สั่ง)`,{ok:'ล้าง',danger:true}))return;GDR=[];galSave();renderGalNew();renderCounts()};
-    $('#galGo').onclick=galSubmit;
-    $('#galPv').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const i=GDR.findIndex(d=>d.id===b.dataset.id);if(i<0)return;
-      if(b.dataset.r==='del'){GDR.splice(i,1);galSave();renderGalNew();renderCounts();return}if(b.dataset.r==='ed')galDraftEdit(i)}}
-  const ch=galChecks(),ok=ch.filter(c=>!c.e.length).length,bad=GDR.length-ok,wn=ch.filter(c=>!c.e.length&&c.w.length).length;
-  const dv=s=>{s=String(s||'');return /^BAD:/.test(s)?`<b class="gal-bad">${esc(s.slice(4))}</b>`:esc(galDT(s)||s)};
-  $('#galPvS').textContent=GDR.length?`${GDR.length} แถว · พร้อมสั่ง ${ok}${wn?` (มีคำเตือน ${wn})`:''}${bad?` · ต้องแก้ ${bad}`:''}`:'ยังไม่มีข้อมูล — วางจาก Excel ในขั้นที่ 1';
-  $('#galPv').innerHTML=GDR.length?`<table class="gal-tb"><thead><tr><th>#</th><th>วันที่รับเอกสาร</th><th>PR / PO</th><th>SO / Item</th><th>ลูกค้า</th><th>Material / Description</th><th class="r">น้ำหนักสเปค</th><th class="r">จำนวน</th><th class="r">น้ำหนัก</th><th>Sloc.</th><th>Batch</th><th>ถึงโรงชุบ</th><th>Dummy</th><th>GR.</th><th>ถึง WN</th><th>รายละเอียด</th><th></th></tr></thead><tbody>${GDR.map((d,i)=>{
-    const v=d.v,c=ch[i],cls=c.e.length?'e':c.w.length?'w':'ok',wt=v.wspec!==''&&+v.qty>0&&!/^BAD/.test(v.wspec+v.qty)?fmtN(Math.round(+v.wspec*+v.qty*1000)/1000):'–',f=galFac(v.sloc);
-    return `<tr class="${cls}"><td><span class="gal-ri ${cls}">${c.e.length?'!':c.w.length?'?':'✓'}</span>${i+1}</td><td>${dv(v.docDate)}</td><td>${esc(v.pr)}<br><small>${esc(v.po)}</small></td><td><b>${esc(v.so)}</b><br><small>${esc(v.item)}</small></td>
-      <td class="gal-tcu">${esc(v.cust)}</td><td class="gal-tm"><b>${esc(v.material)}</b><br><small>${esc(v.desc)}</small></td><td class="r">${/^BAD:/.test(v.wspec)?dv(v.wspec):esc(fmtN(v.wspec))}</td><td class="r"><b>${/^BAD:/.test(v.qty)?dv(v.qty):esc(fmtN(v.qty))}</b></td><td class="r">${wt}</td>
-      <td>${esc(v.sloc)}${f?`<br><small>${esc(f)}</small>`:''}</td><td>${esc(v.batch)}</td><td>${dv(v.vendorDate)}</td><td>${esc(v.dummy)}</td><td>${esc(v.gr)}</td><td>${dv(v.wnDate)}</td><td class="gal-tdt">${esc(short(v.detail||'',60))}</td>
-      <td class="gal-ra"><button type="button" class="btn sm" data-r="ed" data-id="${d.id}" title="แก้ไขแถวนี้">✎</button><button type="button" class="btn sm bad" data-r="del" data-id="${d.id}" title="ลบแถวนี้">✕</button></td></tr>
-      ${c.e.length||c.w.length?`<tr class="gal-msg ${cls}"><td></td><td colspan="16">${c.e.map(m=>`<span class="e">✕ ${esc(m)}</span>`).join('')}${c.w.map(m=>`<span class="w">⚠ ${esc(m)}</span>`).join('')}</td></tr>`:''}`}).join('')}</tbody></table>`
-    :`<div class="gal-empty">คัดลอกแถวจาก Excel แล้ววางในขั้นที่ 1 — ระบบจะแสดงตัวอย่างและตรวจข้อมูลให้ที่นี่</div>`;
-  $('#galPvN').textContent=GDR.length?(bad?`แถวที่ต้องแก้ ${bad} แถวจะยังอยู่ในหน้านี้`:'พร้อมสั่งทุกแถว'):'';
-  $('#galGo').disabled=!ok;$('#galGo').textContent=`สั่งงานจ้างชุบ${ok?` (${ok})`:''}`}
-function galDraftEdit(i){const d=GDR[i];if(!d)return;
-  openForm(`<h3>✎ แก้ไขแถวที่ ${i+1}</h3><p class="hint">แก้ก่อนสั่ง — ยังไม่ได้บันทึกเข้าระบบ</p>`+galFormHTML(d.v,false),'ใช้ค่านี้',()=>{
-    const r=galNorm(galFormRead());d.v=r.v;d.x={};d.srv='';galSave();closeOverlays();renderGalNew();renderCounts()});
-  $('#modal').classList.add('gal-wide')}
-async function galSubmit(){const ch=galChecks(),ok=GDR.filter((d,i)=>!ch[i].e.length),nb=GDR.length-ok.length;if(!ok.length)return toast('ยังไม่มีแถวที่พร้อมสั่ง','bad');
-  if(!await uiConfirm(`สั่งงานจ้างชุบ ${ok.length} รายการ?`,nb?`มี ${nb} แถวที่ยังต้องแก้ — จะเก็บไว้ในหน้านี้`:'ส่งให้ Warehouse เห็นทันที',{ok:'สั่งงาน'}))return;
-  const rows=ok.map(d=>{const v=Object.assign({},d.v);['wspec','qty'].forEach(k=>v[k]=v[k]===''?null:+v[k]);return v});
-  const r=await task('นำเข้างานจ้างชุบ',['ตรวจข้อมูล','บันทึก'],async LD=>{LD.step(1);return await spApi('spCreate',{rows})},x=>`บันทึกแล้ว ${x.jobs.length} รายการ`);
-  if(!r)return;(r.jobs||[]).slice().reverse().forEach(galPut);GAL_AT=GAL_AT||Date.now();
-  const sk=new Map((r.skipped||[]).map(s=>[s.i,s.msg])),keep=GDR.filter(d=>!ok.includes(d));
-  ok.forEach((d,i)=>{if(sk.has(i)){d.srv=sk.get(i);keep.push(d)}});GDR=keep;galSave();renderGalNew();renderCounts();
-  if(sk.size)toast(`ไม่ได้บันทึก <b>${sk.size}</b> แถว — ดูเหตุผลในตาราง`,'bad');else if(!GDR.length){GTAB='out';go('gl')}}
+  if(inF&&(curView!=='gr'||!/[\t\n]/.test(s.trim())))return;e.preventDefault();if(curView!=='gr')go('gr');grPaste(s)});
 /* ---------- ขอ PR/PO (gr · SV) — ใบคำขอ = 1 SO หลายรายการ · หน้าตาตามใบสั่งขาย (S-FM-SM-35) ที่ SV จองไว้ ---------- */
 let GRQ=null;
 const grBlank=()=>({item:'',material:'',desc:'',wspec:'',qty:'',tw:'',detail:''});
@@ -4569,7 +4506,7 @@ async function soPages(file){const W=LITE?2000:2480;
 /* ---- แยกข้อมูลจากข้อความใบสั่งขาย S-FM-SM-35 (ทนต่อ OCR ผิดเล็กน้อย) ---- */
 /** ฟอนต์ไทยใน PDF จาก SAP เก็บบางตัวเป็นอักษรละติน: È-Í = ็ ่ ้ ๊ ๋ ์ · Ř-š = 0-9 · c (ระหว่างอักษรไทย) = ฐ */
 const soN=t=>String(t||'').replace(/[\u00c8-\u00cd]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xc8+0x0e47)).replace(/[\u0158-\u0161]/g,c=>String(c.charCodeAt(0)-0x158))
-  .replace(/(?<=[ก-ฮ])c(?=[ุู์่-๋])/g,'ฐ').replace(/[๐-๙]/g,d=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(d)).replace(/\u0e4d([\u0e48-\u0e4b])\u0e32/g,'$1\u0e33').replace(/\u0e4d\u0e32/g,'\u0e33').replace(/[|]/g,' ').replace(/[\r\x00-\x08\x0b\x0c\x0e-\x1f ]/g,'');
+  .replace(/(?<=[ก-ฮ])c(?=[ุู์่-๋])/g,'ฐ').replace(/[๐-๙]/g,d=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(d)).replace(/\u0e4d([\u0e48-\u0e4b])\u0e32/g,'$1\u0e33').replace(/\u0e4d\u0e32/g,'\u0e33').replace(/[|]/g,' ').replace(/[\r\x00-\x08\x0b\x0c\x0e-\x1f\ufffd]/g,'');
 /** ต่อบรรทัดที่ถูกตัด: คำไทยขาดกลางคำ (บรรทัดใหม่ขึ้นต้นด้วยสระ/วรรณยุกต์) ต่อชิดกัน */
 const soJ=(a,b)=>!a?b:!b?a:/[ก-ฮ]$/.test(a)&&/^[ะาำิีึืุู่้๊๋็์ั]/.test(b)?a+b:a+' '+b;
 /** ต่อบรรทัดข้อความ (Texts / Material sales text) · wrap=true (W-FM): บรรทัดก่อนหน้ายาว ≥ 62 ตัว = SAP ตัดบรรทัดเอง → ต่อชิด ("SS4"+"00", "กั"+"ลวาไนซิ่ง") */
@@ -5310,14 +5247,13 @@ function gas(action,data={}){if(typeof GAS_URL==='undefined'||!GAS_URL)return Pr
 /* ================= nav / shell ================= */
 let curView='sv';
 const PAGES={gr:['ขอ PR/PO','งานจ้างชุบ · กรอก SO + รายการ แล้วส่งให้ Service Stock เปิด PR/PO ใน SAP'],gs:['คิวเปิด PR/PO','Service Stock · ใส่ PR / PO จาก SAP + ข้อมูลส่งชุบ แล้วกดส่งชุบ'],
-  gl:['ติดตามงานจ้างชุบ','Special-Ops · ขอ PR/PO → ส่งชุบ → รับสินค้าเข้า → เตรียมสินค้าเสร็จ'],gn:['นำเข้าจาก Excel','งานที่มี PR/PO แล้ว · วางข้อมูล (คอลัมน์ตามไฟล์ Special_OPS) แล้วกดนำเข้า → ส่งชุบทันที'],gt:['ระบุ Gate','Material ที่ยังไม่มี Gate / ทีม ในชีท Mat.Gate — WH ที่ดูแล Sloc ระบุให้'],sv:['สร้างใบสั่งงาน','บันทึกข้อมูลจาก SAP แล้วส่งให้ QA / Warehouse'],qa:['QA คัดสภาพ','ตรวจสภาพสินค้าก่อนส่ง Warehouse จัดเตรียม'],wh:['Warehouse','จัดเตรียมตามเลขที่เอกสาร · บันทึกผลและแนบรูป'],tk:['ติดตามงาน','สถานะใบสั่งงานทุกขั้นตอน'],us:['ผู้ใช้งาน','จัดการผู้ใช้และบทบาท'],cf:['ข้อมูล Config','ผู้ใช้ ลูกค้า สินค้า โรงงาน ค่าตั้งค่า · อัปโหลดจาก Excel หรือแก้ในหน้าเว็บ · ย้ายงานเก่าไปคลัง'],db:['สรุปภาพรวม','ระยะเวลาแต่ละช่วง · งานล่าช้า · No stock / QA ไม่ผ่าน แยกตามทีมและโรงงาน']};
+  gl:['ติดตามงานจ้างชุบ','Special-Ops · ขอ PR/PO → ส่งชุบ → รับสินค้าเข้า → เตรียมสินค้าเสร็จ'],gt:['ระบุ Gate','Material ที่ยังไม่มี Gate / ทีม ในชีท Mat.Gate — WH ที่ดูแล Sloc ระบุให้'],sv:['สร้างใบสั่งงาน','บันทึกข้อมูลจาก SAP แล้วส่งให้ QA / Warehouse'],qa:['QA คัดสภาพ','ตรวจสภาพสินค้าก่อนส่ง Warehouse จัดเตรียม'],wh:['Warehouse','จัดเตรียมตามเลขที่เอกสาร · บันทึกผลและแนบรูป'],tk:['ติดตามงาน','สถานะใบสั่งงานทุกขั้นตอน'],us:['ผู้ใช้งาน','จัดการผู้ใช้และบทบาท'],cf:['ข้อมูล Config','ผู้ใช้ ลูกค้า สินค้า โรงงาน ค่าตั้งค่า · อัปโหลดจาก Excel หรือแก้ในหน้าเว็บ · ย้ายงานเก่าไปคลัง'],db:['สรุปภาพรวม','ระยะเวลาแต่ละช่วง · งานล่าช้า · No stock / QA ไม่ผ่าน แยกตามทีมและโรงงาน']};
 /** เมนูตั้งค่าระบบ — ใช้ร่วมทุก Project (สิทธิ์ users / config = ADMIN) */
 const navSet=()=>[{v:'us',g:'s',t:'ผู้ใช้งาน',ic:'us',show:has('users')},{v:'cf',g:'s',t:'ข้อมูล Config',ic:'cf_cfg',show:has('config')}];
 function navDefs(){if(PROJ==='p2')return [
   {v:'gr',g:'p',t:'ขอ PR/PO',ic:'doc',show:galSV(),n:()=>galReqs(j=>j.status===GS.REQ&&j.creatorEmp===ME.emp).length||''},
   {v:'gs',g:'p',t:'คิวเปิด PR/PO',ic:'edit',show:galStock(),n:()=>galReqOpenN()||''},
-  {v:'gl',g:galSV()?'r':'w',t:galSV()?'ติดตามงาน':'งานจ้างชุบ',ic:'tk',show:true,n:()=>galOpenN()||''},
-  {v:'gn',g:'i',t:'นำเข้าจาก Excel',ic:'cf_up',show:galSV(),n:()=>GDR.length||''},...navSet()].filter(x=>x.show);
+  {v:'gl',g:galSV()?'r':'w',t:galSV()?'ติดตามงาน':'งานจ้างชุบ',ic:'tk',show:true,n:()=>galOpenN()||''},...navSet()].filter(x=>x.show);
   return [
   {v:'sv',g:'w',t:'สร้างใบสั่งงาน',ic:'doc',show:has('create'),n:()=>L.length},
   {v:'qa',g:'w',t:'QA คัดสภาพ',ic:'qa',show:ME.group==='QA',n:()=>cnt('รอ QA')},
@@ -5358,7 +5294,7 @@ $('#hamb').onclick=()=>document.body.classList.add('navopen');
 $('#sync').onclick=()=>refresh(false);$('#btnRefresh').onclick=()=>refresh(false);
 $('#bellBtn').onclick=e=>{e.stopPropagation();renderBell();$('#bellPanel').classList.toggle('on')};
 document.addEventListener('click',e=>{if(!e.target.closest('#bellPanel,#bellBtn'))$('#bellPanel').classList.remove('on')});
-function renderView(){if(!ME)return;if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='gn')renderGalNew();if(curView==='sv')renderSV();if(curView==='qa')renderQA();if(curView==='wh')renderWH();if(curView==='tk')renderTK();if(curView==='us')renderUsers();if(curView==='gt')renderGT();if(curView==='cf')renderCfg();if(curView==='db')renderDash();renderDock();renderCounts()}
+function renderView(){if(!ME)return;if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='sv')renderSV();if(curView==='qa')renderQA();if(curView==='wh')renderWH();if(curView==='tk')renderTK();if(curView==='us')renderUsers();if(curView==='gt')renderGT();if(curView==='cf')renderCfg();if(curView==='db')renderDash();renderDock();renderCounts()}
 function afterSync(){renderCounts();if(curView==='gt')renderGT();if(curView==='sv')renderSum();if(curView==='qa')renderQA(true);if(curView==='wh')renderWH(true);if(curView==='tk')renderTK(true);if(curView==='db')renderDash(true);if($('#drawer').classList.contains('on')&&DRDOC)openDetail(DRDOC)}
 function renderCounts(){if(!ME)return;const t=todayISO();
   {const pg=$('#pnGt');if(pg){const n=gtShow()?gtOpenN():0;pg.textContent=n||'';pg.hidden=!n}}
@@ -7924,7 +7860,7 @@ function cfPreview(pv){const st=[['add','เพิ่มใหม่',pv.added,'
     ${tabs.length?`<div class="seg cf-tabs" id="cfTabs">${tabs.map(([k,l,n])=>`<button data-tb="${k}" class="${k===T?'on':''}">${l} <b>${n.toLocaleString()}</b></button>`).join('')}</div><div class="cf-tw">${tb}</div>`:''}</div></div>`}
 /* ---- อ่านไฟล์ ---- */
 async function cfXLSX(){if(!window.XLSX)await loadScript(XLSX_SRC).catch(()=>{throw new Error('โหลดตัวอ่านไฟล์ Excel ไม่สำเร็จ — ตรวจอินเทอร์เน็ต หรือบันทึกไฟล์เป็น CSV แล้วลองใหม่')});return window.XLSX}
-function cfParseText(s){s=s.replace(/^﻿/,'').replace(/\r\n?/g,'\n');const first=s.split('\n',1)[0];
+function cfParseText(s){s=s.replace(/^\ufeff/,'').replace(/\r\n?/g,'\n');const first=s.split('\n',1)[0];
   const dl=first.includes('\t')?'\t':(first.split(';').length>first.split(',').length?';':',');const out=[];let row=[],cur='',q=false;
   for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'){if(s[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
     else if(c==='"'&&cur==='')q=true;else if(c===dl){row.push(cur);cur=''}else if(c==='\n'){row.push(cur);out.push(row);row=[];cur=''}else cur+=c}
@@ -7932,7 +7868,7 @@ function cfParseText(s){s=s.replace(/^﻿/,'').replace(/\r\n?/g,'\n');const firs
 async function cfReadFile(f){if(f.size>15e6)return toast('ไฟล์ใหญ่เกิน 15 MB','bad');
   try{topline(true);let a;
     if(/\.(csv|tsv|txt)$/i.test(f.name)){const buf=await f.arrayBuffer();let txt=new TextDecoder('utf-8').decode(buf);
-      if(txt.includes(' '))try{txt=new TextDecoder('windows-874').decode(buf)}catch(e){}
+      if(txt.includes('\ufffd'))try{txt=new TextDecoder('windows-874').decode(buf)}catch(e){}
       a=cfParseText(txt);CFU.wb=null;CFU.sheets=null}
     else{const X=await cfXLSX(),wb=X.read(await f.arrayBuffer(),{type:'array',cellDates:true});CFU.wb=wb;CFU.sheets=wb.SheetNames.filter(n=>!/^_bk_/.test(n));
       const best=CFU.sheets.map(n=>[n,cfScore(cfAoa(wb,n)[0]||[])]).sort((x,y)=>y[1]-x[1])[0];CFU.sheet=best?best[0]:CFU.sheets[0];a=cfAoa(wb,CFU.sheet)}
@@ -7963,7 +7899,7 @@ async function cfDownload(t){const x=CFI[t];
     const name=`${x.sheet}_${todayISO()}`,aoa=[r.head,...r.rows];
     try{const X=await cfXLSX(),ws=X.utils.aoa_to_sheet(aoa.map(row=>row.map(v=>({t:'s',v:String(v)}))));ws['!cols']=r.head.map((h,i)=>({wch:Math.min(48,Math.max(10,...aoa.slice(0,200).map(rw=>String(rw[i]||'').length+2)))}));
       const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,x.sheet.slice(0,31));X.writeFile(wb,name+'.xlsx')}
-    catch(e){const csv='﻿'+aoa.map(rw=>rw.map(v=>/[",\n]/.test(v)?`"${String(v).replace(/"/g,'""')}"`:v).join(',')).join('\r\n');
+    catch(e){const csv='\ufeff'+aoa.map(rw=>rw.map(v=>/[",\n]/.test(v)?`"${String(v).replace(/"/g,'""')}"`:v).join(',')).join('\r\n');
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';a.click()}
     return r},r=>`ดาวน์โหลด ${r.rows.length.toLocaleString()} แถวแล้ว`)}
 
