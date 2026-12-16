@@ -3674,7 +3674,7 @@ button.np-d:hover{background:#D6E3FB}
 .np-rm{font-size:calc(13.5px*var(--fz,1));color:#1F2A3D;white-space:pre-line;overflow-wrap:anywhere}.np-rm i{color:var(--muted2);font-style:normal}
 .np-by{display:flex;flex-direction:column;font-size:calc(12px*var(--fz,1));color:var(--muted)}.np-by b{font-size:calc(13px*var(--fz,1));color:var(--n8)}
 .np-a{display:flex;gap:6px;justify-content:flex-end}.np-a .btn{padding:0 10px}
-.np-empty{padding:28px;text-align:center;color:var(--muted)}.np-empty .btn{margin-top:12px}
+.np-empty{padding:28px;text-align:center;color:var(--muted)}.np-empty .btn{margin-top:12px}.np-empty small{display:inline-block;margin-top:6px;font-size:calc(12.5px*var(--fz,1))}
 @media (max-width:1180px){.np-r{grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) 118px auto;grid-template-areas:"c do dt a" "rm rm by by"}.np-c{grid-area:c}.np-do{grid-area:do}.np-dt{grid-area:dt}.np-a{grid-area:a}.np-rm{grid-area:rm}.np-by{grid-area:by;text-align:right}}
 @media (max-width:760px){.np-kp{gap:8px}.np-k{padding:10px 12px;gap:8px}.np-k b{font-size:calc(22px*var(--fz,1))}.np-k span{font-size:calc(12.5px*var(--fz,1))}
   .np-r{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"c a" "do do" "dt dt" "rm rm" "by by";padding:12px 14px}.np-dt{flex-direction:row;gap:14px;align-items:baseline}.np-by{flex-direction:row;gap:8px;text-align:left}.np-rm:has(>i){display:none}}
@@ -4204,8 +4204,8 @@ body.phone .np-wl{padding:6px 14px 12px}body.phone .np-wr{grid-template-columns:
 </div>
 
 <div class="bulk" id="bulk"><span class="bk-n"><b id="bkN">0</b> แถวที่เลือก</span><span class="bk-sep"></span>
-  <button class="bk" data-bk="rmSet">💬 Remark…</button><button class="bk" data-bk="sloc">Sloc ▾</button><span class="bk-sep"></span>
-  <button class="bk" data-bk="itemCat">Item Cat. ▾</button><button class="bk" data-bk="grade">เกรด…</button><button class="bk" data-bk="batch">Batch…</button><button class="bk" data-bk="qa">QA ▾</button><span class="bk-sep"></span>
+  <button class="bk" data-bk="rmSet">💬 Remark</button><button class="bk" data-bk="sloc">Sloc ▾</button><span class="bk-sep"></span>
+  <button class="bk" data-bk="itemCat">Item Cat. ▾</button><button class="bk" data-bk="grade">เกรด</button><button class="bk" data-bk="batch">Batch</button><button class="bk" data-bk="qa">QA ▾</button><span class="bk-sep"></span>
   <button class="bk bad" data-bk="del">ลบ</button><button class="bk x" data-bk="clr" title="ยกเลิกการเลือก (Esc)">✕</button></div>
 <nav class="p-nav" id="pNav"><button data-n="wh"><i>📦</i><span>งานของฉัน</span></button><button data-n="gt" hidden><i>📍</i><span>ระบุ Gate</span><b class="pn-n" id="pnGt" hidden></b></button><button data-n="scan" class="pn-scan" hidden aria-label="สแกนบาร์โค้ดด้วยกล้อง"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M8 9v6M11 9v6M14 9v6M17 9v6"/></svg></i><span>สแกน</span></button><button data-n="me"><i>👤</i><span>ฉัน</span></button></nav>
 <div class="secp" id="secp"></div>
@@ -7775,7 +7775,7 @@ function renderNpReq(){const box=$('#npReq');if(!box||!ME)return;const lead=['SV
   const q=$('#nrQ').value.trim(),ls=base.filter(j=>npTabOk(NRTAB,j)&&npMatch(j,q)).sort((a,b)=>NRTAB==='past'?(b.loadDate.localeCompare(a.loadDate)||b.docNo.localeCompare(a.docNo)):(a.loadDate.localeCompare(b.loadDate)||b.docNo.localeCompare(a.docNo)));
   const show=ls.slice(0,400),grp=[];show.forEach(j=>{const g=grp[grp.length-1];if(g&&g.d===j.loadDate)g.ls.push(j);else grp.push({d:j.loadDate,ls:[j]})});
   $('#nrDocs').innerHTML=!NP_AT?'<div class="card np-empty">กำลังโหลด…</div>':grp.length?grp.map(g=>`<section class="card np-g"><header class="np-gh"><b>ขึ้น ${esc(npDayL(g.d))}</b><span>${g.ls.length} ใบแจ้ง · DO ${npDoN(g.ls)} ใบ · WH ครบ ${g.ls.filter(npJobDone).length}/${g.ls.length}</span></header>${g.ls.map(npReqRow).join('')}</section>`).join('')
-    :`<div class="card np-empty">${q?'ไม่พบรายการที่ตรงกับคำค้น':NRTAB==='past'?'ไม่มีรายการย้อนหลัง':NRALL?'ยังไม่มีรายการแจ้งเตรียม':'คุณยังไม่มีรายการแจ้งเตรียม'}${NRTAB!=='past'?'<br><button type="button" class="btn pri" onclick="npForm()">＋ แจ้งเตรียม</button>':''}</div>`;
+    :`<div class="card np-empty">${q?'ไม่พบรายการที่ตรงกับคำค้น':NRTAB==='past'?'ไม่มีรายการย้อนหลัง':NRALL?'ยังไม่มีรายการแจ้งเตรียม':'คุณยังไม่มีรายการแจ้งเตรียม'}${NRTAB!=='past'&&!q?'<br><small>กดปุ่ม ＋ แจ้งเตรียม ด้านบนเพื่อเริ่ม</small>':''}</div>`;   // ผู้ใช้แจ้ง 16 ธ.ค. 2569: ปุ่มซ้ำกับแถบเครื่องมือ → เหลือปุ่มเดียว
   $('#nrFoot').textContent=ls.length?`แสดง ${show.length} จาก ${ls.length} ใบแจ้ง · แตะรายการเพื่อดู DO / Remark ทั้งหมด · WH ทุกส่วนงานติ๊ก Print / ไม่มีงาน · แก้ไขหลัง WH ติ๊กแล้ว → ทุกส่วนงานต้องดูใหม่`:''}
 function npReqRow(j){const own=npEdit(j),N=8;
   return `<article class="np-q" data-doc="${esc(j.docNo)}"><div class="np-qm"><b>${esc(j.cust)}</b><span>${j.branch?esc(j.branch):'ไม่มีสาขา'}</span><small>${esc(j.docNo)} · แจ้งโดย ${esc(j.by)} · ${esc(fmtDT(j.createdAt))}${j.updatedAt&&j.updatedAt!==j.createdAt?` · แก้ ${esc(j.updatedBy||'')}`:''}</small></div>
@@ -8788,7 +8788,7 @@ function clrCard(){if(!ME||ME.role!=='ADMIN')return '';
     <div class="cf-top"><span class="cf-ic">${ic('cf_trash')}</span><div class="cf-tt"><h3>ล้างข้อมูลทดสอบ</h3><p>แยกตาม Project — ลบเฉพาะข้อมูลงานของ Project ที่เลือก หลังสาธิต / ทดสอบระบบ · ผู้ใช้ ลูกค้า สินค้า โรงงาน และค่าตั้งค่ายังอยู่ครบ</p></div></div>
     <div class="clr-ps">${ks.map(k=>{const p=PROJECTS.find(x=>x.k===k);return `<div class="clr-pr" data-clp="${k}"><span class="clr-pi"><svg viewBox="0 0 24 24">${p.ic||''}</svg></span>
       <span class="clr-pt"><b>${esc(p.t)}${k===cur?'<em>Project นี้</em>':''}</b><small>${esc(CLR_P[k].d)}</small></span>
-      <button type="button" class="btn sm danger" data-clr="${k}">${ic('cf_trash')}ล้าง…</button></div>`}).join('')}</div></div>`}
+      <button type="button" class="btn sm danger" data-clr="${k}">${ic('cf_trash')}ล้างข้อมูล</button></div>`}).join('')}</div></div>`}
 const CLR_WORD='ล้างข้อมูล';
 /** กล่องยืนยันล้างข้อมูล (ใช้ร่วมทุก Project) → {confirm, opts} หรือ null · nums = [[จำนวน, ชื่อ]] · opts = [{id,b,s,on}] */
 function clrAsk(o){return new Promise(res=>{const d=document.createElement('div');d.className='cfm-wrap';
