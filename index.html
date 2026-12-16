@@ -3850,38 +3850,67 @@ body.phone .np-wl{padding:6px 14px 12px}body.phone .np-wr{grid-template-columns:
 .clr-proj{text-align:center;font-size:calc(13px*var(--fz,1));font-weight:500;color:var(--n6);margin:-4px 0 4px}
 @media(max-width:480px){.clr-pr{flex-wrap:wrap}.clr-pr .btn{margin-left:46px}}
 
-/* ---- Night-Prep Overview (nov- · 16 ธ.ค. 2569) ---- */
-.nov-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.nov-k{border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 16px;box-shadow:var(--sh1);border-left:5px solid var(--c,var(--sx-wait2));min-width:0}
-.nov-k span{display:block;font-size:calc(13px*var(--fz,1));font-weight:600;color:var(--n8)}.nov-k b{display:block;font-size:calc(26px*var(--fz,1));line-height:1.15;font-weight:700;color:var(--c,var(--n8));margin:2px 0}
-.nov-k b small{font-size:calc(15px*var(--fz,1));color:var(--muted);font-weight:600}.nov-k>small{display:block;font-size:calc(12px*var(--fz,1));color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nov-k.o{--c:var(--sx-done2)}.nov-k.n{--c:var(--sx-prog2)}.nov-k.c{--c:var(--sx-chk2)}.nov-k.b{--c:var(--sx-att2)}
-.nov-sc{padding:12px 16px;margin-bottom:14px}
-.nov-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.nov-h b{font-size:calc(15px*var(--fz,1))}.nov-h span{font-size:calc(13px*var(--fz,1));color:var(--muted);font-weight:600}
-.nov-sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.nov-t{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;text-align:left;font:inherit;font-size:calc(13px*var(--fz,1));color:var(--n8);cursor:pointer;min-width:0}
-.nov-t:hover{border-color:var(--sx-prog2)}.nov-t.on{box-shadow:0 0 0 2px var(--sx-prog2) inset}.nov-t b{font-size:calc(22px*var(--fz,1));line-height:1.2}
-.nov-t small{display:block;font-size:calc(12px*var(--fz,1));color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nov-t.nov-z{background:var(--sx-wait1)}.nov-t.nov-z b{color:var(--muted)}
+/* ---- Night-Prep Overview (nov- · 16 ธ.ค. 2569 · แบบใหม่: เลือกวันที่ขึ้น (ค่าเริ่ม = วันนี้) + การ์ดแยกกลุ่ม สถานะ / ประเภทรถ / Sloc + สาขาเป็นการ์ด) ---- */
+.nov-dt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;margin-bottom:16px}
+.nov-dn{display:flex;align-items:center;gap:10px;min-width:0}
+.nov-ar{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--n8);padding:0}
+.nov-ar:hover{border-color:#F37021;color:#F37021}.nov-ar .i{width:18px;height:18px}
+.nov-dl{min-width:0}.nov-dl small{display:block;font-size:calc(11.5px*var(--fz,1));font-weight:600;color:var(--muted)}.nov-dl b{display:block;font-size:calc(17px*var(--fz,1));line-height:1.3;color:var(--n8)}
+.nov-dq{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.nov-dq button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:calc(13px*var(--fz,1));font-weight:600;cursor:pointer;color:var(--n8);white-space:nowrap}
+.nov-dq button b{margin-left:6px;font-size:calc(12px*var(--fz,1));color:var(--muted)}.nov-dq button:hover{border-color:#F37021}
+.nov-dq button.on{background:#0F1E36;border-color:#0F1E36;color:#fff}.nov-dq button.on b{color:#FFB35C}
+.nov-di{flex:none;width:156px;height:36px}
+.nov-sr{flex:1 1 100%}
+.nov-gp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr);gap:16px;margin-bottom:16px}
+.nov-gs{min-width:0}.nov-gsl{margin-bottom:16px}
+.nov-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 2px 8px}.nov-h b{font-size:calc(14.5px*var(--fz,1));color:var(--n8)}.nov-h span{font-size:calc(12.5px*var(--fz,1));color:var(--muted);font-weight:600}
+.nov-kp,.nov-vh{display:grid;gap:10px}.nov-kp{grid-template-columns:repeat(4,minmax(0,1fr))}.nov-vh{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nov-k{--c:var(--n8);--k:#fff;position:relative;border:1px solid var(--line);background:var(--k);border-radius:14px;padding:10px 14px;text-align:left;font:inherit;color:var(--c);cursor:pointer;min-width:0;box-shadow:var(--sh1)}
+.nov-k:hover{border-color:var(--c)}.nov-k.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.nov-k.on::after{content:'✓';position:absolute;top:8px;right:10px;width:18px;height:18px;border-radius:50%;background:var(--c);color:var(--k);font-size:calc(11px*var(--fz,1));font-weight:800;display:grid;place-items:center}
+.nov-k span{display:block;font-size:calc(12.5px*var(--fz,1));font-weight:700;line-height:1.35;padding-right:20px;overflow-wrap:anywhere}
+.nov-k span em{display:block;font-style:normal;font-weight:500;font-size:calc(11.5px*var(--fz,1))}
+.nov-k b{display:block;font-size:calc(26px*var(--fz,1));line-height:1.15;font-weight:800;margin:2px 0}.nov-k b small{font-size:calc(13px*var(--fz,1));font-weight:600}
+.nov-k>small{display:block;font-size:calc(12px*var(--fz,1));font-weight:500;line-height:1.35}
+.nov-k.k-w{--c:var(--sx-att);--k:var(--sx-att1)}.nov-k.k-s{--c:var(--sx-done);--k:var(--sx-done1)}.nov-k.k-n{--c:var(--sx-wait);--k:var(--sx-wait1)}
+.nov-k.v1{--c:var(--sx-prog);--k:var(--sx-prog1)}.nov-k.v2{--c:var(--sx-chk);--k:var(--sx-chk1)}.nov-k.v3{--c:#0F1E36;--k:#E6EAF2}
+.nov-sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.nov-t{position:relative;border:1px solid var(--sx-done2);border-radius:14px;padding:9px 14px;background:var(--sx-done1);text-align:left;font:inherit;font-size:calc(13px*var(--fz,1));color:var(--sx-done);cursor:pointer;min-width:0}
+.nov-t:hover{box-shadow:0 0 0 1px var(--sx-done2) inset}.nov-t.on{box-shadow:0 0 0 2px var(--sx-done2) inset}
+.nov-t.on::after{content:'✓';position:absolute;top:8px;right:10px;width:18px;height:18px;border-radius:50%;background:var(--sx-done2);color:#fff;font-size:calc(11px*var(--fz,1));font-weight:800;display:grid;place-items:center}
+.nov-t b{display:block;font-size:calc(24px*var(--fz,1));line-height:1.2;font-weight:800}.nov-t b small{display:inline;font-size:calc(13px*var(--fz,1));font-weight:600}
+.nov-t>small{display:block;font-size:calc(12px*var(--fz,1));line-height:1.35;padding-right:16px;overflow-wrap:anywhere}
+.nov-t.nov-z{background:#fff;border-color:var(--line);color:var(--muted)}.nov-t.nov-z:hover{border-color:var(--sx-done2)}
 .nov-e{margin:0;font-size:calc(13px*var(--fz,1));color:var(--muted)}
-.nov-br{padding:12px 18px;border-top:1px solid var(--line)}.nov-br:first-of-type{border-top:0}.nov-br.nov-set{background:linear-gradient(90deg,var(--sx-done1),#fff 40%)}
+.nov-lh{margin-top:4px}
+.nov-bs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:12px;align-items:start}
+.nov-br{padding:12px 14px;min-width:0}.nov-br.nov-set{border-color:var(--sx-done2);box-shadow:0 0 0 1px var(--sx-done2) inset}
 .nov-bt{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.nov-bt>div{min-width:0}.nov-bt>div>b{font-size:calc(14.5px*var(--fz,1))}
-.nov-bt small{display:block;font-size:calc(12.5px*var(--fz,1));color:var(--muted);margin-top:2px}.nov-pb{color:var(--sx-done)}
+.nov-bt small{display:block;font-size:calc(12.5px*var(--fz,1));color:var(--muted);margin-top:2px}
 .nov-v{flex:none;font-size:calc(12px*var(--fz,1));font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.nov-v.v1{background:var(--sx-prog1);color:var(--sx-prog)}.nov-v.v2{background:var(--sx-att1);color:var(--sx-att)}.nov-v.v3{background:var(--sx-chk1);color:var(--sx-chk)}.nov-v.v0{background:var(--sx-wait1);color:var(--sx-wait)}
-.nov-ls{margin-top:8px;display:flex;flex-direction:column;gap:2px}
-.nov-sl{display:grid;grid-template-columns:22px 132px minmax(60px,1fr) 96px 40px 72px 84px;gap:10px;align-items:center;padding:6px 8px;border-radius:10px;font-size:calc(13px*var(--fz,1));border:1px solid transparent}
-.nov-sl.nov-ck{cursor:pointer}.nov-sl.nov-ck:hover{background:var(--sx-wait1);border-color:var(--line)}.nov-sl.nov-ck:focus-visible{outline:2px solid var(--sx-prog2);outline-offset:1px}
-.nov-sl.on{background:var(--sx-done1);border-color:var(--sx-done2)}.nov-sl.on .nov-pk{color:var(--sx-done)}.nov-sl.nov-bz{opacity:.6;pointer-events:none}
-.nov-sl.nov-bl .nov-s b{color:var(--sx-stop)}
-.nov-r{color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}.nov-s{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nov-s b{font-weight:700}.nov-s small{margin-left:6px;color:var(--muted);font-size:calc(12px*var(--fz,1))}
-.nov-tr{height:8px;border-radius:4px;background:var(--sx-wait1);overflow:hidden}.nov-tr i{display:block;height:100%;background:#F37021;border-radius:4px}
-.nov-w,.nov-pc,.nov-n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.nov-pc,.nov-n{color:var(--muted);font-size:calc(12.5px*var(--fz,1))}
-.nov-pk{text-align:right;font-size:calc(12.5px*var(--fz,1));font-weight:700;color:var(--sx-prog);white-space:nowrap}
-.nov-ns{margin:6px 0 0;font-size:calc(12.5px*var(--fz,1));color:var(--sx-att);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-@media (max-width:980px){.nov-kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
-@media (max-width:640px){.nov-k{padding:10px 12px}.nov-k b{font-size:calc(21px*var(--fz,1))}.nov-br{padding:10px 12px}
-  .nov-sl{grid-template-columns:18px minmax(0,1fr) 88px 64px;gap:4px 8px}.nov-tr{grid-column:2/-1;grid-row:2}.nov-pc,.nov-n{display:none}
-  .nov-sg{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}}
+.nov-v.v1{background:var(--sx-prog1);color:var(--sx-prog)}.nov-v.v2{background:var(--sx-chk1);color:var(--sx-chk)}.nov-v.v3{background:#E6EAF2;color:#0F1E36}.nov-v.v0{background:var(--sx-wait1);color:var(--sx-wait)}
+.nov-ls{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.nov-sl{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;font-size:calc(13px*var(--fz,1));border:1px solid var(--line);background:#fff}
+.nov-sl.nov-ck{cursor:pointer}.nov-sl.nov-ck:hover{border-color:var(--sx-prog2);background:var(--sx-prog1)}.nov-sl.nov-ck:focus-visible{outline:2px solid var(--sx-prog2);outline-offset:1px}
+.nov-sl.on,.nov-sl.on:hover{background:var(--sx-done1);border-color:var(--sx-done2)}.nov-sl.nov-bz{opacity:.6;pointer-events:none}
+.nov-sl.nov-bl{border-style:dashed;border-color:var(--sx-stop2);background:var(--sx-stop1)}.nov-sl.nov-bl .nov-sn b{color:var(--sx-stop)}
+.nov-rd{width:18px;height:18px;border-radius:50%;border:2px solid #B4BDCB;background:#fff}
+.nov-sl.on .nov-rd{border-color:var(--sx-done2);background:radial-gradient(circle,var(--sx-done2) 0 4px,#fff 5px)}.nov-sl.nov-bl .nov-rd{visibility:hidden}
+.nov-r{color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.nov-s{min-width:0;display:flex;flex-direction:column;gap:5px}
+.nov-sn{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-width:0}.nov-sn b{font-weight:700}
+.nov-sn small{color:var(--muted);font-size:calc(12px*var(--fz,1))}
+.nov-pk{flex:none;font-style:normal;font-size:calc(11.5px*var(--fz,1));font-weight:700;padding:1px 7px;border-radius:6px;background:var(--sx-att1);color:var(--sx-att)}
+.nov-sl.on .nov-pk{background:#fff;color:var(--sx-done)}
+.nov-tr{flex:none;height:6px;border-radius:3px;background:var(--sx-wait1);overflow:hidden}.nov-tr i{display:block;height:100%;background:#F37021;border-radius:3px}.nov-sl.on .nov-tr i{background:var(--sx-done2)}
+.nov-w{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}.nov-w small{display:block;font-weight:500;font-size:calc(11.5px*var(--fz,1));color:var(--muted)}
+.nov-ns{margin:8px 0 0;font-size:calc(12.5px*var(--fz,1));color:var(--sx-att);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.nov-ft{margin:10px 0 0;font-size:calc(12.5px*var(--fz,1));font-weight:600}.nov-fs{color:var(--sx-done)}.nov-fw{color:var(--sx-att)}
+@media (max-width:1180px){.nov-gp{grid-template-columns:1fr}}
+@media (max-width:640px){.nov-dt{padding:10px 12px}.nov-dn{flex:1 1 100%}.nov-dl{flex:1;text-align:center}.nov-dl b{white-space:normal;font-size:calc(16px*var(--fz,1))}.nov-dq{margin-left:0}.nov-di{flex:1 1 120px;width:auto}
+  .nov-kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.nov-vh{gap:8px}.nov-k{padding:8px 10px}.nov-k b{font-size:calc(21px*var(--fz,1))}.nov-k span{padding-right:16px}
+  .nov-sg{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.nov-br{padding:10px 12px}.nov-sl{padding:7px 8px;gap:8px}}
 
 </style>
 </head>
@@ -4440,7 +4469,7 @@ $('#hbOut').onclick=()=>$('#btnOut').click();
  * SV แก้ข้อมูลหลัก / ยกเลิกได้ก่อน WH รับเข้า · ช่องติดตาม (ถึงโรงชุบ / Dummy / GR / ถึง WN) แก้ได้ตลอด · หัวหน้า WH ย้อนได้ 1 ขั้น
  * หน้า: gr = ขอ PR/PO (SV) · gs = คิวเปิด PR/PO (Service Stock) · gl = ติดตามงาน (SV + WH) · ระบบจำลอง: dev/gasmock/spmock.js · CSS prefix gal- */
 let PROJ='wo';
-let NJ=[],NP_AT=0,NP_LOADING=null,NTAB='up',NRTAB='up',NRALL=false,NDUP='',NBR=[],NSAP=new Map(),NFAC=[],NSC=null,NCANSAP=false,NSTAB='wait',NOPEN=new Set(),NSP=null,NPT=new Map(),NOTAB='up',NOF='',NOSL='',NOV=[],NOVB=false;   // Project 3 · Night-Prep (ประกาศก่อนใช้ใน Hub / projApply)
+let NJ=[],NP_AT=0,NP_LOADING=null,NTAB='up',NRTAB='up',NRALL=false,NDUP='',NBR=[],NSAP=new Map(),NFAC=[],NSC=null,NCANSAP=false,NSTAB='wait',NOPEN=new Set(),NSP=null,NPT=new Map(),NOD='',NOF='',NOVH='',NOSL='',NOV=[],NOVB=false;   // Project 3 · Night-Prep (ประกาศก่อนใช้ใน Hub / projApply)
 const projK=k=>k==='p2'||k==='p3'?k:'wo';
 /** หน้าแรกของแต่ละ Project · คีย์จำหน้าที่เปิดล่าสุด */
 const projFirst=()=>PROJ==='p2'?galFirst():PROJ==='p3'?(npSV()&&ME.group!=='WH'?'nm':'nl'):has('create')?'sv':ME.group==='QA'?'qa':has('whView')?'wh':'tk';
@@ -5578,7 +5607,7 @@ function gas(action,data={}){if(typeof GAS_URL==='undefined'||!GAS_URL)return Pr
 
 /* ================= nav / shell ================= */
 let curView='sv';
-const PAGES={no:['Overview','Night-Prep · ภาพรวมทุกสาขา · Sloc เรียงตามน้ำหนัก → Center ระบุจุดรวม · ประเภทรถตามน้ำหนักรวม'],nm:['แจ้งเตรียมสินค้า','Night-Prep · แจ้งเตรียม (วันที่ขึ้น / วันที่ส่ง / ลูกค้า / สาขา / DO) → WH เตรียม + ติ๊ก Print'],ns:['Center SAP','Night-Prep · วางข้อมูล DO จาก SAP (รายการ / Sloc / Batch) → จำคู่กับ DO ในใบแจ้ง · แก้ Sloc ว่าง → WH แต่ละส่วนงานรู้ว่ามีงานอะไร'],nl:['งานเตรียม (WH)','Night-Prep · วันที่ขึ้น → ลูกค้า + สาขา · ทุกส่วนงานติ๊ก Print เรียบร้อย / ไม่มีงาน · รายการ SAP · คัดลอก DO'],gr:['ขอ PR/PO','งานจ้างชุบ · กรอก SO + รายการ แล้วส่งให้ Service Stock เปิด PR/PO ใน SAP'],gs:['คิวเปิด PR/PO','Service Stock · ใส่ PR / PO จาก SAP + ข้อมูลส่งชุบ แล้วกดส่งชุบ'],
+const PAGES={no:['Overview','Night-Prep · จุดรวมและประเภทรถของแต่ละสาขา'],nm:['แจ้งเตรียมสินค้า','Night-Prep · แจ้งเตรียม (วันที่ขึ้น / วันที่ส่ง / ลูกค้า / สาขา / DO) → WH เตรียม + ติ๊ก Print'],ns:['Center SAP','Night-Prep · วางข้อมูล DO จาก SAP (รายการ / Sloc / Batch) → จำคู่กับ DO ในใบแจ้ง · แก้ Sloc ว่าง → WH แต่ละส่วนงานรู้ว่ามีงานอะไร'],nl:['งานเตรียม (WH)','Night-Prep · วันที่ขึ้น → ลูกค้า + สาขา · ทุกส่วนงานติ๊ก Print เรียบร้อย / ไม่มีงาน · รายการ SAP · คัดลอก DO'],gr:['ขอ PR/PO','งานจ้างชุบ · กรอก SO + รายการ แล้วส่งให้ Service Stock เปิด PR/PO ใน SAP'],gs:['คิวเปิด PR/PO','Service Stock · ใส่ PR / PO จาก SAP + ข้อมูลส่งชุบ แล้วกดส่งชุบ'],
   gl:['ติดตามงานจ้างชุบ','Special-Ops · ขอ PR/PO → ส่งชุบ → รับสินค้าเข้า → เตรียมสินค้าเสร็จ'],gt:['ระบุ Gate','Material ที่ยังไม่มี Gate / ทีม ในชีท Mat.Gate — WH ที่ดูแล Sloc ระบุให้'],sv:['สร้างใบสั่งงาน','บันทึกข้อมูลจาก SAP แล้วส่งให้ QA / Warehouse'],qa:['QA คัดสภาพ','ตรวจสภาพสินค้าก่อนส่ง Warehouse จัดเตรียม'],wh:['Warehouse','จัดเตรียมตามเลขที่เอกสาร · บันทึกผลและแนบรูป'],tk:['ติดตามงาน','สถานะใบสั่งงานทุกขั้นตอน'],us:['ผู้ใช้งาน','จัดการผู้ใช้และบทบาท'],cf:['ข้อมูล Config','ผู้ใช้ ลูกค้า สินค้า โรงงาน ค่าตั้งค่า · อัปโหลดจาก Excel หรือแก้ในหน้าเว็บ · ย้ายงานเก่าไปคลัง'],db:['สรุปภาพรวม','ระยะเวลาแต่ละช่วง · งานล่าช้า · No stock / QA ไม่ผ่าน แยกตามทีมและโรงงาน']};
 /** เมนูตั้งค่าระบบ — ใช้ร่วมทุก Project (สิทธิ์ users / config = ADMIN) */
 const navSet=()=>[{v:'us',g:'s',t:'ผู้ใช้งาน',ic:'us',show:has('users')},{v:'cf',g:'s',t:'ข้อมูล Config',ic:'cf_cfg',show:has('config')}];
@@ -7774,47 +7803,67 @@ function npOvBr(d,b){const lines=b.dos.flatMap(x=>NSAP.get(x)||[]),m=new Map();
 /** สาขาที่ยังไม่ระบุจุดรวม (ที่จะขึ้น · มีข้อมูล SAP แล้ว) — ตัวเลขบนเมนูของ Center */
 function npOvWait(){const g=new Map();NJ.filter(j=>npTabOk('up',j)).forEach(j=>{if(!g.has(j.loadDate))g.set(j.loadDate,[]);g.get(j.loadDate).push(j)});
   let n=0;g.forEach((ls,d)=>npBranches(ls).forEach(b=>{if(!NPT.has(d+'|'+b.k)&&b.dos.some(x=>NSAP.has(x)))n++}));return n}
+/* Overview แบบใหม่ (16 ธ.ค. 2569 · ผู้ใช้สั่ง): ดูทีละวันที่ขึ้น (ค่าเริ่ม = ขึ้นพรุ่งนี้ · ผู้ใช้เปลี่ยนจากวันนี้ 16 ธ.ค. 2569 · NOD) · ◀ ▶ / วันนี้·พรุ่งนี้·มะรืนนี้ / ปฏิทิน (ย้อนได้ 60 วัน = npList days) ·
+ *  การ์ดแยกกลุ่ม: สถานะจุดรวม (NOF '' / wait / set / nosap) · ประเภทรถ (NOVH v1/v2/v3) · จุดรวมตาม Sloc (NOSL) — ตัวกรองทั้งสามใช้ร่วมกัน (AND) · สาขาเป็นการ์ด 2 คอลัมน์ */
+const npShift=(iso,n)=>{const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return isoOf(d).slice(0,10)};
+const npOvSt=x=>x.pt?'set':x.lines?'wait':'nosap';
+const NP_VEHR=['ไม่เกิน 8 ตัน','8–17.5 ตัน','เกิน 17.5 ตัน'];
+const npOvDayL=d=>{const l=npDayL(d);return 'ขึ้น'+([todayISO(),addDays(1),addDays(-1)].includes(d)?'':' ')+l};
 function renderNpOv(){const box=$('#npOv');if(!box||!ME)return;const can=npSapUser();
-  if(box.dataset.k!==ME.emp+'|'+can){box.dataset.k=ME.emp+'|'+can;
-    box.innerHTML=`<div class="nov-kp fx" id="novKp"></div>
-     <div class="card gal-tool fx" style="--i:1"><div class="seg np-tabs" id="novTabs"></div><div class="seg np-tabs" id="novF"></div>
-      <div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="novQ" placeholder="ค้นหา ลูกค้า / สาขา / DO / Sloc" autocomplete="off" enterkeyhint="search"></div></div>
-     <section class="card nov-sc fx" style="--i:2"><header class="nov-h"><b>จุดรวมตาม Sloc / โรง</b><span id="novU"></span></header><div class="nov-sg" id="novSg"></div></section>
-     <div id="novDocs"></div><p class="hint gal-foot" id="novFoot"></p>`;
+  if(box.dataset.k!==ME.emp+'|'+can){box.dataset.k=ME.emp+'|'+can;NOD=addDays(1);NOF='';NOVH='';NOSL='';
+    const ar=(n,l,p)=>`<button type="button" class="nov-ar" data-sh="${n}" aria-label="${l}" title="${l}"><svg class="i" viewBox="0 0 24 24"><path d="${p}"/></svg></button>`;
+    box.innerHTML=`<div class="card nov-dt fx"><div class="nov-dn">${ar(-1,'วันก่อนหน้า','m15 6-6 6 6 6')}<div class="nov-dl"><small>วันที่ขึ้นสินค้า</small><b id="novDl"></b></div>${ar(1,'วันถัดไป','m9 6 6 6-6 6')}</div>
+       <div class="nov-dq" id="novDq"></div><input type="date" class="in nov-di" id="novDi" aria-label="เลือกวันที่ขึ้น" title="เลือกวันที่ขึ้น (ย้อนหลังได้ 60 วัน)">
+       <div class="gal-sr nov-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="novQ" placeholder="ค้นหา ลูกค้า / สาขา / DO / Sloc" autocomplete="off" enterkeyhint="search"></div></div>
+     <div class="nov-gp fx" style="--i:1"><section class="nov-gs"><header class="nov-h"><b>สถานะจุดรวม</b><span>แตะการ์ดเพื่อกรอง</span></header><div class="nov-kp" id="novKp"></div></section>
+       <section class="nov-gs"><header class="nov-h"><b>ประเภทรถ</b><span id="novTw"></span></header><div class="nov-vh" id="novVh"></div></section></div>
+     <section class="nov-gs nov-gsl fx" style="--i:2"><header class="nov-h"><b>จุดรวมตาม Sloc / โรง</b><span>แตะเพื่อดูสาขาที่รวมที่นั่น</span></header><div class="nov-sg" id="novSg"></div></section>
+     <header class="nov-h nov-lh"><b id="novLc"></b><span>ยังไม่ระบุขึ้นก่อน · น้ำหนักมาก → น้อย</span></header>
+     <div class="nov-bs" id="novDocs"></div><p class="hint gal-foot" id="novFoot"></p>`;
     $('#novQ').addEventListener('input',deb(()=>renderNpOv(),150));
-    $('#novTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){NOTAB=b.dataset.t;renderNpOv()}};
-    $('#novF').onclick=e=>{const b=e.target.closest('[data-f]');if(b){NOF=b.dataset.f;NOSL='';renderNpOv()}};
-    $('#novSg').onclick=e=>{const b=e.target.closest('[data-sg]');if(b){NOSL=NOSL===b.dataset.sg?'':b.dataset.sg;NOF='';renderNpOv()}};
-    const pick=e=>{const r=e.target.closest('[data-pt]');if(r)npOvPick(r.dataset.pt,r);const d=e.target.closest('[data-do]');if(d)npCopy(d.dataset.do)};
+    const day=d=>{if(d&&/^\d{4}-\d\d-\d\d$/.test(d)){NOD=d;NOSL='';renderNpOv()}};
+    $('#npOv .nov-dn').onclick=e=>{const b=e.target.closest('[data-sh]');if(b)day(npShift(NOD,+b.dataset.sh))};
+    $('#novDq').onclick=e=>{const b=e.target.closest('[data-d]');if(b)day(b.dataset.d)};
+    $('#novDi').addEventListener('change',e=>day(e.target.value));
+    $('#novKp').onclick=e=>{const b=e.target.closest('[data-f]');if(b){NOF=NOF===b.dataset.f?'':b.dataset.f;renderNpOv()}};
+    $('#novVh').onclick=e=>{const b=e.target.closest('[data-vh]');if(b){NOVH=NOVH===b.dataset.vh?'':b.dataset.vh;renderNpOv()}};
+    $('#novSg').onclick=e=>{const b=e.target.closest('[data-sg]');if(b){NOSL=NOSL===b.dataset.sg?'':b.dataset.sg;renderNpOv()}};
+    const pick=e=>{if(e.target.closest('[data-nclr]')){NOF='';NOVH='';NOSL='';$('#novQ').value='';renderNpOv();return}
+      const r=e.target.closest('[data-pt]');if(r)npOvPick(r.dataset.pt,r);const d=e.target.closest('[data-do]');if(d)npCopy(d.dataset.do)};
     $('#novDocs').onclick=pick;$('#novDocs').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-pt]')){e.preventDefault();pick(e)}})}
+  if(!NOD)NOD=addDays(1);
   const q=$('#novQ').value.trim(),ql=q.toLowerCase(),sapHit=j=>!!q&&(j.dos||[]).some(d=>(NSAP.get(d)||[]).some(l=>String(l.sloc||'').toLowerCase().includes(ql)));
-  const ls=NJ.filter(j=>npTabOk(NOTAB,j)&&(npMatch(j,q)||sapHit(j))),byD=new Map();ls.forEach(j=>{if(!byD.has(j.loadDate))byD.set(j.loadDate,[]);byD.get(j.loadDate).push(j)});
-  const ds=[...byD.keys()].sort((a,b)=>NOTAB==='past'?b.localeCompare(a):a.localeCompare(b));
-  const all=ds.flatMap(d=>npBranches(byD.get(d)).map(b=>npOvBr(d,b)).sort((a,b)=>!!a.pt-!!b.pt||b.w-a.w));   // ต่อวัน: ยังไม่ระบุจุดรวมก่อน → น้ำหนักมาก → น้อย
-  const pt=all.filter(x=>x.pt),tw=all.reduce((a,x)=>a+x.w,0),vc=NP_VEH.map(v=>all.filter(x=>x.lines&&npVeh(x.w)===v).length);
-  $('#novKp').innerHTML=[['b','สาขา',all.length,`DO ${npDoN(ls)} ใบ`],['o','ระบุจุดรวมแล้ว',`${pt.length}<small>/${all.length}</small>`,all.length-pt.length?`ยังไม่ระบุ ${all.length-pt.length}`:'ครบทุกสาขา'],
-    ['n','น้ำหนักรวม (ตัน)',(tw/1000).toLocaleString('th-TH',{maximumFractionDigits:1}),`${npKg(tw)} กก.`],['c','ประเภทรถ',vc.join(' · '),NP_VEH.map(v=>v[1]).join(' · ')]]
-    .map(([c,l,v,s])=>`<div class="nov-k ${c}"><span>${l}</span><b>${v}</b><small>${s}</small></div>`).join('');
-  $('#novTabs').innerHTML=NP_TABS.map(([k,l])=>`<button type="button" data-t="${k}" class="${NOTAB===k?'on':''}">${l}</button>`).join('');
-  $('#novF').innerHTML=[['','ทุกสาขา'],['wait','ยังไม่ระบุ'],['set','ระบุแล้ว']].map(([k,l])=>`<button type="button" data-f="${k}" class="${NOF===k&&!NOSL?'on':''}">${l}</button>`).join('');
+  const ls=NJ.filter(j=>j.loadDate===NOD&&(npMatch(j,q)||sapHit(j))),RK={wait:0,nosap:1,set:2};
+  const all=npBranches(ls).map(b=>npOvBr(NOD,b)).sort((a,b)=>RK[npOvSt(a)]-RK[npOvSt(b)]||b.w-a.w);   // ยังไม่ระบุ → รอ SAP → ระบุแล้ว · น้ำหนักมาก → น้อย
+  const cn={wait:0,set:0,nosap:0};all.forEach(x=>cn[npOvSt(x)]++);const tw=all.reduce((a,x)=>a+x.w,0),ton=w=>(w/1000).toLocaleString('th-TH',{maximumFractionDigits:1});
+  $('#novDl').textContent=npOvDayL(NOD);const di=$('#novDi');di.value=NOD;di.min=addDays(-60);
+  $('#novDq').innerHTML=[[0,'วันนี้'],[1,'พรุ่งนี้'],[2,'มะรืนนี้']].map(([n,l])=>{const d=addDays(n),c=npBranches(NJ.filter(j=>j.loadDate===d)).length;
+    return `<button type="button" data-d="${d}" class="${NOD===d?'on':''}">${l}<b>${c}</b></button>`}).join('');
+  const nsDo=all.reduce((a,x)=>a+x.noSap,0);
+  $('#novKp').innerHTML=[['','k-a','ทั้งหมด',all.length,`สาขา · DO ${npDoN(ls)} ใบ`],['wait','k-w','ยังไม่ระบุ',cn.wait,can?'แตะ Sloc เพื่อเลือก':'รอ Center ระบุ'],
+    ['set','k-s','ระบุแล้ว',cn.set,all.length?Math.round(cn.set/all.length*100)+'%':'—'],['nosap','k-n','รอ SAP',cn.nosap,nsDo?`DO ${nsDo} ใบ`:'—']]
+    .map(([f,c,l,v,s])=>`<button type="button" class="nov-k ${c}${NOF===f?' on':''}" data-f="${f}" aria-pressed="${NOF===f}"><span>${l}</span><b>${v}</b><small>${s}</small></button>`).join('');
+  $('#novTw').textContent=all.length?`รวม ${ton(tw)} ตัน`:'';
+  $('#novVh').innerHTML=NP_VEH.map((v,k)=>{const xs=all.filter(x=>x.lines&&npVeh(x.w)===v),w=xs.reduce((a,x)=>a+x.w,0);
+    return `<button type="button" class="nov-k ${v[2]}${NOVH===v[2]?' on':''}" data-vh="${v[2]}" aria-pressed="${NOVH===v[2]}"><span>${v[1]}<em>${NP_VEHR[k]}</em></span><b>${xs.length}<small> คัน</small></b><small>${xs.length?ton(w)+' ตัน':'—'}</small></button>`}).join('');
   const sg=new Map();all.forEach(x=>x.sl.forEach(s=>{if(s.s&&!sg.has(s.s))sg.set(s.s,{s:s.s,f:s.f,n:0,w:0})}));
-  pt.forEach(x=>{let g=sg.get(x.pt.sloc);if(!g)sg.set(x.pt.sloc,g={s:x.pt.sloc,f:npSl2f(x.pt.sloc),n:0,w:0});g.n++;g.w+=x.w});
+  all.filter(x=>x.pt).forEach(x=>{let g=sg.get(x.pt.sloc);if(!g)sg.set(x.pt.sloc,g={s:x.pt.sloc,f:npSl2f(x.pt.sloc),n:0,w:0});g.n++;g.w+=x.w});
   const tiles=[...sg.values()].sort((a,b)=>b.n-a.n||b.w-a.w||String(a.f).localeCompare(String(b.f))||a.s.localeCompare(b.s));
-  $('#novU').textContent=!all.length?'':all.length-pt.length?`ยังไม่ระบุ ${all.length-pt.length} สาขา`:'ระบุครบทุกสาขาแล้ว';
-  $('#novSg').innerHTML=tiles.length?tiles.map(g=>`<button type="button" class="nov-t${g.n?'':' nov-z'}${NOSL===g.s?' on':''}" data-sg="${esc(g.s)}" title="แตะเพื่อดูสาขาที่จุดรวม = ${esc(g.s)}"><small>${esc(g.s)} · ${esc(g.f||'ไม่อยู่ในส่วนงาน')}</small><b>${g.n}</b> จุด<small>${g.n?npKg(g.w)+' กก.':'—'}</small></button>`).join('')
-    :'<p class="nov-e">ยังไม่มีข้อมูล SAP ของสาขาในช่วงนี้ — Center วางข้อมูลที่เมนู Center SAP</p>';
-  const show=all.filter(x=>NOSL?x.pt&&x.pt.sloc===NOSL:NOF==='wait'?!x.pt:NOF==='set'?!!x.pt:true);
-  NOV=show;let html='',lastD='';
-  const grp=[];show.forEach((x,i)=>{if(x.d!==lastD){lastD=x.d;grp.push({d:x.d,ls:[]})}grp[grp.length-1].ls.push([x,i])});
-  html=grp.map(g=>`<section class="card np-g"><header class="np-gh"><b>ขึ้น ${esc(npDayL(g.d))}</b><span>${g.ls.length} สาขา · ${npKg(g.ls.reduce((a,[x])=>a+x.w,0))} กก.</span></header>${g.ls.map(([x,i])=>npOvHTML(x,i,can)).join('')}</section>`).join('');
-  $('#novDocs').innerHTML=!NP_AT?'<div class="card np-empty">กำลังโหลด…</div>':html||`<div class="card np-empty">${q||NOF||NOSL?'ไม่พบสาขาที่ตรงกับตัวกรอง':'ยังไม่มีรายการแจ้งเตรียม'}</div>`;
+  $('#novSg').innerHTML=tiles.length?tiles.map(g=>`<button type="button" class="nov-t${g.n?'':' nov-z'}${NOSL===g.s?' on':''}" data-sg="${esc(g.s)}" aria-pressed="${NOSL===g.s}" title="แตะเพื่อดูสาขาที่จุดรวม = ${esc(g.s)}"><small>${esc(g.s)} · ${esc(g.f||'ไม่อยู่ในส่วนงาน')}</small><b>${g.n}<small> จุด</small></b><small>${g.n?npKg(g.w)+' กก.':'ยังไม่มี'}</small></button>`).join('')
+    :`<p class="nov-e">${all.length?'ยังไม่มีข้อมูล SAP ของสาขาในวันนี้ — Center วางข้อมูลที่เมนู Center SAP':'—'}</p>`;
+  const show=all.filter(x=>(!NOF||npOvSt(x)===NOF)&&(!NOVH||(x.lines&&npVeh(x.w)[2]===NOVH))&&(!NOSL||(x.pt&&x.pt.sloc===NOSL)));
+  NOV=show;const flt=NOF||NOVH||NOSL||q;
+  $('#novLc').textContent=all.length?`สาขาที่${npOvDayL(NOD).replace(/ · .*/,'')} · ${flt?`แสดง ${show.length} จาก ${all.length}`:`${all.length} สาขา`}`:'';
+  $('#novDocs').innerHTML=!NP_AT?'<div class="card np-empty">กำลังโหลด…</div>':show.length?show.map((x,i)=>npOvHTML(x,i,can)).join('')
+    :`<div class="card np-empty">${flt&&all.length?'ไม่พบสาขาที่ตรงกับตัวกรอง <button type="button" class="np-do" data-nclr="1">ล้างตัวกรอง</button>':q?'ไม่พบสาขาที่ตรงกับคำค้นหา':`ไม่มีรายการ${esc(npOvDayL(NOD))}`}</div>`;
   $('#novFoot').textContent=show.length?`น้ำหนักจากข้อมูล SAP (Net weight · กก.) · ประเภทรถ: ≤ 8,000 กก. = ต่ำกว่า 10 W · 8,001–17,500 กก. = 10 W · มากกว่า 17,500 กก. = TL${can?' · แตะ Sloc เพื่อตั้งเป็นจุดรวม (แตะซ้ำ = ยกเลิก)':' · จุดรวมระบุโดย Center (ขนส่ง)'}`:''}
-function npOvHTML(x,i,can){const b=x.b,v=x.lines?npVeh(x.w):null,mx=x.sl.length?x.sl[0].w||1:1,label=b.cust+(b.branch?' · '+b.branch:'');
-  const head=`<div class="nov-bt"><div><b>${esc(label)}</b><small>DO ${b.dos.length} ใบ · ${x.sl.filter(s=>s.s).length} Sloc · ${x.lines} รายการ · ${npKg(x.w)} กก.${x.pt?` · จุดรวม <b class="nov-pb">${esc(x.pt.sloc)}</b> โดย ${esc(x.pt.by)} ${esc(fmtDT(x.pt.at))}`:''}</small></div>${v?`<span class="nov-v ${v[2]}">${v[1]}</span>`:'<span class="nov-v v0">รอ SAP</span>'}</div>`;
-  const rows=x.sl.map((s,j)=>{const on=!!x.pt&&x.pt.sloc===s.s,ck=can&&!!s.s,pct=x.w?Math.round(s.w/x.w*100):0;
-    return `<div class="nov-sl${on?' on':''}${ck?' nov-ck':''}${s.s?'':' nov-bl'}"${ck?` data-pt="${i}|${esc(s.s)}" role="button" tabindex="0" aria-pressed="${on}"`:''}><span class="nov-r">${j+1}</span><span class="nov-s"><b>${esc(s.s||'Sloc ว่าง')}</b><small>${esc(s.s?s.f||'ไม่อยู่ในส่วนงาน':'รอ Center แก้')}</small></span><span class="nov-tr"><i style="width:${Math.max(2,Math.round(s.w/mx*100))}%"></i></span><span class="nov-w">${npKg(s.w)} กก.</span><span class="nov-pc">${pct}%</span><span class="nov-n">${s.n} รายการ</span><span class="nov-pk">${on?'📍 จุดรวม':j===0&&!x.pt&&s.s?'แนะนำ':''}</span></div>`}).join('');
+function npOvHTML(x,i,can){const b=x.b,v=x.lines?npVeh(x.w):null,mx=x.sl.length?x.sl[0].w||1:1,label=b.cust+(b.branch?' · '+b.branch:''),st=npOvSt(x);
+  const head=`<div class="nov-bt"><div><b>${esc(label)}</b><small>DO ${b.dos.length} ใบ · ${x.lines?`${npKg(x.w)} กก. · ${x.sl.filter(s=>s.s).length} Sloc · ${x.lines} รายการ`:'ยังไม่มีข้อมูล SAP'}</small></div>${v?`<span class="nov-v ${v[2]}">${v[1]}</span>`:'<span class="nov-v v0">รอ SAP</span>'}</div>`;
+  const rows=x.sl.map((s,j)=>{const on=!!x.pt&&x.pt.sloc===s.s,ck=can&&!!s.s,pct=x.w?Math.round(s.w/x.w*100):0,pk=on?'📍 จุดรวม':j===0&&!x.pt&&s.s?'แนะนำ':'';
+    return `<div class="nov-sl${on?' on':''}${ck?' nov-ck':''}${s.s?'':' nov-bl'}"${ck?` data-pt="${i}|${esc(s.s)}" role="radio" tabindex="0" aria-checked="${on}"`:''}>${can?'<span class="nov-rd" aria-hidden="true"></span>':`<span class="nov-r">${j+1}</span>`}<span class="nov-s"><span class="nov-sn"><b>${esc(s.s||'Sloc ว่าง')}</b><small>${esc(s.s?s.f||'ไม่อยู่ในส่วนงาน':'รอ Center แก้')}</small>${pk?`<em class="nov-pk">${pk}</em>`:''}</span><span class="nov-tr"><i style="width:${Math.max(2,Math.round(s.w/mx*100))}%"></i></span></span><span class="nov-w">${npKg(s.w)} กก.<small>${pct}% · ${s.n} รายการ</small></span></div>`}).join('');
   const ns=x.noSap?`<p class="nov-ns">รอ Center วาง SAP ${x.noSap} DO${x.noSap<b.dos.length?' (น้ำหนักยังไม่ครบ)':''}: ${b.dos.filter(d=>!NSAP.has(d)).map(d=>`<button type="button" class="np-do w" data-do="${esc(d)}" title="คัดลอก DO">${esc(d)}</button>`).join(' ')}</p>`:'';
-  return `<div class="nov-br${x.pt?' nov-set':''}">${head}${rows?`<div class="nov-ls">${rows}</div>`:''}${ns}</div>`}
+  const ft=st==='set'?`<p class="nov-ft nov-fs">📍 จุดรวม <b>${esc(x.pt.sloc)}</b>${npSl2f(x.pt.sloc)?' · '+esc(npSl2f(x.pt.sloc)):''} · โดย ${esc(x.pt.by)} ${esc(fmtDT(x.pt.at))}</p>`:st==='wait'?`<p class="nov-ft nov-fw">${can?'เลือก Sloc ที่จะเป็นจุดรวม':'รอ Center ระบุจุดรวม'}</p>`:'';
+  return `<article class="card nov-br nov-${st}">${head}${rows?`<div class="nov-ls" role="radiogroup" aria-label="จุดรวม ${esc(label)}">${rows}</div>`:''}${ns}${ft}</article>`}
 async function npOvPick(v,el){if(NOVB)return;const p=v.lastIndexOf('|'),x=NOV[+v.slice(0,p)],s=v.slice(p+1);if(!x)return;
   const sl=x.pt&&x.pt.sloc===s?'':s,label=x.b.cust+(x.b.branch?' · '+x.b.branch:'');NOVB=true;if(el)el.classList.add('nov-bz');
   try{const r=await npApi('npPoint',{load:x.d,cust:x.b.cust,branch:x.b.branch,sloc:sl}),k=x.d+'|'+x.b.k;
