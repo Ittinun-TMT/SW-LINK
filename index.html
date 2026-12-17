@@ -4009,7 +4009,7 @@ body.phone .gal-gc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar
 .nhp-c.on{border-color:var(--n5);background:var(--n1)}.nhp-c.no span{color:var(--sx-stop)}
 .nhp-day{margin-bottom:16px}
 .nhp-w{padding:0;overflow-x:auto}
-.nhp-t{width:100%;border-collapse:collapse;font-size:calc(13px*var(--fz,1));min-width:1100px}
+.nhp-t{width:100%;border-collapse:collapse;font-size:calc(13px*var(--fz,1));min-width:860px}
 .nhp-t th{position:sticky;top:0;background:#F4F7FB;font-size:calc(12px*var(--fz,1));font-weight:500;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .nhp-t td{padding:6px 10px;border-bottom:1px solid var(--line2,#EEF1F5);vertical-align:top;color:var(--text)}
 .nhp-t tbody tr:first-child td{border-top:1px solid var(--line)}
@@ -4021,6 +4021,9 @@ body.phone .gal-gc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar
 .nhp-pt.no{background:var(--sx-stop1,#FDECEC)}.nhp-pt.no b{font-size:calc(13px*var(--fz,1));color:var(--sx-stop)}
 .nhp-vh{text-align:center;vertical-align:middle!important;min-width:90px;border-right:1px solid var(--line2,#EEF1F5)}.nhp-vh b{display:block}
 .nhp-do,.nhp-m{white-space:nowrap}.nhp-e{color:var(--sx-stop)}
+
+/* Overview: ประเภทรถต่อจุดรวม (17 ธ.ค. 2569 · ผู้ใช้สั่ง) */
+.nov-tv{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.nov-tv .nov-v{font-size:calc(11.5px*var(--fz,1));padding:2px 8px;font-weight:600}.nov-t .nov-tv .nov-v b{display:inline;font-size:calc(12.5px*var(--fz,1));line-height:1;font-weight:800}
 
 </style>
 </head>
@@ -8097,7 +8100,7 @@ function renderNpOv(){const box=$('#npOv');if(!box||!ME)return;const can=npSapUs
     box.innerHTML=`${npDbHTML('nov','novQ','ค้นหา ลูกค้า / สาขา / DO / ส่วนงาน / Sloc / Remark')}
      <div class="nov-gp fx" style="--i:1"><section class="nov-gs"><header class="nov-h"><b>สถานะจุดรวม</b><span>แตะการ์ดเพื่อกรอง</span></header><div class="nov-kp" id="novKp"></div></section>
        <section class="nov-gs"><header class="nov-h"><b>ประเภทรถ</b><span id="novTw"></span></header><div class="nov-vh" id="novVh"></div></section></div>
-     <section class="nov-gs nov-gsl fx" style="--i:2"><header class="nov-h"><b>จุดรวมตามส่วนงาน (Sloc)</b><span>แตะเพื่อดูสาขาที่รวมที่นั่น</span></header><div class="nov-sg" id="novSg"></div></section>
+     <section class="nov-gs nov-gsl fx" style="--i:2"><header class="nov-h"><b>จุดรวมตามส่วนงาน (Sloc) · ประเภทรถ</b><span>แตะเพื่อดูสาขาที่รวมที่นั่น</span></header><div class="nov-sg" id="novSg"></div></section>
      <header class="nov-h nov-lh"><b id="novLc"></b><span>ยังไม่ระบุขึ้นก่อน · น้ำหนักมาก → น้อย</span></header>
      <div class="nov-bs" id="novDocs"></div><p class="hint gal-foot" id="novFoot"></p>`;
     npDbBind('nov','novQ',()=>{NOSL='';renderNpOv()});
@@ -8121,11 +8124,11 @@ function renderNpOv(){const box=$('#npOv');if(!box||!ME)return;const can=npSapUs
   $('#novTw').textContent=all.length?`รวม ${ton(tw)} ตัน`:'';
   $('#novVh').innerHTML=NP_VEH.map((v,k)=>{const xs=all.filter(x=>x.lines&&npVeh(x.w)===v),w=xs.reduce((a,x)=>a+x.w,0);
     return `<button type="button" class="nov-k ${v[2]}${NOVH===v[2]?' on':''}" data-vh="${v[2]}" aria-pressed="${NOVH===v[2]}"><span>${v[1]}<em>${NP_VEHR[k]}</em></span><b>${xs.length}<small> คัน</small></b><small>${xs.length?ton(w)+' ตัน':'—'}</small></button>`}).join('');
-  const sg=new Map(),tile=s=>sg.get(s)||(sg.set(s,{s,sls:new Set(),n:0,w:0}),sg.get(s));   // การ์ดต่อส่วนงาน · Sloc ของส่วนงานที่มีในวันที่เลือก
+  const sg=new Map(),tile=s=>sg.get(s)||(sg.set(s,{s,sls:new Set(),n:0,w:0,vh:{}}),sg.get(s));   // vh = จำนวนคันต่อประเภทรถ (ผู้ใช้สั่ง 17 ธ.ค. 2569)   // การ์ดต่อส่วนงาน · Sloc ของส่วนงานที่มีในวันที่เลือก
   all.forEach(x=>x.sl.forEach(g=>{if(g.sec)g.sls.forEach(z=>tile(g.sec).sls.add(z))}));
-  all.forEach(x=>{const s=npPtSec(x.pt);if(s){const t=tile(s);t.n++;t.w+=x.w}});
+  all.forEach(x=>{const s=npPtSec(x.pt);if(s){const t=tile(s);t.n++;t.w+=x.w;if(x.lines){const v=npVeh(x.w)[2];t.vh[v]=(t.vh[v]||0)+1}}});
   const tiles=[...sg.values()].sort((a,b)=>b.n-a.n||b.w-a.w||a.s.localeCompare(b.s));
-  $('#novSg').innerHTML=tiles.length?tiles.map(g=>`<button type="button" class="nov-t${g.n?'':' nov-z'}${NOSL===g.s?' on':''}" data-sg="${esc(g.s)}" aria-pressed="${NOSL===g.s}" title="แตะเพื่อดูสาขาที่จุดรวม = ${esc(g.s)}"><small><strong class="nov-tn">${esc(g.s)}</strong>${g.sls.size?` (${esc([...g.sls].sort().join(', '))})`:''}</small><b>${g.n}<small> จุด</small></b><small>${g.n?npKg(g.w)+' กก.':'ยังไม่มี'}</small></button>`).join('')
+  $('#novSg').innerHTML=tiles.length?tiles.map(g=>`<button type="button" class="nov-t${g.n?'':' nov-z'}${NOSL===g.s?' on':''}" data-sg="${esc(g.s)}" aria-pressed="${NOSL===g.s}" title="แตะเพื่อดูสาขาที่จุดรวม = ${esc(g.s)}"><small><strong class="nov-tn">${esc(g.s)}</strong>${g.sls.size?` (${esc([...g.sls].sort().join(', '))})`:''}</small><b>${g.n}<small> จุด</small></b><small>${g.n?npKg(g.w)+' กก.':'ยังไม่มี'}</small>${g.n?`<span class="nov-tv">${NP_VEH.filter(v=>g.vh[v[2]]).map(v=>`<span class="nov-v ${v[2]}">${v[1]} <b>${g.vh[v[2]]}</b> คัน</span>`).join('')}</span>`:''}</button>`).join('')
     :`<p class="nov-e">${all.length?'ยังไม่มีข้อมูล SAP ของสาขาในวันที่เลือก — Center วางข้อมูลที่เมนู Center SAP':'—'}</p>`;
   const show=all.filter(x=>(!NOF||npOvSt(x)===NOF)&&(!NOVH||(x.lines&&npVeh(x.w)[2]===NOVH))&&(!NOSL||npPtSec(x.pt)===NOSL));
   NOV=show;const flt=NOF||NOVH||NOSL||q;
@@ -8173,13 +8176,14 @@ function nhData(){const D=npD(),q=($('#nhQ')||{value:''}).value.trim(),ql=q.toLo
 /** สรุปต่อจุดรวม: [[ชื่อ, สาขา, น้ำหนัก]] · '-' = ยังไม่ระบุ */
 function nhSum(all){const m=new Map();all.forEach(x=>{const k=x.sec||'-';if(!m.has(k))m.set(k,{n:0,w:0});const o=m.get(k);o.n++;o.w+=x.o.w});
   const S=npSecs();return [...m].sort((a,b)=>(a[0]==='-')-(b[0]==='-')||S.indexOf(a[0])-S.indexOf(b[0]))}
-/** แถวตาราง 1 สาขา (ใช้ทั้งหน้าจอและ Print) · คอลัมน์สาขา / จุดรวม / รถ ใช้ rowspan */
-function nhRows(x,i,pr){const b=x.b,n=Math.max(1,x.ls.length),rs=` rowspan="${n}"`,rm=[...x.jr.map(r=>'ผู้แจ้ง: '+r),...(x.rm?['Overview: '+x.rm]:[])];
-  const head=`<td${rs} class="nhp-no">${i+1}</td><td${rs} class="nhp-br"><b>${esc(b.cust)}</b>${b.branch?`<span>${esc(b.branch)}</span>`:''}<small>DO ${b.dos.length} ใบ · ${x.ls.length} รายการ${pr?'':' · ขึ้น '+esc(fmtD(x.d))}</small>${rm.length?`<em>${rm.map(esc).join('<br>')}</em>`:''}</td>
-    <td${rs} class="nhp-pt${x.sec?'':' no'}">${x.sec?`<b>${esc(x.sec)}</b>`:'<b>ยังไม่ระบุ</b>'}</td><td${rs} class="nhp-vh">${x.v?`<b>${esc(x.v[1])}</b><small>${npKg(x.o.w)} กก.</small>`:'<small>รอ SAP</small>'}</td>`;
-  if(!x.ls.length)return `<tbody class="nhp-tb"><tr>${head}<td colspan="7" class="nhp-e">${x.b.dos.length?`ยังไม่มีข้อมูล SAP (DO ${x.b.dos.map(esc).join(', ')})`:'ไม่มี DO'}</td></tr></tbody>`;
-  return `<tbody class="nhp-tb">${x.ls.map((l,k)=>`<tr>${k?'':head}<td class="nhp-do">${esc(l.do)}</td><td class="nhp-m">${esc(l.mat)}</td><td>${esc(l.desc)}</td><td>${esc(l.batch||'-')}</td><td class="nhp-r"><b>${esc(l.qty||'')}</b></td><td class="nhp-r">${l.wt?npKg(npWt(l.wt)):'-'}</td><td>${esc(l.sloc||'-')}${l.sec?`<small>${esc(l.sec)}</small>`:''}</td></tr>`).join('')}</tbody>`}
-const NH_TH='<thead><tr><th>#</th><th>ลูกค้า · สาขา</th><th>จุดรวม</th><th>รถ · น้ำหนัก</th><th>DO</th><th>Material</th><th>Description</th><th>Batch</th><th class="nhp-r">จำนวน</th><th class="nhp-r">น้ำหนัก (กก.)</th><th>Sloc</th></tr></thead>';
+/** แถวตาราง 1 สาขา (หน้าจอ) · คอลัมน์สาขา / จุดรวม ใช้ rowspan · ตัด รถ · น้ำหนัก / Material แล้ว (ผู้ใช้สั่ง 17 ธ.ค. 2569) */
+const nhRm=x=>[...x.jr.map(r=>'ผู้แจ้ง: '+r),...(x.rm?['Overview: '+x.rm]:[])];
+function nhRows(x,i){const b=x.b,n=Math.max(1,x.ls.length),rs=` rowspan="${n}"`,rm=nhRm(x);
+  const head=`<td${rs} class="nhp-no">${i+1}</td><td${rs} class="nhp-br"><b>${esc(b.cust)}</b>${b.branch?`<span>${esc(b.branch)}</span>`:''}<small>DO ${b.dos.length} ใบ · ${x.ls.length} รายการ</small>${rm.length?`<em>${rm.map(esc).join('<br>')}</em>`:''}</td>
+    <td${rs} class="nhp-pt${x.sec?'':' no'}">${x.sec?`<b>${esc(x.sec)}</b>`:'<b>ยังไม่ระบุ</b>'}</td>`;
+  if(!x.ls.length)return `<tbody class="nhp-tb"><tr>${head}<td colspan="6" class="nhp-e">${x.b.dos.length?`ยังไม่มีข้อมูล SAP (DO ${x.b.dos.map(esc).join(', ')})`:'ไม่มี DO'}</td></tr></tbody>`;
+  return `<tbody class="nhp-tb">${x.ls.map((l,k)=>`<tr>${k?'':head}<td class="nhp-do">${esc(l.do)}</td><td>${esc(l.desc||l.mat)}</td><td>${esc(l.batch||'-')}</td><td class="nhp-r"><b>${esc(l.qty||'')}</b></td><td class="nhp-r">${l.wt?npKg(npWt(l.wt)):'-'}</td><td>${esc(l.sloc||'-')}${l.sec?`<small>${esc(l.sec)}</small>`:''}</td></tr>`).join('')}</tbody>`}
+const NH_TH='<thead><tr><th>#</th><th>ลูกค้า · สาขา</th><th>จุดรวม</th><th>DO</th><th>Description</th><th>Batch</th><th class="nhp-r">จำนวน</th><th class="nhp-r">น้ำหนัก (กก.)</th><th>Sloc</th></tr></thead>';
 function renderNpHaul(){const box=$('#npHaul');if(!box||!ME)return;
   if(box.dataset.k!==ME.emp){box.dataset.k=ME.emp;NHP='';
     box.innerHTML=`${npDbHTML('nh','nhQ','ค้นหา ลูกค้า / สาขา / DO / Material / Sloc','<button type="button" class="btn pri nhp-pb" id="nhPr">🖨 Print A4 แนวนอน</button>')}
@@ -8198,25 +8202,40 @@ function renderNpHaul(){const box=$('#npHaul');if(!box||!ME)return;
   else if(!ls.length)html=`<div class="card np-empty">${q||NHP?'ไม่พบสาขาที่ตรงกับตัวกรอง':`ไม่มีรายการ${esc(npOdL(D))}`}</div>`;
   else{const g=new Map();ls.forEach(x=>{if(!g.has(x.d))g.set(x.d,[]);g.get(x.d).push(x)});let i=0;
     html=[...g].map(([d,xs])=>`<section class="nhp-day"><header class="np-gh"><b>ขึ้น ${esc(npDayL(d))}</b><span>${xs.length} สาขา · ${npKg(xs.reduce((a,x)=>a+x.o.w,0))} กก.</span></header>
-      <div class="card nhp-w"><table class="nhp-t">${NH_TH}${xs.map(x=>nhRows(x,i++,true)).join('')}</table></div></section>`).join('')}
+      <div class="card nhp-w"><table class="nhp-t">${NH_TH}${xs.map(x=>nhRows(x,i++)).join('')}</table></div></section>`).join('')}
   $('#nhDocs').innerHTML=html;
   $('#nhFoot').textContent=ls.length?`${ls.length} สาขา · ${ls.reduce((a,x)=>a+x.ls.length,0)} รายการ · จุดรวมตั้งที่หน้า Overview (Center) · เรียง วันที่ขึ้น → จุดรวม → น้ำหนักมาก`:''}
+/** Print WH Plan (ผู้ใช้สั่ง 17 ธ.ค. 2569: ประหยัดกระดาษที่สุด · สาขารายการน้อยอยู่หน้าเดียวกันได้): A4 แนวนอน · สาขาเป็นกล่องกระชับเรียง 2 คอลัมน์ต่อกันไป (กล่องไม่ขาดกลาง)
+ * วันที่ขึ้น = หัวคั่นในเนื้อ (ไม่ขึ้นหน้าใหม่) · หัวใบครั้งเดียว: วันที่สั่งงาน + สรุปต่อจุดรวม + รวม */
 function nhPrintHTML(){const {ls}=nhData(),now=new Date().toLocaleString('th-TH'),g=new Map();ls.forEach(x=>{if(!g.has(x.d))g.set(x.d,[]);g.get(x.d).push(x)});
-  const sm=nhSum(ls);let i=0;
-  const pages=[...g].map(([d,xs])=>`<section class="pg"><div class="hd"><div><div class="k">WH Plan · แผนจัดเตรียมรายสาขา · ${esc(npOdL(npD()))}</div><h1>ขึ้น ${esc(npDayL(d))}</h1>
-      <div class="sm">${nhSum(xs).map(([k,o])=>`<span class="${k==='-'?'no':''}"><b>${k==='-'?'ยังไม่ระบุจุดรวม':esc(k)}</b> ${o.n} สาขา · ${npKg(o.w)} กก.</span>`).join('')}</div></div>
-      <div class="r">${xs.length} สาขา · ${xs.reduce((a,x)=>a+x.ls.length,0)} รายการ<br>${npKg(xs.reduce((a,x)=>a+x.o.w,0))} กก.${NHP?`<br>จุดรวม: ${NHP==='-'?'ยังไม่ระบุ':esc(NHP)}`:''}<br><small>พิมพ์โดย ${esc(ME.nickname||ME.emp)} · ${esc(now)}</small></div></div>
-    <table class="nhp-t">${NH_TH}${xs.map(x=>nhRows(x,i++,true)).join('')}</table></section>`).join('');
-  return `<!doctype html><html><head><meta charset="utf-8"><title>WH Plan ${esc(fmtD(npD()))}</title><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet"><style>@page{size:A4 landscape;margin:8mm}
-   body{font-family:Kanit,Tahoma,sans-serif;font-size:9.5px;color:#111;margin:0}.pg{page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}
-   .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid #F37021;padding-bottom:5px;margin-bottom:6px}.k{font-size:9px;color:#555}h1{margin:0;font-size:17px;color:#0F2A4A;font-weight:600}
-   .sm{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:3px}.sm span{border:1px solid #c3cbd7;border-radius:4px;padding:1px 6px;font-size:9px}.sm span b{color:#0F2A4A}.sm span.no{border-color:#E4A0A0;color:#9B2C2C}
-   .r{text-align:right;font-size:10px;line-height:1.45;flex:none}.r small{color:#555;font-size:8.5px}
-   table{width:100%;border-collapse:collapse;border:1px solid #8f9bad}th{background:#EEF3FA;font-weight:500;font-size:8.5px;text-align:left;border:1px solid #8f9bad;padding:3px 4px;white-space:nowrap}
-   td{border:1px solid #c3cbd7;padding:2px 4px;vertical-align:top;overflow-wrap:anywhere}tbody{page-break-inside:avoid;break-inside:avoid}tbody tr:first-child td{border-top:1.5px solid #8f9bad}
-   td small{display:block;color:#555;font-size:8px}.nhp-r{text-align:right;white-space:nowrap}.nhp-no{text-align:center;color:#555;width:16px}.nhp-br{width:150px}.nhp-br b{display:block;font-size:10.5px}.nhp-br span{display:block}.nhp-br em{display:block;font-style:normal;font-size:8px;color:#B4500F;margin-top:2px}
-   .nhp-pt{width:58px;text-align:center;vertical-align:middle;background:#FFF6EE}.nhp-pt b{font-size:12px;color:#0F2A4A}.nhp-pt.no{background:#FDF0F0}.nhp-pt.no b{font-size:9px;color:#9B2C2C}
-   .nhp-vh{width:58px;text-align:center;vertical-align:middle}.nhp-vh b{font-size:10.5px}.nhp-do,.nhp-m{white-space:nowrap}.nhp-e{color:#9B2C2C}</style></head><body>${pages}</body></html>`}
+  let i=0;const box=x=>{const b=x.b,rm=nhRm(x);i++;
+    return `<div class="bx"><div class="bh"><span class="no">${i}</span><b class="cu">${esc(b.cust)}${b.branch?` <span>· ${esc(b.branch)}</span>`:''}</b><span class="pt${x.sec?'':' x'}">${x.sec?'จุดรวม '+esc(x.sec):'ยังไม่ระบุจุดรวม'}</span></div>
+      ${rm.length?`<div class="rm">${rm.map(esc).join(' · ')}</div>`:''}
+      ${x.ls.length?`<table><colgroup><col class="c-do"><col><col class="c-bt"><col class="c-q"><col class="c-w"><col class="c-sl"></colgroup><thead><tr><th>DO</th><th>Description</th><th>Batch</th><th class="r">จำนวน</th><th class="r">กก.</th><th>Sloc</th></tr></thead><tbody>${x.ls.map(l=>`<tr><td>${esc(l.do)}</td><td>${esc(l.desc||l.mat)}</td><td>${esc(l.batch||'-')}</td><td class="r"><b>${esc(l.qty||'')}</b></td><td class="r">${l.wt?npKg(npWt(l.wt)):'-'}</td><td>${esc(l.sloc||'-')}</td></tr>`).join('')}</tbody></table>`
+        :`<div class="em">${b.dos.length?`ยังไม่มีข้อมูล SAP · DO ${b.dos.map(esc).join(', ')}`:'ไม่มี DO'}</div>`}</div>`};
+  const body=[...g].map(([d,xs])=>`<div class="dh">ขึ้น ${esc(npDayL(d))} <span>${xs.length} สาขา · ${xs.reduce((a,x)=>a+x.ls.length,0)} รายการ</span></div>${xs.map(box).join('')}`).join('');
+  const sm=nhSum(ls);
+  return `<!doctype html><html><head><meta charset="utf-8"><title>WH Plan ${esc(fmtD(npD()))}</title><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet"><style>@page{size:A4 landscape;margin:7mm}
+   body{font-family:Kanit,Tahoma,sans-serif;font-size:8.6px;color:#111;margin:0;line-height:1.3}
+   .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:2.5px solid #F37021;padding-bottom:3px;margin-bottom:4px}
+   .hd h1{margin:0;font-size:14px;color:#0F2A4A;font-weight:600}.hd h1 small{font-size:10px;font-weight:400;color:#444;margin-left:6px}
+   .sm{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:2px}.sm span{border:1px solid #c3cbd7;border-radius:3px;padding:0 5px;font-size:8.5px}.sm b{color:#0F2A4A}.sm .x{border-color:#E4A0A0;color:#9B2C2C}
+   .hr{text-align:right;font-size:8.5px;color:#333;flex:none}
+   .cols{column-count:2;column-gap:5mm}
+   .dh{break-after:avoid;page-break-after:avoid;font-size:10.5px;font-weight:600;color:#0F2A4A;border-bottom:1px solid #0F2A4A;margin:3px 0 3px;padding-bottom:1px}.dh span{font-size:8.5px;font-weight:400;color:#555;margin-left:4px}
+   .bx{break-inside:avoid;page-break-inside:avoid;border:1px solid #8f9bad;margin:0 0 3.2mm;display:block}
+   .bh{display:flex;align-items:baseline;gap:6px;background:#EEF3FA;border-bottom:1px solid #8f9bad;padding:2px 5px}
+   .bh .no{color:#555;font-size:8px;flex:none}.bh .cu{flex:1;min-width:0;font-size:10px;color:#0F2A4A}.bh .cu span{font-weight:400;color:#222}
+   .bh .pt{flex:none;font-weight:600;font-size:9.5px;color:#fff;background:#F37021;border-radius:3px;padding:0 6px}.bh .pt.x{background:#fff;color:#B42318;border:1px solid #B42318;font-size:8.5px}
+   .rm{font-size:8px;color:#B4500F;padding:1px 5px;border-bottom:1px solid #dde2ea}
+   table{width:100%;border-collapse:collapse;table-layout:fixed}th{font-weight:500;font-size:7.8px;color:#33404f;text-align:left;border-bottom:1px solid #8f9bad;padding:1px 4px;white-space:nowrap}
+   td{padding:1px 4px;border-top:1px solid #e3e7ee;vertical-align:top;overflow-wrap:anywhere}td+td,th+th{border-left:1px solid #e3e7ee}
+   .c-do{width:17mm}.c-bt{width:15mm}.c-q{width:10mm}.c-w{width:10mm}.c-sl{width:10mm}.r{text-align:right}
+   .em{padding:2px 5px;color:#9B2C2C;font-size:8.5px}</style></head><body>
+   <div class="hd"><div><h1>WH Plan · แผนจัดเตรียมรายสาขา<small>${esc(npOdL(npD()))}${NHP?` · จุดรวม ${NHP==='-'?'ยังไม่ระบุ':esc(NHP)}`:''}</small></h1>
+     <div class="sm">${sm.map(([k,o])=>`<span class="${k==='-'?'x':''}"><b>${k==='-'?'ยังไม่ระบุจุดรวม':'จุดรวม '+esc(k)}</b> ${o.n} สาขา</span>`).join('')}</div></div>
+     <div class="hr">${ls.length} สาขา · ${ls.reduce((a,x)=>a+x.ls.length,0)} รายการ<br>พิมพ์โดย ${esc(ME.nickname||ME.emp)} · ${esc(now)}</div></div>
+   <div class="cols">${body}</div></body></html>`}
 function nhPrint(){const {ls}=nhData();if(!ls.length)return toast('ไม่มีสาขาให้ Print','wh');printDoc(nhPrintHTML());toast(`กำลัง Print WH Plan ${ls.length} สาขา (A4 แนวนอน)`,'ok')}
 
 /* ================= WH Operation (เดิมชื่อ WH Plan · 16 ธ.ค. 2569 · ผู้ใช้สั่ง · night-prep 1.7.0 · เปลี่ยนชื่อ 17 ธ.ค. 2569) =================
@@ -8699,28 +8718,35 @@ function tagCSS(gs,n){const [c,r]=TAG_GRID[n]||TAG_GRID[8],z=tagZ(n),px=v=>(v*z)
    .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;border-bottom:2px solid #F37021;padding-bottom:1px}.gk{display:flex;align-items:baseline;gap:4px;min-width:0}.gk small{font-size:${px(9)};color:#555}
    .gk b{font-size:${px(18)};font-weight:600;color:#0F2A4A;line-height:1.15;overflow-wrap:anywhere}.gk.x b{color:#B42318;font-size:${px(13)}}.hr{flex:none;text-align:right;font-size:${px(8.5)};color:#333}.hr em{font-style:normal;color:#B4500F}
    .tp{margin-top:2px;font-size:${px(9.5)};overflow-wrap:anywhere}.sb{font-size:${px(8.3)};color:#555;overflow-wrap:anywhere;line-height:1.25}
-   table{width:100%;border-collapse:collapse;margin-top:4px;table-layout:fixed;border:1px solid #8f9bad}
-   th{font-size:${px(8)};font-weight:500;color:#33404f;text-align:left;background:#EEF3FA;border:1px solid #8f9bad;padding:1px 4px;vertical-align:middle;white-space:nowrap;overflow:hidden}
-   td{border:1px solid #c3cbd7;padding:2px 4px;vertical-align:middle;overflow-wrap:anywhere}tr{page-break-inside:avoid;break-inside:avoid}
-   .c1{width:${(Math.max(10,...gs.map(x=>x.c1w||10))*z).toFixed(1)}mm}.c1 b{font-size:${px(12)};font-weight:600;color:#0F2A4A}td small{display:block;font-size:${px(7.8)};color:#666;line-height:1.2}
-   .ds{font-weight:500}td i{display:block;font-style:normal;font-size:${px(7.8)};color:#B4500F;line-height:1.2}th:nth-child(3),.bt{width:${(15*z).toFixed(1)}mm}.bt{font-size:${px(9)}}
-   .n{width:${(13*z).toFixed(1)}mm;text-align:right}.n b{font-size:${px(12)};font-weight:600}th.ck,td.ck{width:${(6*z).toFixed(1)}mm;padding:0;text-align:center}th.n{text-align:right}`}
+   table{width:100%;border-collapse:collapse;margin-top:4px;table-layout:auto;border:1px solid #8f9bad;font-size:${px(9.5)}}
+   th{font-size:.84em;font-weight:500;color:#33404f;text-align:left;background:#EEF3FA;border:1px solid #8f9bad;padding:.1em .4em;vertical-align:middle;white-space:nowrap}
+   td{border:1px solid #c3cbd7;padding:.2em .4em;vertical-align:middle;white-space:nowrap}tr{page-break-inside:avoid;break-inside:avoid}
+   td small,td i{display:block;white-space:normal;font-size:.82em;line-height:1.2;width:0;min-width:100%;overflow-wrap:anywhere}td small{color:#666}td i{font-style:normal;color:#B4500F}
+   .c1 b{font-size:1.15em;font-weight:600;color:#0F2A4A}.ds{font-weight:500}.bt{font-size:.95em}
+   .n{text-align:right}.n b{font-size:1.2em;font-weight:600}th.n{text-align:right}
+   table.wr td.ds-c{white-space:normal;overflow-wrap:anywhere}`}
 const tagHTML=({g,rows,i,n:nn})=>`<div class="tg"><div class="hd"><div class="gk${g.x?' x':''}">${g.bl?`<small>${esc(g.bl)}</small>`:''}<b>${esc(g.big)}</b></div><div class="hr">${g.side||''}${nn>1?`<br><em>ป้าย ${i}/${nn}</em>`:''}</div></div>
     <div class="tp">${g.top||''}</div>${g.sub?`<div class="sb">${g.sub}</div>`:''}
-    <table><thead><tr><th class="c1">${esc(g.c1||'กอง')}</th><th>Desc.</th><th>Batch</th><th class="n">จำนวน</th><th class="ck">✓</th></tr></thead><tbody>${rows.map(x=>`<tr>
-      <td class="c1"><b>${esc(x.c1||'-')}</b>${x.c1s?`<small>${esc(x.c1s)}</small>`:''}</td><td><span class="ds">${esc(x.desc||'-')}</span>${x.mat?`<small>${esc(x.mat)}</small>`:''}${x.note?`<i>${esc(x.note)}</i>`:''}</td>
-      <td class="bt">${esc(x.batch||'-')}</td><td class="n"><b>${esc(x.qty)}</b>${x.qs?`<small>${esc(x.qs)}</small>`:''}</td><td class="ck"></td></tr>`).join('')}</tbody></table></div>`;
+    <table${g.fs?` style="font-size:${g.fs}px"`:''}${g.wr?' class="wr"':''}><thead><tr><th class="c1">${esc(g.c1||'กอง')}</th><th>Desc.</th><th>Batch</th><th class="n">จำนวน</th></tr></thead><tbody>${rows.map(x=>`<tr>
+      <td class="c1"><b>${esc(x.c1||'-')}</b>${x.c1s?`<small>${esc(x.c1s)}</small>`:''}</td><td class="ds-c"><span class="ds">${esc(x.desc||'-')}</span>${x.mat?`<small>${esc(x.mat)}</small>`:''}${x.note?`<i>${esc(x.note)}</i>`:''}</td>
+      <td class="bt">${esc(x.batch||'-')}</td><td class="n"><b>${esc(x.qty)}</b>${x.qs?`<small>${esc(x.qs)}</small>`:''}</td></tr>`).join('')}</tbody></table></div>`;
 /** แบ่งแถวลงป้าย: วัดความสูงจริงใน Shadow DOM (ฟอนต์ / ความกว้างเดียวกับตอน Print) · แถวเกินช่อง → ป้ายต่อ (หัวซ้ำ "ป้าย 2/2") */
-function tagCells(gs,n){if(n===1)return gs.map(g=>({g,rows:g.rows,i:1,n:1}));   // พอดีเนื้อหา: 1 Gate = 1 ป้าย ไม่แบ่ง
-  const [c,r]=TAG_GRID[n]||TAG_GRID[8],out=[],host=document.createElement('div');
+function tagCells(gs,n){const fit=n===1,[c,r]=fit?[2,1]:TAG_GRID[n]||TAG_GRID[8],out=[],host=document.createElement('div'),base=9.5*tagZ(n);
   host.style.cssText=`position:fixed;left:-10000px;top:0;width:${(194/c).toFixed(2)}mm;visibility:hidden;pointer-events:none`;document.body.appendChild(host);
   try{const sh=host.attachShadow({mode:'open'});
-    gs.forEach(g=>{sh.innerHTML=`<style>${tagCSS(gs,n)}</style><div class="pg" style="grid-template-columns:1fr;grid-template-rows:auto;width:auto">${tagHTML({g,rows:g.rows,i:1,n:2})}</div>`;
+    gs.forEach(g=>{delete g.fs;delete g.wr;
+      sh.innerHTML=`<style>${tagCSS(gs,n)}</style><div class="pg" style="grid-template-columns:1fr;grid-template-rows:auto;width:auto">${tagHTML({g,rows:g.rows,i:1,n:2})}</div>`;
+      {const tg0=sh.querySelector('.tg'),tb=sh.querySelector('table'),cs0=getComputedStyle(tg0),inner=tg0.clientWidth-parseFloat(cs0.paddingLeft)-parseFloat(cs0.paddingRight);
+        tb.style.width='max-content';const need=tb.getBoundingClientRect().width;tb.style.width='';
+        if(need>inner+.5){const k=inner/need;g.fs=+(base*Math.max(.55,k*.98)).toFixed(2);if(k<.55)g.wr=1;
+          sh.innerHTML=`<style>${tagCSS(gs,n)}</style><div class="pg" style="grid-template-columns:1fr;grid-template-rows:auto;width:auto">${tagHTML({g,rows:g.rows,i:1,n:2})}</div>`}}
+      if(fit){out.push({g,rows:g.rows});return}
       const tg=sh.querySelector('.tg'),cs=getComputedStyle(tg),T=tg.getBoundingClientRect().top,body=sh.querySelector('tbody'),trs=[...body.children];
       const cell=tg.getBoundingClientRect().width>0?(279/r)*96/25.4:0,avail=cell-parseFloat(cs.paddingBottom)-2-3,head=body.getBoundingClientRect().top-T;
       let cur=[],h=head;g.rows.forEach((x,k)=>{const rh=trs[k]?trs[k].getBoundingClientRect().height:20;if(cur.length&&h+rh>avail){out.push({g,rows:cur});cur=[];h=head}cur.push(x);h+=rh});
       if(cur.length||!g.rows.length)out.push({g,rows:cur})})}
   finally{host.remove()}
+  if(fit)return out.map(o=>Object.assign(o,{i:1,n:1}));
   gs.forEach(g=>{const m=out.filter(o=>o.g===g);m.forEach((o,i)=>{o.i=i+1;o.n=m.length})});return out}
 function tagDoc(title,gs,n){const cells=tagCells(gs,n),pg=[];
   if(n===1)pg.push(`<div class="fl">${cells.map(tagHTML).join('')}</div>`);else for(let i=0;i<cells.length;i+=n)pg.push(`<section class="pg">${cells.slice(i,i+n).map(tagHTML).join('')}</section>`);
