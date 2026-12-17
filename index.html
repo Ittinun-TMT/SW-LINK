@@ -3978,6 +3978,27 @@ body.phone .gal-gc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar
 .slp-sel{display:inline-flex;align-items:center;gap:6px;font-size:calc(12.5px*var(--fz,1));color:var(--muted);white-space:nowrap}
 .slp-sel .in{width:auto;min-width:0;height:32px;padding:3px 26px 3px 8px;font-size:calc(13px*var(--fz,1))}
 
+/* ===== WH Plan · เลือก Gate ก่อน Print (17 ธ.ค. 2569) · prefix nwg- ===== */
+.modal.nwg{width:min(760px,96vw);padding:0;display:flex;flex-direction:column;max-height:90vh;overflow:hidden}
+.nwg-h{padding:20px 22px 12px;border-bottom:1px solid var(--line)}.nwg-h p{margin:4px 0 0;font-size:calc(13px*var(--fz,1));color:var(--muted)}
+.nwg-bd{overflow:auto;padding:6px 22px 14px;flex:1 1 auto;min-height:0}
+.nwg-br{margin:14px 0 6px;font-size:calc(15px*var(--fz,1));color:var(--n8)}.nwg-br small{font-weight:400;color:var(--muted);font-size:calc(12px*var(--fz,1));margin-left:6px}
+.nwg-it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.nwg-l b{font-size:calc(14px*var(--fz,1));color:var(--text)}.nwg-l small{display:block;font-size:calc(12px*var(--fz,1));color:var(--muted);margin-top:1px}.nwg-l small b{font-size:calc(12.5px*var(--fz,1))}
+.nwg-op{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.nwg-o{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:baseline;gap:2px 10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.nwg-o input{align-self:center;width:16px;height:16px;accent-color:var(--o5);margin:0}
+.nwg-o:has(input:checked){border-color:var(--o5);background:#FFF6EE}
+.nwg-g{font-size:calc(13px*var(--fz,1));color:var(--muted)}.nwg-g b{font-size:calc(16px*var(--fz,1));color:var(--n8)}
+.nwg-d{font-size:calc(12.5px*var(--fz,1));color:var(--text);min-width:0}.nwg-lk{color:var(--sx-stop)}
+.nwg-o em{grid-column:2/-1;font-style:normal;font-size:calc(12px*var(--fz,1));color:var(--sx-done)}
+.nwg-o.rec{border-style:dashed;border-color:var(--sx-done)}.nwg-o.rec:has(input:checked){border-style:solid;border-color:var(--o5)}
+.nwg-f{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:12px 22px;border-top:1px solid var(--line);background:#FAFBFD}
+.nwg-b{display:block;margin:0 0 4px;border:1px dashed var(--sx-att);background:var(--sx-att1,#FFF4E8);color:var(--sx-att);border-radius:8px;font:inherit;font-size:calc(12px*var(--fz,1));padding:3px 8px;cursor:pointer;text-align:left}
+.nwg-b.on{border-style:solid;border-color:var(--sx-done);background:var(--sx-done1,#EAF7EF);color:var(--sx-done)}
+.nwp-loc span.nwg-ot{opacity:.45}.nwp-loc span.nwg-pk b{color:var(--o5)}
+@media(max-width:560px){.nwg-h,.nwg-bd,.nwg-f{padding-left:14px;padding-right:14px}.nwg-f .btn{flex:1}}
+
 </style>
 </head>
 <body>
@@ -4733,7 +4754,7 @@ function renderGalPrint(){const box=$('#galPrint');if(!box||!ME)return;
       <div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="gpQ" placeholder="ค้นหา เลขที่ / SO / PO / ลูกค้า / Material / Dummy" autocomplete="off"></div>
       <div class="gal-tbar"><button type="button" class="btn sm" id="gpAll">เลือกทั้งหมด</button><button type="button" class="btn sm" id="gpNone">ล้างที่เลือก</button>${slipSelHTML('gp','gpSlip')}<button type="button" class="btn sm pri" id="gpGo"></button></div>
       <div class="gal-gc" id="gpGc" hidden></div></div>
-     <p class="hint gal-gpi">Print = ป้ายเล็ก 1 งาน / ป้าย (Desc. · Batch · จำนวน · Gate / ทีม · ตัดตามเส้นประ · เลือก 4–12 ป้ายต่อหน้า) หรือตารางรวม 1 ป้ายต่อ Gate / ทีม · ไม่เลือกงาน = Print ทุกงานที่แสดง · กดแถว = เลือก / ไม่เลือก</p>
+     <p class="hint gal-gpi">Print = ป้ายเล็ก 1 ป้ายต่อ Gate / ทีม (เลขที่ · Desc. · Batch · จำนวน · ✓ · ตัดตามเส้นประ · พอดีเนื้อหา หรือเลือก 4–12 ป้ายต่อหน้า) หรือตารางรวม 1 ป้ายต่อ Gate / ทีม · ไม่เลือกงาน = Print ทุกงานที่แสดง · กดแถว = เลือก / ไม่เลือก</p>
      <div id="gpBody"></div>`;
     $('#gpQ').addEventListener('input',deb(()=>renderGalPrint(),120));
     $('#gpTabs').onclick=e=>{const b=e.target.closest('[data-f]');if(b){GPF=b.dataset.f;renderGalPrint()}};
@@ -4763,11 +4784,13 @@ function gpSlips(js){const now=new Date().toLocaleString('th-TH'),m=new Map();js
       h:`<div class="h"><div><div class="k">ใบงานจ้างชุบ · Special-Ops · ${esc(gpF()[1])}</div><div class="t">${esc(galGLbl(k))}${sub?' · Gate '+esc(sub):''}</div><div class="m">${ls.length} งาน · รวม ${fmtN(qt)} ชิ้น · ${w3(wt)} กก.</div></div><div class="r">พิมพ์โดย ${esc(ME.nickname||ME.emp)}<br>${esc(now)}</div></div>`,
       t:`<table><thead><tr><th>#</th><th>เลขที่</th><th>SO / Item</th><th>PR / PO</th><th>ลูกค้า</th><th>Material / Description</th><th>Sloc</th><th>Batch</th><th class="n">จำนวน</th><th class="n">น้ำหนัก (กก.)</th><th>Dummy</th><th>สถานะ</th><th style="width:48px">จำนวนจริง</th><th style="width:70px">หมายเหตุ</th></tr></thead>
         <tbody>${rows}<tr class="tot"><td colspan="8" class="n">รวม</td><td class="n"><b>${fmtN(qt)}</b></td><td class="n"><b>${w3(wt)}</b></td><td colspan="4"></td></tr></tbody></table>`}})}
-/** ป้ายเล็กต่องาน (Special-Ops) · Gate / ทีม จาก Mat.Gate (ไม่มีกอง) · เรียงตาม Gate / ทีม แล้วเลขที่ */
+/** ป้ายเล็ก Special-Ops: 1 ป้าย = 1 Gate / ทีม (ทีม = แสดง Gate ของแต่ละงานใต้เลขที่) */
 function gpTags(js){const m=new Map();js.forEach(j=>{const k=galGK(j);if(!m.has(k))m.set(k,[]);m.get(k).push(j)});
-  return [...m.entries()].sort((a,b)=>gateSort(a[0],b[0])).flatMap(([k,ls])=>ls.slice().sort((a,b)=>a.docNo<b.docNo?-1:1).map((j,i)=>{const g=gateOf(j);
-    return {top:`<b>${esc(j.docNo)}</b> · ${esc(j.cust||'')}`,side:esc(galStLbl(j)),locs:g&&(g[0]||g[1])?[[g[0]||'-',null,g[1]?'ทีม '+String(g[1]).replace(/^team\s*/i,''):'']]:[],desc:j.desc,mat:j.material,batch:j.batch,qty:fmtN(j.qty),qs:+j.weight?fmtN(j.weight)+' กก.':'',none:'ไม่ระบุ Gate',
-      note:'',foot:`SO ${esc(j.so)} / ${esc(j.item)} · PO ${esc(j.po||'-')} · Sloc ${esc(j.sloc||'-')}${j.dummy?' · Dummy '+esc(j.dummy):''}`,idx:`${i+1}/${ls.length}`}}))}
+  return [...m.entries()].sort((a,b)=>gateSort(a[0],b[0])).map(([k,ls])=>{const sub=gateSub(k);ls=ls.slice().sort((a,b)=>a.docNo<b.docNo?-1:1);
+    return {big:k==='?'?'ไม่ระบุ Gate':k[0]==='T'?gateName(k).replace(/^team\s*/i,''):gateName(k),bl:k==='?'?'':k[0]==='T'?'ทีม':'Gate',x:k==='?',
+      top:`ใบงานจ้างชุบ · ${esc(gpF()[1])} · ${ls.length} งาน`,side:'พิมพ์ '+esc(fmtD(todayISO())),sub:sub?'Gate '+esc(sub):'',c1:'เลขที่',c1w:21,
+      rows:ls.map(j=>{const g=gateOf(j);return {c1:j.docNo,c1s:k[0]==='T'&&g&&g[0]?'Gate '+g[0]:galStLbl(j),desc:j.desc,mat:`${j.material} · SO ${j.so}/${j.item}${j.cust?' · '+j.cust:''}`,batch:j.batch,
+        qty:fmtN(j.qty),qs:+j.weight?fmtN(j.weight)+' กก.':'',note:[j.dummy?'Dummy '+j.dummy:'',j.sloc?'Sloc '+j.sloc:''].filter(Boolean).join(' · ')}})}})}
 function gpPrintHTML(js){const n=slipN('gp');return n?tagDoc('Special-Ops Print '+todayISO(),gpTags(js),n):slipDoc('Special-Ops Print '+todayISO(),gpSlips(js),0)}
 function gpPrint(js){if(!js||!js.length)return toast('ไม่มีงานให้ Print','wh');slipPrint('gp','Special-Ops Print '+todayISO(),gpSlips(js),gpTags(js))}
 
@@ -8122,6 +8145,49 @@ const nwCmp=(a,b)=>String(a==null?'':a).localeCompare(String(b==null?'':b),'th',
 function nwLoc(l){const rs=(NSTK.get(nwUp(l.mat))||[]).slice().sort((a,b)=>nwCmp(a.gate,b.gate)||nwCmp(a.pile,b.pile)),b=nwBt(l.batch),ex=b?rs.filter(s=>nwBt(s.batch)===b):[];
   return ex.length?{k:'ok',rs:ex}:rs.length?{k:b?'nb':'nob',rs}:{k:'none',rs:[]}}
 const NW_LK={ok:['ตรง Batch',''],nb:['Batch ไม่ตรง — แสดงทุกกองของ Material นี้','w'],nob:['SAP ไม่มี Batch — แสดงทุกกองของ Material นี้','w'],none:['ไม่พบใน Stock','x']};
+/* ---------- รายการที่มีของหลาย Gate → เลือก Gate ก่อน Print + แนะนำ (17 ธ.ค. 2569 · ผู้ใช้สั่ง: แนะนำที่คุ้มที่สุด โดยไม่ต้องย้าย Gate มารวมกัน) ----------
+ * nwGates(l) = Gate ของรายการ (กอง · Batch · จำนวนใน Stock) · nwRec(x) = แนะนำต่อสาขา (ลำดับ: ของพอใน Gate เดียว → Gate ที่สาขานี้ต้องไปอยู่แล้ว → Gate ที่มีรายการหลาย Gate อื่นด้วย → ของมากสุด)
+ * ที่เลือกเก็บใน NWGS (localStorage nw_gs_<emp> · key = สาขา|DO|บรรทัด|Material) · Print ต้องเลือกครบก่อน (nwGsOpen) · ป้าย / ตาราง ใช้เฉพาะกองใน Gate ที่เลือก (nwEff) */
+let NWGS=null;
+const nwNum=s=>{const v=parseFloat(String(s==null?'':s).replace(/,/g,''));return isNaN(v)?0:v};
+const nwLK=(x,l)=>x.key+'|'+l.do+'|'+(l.line||'')+'|'+nwUp(l.mat);
+function nwGsMap(){const e=ME?ME.emp:'';if(!NWGS||NWGS.e!==e){const o=LS.get('nw_gs_'+e,{})||{};NWGS={e,m:new Map(Object.entries(o))}}return NWGS.m}
+function nwGsSave(){const m=nwGsMap(),ks=[...m.keys()];while(ks.length>600)m.delete(ks.shift());LS.set('nw_gs_'+NWGS.e,Object.fromEntries(m))}
+function nwGates(l){const m=new Map();l.loc.rs.forEach(s=>{const g=String(s.gate||'');if(!m.has(g))m.set(g,{gate:g,piles:[],batches:[],qty:0});const o=m.get(g);
+  if(!o.piles.includes(s.pile||'-'))o.piles.push(s.pile||'-');if(!o.batches.includes(s.batch||'-'))o.batches.push(s.batch||'-');o.qty+=nwNum(s.qty)});
+  return [...m.values()].sort((a,b)=>nwCmp(a.gate,b.gate))}
+function nwRec(x){const fx=new Map(),out=new Map(),cmp=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]>b[i]?1:-1;return 0};
+  x.ls.forEach(l=>{const g=nwGates(l);if(g.length===1)fx.set(g[0].gate,(fx.get(g[0].gate)||0)+1)});
+  let pend=x.ls.filter(l=>nwGates(l).length>1);
+  while(pend.length){let best=null;
+    pend.forEach(l=>{const need=nwNum(l.qty);nwGates(l).forEach(g=>{const en=!(need>0)||g.qty>=need,inF=fx.has(g.gate),cov=pend.filter(o=>nwGates(o).some(h=>h.gate===g.gate)).length,
+      sc=[en?1:0,inF?1:0,cov,g.qty,-nwGates(l).indexOf(g)];if(!best||cmp(sc,best.sc)>0)best={l,g,sc,en,inF,cov,need}})});
+    const {l,g,en,inF,cov}=best,n=fx.get(g.gate)||0;
+    const why=!en?`ไม่มี Gate ไหนมีของพอ — Gate นี้มีมากสุด (${fmtN(g.qty)})`:inF?`สาขานี้ต้องไป Gate ${g.gate} อยู่แล้ว (${n} รายการ) · ของพอ (${fmtN(g.qty)})`
+      :cov>1?`Gate นี้มีรายการหลาย Gate ของสาขานี้อีก ${cov-1} รายการ · ของพอ (${fmtN(g.qty)})`:`ของพอใน Gate เดียว (${fmtN(g.qty)})`;
+    out.set(nwLK(x,l),{gate:g.gate,why,en});fx.set(g.gate,n+1);pend=pend.filter(o=>o!==l)}
+  return out}
+/** Gate ที่เลือกไว้ (ยังมีอยู่ใน Stock) หรือ '' */
+const nwPicked=(x,l)=>{const v=nwGsMap().get(nwLK(x,l));return v!=null&&nwGates(l).some(g=>g.gate===v)?v:''};
+/** แถว Stock ที่ใช้ Print: หลาย Gate = เฉพาะ Gate ที่เลือก (ยังไม่เลือก = แนะนำ) */
+function nwEff(x,l,rec){const gs=nwGates(l);if(gs.length<2)return l.loc.rs;const g=nwPicked(x,l)||((rec||nwRec(x)).get(nwLK(x,l))||{}).gate||gs[0].gate;return l.loc.rs.filter(s=>String(s.gate||'')===g)}
+/** รายการหลาย Gate ที่ยังไม่ได้เลือก ในสาขาที่จะ Print */
+const nwGsTodo=keys=>nwBranches().filter(x=>keys.includes(x.key)).flatMap(x=>x.ls.filter(l=>nwGates(l).length>1&&!nwPicked(x,l)).map(l=>({x,l})));
+/** หน้าต่างเลือก Gate: keys = สาขา · onOk = หลังยืนยัน (เช่น Print) · all = แสดงทุกรายการหลาย Gate (ไม่ใช่เฉพาะที่ยังไม่เลือก) */
+function nwGsOpen(keys,onOk,all){const xs=nwBranches().filter(x=>keys.includes(x.key)),its=[];
+  xs.forEach(x=>{const rec=nwRec(x);x.ls.forEach(l=>{if(nwGates(l).length>1&&(all||!nwPicked(x,l)))its.push({x,l,rec:rec.get(nwLK(x,l))})})});
+  if(!its.length){if(onOk)onOk();return}
+  let br='';const body=its.map((it,i)=>{const {x,l,rec}=it,cur=nwPicked(x,l)||(rec&&rec.gate),b=x.b,h=br!==x.key?(br=x.key,`<h4 class="nwg-br">${esc(b.cust)}${b.branch?' · '+esc(b.branch):''} <small>ขึ้น ${esc(fmtD(x.d))}</small></h4>`):'';
+    return h+`<div class="nwg-it" data-i="${i}"><div class="nwg-l"><b>${esc(l.desc||l.mat)}</b><small>${esc(l.mat)} · Batch ${esc(l.batch||'-')} · DO ${esc(l.do)} · ต้องการ <b>${esc(l.qty||'-')}</b></small></div>
+      <div class="nwg-op">${nwGates(l).map(g=>{const r=rec&&rec.gate===g.gate,lack=nwNum(l.qty)>0&&g.qty<nwNum(l.qty);
+        return `<label class="nwg-o${r?' rec':''}"><input type="radio" name="nwg${i}" value="${esc(g.gate)}"${cur===g.gate?' checked':''}><span class="nwg-g">Gate <b>${esc(g.gate)}</b></span><span class="nwg-d">กอง ${g.piles.map(esc).join(', ')} · Stock <b class="${lack?'nwg-lk':''}">${fmtN(g.qty)}</b>${l.loc.k!=='ok'?` · Batch ${g.batches.map(esc).join(', ')}`:''}${lack?' · ไม่พอ':''}</span>${r?`<em>★ แนะนำ · ${esc(rec.why)}</em>`:''}</label>`}).join('')}</div></div>`}).join('');
+  $('#modal').className='modal form nwg';
+  $('#modal').innerHTML=`<div class="nwg-h"><h3>เลือก Gate ที่จะไปเตรียม</h3><p>${its.length} รายการมีของมากกว่า 1 Gate · ★ = Gate ที่แนะนำ (ไม่ต้องย้ายของมารวมกัน · ใช้ Gate ที่สาขานี้ต้องไปอยู่แล้ว · ของพอ)</p></div>
+    <div class="nwg-bd">${body}</div><div class="nwg-f"><button type="button" class="btn" id="nwgX">ยกเลิก</button><button type="button" class="btn ghost" id="nwgRec">ใช้ตามแนะนำทั้งหมด</button><button type="button" class="btn pri" id="nwgOk">${onOk?'ยืนยัน แล้ว Print':'บันทึกที่เลือก'}</button></div>`;
+  openModal();
+  $('#nwgX').onclick=closeOverlays;
+  $('#nwgRec').onclick=()=>its.forEach((it,i)=>{const r=$(`#modal input[name="nwg${i}"][value="${CSS.escape(it.rec?it.rec.gate:'')}"]`);if(r)r.checked=true});
+  $('#nwgOk').onclick=()=>{const m=nwGsMap();its.forEach((it,i)=>{const r=$(`#modal input[name="nwg${i}"]:checked`);if(r)m.set(nwLK(it.x,it.l),r.value)});nwGsSave();closeOverlays();renderNpPlan();if(onOk)onOk()}}
 /** สาขาของวันที่สั่งงานที่เลือก (จัดกลุ่มตามวันที่ขึ้น) · ls = รายการ SAP ของส่วนงานที่เลือก เรียง Gate → กอง (ไม่พบตำแหน่งไว้ท้าย) */
 function nwBranches(){const D=npD(),q=($('#nwQ')||{value:''}).value.trim(),ql=q.toLowerCase(),byL=new Map();
   const hit=j=>!q||npMatch(j,q)||(j.dos||[]).some(d=>(NSAP.get(d)||[]).some(l=>[l.mat,l.desc,l.batch].some(x=>String(x||'').toLowerCase().includes(ql))));
@@ -8155,7 +8221,7 @@ function renderNpPlan(){const box=$('#npPlan');if(!box||!ME)return;
     $('#nwAll').onchange=e=>{NWSEL=e.target.checked?new Set(nwBranches().filter(x=>x.ls.length).map(x=>x.key)):new Set();renderNpPlan()};
     $('#nwPr').onclick=()=>nwPrint();slipBind('nwSlip','nw');
     $('#nwDocs').onchange=e=>{const c=e.target.closest('input[data-sel]');if(c){if(c.checked)NWSEL.add(c.dataset.sel);else NWSEL.delete(c.dataset.sel);renderNpPlan()}};
-    $('#nwDocs').onclick=e=>{const p=e.target.closest('[data-p1]');if(p)return nwPrint([p.dataset.p1]);const d=e.target.closest('[data-do]');if(d)npCopy(d.dataset.do)}}
+    $('#nwDocs').onclick=e=>{const p=e.target.closest('[data-p1]');if(p)return nwPrint([p.dataset.p1]);const gs=e.target.closest('[data-gs]');if(gs)return nwGsOpen([gs.dataset.gs],null,true);const d=e.target.closest('[data-do]');if(d)npCopy(d.dataset.do)}}
   nwStockLoad();
   const D=npD(),q=$('#nwQ').value.trim(),all=nwBranches();
   npDbFill('nw',x=>{const m=new Set();NJ.filter(j=>j.orderDate===x).forEach(j=>m.add(npBrKey(j)));return m.size});
@@ -8177,8 +8243,9 @@ function renderNpPlan(){const box=$('#npPlan');if(!box||!ME)return;
   $('#nwDocs').innerHTML=html;
   const lt=all.reduce((a,x)=>a+x.ls.length,0),lf=all.reduce((a,x)=>a+x.ls.filter(l=>l.loc.rs.length).length,0);
   $('#nwFoot').textContent=all.length?`${NWSEC?'ส่วนงาน '+NWSEC+' · ':''}${lt} รายการ · พบตำแหน่งใน Stock ${lf} · จับคู่ด้วย Material + Batch (Batch ไม่ตรง = แสดงทุกกองของ Material นั้น) · Print = 1 แผ่นต่อสาขา (A4 แนวนอน)`:''}
-function nwCard(x){const b=x.b,label=b.cust+(b.branch?' · '+b.branch:''),on=NWSEL.has(x.key),f=x.ls.filter(l=>l.loc.rs.length).length,can=x.ls.length>0,ld=NSTK_ST==='load',rm=x.pt&&x.pt.remark||'';
-  const rows=x.ls.map(l=>{const L=NW_LK[l.loc.k];return `<tr class="${L[1]?'nwp-'+L[1]:''}"><td class="nwp-loc">${l.loc.rs.length?l.loc.rs.map(s=>`<span><b>${esc(s.gate)}</b> · กอง ${esc(s.pile||'-')}${l.loc.k!=='ok'?` <small>Batch ${esc(s.batch||'-')}</small>`:''}</span>`).join(''):`<em>${ld?'กำลังโหลด…':'ไม่พบใน Stock'}</em>`}${l.loc.k!=='ok'&&l.loc.rs.length?`<small class="nwp-wn">${L[0]}</small>`:''}</td><td>${esc(l.mat)}</td><td>${esc(l.desc)}</td><td>${esc(l.batch||'-')}</td><td class="nwp-r">${esc(l.qty||'')}</td><td>${esc(l.sloc||'-')}${l.sec?`<small>${esc(l.sec)}</small>`:''}</td><td><button type="button" class="np-do w" data-do="${esc(l.do)}" title="คัดลอก DO">${esc(l.do)}</button></td></tr>`}).join('');
+function nwCard(x){const b=x.b,label=b.cust+(b.branch?' · '+b.branch:''),on=NWSEL.has(x.key),f=x.ls.filter(l=>l.loc.rs.length).length,can=x.ls.length>0,ld=NSTK_ST==='load',rm=x.pt&&x.pt.remark||'',rec=nwRec(x);
+  const rows=x.ls.map(l=>{const L=NW_LK[l.loc.k],mg=nwGates(l).length>1,pk=mg?nwPicked(x,l):'',rg=mg?(rec.get(nwLK(x,l))||{}).gate:'';
+    return `<tr class="${L[1]?'nwp-'+L[1]:''}"><td class="nwp-loc">${mg?`<button type="button" class="nwg-b${pk?' on':''}" data-gs="${esc(x.key)}">${pk?`✓ Gate ${esc(pk)}`:`⚑ ${nwGates(l).length} Gate · เลือก (แนะนำ ${esc(rg)})`}</button>`:''}${l.loc.rs.length?l.loc.rs.map(s=>`<span class="${mg&&String(s.gate)===(pk||rg)?'nwg-pk':mg?'nwg-ot':''}"><b>${esc(s.gate)}</b> · กอง ${esc(s.pile||'-')}${l.loc.k!=='ok'?` <small>Batch ${esc(s.batch||'-')}</small>`:''}</span>`).join(''):`<em>${ld?'กำลังโหลด…':'ไม่พบใน Stock'}</em>`}${l.loc.k!=='ok'&&l.loc.rs.length?`<small class="nwp-wn">${L[0]}</small>`:''}</td><td>${esc(l.mat)}</td><td>${esc(l.desc)}</td><td>${esc(l.batch||'-')}</td><td class="nwp-r">${esc(l.qty||'')}</td><td>${esc(l.sloc||'-')}${l.sec?`<small>${esc(l.sec)}</small>`:''}</td><td><button type="button" class="np-do w" data-do="${esc(l.do)}" title="คัดลอก DO">${esc(l.do)}</button></td></tr>`}).join('');
   return `<article class="card nwp-br${on?' on':''}"><header class="nwp-bh"><label class="nwp-ck">${can?`<input type="checkbox" data-sel="${esc(x.key)}"${on?' checked':''} aria-label="เลือก ${esc(label)}">`:''}<span><b>${esc(label)}</b><small>DO ${b.dos.length} ใบ · ${x.ls.length} รายการ${NWSEC?' ('+esc(NWSEC)+')':''}${x.ls.length?` · พบตำแหน่ง ${f}/${x.ls.length}`:''}</small></span></label>${can?`<button type="button" class="btn sm" data-p1="${esc(x.key)}">🖨 Print สาขานี้</button>`:''}</header>
     ${rm?`<p class="nwp-rm">💬 ${esc(rm)}</p>`:''}${x.ls.length?`<div class="nwp-tw"><table class="nwp-t"><thead><tr><th>Gate · กอง</th><th>Material</th><th>Description</th><th>Batch</th><th class="nwp-r">จำนวน</th><th>Sloc</th><th>DO</th></tr></thead><tbody>${rows}</tbody></table></div>`
       :`<p class="nwp-e">${x.all.length?`ไม่มีรายการของส่วนงาน ${esc(NWSEC)}`:'ยังไม่มีข้อมูล SAP — รอ Center วาง'}</p>`}${x.noSap.length&&x.all.length?`<p class="nwp-e">รอ Center วาง SAP ${x.noSap.length} DO: ${x.noSap.map(esc).join(', ')}</p>`:''}</article>`}
@@ -8208,18 +8275,24 @@ const NW_PS={nb:['Batch ไม่ตรง','w'],nob:['SAP ไม่มี Batch
 /** ป้ายต่อสาขา (ลูกค้า + สาขา) · ส่วนงานที่เลือก */
 function nwSlips(keys){const xs=nwBranches().filter(x=>keys.includes(x.key)&&x.ls.length),now=new Date().toLocaleString('th-TH');
   return xs.map(x=>{const b=x.b,rm=x.pt&&x.pt.remark||'',jr=[...new Set(b.ls.map(j=>j.remark).filter(Boolean))];
-    const rows=x.ls.map((l,i)=>{const nt=NW_PS[l.loc.k];return `<tr><td>${i+1}</td><td class="g">${l.loc.rs.map(s=>esc(s.gate)).join('<br>')||'-'}</td><td class="g">${l.loc.rs.map(s=>esc(s.pile||'-')).join('<br>')||'-'}</td><td>${esc(l.mat)}</td><td>${esc(l.desc)}</td><td>${esc(l.batch||'-')}${l.loc.k==='nb'||l.loc.k==='nob'?'<small>Stock: '+l.loc.rs.map(s=>esc(s.batch||'-')).join(', ')+'</small>':''}</td><td class="n"><b>${esc(l.qty||'')}</b></td><td>${esc(l.sloc||'-')}</td><td>${esc(l.do)}</td><td class="${nt?nt[1]:''}">${nt?esc(nt[0]):''}</td><td></td></tr>`}).join('');
+    const rec=nwRec(x),rows=x.ls.map((l,i)=>{const nt=NW_PS[l.loc.k],e=nwEff(x,l,rec);return `<tr><td>${i+1}</td><td class="g">${e.map(s=>esc(s.gate)).join('<br>')||'-'}</td><td class="g">${e.map(s=>esc(s.pile||'-')).join('<br>')||'-'}</td><td>${esc(l.mat)}</td><td>${esc(l.desc)}</td><td>${esc(l.batch||'-')}${l.loc.k==='nb'||l.loc.k==='nob'?'<small>Stock: '+e.map(s=>esc(s.batch||'-')).join(', ')+'</small>':''}</td><td class="n"><b>${esc(l.qty||'')}</b></td><td>${esc(l.sloc||'-')}</td><td>${esc(l.do)}</td><td class="${nt?nt[1]:''}">${nt?esc(nt[0]):''}</td><td></td></tr>`}).join('');
     return {n:x.ls.length,s:['ผู้จัดเตรียม','ผู้ตรวจสอบ','ผู้รับสินค้า / คนขับ'],
       h:`<div class="h"><div><div class="k">ใบจัดเตรียมสินค้า · WH Plan · ส่วนงาน <b>${esc(NWSEC||'ทุกส่วนงาน')}</b></div><div class="t">${esc(b.cust)}${b.branch?' · '+esc(b.branch):''}</div><div class="m">DO ${b.dos.length} ใบ: ${b.dos.map(esc).join(', ')}</div>${jr.length||rm?`<div class="m rm">${jr.length?'<b>Remark ผู้แจ้ง:</b> '+jr.map(esc).join(' · '):''}${rm&&jr.length?'<br>':''}${rm?'<b>Remark Overview:</b> '+esc(rm):''}</div>`:''}</div>
         <div class="r">วันที่ขึ้น <b>${esc(fmtD(x.d))}</b><br>สั่งงาน ${esc(fmtD(npD()))} · แจ้งโดย ${esc([...new Set(b.ls.map(j=>j.by))].join(', '))}<br>พิมพ์โดย ${esc(ME.nickname)} · ${esc(now)}</div></div>`,
       t:`<table><thead><tr><th>#</th><th>Gate</th><th>กอง</th><th>Material</th><th>Description</th><th>Batch</th><th class="n">จำนวน</th><th>Sloc</th><th>DO</th><th>หมายเหตุ</th><th style="width:52px">จ่ายจริง</th></tr></thead><tbody>${rows}</tbody></table>`}})}
-/** ป้ายเล็กต่อรายการ (WH Plan) · Gate + กอง จาก Stock (หลายกอง = หลายบรรทัด) */
-function nwTags(keys){return nwBranches().filter(x=>keys.includes(x.key)&&x.ls.length).flatMap(x=>{const b=x.b;return x.ls.map((l,i)=>{const nt=NW_PS[l.loc.k];
-  return {top:`<b>${esc(b.cust)}</b>${b.branch?' · '+esc(b.branch):''}`,side:'ขึ้น '+esc(fmtD(x.d)),locs:l.loc.rs.map(s=>[s.gate,s.pile||'']),desc:l.desc,mat:l.mat,batch:l.batch,qty:l.qty||'',
-    note:nt&&l.loc.k!=='none'?esc(nt[0])+(l.loc.k==='nb'||l.loc.k==='nob'?' · Stock: '+l.loc.rs.map(s=>esc(s.batch||'-')).join(', '):''):'',foot:`DO ${esc(l.do)} · Sloc ${esc(l.sloc||'-')}${NWSEC?' · '+esc(NWSEC):''}`,idx:`${i+1}/${x.ls.length}`}})})}
+/** ป้ายเล็ก WH Plan: 1 ป้าย = 1 สาขา × 1 Gate (Gate เดียวกันคนละกอง = ป้ายเดียวกัน · หลาย Gate = Gate ที่เลือก / แนะนำ) */
+function nwTags(keys){return nwBranches().filter(x=>keys.includes(x.key)&&x.ls.length).flatMap(x=>{const b=x.b,m=new Map(),rec=nwRec(x);
+  x.ls.forEach(l=>{const e=nwEff(x,l,rec),g=e.length?String(e[0].gate||''):'';if(!m.has(g))m.set(g,[]);m.get(g).push([l,e])});
+  return [...m.entries()].sort((a,c)=>(a[0]?0:1)-(c[0]?0:1)||nwCmp(a[0],c[0])).map(([g,ls])=>{
+    const rows=ls.sort((a,c)=>nwCmp((a[1][0]||{}).pile,(c[1][0]||{}).pile)).map(([l,e])=>{const nt=NW_PS[l.loc.k];
+      return {c1:[...new Set(e.map(s=>s.pile||'-'))].join(', ')||'-',desc:l.desc,mat:`${l.mat} · DO ${l.do}`,batch:l.batch,qty:l.qty||'',
+        note:nt&&l.loc.k!=='none'?nt[0]+' · Stock: '+[...new Set(e.map(s=>s.batch||'-'))].join(', '):''}});
+    return {big:g||'ไม่พบใน Stock',bl:g?'Gate':'',x:!g,top:`<b>${esc(b.cust)}</b>${b.branch?' · '+esc(b.branch):''}`,side:'ขึ้น <b>'+esc(fmtD(x.d))+'</b>',
+      sub:`${NWSEC?esc(NWSEC)+' · ':''}DO ${[...new Set(ls.map(([l])=>l.do))].map(esc).join(', ')}`,c1:'กอง',rows}})})}
 function nwPrintHTML(keys){const n=slipN('nw');return n?tagDoc('WH Plan '+fmtD(npD()),nwTags(keys),n):slipDoc('WH Plan '+fmtD(npD()),nwSlips(keys),0)}
 function nwPrint(keys){keys=keys||[...NWSEL];if(!keys.length)return toast('เลือกสาขาที่จะ Print ก่อน','wh');if(NSTK_ST!=='ok')return toast('รอโหลด Stock สักครู่ แล้วกด Print อีกครั้ง','wh');
-  if(!nwBranches().some(x=>keys.includes(x.key)&&x.ls.length))return toast('สาขาที่เลือกไม่มีรายการ SAP ของส่วนงานนี้','wh');slipPrint('nw','WH Plan '+fmtD(npD()),nwSlips(keys),nwTags(keys))}
+  if(!nwBranches().some(x=>keys.includes(x.key)&&x.ls.length))return toast('สาขาที่เลือกไม่มีรายการ SAP ของส่วนงานนี้','wh');
+  const go=()=>slipPrint('nw','WH Plan '+fmtD(npD()),nwSlips(keys),nwTags(keys));nwGsTodo(keys).length?nwGsOpen(keys,go):go()}
 function renderNpSap(){const box=$('#npSap');if(!box||!ME)return;
   if(box.dataset.k!==ME.emp){box.dataset.k=ME.emp;
     box.innerHTML=`<div class="np-kp fx" id="nsKp"></div>
@@ -8503,10 +8576,10 @@ function plbPrint(){const P=PLB;if(!P)return;const sel=P.rs.filter(r=>P.on.has(r
 /* ---- ใบ Print แบบป้าย (17 ธ.ค. 2569 · ผู้ใช้สั่ง: ออกแบบใหม่ให้ยัดลงหน้าได้ + เลือกจำนวนป้ายต่อหน้า) · ใช้กับ WH Plan (nw) + Special-Ops (gp) ----
  * 17 ธ.ค. 2569 (ผู้ใช้สั่งต่อ): **ป้ายเล็ก 1 รายการ = 1 ป้าย** (Desc. · Batch · จำนวน · Gate + กอง) จัดเป็นตาราง A4 มีเส้นประไว้ตัดแบ่ง · slipN(k) = 4 / 6 / 8 / 10 / 12 ป้ายต่อหน้า (ค่าเริ่ม 8)
  * 0 = ตารางรวม 1 ป้ายใหญ่ต่อสาขา / Gate ต่อกันเต็มหน้า (slipDoc) · จำต่อผู้ใช้ slip_<k>_<emp> */
-const SLIP_OPT=[[4,'ป้ายเล็ก 4 / หน้า'],[6,'ป้ายเล็ก 6 / หน้า'],[8,'ป้ายเล็ก 8 / หน้า'],[10,'ป้ายเล็ก 10 / หน้า'],[12,'ป้ายเล็ก 12 / หน้า'],[0,'ตารางรวม (ต่อกันเต็มหน้า)']];
+const SLIP_OPT=[[1,'ป้ายพอดีเนื้อหา (ประหยัดกระดาษ)'],[4,'ป้ายเล็ก 4 / หน้า'],[6,'ป้ายเล็ก 6 / หน้า'],[8,'ป้ายเล็ก 8 / หน้า'],[10,'ป้ายเล็ก 10 / หน้า'],[12,'ป้ายเล็ก 12 / หน้า'],[0,'ตารางรวม (ต่อกันเต็มหน้า)']];
 const TAG_GRID={4:[2,2],6:[2,3],8:[2,4],10:[2,5],12:[3,4]};
 const slipK=k=>'slip_'+k+'_'+(ME?ME.emp:'');
-const slipN=k=>{const v=LS.get(slipK(k),8),n=v===''||v==null?8:+v;return SLIP_OPT.some(o=>o[0]===n)?n:8};
+const slipN=k=>{const v=LS.get(slipK(k),1),n=v===''||v==null?1:+v;return SLIP_OPT.some(o=>o[0]===n)?n:1};   // 1 = พอดีเนื้อหา 2 คอลัมน์ (ค่าเริ่ม · ผู้ใช้สั่ง: ให้กระชับ)
 const slipSelHTML=(k,id)=>`<label class="slp-sel"><span>แบบ Print</span><select class="in" id="${id}">${SLIP_OPT.map(([v,l])=>`<option value="${v}" ${slipN(k)===v?'selected':''}>${l}</option>`).join('')}</select></label>`;
 function slipBind(id,k){const s=$('#'+id);if(s)s.onchange=()=>LS.set(slipK(k),+s.value)}
 /** แถวที่ช่องรับได้โดยประมาณ (หัว + หัวตาราง + ลายเซ็น ~30 มม. · แถวละ ~5 มม.) */
@@ -8523,24 +8596,46 @@ function slipDoc(title,slips,n){const land=n===1,H=land?190:277,slot=n>1?` style
    table{width:100%;border-collapse:collapse;margin-top:4px}th,td{border:1px solid #9aa7b8;padding:2px 4px;vertical-align:top;line-height:1.3}th{background:#EEF3FA;font-weight:500;text-align:left;font-size:8.5px;white-space:nowrap}
    .n{text-align:right;white-space:nowrap}td small{display:block;color:#555;font-size:8px}td.g{font-weight:500;font-size:10.5px}.c{white-space:nowrap}b.c{display:block}tr{page-break-inside:avoid;break-inside:avoid}tr.tot td{background:#F6F8FB}td.w{color:#B4500F}td.x{color:#B42318}
    .sg{display:flex;gap:28px;margin-top:auto;padding-top:15px}.sg div{flex:1;border-top:1px solid #333;padding-top:2px;text-align:center;font-size:8.5px;color:#333}</style></head><body>${n?pg.join(''):slips.map(one).join('')}</body></html>`}
-/** ป้ายเล็ก (ตัดแบ่ง) · tags: [{top, side, locs: [[Gate, กอง, ทีม]], none (ข้อความเมื่อไม่มี Gate), desc, mat, batch, qty, qs (ใต้จำนวน), note, foot, idx}] */
-function tagDoc(title,tags,n){const [c,r]=TAG_GRID[n]||TAG_GRID[8],z=n>=12?.82:n>=10?.9:n>=8?1:n>=6?1.1:1.25,px=v=>(v*z).toFixed(1)+'px',pg=[];
-  const loc=t=>t.locs.length?t.locs.map(([g,p,tm])=>`<div class="gl"><span><small>Gate</small><b>${esc(g||'-')}</b></span>${p!=null?`<span><small>กอง</small><b>${esc(p||'-')}</b></span>`:''}${tm?`<span class="tm">${esc(tm)}</span>`:''}</div>`).join(''):`<div class="gl x"><b>${esc(t.none||'ไม่พบใน Stock')}</b></div>`;
-  const one=t=>`<div class="tg"><div class="t1"><span>${t.top}</span><b>${t.side||''}</b></div><div class="gb">${loc(t)}</div><div class="ds">${esc(t.desc||'-')}</div><div class="mt">${esc(t.mat||'')}</div>
-    <div class="bq"><div><small>Batch</small><b>${esc(t.batch||'-')}</b></div><div class="q"><small>จำนวน</small><b>${esc(t.qty)}</b>${t.qs?`<small>${esc(t.qs)}</small>`:''}</div></div>${t.note?`<div class="nt">${t.note}</div>`:''}<div class="ft"><span>${t.foot}</span><span>${esc(t.idx||'')}</span></div></div>`;
-  for(let i=0;i<tags.length;i+=n)pg.push(`<section class="pg">${tags.slice(i,i+n).map(one).join('')}</section>`);
-  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet"><style>@page{size:A4 portrait;margin:8mm}
-   body{font-family:Kanit,Tahoma,sans-serif;color:#111;margin:0}.pg{display:grid;grid-template-columns:repeat(${c},minmax(0,1fr));grid-template-rows:repeat(${r},${(279/r).toFixed(2)}mm);width:194mm;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}
-   .tg{box-sizing:border-box;border:1px dashed #8a94a3;margin:0 -1px -1px 0;padding:2.6mm 3mm;display:flex;flex-direction:column;gap:${px(3)};min-width:0;overflow:hidden;font-size:${px(10)}}
-   .t1{display:flex;justify-content:space-between;gap:6px;align-items:baseline;border-bottom:2px solid #F37021;padding-bottom:2px;font-size:${px(9.5)};color:#333;line-height:1.3}.t1 span{min-width:0;overflow-wrap:anywhere}.t1 b{flex:none;color:#0F2A4A;font-weight:500}
-   .gb{display:flex;flex-direction:column;gap:2px}.gl{display:flex;align-items:baseline;gap:${px(12)};flex-wrap:wrap}.gl span{display:inline-flex;align-items:baseline;gap:4px}.gl small{font-size:${px(9)};color:#555}.gl b{font-size:${px(22)};font-weight:600;color:#0F2A4A;line-height:1.1}
-   .gl .tm{font-size:${px(11)};color:#0F2A4A;font-weight:500}.gl.x b{font-size:${px(13)};color:#B42318}
-   .ds{font-size:${px(11.5)};font-weight:500;line-height:1.3;overflow-wrap:anywhere}.mt{font-size:${px(9)};color:#555;margin-top:-2px;overflow-wrap:anywhere}
-   .bq{display:flex;gap:8px;align-items:flex-end;border-top:1px solid #d5dbe4;padding-top:3px;margin-top:auto}.bq div{display:flex;flex-direction:column;min-width:0;flex:1}.bq small{font-size:${px(8.5)};color:#555}.bq b{font-size:${px(14)};font-weight:500;overflow-wrap:anywhere;line-height:1.2}
-   .bq .q{flex:none;text-align:right}.bq .q b{font-size:${px(22)};font-weight:600;color:#0F2A4A}.nt{font-size:${px(9)};color:#B4500F;line-height:1.25}
-   .ft{display:flex;justify-content:space-between;gap:6px;font-size:${px(8.5)};color:#555;border-top:1px dashed #c4cbd6;padding-top:2px;line-height:1.3}.ft span:first-child{min-width:0;overflow-wrap:anywhere}.ft span:last-child{flex:none}</style></head><body>${pg.join('')}</body></html>`}
+/** ป้ายเล็ก (ตัดแบ่ง) · 17 ธ.ค. 2569 (ผู้ใช้สั่ง): **1 ป้าย = 1 Gate** (Gate เดียวกันคนละกอง = ป้ายเดียวกัน) · ตารางกระชับ กอง / Desc. / Batch / จำนวน / ✓
+ * g: {big, bl (Gate/ทีม/''), x (ไม่พบ = แดง), top, side, sub (HTML), c1 (หัวคอลัมน์แรก), c1w (มม.), rows: [{c1, c1s, desc, mat, batch, qty, qs, note}]}
+ * แถวเกินช่อง → แบ่งเป็นป้ายต่อ (หัวป้ายซ้ำ + "ต่อ 2/2") · ประมาณความสูงจากความยาว Desc. (กันข้อความล้นช่อง) */
+const tagZ=n=>n===1?1:n>=12?.86:n>=10?.92:n>=8?1:n>=6?1.06:1.12;
+/** CSS ของป้าย (ใช้ทั้งตอนวัดใน Shadow DOM และในหน้า Print) */
+function tagCSS(gs,n){const [c,r]=TAG_GRID[n]||TAG_GRID[8],z=tagZ(n),px=v=>(v*z).toFixed(1)+'px';
+  return `.pg{display:grid;grid-template-columns:repeat(${c},minmax(0,1fr));grid-template-rows:repeat(${r},minmax(${(279/r).toFixed(2)}mm,auto));width:194mm;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}
+   .fl{column-count:2;column-gap:0;width:194mm}.fl .tg{display:block;width:100%;break-inside:avoid;page-break-inside:avoid}
+   .tg{box-sizing:border-box;border:1px dashed #8a94a3;margin:0 -1px -1px 0;padding:2.4mm 2.8mm;min-width:0;font-family:Kanit,Tahoma,sans-serif;color:#111;font-size:${px(9.5)};line-height:1.28}
+   .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;border-bottom:2px solid #F37021;padding-bottom:1px}.gk{display:flex;align-items:baseline;gap:4px;min-width:0}.gk small{font-size:${px(9)};color:#555}
+   .gk b{font-size:${px(18)};font-weight:600;color:#0F2A4A;line-height:1.15;overflow-wrap:anywhere}.gk.x b{color:#B42318;font-size:${px(13)}}.hr{flex:none;text-align:right;font-size:${px(8.5)};color:#333}.hr em{font-style:normal;color:#B4500F}
+   .tp{margin-top:2px;font-size:${px(9.5)};overflow-wrap:anywhere}.sb{font-size:${px(8.3)};color:#555;overflow-wrap:anywhere;line-height:1.25}
+   table{width:100%;border-collapse:collapse;margin-top:3px;table-layout:fixed}th{font-size:${px(8)};font-weight:500;color:#555;text-align:left;border-bottom:1px solid #9aa7b8;padding:1px 3px 1px 0}
+   td{border-bottom:1px solid #dde2ea;padding:2px 3px 2px 0;vertical-align:top;overflow-wrap:anywhere}tr{page-break-inside:avoid;break-inside:avoid}
+   .c1{width:${(Math.max(10,...gs.map(x=>x.c1w||10))*z).toFixed(1)}mm}.c1 b{font-size:${px(12)};font-weight:600;color:#0F2A4A}td small{display:block;font-size:${px(7.8)};color:#666;line-height:1.2}
+   .ds{font-weight:500}td i{display:block;font-style:normal;font-size:${px(7.8)};color:#B4500F;line-height:1.2}th:nth-child(3),.bt{width:${(17*z).toFixed(1)}mm}.bt{font-size:${px(9)}}
+   .n{width:${(12*z).toFixed(1)}mm;text-align:right;padding-right:0}.n b{font-size:${px(12)};font-weight:600}.ck{width:${(5*z).toFixed(1)}mm;padding:0}td.ck{border-left:1px solid #dde2ea}`}
+const tagHTML=({g,rows,i,n:nn})=>`<div class="tg"><div class="hd"><div class="gk${g.x?' x':''}">${g.bl?`<small>${esc(g.bl)}</small>`:''}<b>${esc(g.big)}</b></div><div class="hr">${g.side||''}${nn>1?`<br><em>ป้าย ${i}/${nn}</em>`:''}</div></div>
+    <div class="tp">${g.top||''}</div>${g.sub?`<div class="sb">${g.sub}</div>`:''}
+    <table><thead><tr><th class="c1">${esc(g.c1||'กอง')}</th><th>Desc.</th><th>Batch</th><th class="n">จำนวน</th><th class="ck">✓</th></tr></thead><tbody>${rows.map(x=>`<tr>
+      <td class="c1"><b>${esc(x.c1||'-')}</b>${x.c1s?`<small>${esc(x.c1s)}</small>`:''}</td><td><span class="ds">${esc(x.desc||'-')}</span><small>${esc(x.mat||'')}</small>${x.note?`<i>${esc(x.note)}</i>`:''}</td>
+      <td class="bt">${esc(x.batch||'-')}</td><td class="n"><b>${esc(x.qty)}</b>${x.qs?`<small>${esc(x.qs)}</small>`:''}</td><td class="ck"></td></tr>`).join('')}</tbody></table></div>`;
+/** แบ่งแถวลงป้าย: วัดความสูงจริงใน Shadow DOM (ฟอนต์ / ความกว้างเดียวกับตอน Print) · แถวเกินช่อง → ป้ายต่อ (หัวซ้ำ "ป้าย 2/2") */
+function tagCells(gs,n){if(n===1)return gs.map(g=>({g,rows:g.rows,i:1,n:1}));   // พอดีเนื้อหา: 1 Gate = 1 ป้าย ไม่แบ่ง
+  const [c,r]=TAG_GRID[n]||TAG_GRID[8],out=[],host=document.createElement('div');
+  host.style.cssText=`position:fixed;left:-10000px;top:0;width:${(194/c).toFixed(2)}mm;visibility:hidden;pointer-events:none`;document.body.appendChild(host);
+  try{const sh=host.attachShadow({mode:'open'});
+    gs.forEach(g=>{sh.innerHTML=`<style>${tagCSS(gs,n)}</style><div class="pg" style="grid-template-columns:1fr;grid-template-rows:auto;width:auto">${tagHTML({g,rows:g.rows,i:1,n:2})}</div>`;
+      const tg=sh.querySelector('.tg'),cs=getComputedStyle(tg),T=tg.getBoundingClientRect().top,body=sh.querySelector('tbody'),trs=[...body.children];
+      const cell=tg.getBoundingClientRect().width>0?(279/r)*96/25.4:0,avail=cell-parseFloat(cs.paddingBottom)-2-3,head=body.getBoundingClientRect().top-T;
+      let cur=[],h=head;g.rows.forEach((x,k)=>{const rh=trs[k]?trs[k].getBoundingClientRect().height:20;if(cur.length&&h+rh>avail){out.push({g,rows:cur});cur=[];h=head}cur.push(x);h+=rh});
+      if(cur.length||!g.rows.length)out.push({g,rows:cur})})}
+  finally{host.remove()}
+  gs.forEach(g=>{const m=out.filter(o=>o.g===g);m.forEach((o,i)=>{o.i=i+1;o.n=m.length})});return out}
+function tagDoc(title,gs,n){const cells=tagCells(gs,n),pg=[];
+  if(n===1)pg.push(`<div class="fl">${cells.map(tagHTML).join('')}</div>`);else for(let i=0;i<cells.length;i+=n)pg.push(`<section class="pg">${cells.slice(i,i+n).map(tagHTML).join('')}</section>`);
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet"><style>@page{size:A4 portrait;margin:8mm}body{margin:0}
+   ${tagCSS(gs,n)}</style></head><body>${pg.join('')}</body></html>`}
 function slipPrint(k,title,slips,tags){if(!slips.length)return toast('ไม่มีรายการให้ Print','wh');const n=slipN(k);
-  if(n){printDoc(tagDoc(title,tags,n));return toast(`กำลัง Print ป้ายเล็ก ${tags.length} ป้าย · ${Math.ceil(tags.length/n)} หน้า (${n} ป้าย / หน้า · ตัดตามเส้นประ)`,'ok')}
+  if(n){const m=tagCells(tags,n).length;printDoc(tagDoc(title,tags,n));return toast(`กำลัง Print ป้ายเล็ก ${m} ป้าย (1 ป้าย / Gate) · ${n===1?'พอดีเนื้อหา 2 คอลัมน์':`${Math.ceil(m/n)} หน้า (${n} ป้าย / หน้า)`} · ตัดตามเส้นประ`,'ok')}
   const cap=slipCap(n),over=slips.filter(x=>x.n>cap).length;printDoc(slipDoc(title,slips,n));
   toast(`กำลัง Print ${slips.length} ป้าย${n?` · ${Math.ceil(slips.length/n)} หน้า (${n} ป้าย / หน้า)`:' · ต่อกันเต็มหน้า'}${over?` · ${over} ป้ายมีรายการเกิน ~${cap} แถว อาจล้นช่อง (ลดจำนวนป้ายต่อหน้า หรือเลือก "ต่อกันเต็มหน้า")`:''}`,over?'wh':'ok')}
 function printDoc(html){const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
