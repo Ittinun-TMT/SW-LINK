@@ -8205,37 +8205,39 @@ function renderNpHaul(){const box=$('#npHaul');if(!box||!ME)return;
       <div class="card nhp-w"><table class="nhp-t">${NH_TH}${xs.map(x=>nhRows(x,i++)).join('')}</table></div></section>`).join('')}
   $('#nhDocs').innerHTML=html;
   $('#nhFoot').textContent=ls.length?`${ls.length} สาขา · ${ls.reduce((a,x)=>a+x.ls.length,0)} รายการ · จุดรวมตั้งที่หน้า Overview (Center) · เรียง วันที่ขึ้น → จุดรวม → น้ำหนักมาก`:''}
-/** Print WH Plan (ผู้ใช้สั่ง 17 ธ.ค. 2569: ประหยัดกระดาษที่สุด · สาขารายการน้อยอยู่หน้าเดียวกันได้): A4 แนวนอน · สาขาเป็นกล่องกระชับเรียง 2 คอลัมน์ต่อกันไป (กล่องไม่ขาดกลาง)
+/** Print WH Plan (ผู้ใช้สั่ง 17 ธ.ค. 2569: ประหยัดกระดาษ · สาขารายการน้อยอยู่หน้าเดียวกันได้ · 1 สาขา = เต็มความกว้างแนวนอน (ไม่แบ่ง 2 คอลัมน์ — ดูยาก)): A4 แนวนอน · กล่องสาขาต่อกันลงมา (กล่องไม่ขาดกลาง)
  * วันที่ขึ้น = หัวคั่นในเนื้อ (ไม่ขึ้นหน้าใหม่) · หัวใบครั้งเดียว: วันที่สั่งงาน + สรุปต่อจุดรวม + รวม */
 function nhPrintHTML(){const {ls}=nhData(),now=new Date().toLocaleString('th-TH'),g=new Map();ls.forEach(x=>{if(!g.has(x.d))g.set(x.d,[]);g.get(x.d).push(x)});
   let i=0;const box=x=>{const b=x.b,rm=nhRm(x);i++;
     return `<div class="bx"><div class="bh"><span class="no">${i}</span><b class="cu">${esc(b.cust)}${b.branch?` <span>· ${esc(b.branch)}</span>`:''}</b><span class="pt${x.sec?'':' x'}">${x.sec?'จุดรวม '+esc(x.sec):'ยังไม่ระบุจุดรวม'}</span></div>
       ${rm.length?`<div class="rm">${rm.map(esc).join(' · ')}</div>`:''}
-      ${x.ls.length?`<table><colgroup><col class="c-do"><col><col class="c-bt"><col class="c-q"><col class="c-w"><col class="c-sl"></colgroup><thead><tr><th>DO</th><th>Description</th><th>Batch</th><th class="r">จำนวน</th><th class="r">กก.</th><th>Sloc</th></tr></thead><tbody>${x.ls.map(l=>`<tr><td>${esc(l.do)}</td><td>${esc(l.desc||l.mat)}</td><td>${esc(l.batch||'-')}</td><td class="r"><b>${esc(l.qty||'')}</b></td><td class="r">${l.wt?npKg(npWt(l.wt)):'-'}</td><td>${esc(l.sloc||'-')}</td></tr>`).join('')}</tbody></table>`
+      ${x.ls.length?`<table><colgroup><col class="c-no"><col class="c-do"><col><col class="c-bt"><col class="c-q"><col class="c-w"><col class="c-sl"></colgroup><thead><tr><th>#</th><th>DO</th><th>Description</th><th>Batch</th><th class="r">จำนวน</th><th class="r">กก.</th><th>Sloc</th></tr></thead><tbody>${x.ls.map((l,k)=>`<tr><td class="r k">${k+1}</td><td>${esc(l.do)}</td><td>${esc(l.desc||l.mat)}</td><td>${esc(l.batch||'-')}</td><td class="r"><b>${esc(l.qty||'')}</b></td><td class="r">${l.wt?npKg(npWt(l.wt)):'-'}</td><td>${esc(l.sloc||'-')}</td></tr>`).join('')}</tbody></table>`
         :`<div class="em">${b.dos.length?`ยังไม่มีข้อมูล SAP · DO ${b.dos.map(esc).join(', ')}`:'ไม่มี DO'}</div>`}</div>`};
   const body=[...g].map(([d,xs])=>`<div class="dh">ขึ้น ${esc(npDayL(d))} <span>${xs.length} สาขา · ${xs.reduce((a,x)=>a+x.ls.length,0)} รายการ</span></div>${xs.map(box).join('')}`).join('');
   const sm=nhSum(ls);
   return `<!doctype html><html><head><meta charset="utf-8"><title>WH Plan ${esc(fmtD(npD()))}</title><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet"><style>@page{size:A4 landscape;margin:7mm}
-   body{font-family:Kanit,Tahoma,sans-serif;font-size:8.6px;color:#111;margin:0;line-height:1.3}
-   .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:2.5px solid #F37021;padding-bottom:3px;margin-bottom:4px}
-   .hd h1{margin:0;font-size:14px;color:#0F2A4A;font-weight:600}.hd h1 small{font-size:10px;font-weight:400;color:#444;margin-left:6px}
-   .sm{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:2px}.sm span{border:1px solid #c3cbd7;border-radius:3px;padding:0 5px;font-size:8.5px}.sm b{color:#0F2A4A}.sm .x{border-color:#E4A0A0;color:#9B2C2C}
-   .hr{text-align:right;font-size:8.5px;color:#333;flex:none}
-   .cols{column-count:2;column-gap:5mm}
-   .dh{break-after:avoid;page-break-after:avoid;font-size:10.5px;font-weight:600;color:#0F2A4A;border-bottom:1px solid #0F2A4A;margin:3px 0 3px;padding-bottom:1px}.dh span{font-size:8.5px;font-weight:400;color:#555;margin-left:4px}
-   .bx{break-inside:avoid;page-break-inside:avoid;border:1px solid #8f9bad;margin:0 0 3.2mm;display:block}
-   .bh{display:flex;align-items:baseline;gap:6px;background:#EEF3FA;border-bottom:1px solid #8f9bad;padding:2px 5px}
-   .bh .no{color:#555;font-size:8px;flex:none}.bh .cu{flex:1;min-width:0;font-size:10px;color:#0F2A4A}.bh .cu span{font-weight:400;color:#222}
-   .bh .pt{flex:none;font-weight:600;font-size:9.5px;color:#fff;background:#F37021;border-radius:3px;padding:0 6px}.bh .pt.x{background:#fff;color:#B42318;border:1px solid #B42318;font-size:8.5px}
-   .rm{font-size:8px;color:#B4500F;padding:1px 5px;border-bottom:1px solid #dde2ea}
-   table{width:100%;border-collapse:collapse;table-layout:fixed}th{font-weight:500;font-size:7.8px;color:#33404f;text-align:left;border-bottom:1px solid #8f9bad;padding:1px 4px;white-space:nowrap}
-   td{padding:1px 4px;border-top:1px solid #e3e7ee;vertical-align:top;overflow-wrap:anywhere}td+td,th+th{border-left:1px solid #e3e7ee}
-   .c-do{width:17mm}.c-bt{width:15mm}.c-q{width:10mm}.c-w{width:10mm}.c-sl{width:10mm}.r{text-align:right}
-   .em{padding:2px 5px;color:#9B2C2C;font-size:8.5px}</style></head><body>
+   body{font-family:Kanit,Tahoma,sans-serif;font-size:10px;color:#111;margin:0;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+   .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:2.5px solid #F37021;padding-bottom:3px;margin-bottom:5px}
+   .hd h1{margin:0;font-size:15px;color:#0F2A4A;font-weight:600}.hd h1 small{font-size:10.5px;font-weight:400;color:#444;margin-left:6px}
+   .sm{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:3px}.sm span{border:1px solid #8f9bad;border-radius:3px;padding:0 6px;font-size:9.5px}.sm b{color:#0F2A4A}.sm .x{border-color:#B42318;color:#9B2C2C}
+   .hr{text-align:right;font-size:9.5px;color:#333;flex:none}
+   .dh{break-after:avoid;page-break-after:avoid;font-size:12px;font-weight:600;color:#0F2A4A;border-bottom:1.5px solid #0F2A4A;margin:4px 0 4px;padding-bottom:1px}.dh span{font-size:9.5px;font-weight:400;color:#555;margin-left:6px}
+   .bx{break-inside:avoid;page-break-inside:avoid;border:1px solid #5d6b80;margin:0 0 3mm}
+   .bh{display:flex;align-items:center;gap:8px;background:#EEF3FA;border-bottom:1px solid #5d6b80;padding:2px 6px}
+   .bh .no{flex:none;min-width:18px;text-align:center;font-weight:600;color:#fff;background:#0F2A4A;border-radius:3px;font-size:9.5px}
+   .bh .cu{flex:1;min-width:0;font-size:12px;color:#0F2A4A}.bh .cu span{font-weight:400;color:#222}
+   .bh .pt{flex:none;font-weight:700;font-size:11px;color:#0F2A4A;border:1.5px solid #F37021;background:#FFF1E6;border-radius:3px;padding:0 8px}.bh .pt.x{color:#B42318;border-color:#B42318;background:#fff;font-size:10px}
+   .rm{font-size:9.5px;color:#B4500F;padding:1px 6px;border-bottom:1px solid #dde2ea}
+   table{width:100%;border-collapse:collapse;table-layout:fixed}
+   th{font-weight:500;font-size:9px;color:#33404f;text-align:left;border-bottom:1px solid #8f9bad;padding:1px 5px;white-space:nowrap}
+   td{padding:1.5px 5px;border-top:1px solid #e3e7ee;vertical-align:top;white-space:nowrap}td:nth-child(3){white-space:normal;overflow-wrap:anywhere}td+td,th+th{border-left:1px solid #e3e7ee}
+   td.k{color:#666;font-size:9px}
+   .c-no{width:7mm}.c-do{width:24mm}.c-bt{width:30mm}.c-q{width:16mm}.c-w{width:18mm}.c-sl{width:16mm}.r{text-align:right}
+   .em{padding:2px 6px;color:#9B2C2C;font-size:9.5px}</style></head><body>
    <div class="hd"><div><h1>WH Plan · แผนจัดเตรียมรายสาขา<small>${esc(npOdL(npD()))}${NHP?` · จุดรวม ${NHP==='-'?'ยังไม่ระบุ':esc(NHP)}`:''}</small></h1>
      <div class="sm">${sm.map(([k,o])=>`<span class="${k==='-'?'x':''}"><b>${k==='-'?'ยังไม่ระบุจุดรวม':'จุดรวม '+esc(k)}</b> ${o.n} สาขา</span>`).join('')}</div></div>
      <div class="hr">${ls.length} สาขา · ${ls.reduce((a,x)=>a+x.ls.length,0)} รายการ<br>พิมพ์โดย ${esc(ME.nickname||ME.emp)} · ${esc(now)}</div></div>
-   <div class="cols">${body}</div></body></html>`}
+   ${body}</body></html>`}
 function nhPrint(){const {ls}=nhData();if(!ls.length)return toast('ไม่มีสาขาให้ Print','wh');printDoc(nhPrintHTML());toast(`กำลัง Print WH Plan ${ls.length} สาขา (A4 แนวนอน)`,'ok')}
 
 /* ================= WH Operation (เดิมชื่อ WH Plan · 16 ธ.ค. 2569 · ผู้ใช้สั่ง · night-prep 1.7.0 · เปลี่ยนชื่อ 17 ธ.ค. 2569) =================
