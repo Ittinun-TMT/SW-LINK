@@ -4157,6 +4157,21 @@ table.gal-st2{min-width:880px}.gal-st2 th,.gal-st2 td{padding-left:6px;padding-r
 .items tr.it.spl td{border-top:1px dashed #C9DAF5}
 .cf-l em.spl{font-style:normal;color:#2C5BA6;background:#EEF4FF;border-radius:6px;padding:0 5px}
 @media(max-width:600px){#itemsCard .qa-sw.qa-bar>div{flex:1 1 calc(100% - 48px)}#itemsCard .qa-sw.qa-bar .qa-cnt{width:auto;flex:1 1 auto;margin-left:46px;white-space:normal}#itemsCard .qa-sw.qa-bar .tg{margin-left:auto}}
+/* ---- รูปให้คนคัดต่อรายการ (17 ธ.ค. 2569 · ผู้ใช้สั่ง: แนบท้ายแต่ละ Item) — อยู่ในแถบ Remark ใต้รายการ · prefix lph- ---- */
+.lph{display:flex;align-items:center;gap:6px;flex:none;flex-wrap:wrap;padding-top:1px}
+.lph-a{display:inline-flex;align-items:center;gap:4px;border:1px dashed #9ED9BF;background:#F3FBF7;color:#11795A;border-radius:9px;font-size:calc(11.5px*var(--fz,1));padding:3px 9px;cursor:pointer;white-space:nowrap;transition:all .2s}
+.lph-a:hover{border-style:solid;border-color:#11A26C;background:#E6F6EE}
+.lph-a small{font-size:calc(10.5px*var(--fz,1));color:#5E8F7B}
+.lph-c{border:1px solid var(--line);background:#fff;border-radius:9px;font-size:calc(11.5px*var(--fz,1));padding:3px 9px;cursor:pointer;color:var(--n6);white-space:nowrap;transition:all .2s}
+.lph-c:hover{border-color:#11A26C;color:#11795A}
+.lph-s{position:relative;width:66px;height:50px;border-radius:9px;overflow:hidden;border:2px solid var(--sx-done2,#11A26C);background:#0B2244;flex:none}
+.lph-s.avoid{border-color:var(--sx-stop2,#D93A3A)}
+.lph-s img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.lph-t{position:absolute;left:0;right:0;bottom:0;border:0;padding:1px 0 2px;font-size:calc(10px*var(--fz,1));line-height:1.2;color:#fff;background:rgba(17,121,90,.88);cursor:pointer;font-family:inherit}
+.lph-s.avoid .lph-t{background:rgba(185,38,38,.9)}
+.lph-x{position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:50%;border:0;padding:0;font-size:calc(12px*var(--fz,1));line-height:17px;color:#fff;background:rgba(15,30,54,.72);cursor:pointer}
+.lph-x:hover{background:#D93A3A}
+@media (max-width:600px){.lph{width:100%}}
 
 </style>
 </head>
@@ -4337,7 +4352,6 @@ table.gal-st2{min-width:880px}.gal-st2 th,.gal-st2 td{padding-left:6px;padding-r
             <div class="dup-bar" id="dupBar" hidden></div>
             <div class="cu-filt" id="cuFilt" hidden></div>
             <div class="gridwrap"><table class="items"><thead><tr id="itemsHead"></tr></thead><tbody id="itemsBody"></tbody></table></div>
-            <div class="ref-bar" id="refBar"></div>
             <div class="sumbar" id="sumbar"></div>
           </div>
         </div>
@@ -6735,7 +6749,7 @@ function addRm(l,t){t=String(t||'').trim();if(!t)return;const c=String(l.remark|
 function rmRowHTML(l,i){
   return `<tr class="rmr ${SEL.has(l.id)?'sel':''} ${finalRemark(l)?'has':''}" data-id="${l.id}"><td class="idx"></td><td colspan="${GF.length+1}"><div class="rml">
     <span class="rml-l">💬 Remark SV</span><textarea data-f="remark" rows="1" placeholder="ความต้องการลูกค้าของรายการนี้ (ไม่บังคับ) — เช่น เน้นเหล็กไทย · เรียบสวย ไม่เป็นสนิม · วางข้อความยาวจากระบบได้เลย ช่องขยายให้เห็นครบเอง" maxlength="1000">${esc(l.remark||'')}</textarea>
-<span class="rml-a">${rmBtns(l,i)}</span></div></td></tr>`}
+${lphHTML(l)}<span class="rml-a">${rmBtns(l,i)}</span></div></td></tr>`}
 /* Remark เป็นของลูกค้าแต่ละราย — คัดลอก / ใส่ให้หลายรายการได้เฉพาะรายการของลูกค้าเดียวกัน */
 const cuKey=l=>custOf(l).name.replace(/\s+/g,' ').toLowerCase();
 const sameCu=(a,b)=>cuKey(a)===cuKey(b);
@@ -6748,13 +6762,14 @@ function rmBtns(l,i){const pj=rmPrev(i),pr=pj>=0&&finalRemark(L[pj]),me=finalRem
 function updRmBtns(){L.forEach((l,i)=>{const el=$(`#itemsBody tr.rmr[data-id="${l.id}"] .rml-a`);if(el){const h=rmBtns(l,i);if(el._h!==h&&el.innerHTML!==h){el.innerHTML=h;el._h=h}}
   const tr=$(`#itemsBody tr.rmr[data-id="${l.id}"]`);if(tr)tr.classList.toggle('has',!!finalRemark(l))})}
 let SEL=new Set(),selLast=-1;
+const REF_MAX=4,REF_ALL=24;let LPH={};   // รูปให้คนคัดต่อรายการ (ดู lphHTML)
 function rowHTML(l,i){const s=SEL.has(l.id),g=l.sg?splG(l):null,m=g?g[0]:l,last=!g||g[g.length-1]===l;
   return `<tr data-id="${l.id}" class="it ${l.isNew?'new':''} ${s?'sel':''} ${DUPS[l.id]?'dup':''} ${g?(m===l?'splm':'spl'):''}"><td class="idx"><label class="ck"><input type="checkbox" data-sel ${s?'checked':''}><i></i><span>${i+1}</span></label></td>${GF.map(([k])=>`<td class="${k==='qa'?'qa-c man':GF_MANUAL[k]?'man':''}">${cellHTML(l,k)}</td>`).join('')}<td><button class="del" data-del title="${g?'ลบแถวที่แบ่งนี้':'ลบแถว'}">${ic('trash')}</button></td></tr>`+(last?rmRowHTML(m,L.indexOf(m)):'')}
 function renderItems(){const tb=$('#itemsBody');
   tb.innerHTML=L.length?L.map(rowHTML).join(''):`<tr><td colspan="${GF.length+2}"><div class="empty">${ic('empty')}<div>ยังไม่มีรายการ — นำเข้าจาก SAP ที่ขั้นตอนที่ 1 หรือกด "เพิ่มแถว"</div></div></td></tr>`;
   renderCuFilt();L.forEach(l=>l.isNew=false);SEL=new Set([...SEL].filter(id=>L.some(l=>l.id===id)));Object.keys(DUPS).forEach(id=>{if(!L.some(l=>l.id==id))delete DUPS[id]});renderSel();renderSum();renderDup()}
 /** ตัวกรองลูกค้า (แสดงเมื่อมีมากกว่า 1 ราย) */
-function renderCuFilt(){const el=$('#cuFilt');if(!el)return;updRmBtns();if(REFON&&REF.length)renderRef();const cl=cuList();if(CUF&&!cl.some(g=>g.name===CUF))CUF='';
+function renderCuFilt(){const el=$('#cuFilt');if(!el)return;updRmBtns();const cl=cuList();if(CUF&&!cl.some(g=>g.name===CUF))CUF='';
   el.hidden=cl.length<2;if(cl.length>=2){const ds=n=>{const l=L.find(x=>custOf(x).name===n);return l?shipOf(l):''};
     el.innerHTML=`<span class="cuf-l">กรองลูกค้า</span><button type="button" class="cuf ${CUF?'':'on'}" data-cuf="">ทั้งหมด <b>${L.length}</b></button>`+cl.map((g,i)=>`<button type="button" class="cuf ${CUF===g.name?'on':''}" data-cuf="${i}" title="${esc(g.name)}${g.code?' ('+esc(g.code)+')':''}">${esc(short(g.name||'(ไม่มีชื่อ)',30))} <b>${g.n}</b>${ds(g.name)?`<small>📅 ${fmtD(ds(g.name))}</small>`:''}</button>`).join('')}
   $$('#itemsBody tr[data-id]').forEach(tr=>{const l=L.find(x=>x.id==tr.dataset.id);tr.classList.toggle('cuf-x',!!l&&!cufOk(l))})}
@@ -6809,7 +6824,7 @@ let CUL=[];
 /** รายการที่ยังไม่มีรหัสลูกค้า แต่ชื่อตรงกับฐานข้อมูล (หลังตัดอักขระที่มองไม่เห็น) → ใส่รหัส + ชื่อตามฐานข้อมูลให้ */
 function relinkCust(){let n=0;const mv={};L.forEach(l=>{const nm=String(l.custName||'').trim();if(!nm||(l.custCode&&D.cust[l.custCode]))return;const c=codeByName(nm);if(!c)return;const cn=D.cust[c][0];if(nm!==cn)mv[nm]=cn;l.custCode=c;l.custName=cn;n++});
   if(!n)return 0;if(!H.custCode&&(H.custName||'').trim()&&codeByName(H.custName)){H.custCode=codeByName(H.custName);H.custName=D.cust[H.custCode][0]}
-  Object.entries(mv).forEach(([a,b])=>{if(H.shipBy&&H.shipBy[a]){H.shipBy[b]=H.shipBy[b]||H.shipBy[a];delete H.shipBy[a]}REF.forEach(x=>{if(x.cu===a)x.cu=b});if(CUF===a)CUF=b});return n}
+  Object.entries(mv).forEach(([a,b])=>{if(H.shipBy&&H.shipBy[a]){H.shipBy[b]=H.shipBy[b]||H.shipBy[a];delete H.shipBy[a]}if(CUF===a)CUF=b});return n}
 function renderCuMulti(){const box=$('#cuMulti'),card=$('#hdrCard');if(!box)return;if(relinkCust())saveDraft();CUL=cuList();const multi=CUL.length>1;card.classList.toggle('multi',multi);box.hidden=!multi;
   $('#hShipL').textContent=multi?'วันที่ขึ้นของ (ทุกลูกค้า)':'วันที่ขึ้นของ';
   $('#hdrCard .card-h p').textContent=multi?`ใบนี้มีลูกค้า ${CUL.length} ราย — ตั้งวันขึ้นของทั้งใบ หรือแยกรายลูกค้าได้`:'พิมพ์ชื่อลูกค้า — รหัส Sold-to pt ขึ้นให้อัตโนมัติ';
@@ -6845,13 +6860,13 @@ async function cmAddSave(i){const g=CUL[i];if(!g)return;const v=CMADD[g.name];if
   const old=g.name;L.forEach(l=>{if(custOf(l).name!==old)return;if((l.custName||'').trim()){l.custName=cust.name;l.custCode=cust.code}});
   if((H.custName||'').trim()===old){H.custName=cust.name;H.custCode=cust.code}
   if(H.shipBy&&H.shipBy[old]&&old!==cust.name){H.shipBy[cust.name]=H.shipBy[old];delete H.shipBy[old]}
-  REF.forEach(x=>{if(x.cu===old)x.cu=cust.name});delete CMADD[old];saveDraft();renderSV();toast(`เพิ่มลูกค้า <b>${esc(cust.code)}</b> · ${esc(short(cust.name,30))} เข้าฐานข้อมูลแล้ว ✓`,'okk')}
+  delete CMADD[old];saveDraft();renderSV();toast(`เพิ่มลูกค้า <b>${esc(cust.code)}</b> · ${esc(short(cust.name,30))} เข้าฐานข้อมูลแล้ว ✓`,'okk')}
 /** ลูกค้ามีในฐานข้อมูลอยู่แล้ว → ผูกทุกรายการของกลุ่มนี้กับรหัสนั้น (ใช้ชื่อตามฐานข้อมูล) */
 function cmUseExisting(i,code){const g=CUL[i],c=D.cust[code];if(!g||!c)return;const old=g.name,cn=c[0];
   L.forEach(l=>{if(custOf(l).name!==old)return;l.custCode=code;l.custName=cn});
   if((H.custName||'').trim()===old){H.custName=cn;H.custCode=code}
   if(H.shipBy&&H.shipBy[old]&&old!==cn){H.shipBy[cn]=H.shipBy[cn]||H.shipBy[old];delete H.shipBy[old]}
-  REF.forEach(x=>{if(x.cu===old)x.cu=cn});if(CUF===old)CUF=cn;delete CMADD[old];saveDraft();renderSV();
+  if(CUF===old)CUF=cn;delete CMADD[old];saveDraft();renderSV();
   toast(`ใช้ลูกค้า <b>${esc(code)}</b> · ${esc(short(cn,30))} กับ ${L.filter(l=>l.custCode===code).length} รายการแล้ว ✓`,'okk')}
 $('#cuMulti').addEventListener('click',e=>{const b=e.target.closest('[data-csh]');
   if(b){e.stopPropagation();if(POP.anchor===b){closePop();return}const g=CUL[+b.dataset.csh];if(!g)return;openCal(b,H.shipBy[g.name]||H.shipDate,v=>{if(v&&v!==H.shipDate)H.shipBy[g.name]=v;else delete H.shipBy[g.name];renderHeader();renderSum()});return}
@@ -6891,7 +6906,7 @@ $('#catSeg')&&$('#catSeg').addEventListener('click',e=>{const b=e.target.closest
 function renderStdBar(){const S=stdCols(),rest=['grade','batch','itemCat'].filter(k=>!S.includes(k)).map(k=>STD_LABEL[k]);if(!$('#stdBar'))return;
   $('#stdBar').innerHTML=`<span class="hint" style="margin-right:2px">คอลัมน์ที่ใช้ <b>เรียงแบบไหนก็ได้</b>:</span>`+[...S,'custName'].map(k=>`<em class="${STD_NEED[k]?'need':''}">${k==='custName'?'ชื่อลูกค้า <small>(ถ้ามี · หลายลูกค้าได้)</small>':STD_LABEL[k]}</em>`).join('<i>·</i>')+
   `<span class="std-rest">✍️ ${['Sloc','Remark',...rest].join(' · ')} ใส่ในขั้นตอนที่ 3${S.includes('itemCat')?' · Item Cat. ไม่มีก็เว้นได้ (เลือกทีหลัง)':''}</span>`}
-function renderSV(){if(!ME)return;renderHeader();renderItems();renderStdBar();renderImpSum();renderWZ();renderRef()}
+function renderSV(){if(!ME)return;renderHeader();renderItems();renderStdBar();renderImpSum();renderWZ()}
 
 /* ---- เพิ่มลูกค้าใหม่เข้าชีท Customers ---- */
 let DEPTS=[],TEAMS=[];
@@ -6992,7 +7007,7 @@ $('#rmChips').onclick=e=>{if(e.target.closest('#rmEdit'))return openChipEditor()
 function renderQASw(){const el=$('#qaSwitch');if(!el)return;const n=L.length,q=L.filter(l=>l.qa).length,all=n?q===n:!!H.qa,part=n>0&&q>0&&q<n;
   el.classList.toggle('on',all);el.classList.toggle('part',part);$('#qaCnt').innerHTML=n?(part?`บางรายการ · ไป QA <b>${q}</b>/${n}`:all?`ทุกรายการ <b>${n}</b> ไป QA`:`ไป WH โดยตรงทั้ง <b>${n}</b> รายการ`):''}
 $('#qaSwitch').onclick=()=>{const n=L.length,on=n?!L.every(l=>l.qa):!H.qa;setQA(on);renderItems();toast(on?`ส่ง QA คัดสภาพก่อน ${n?'ทุกรายการ':''}`:'ไม่ต้อง QA — ส่ง WH โดยตรง','okk')};
-async function clearForm(){if((L.length||H.custName)&&!await uiConfirm('เริ่มใบใหม่?',`รายการ ${L.length} แถว และข้อมูลหัวใบจะถูกล้าง`,{ok:'ล้างข้อมูล',danger:true}))return;H=freshH();L=[];REF=[];REFON=false;PV=null;SEL.clear();RMFOCUS=null;renderPreview();setStep(1)}
+async function clearForm(){if((L.length||H.custName)&&!await uiConfirm('เริ่มใบใหม่?',`รายการ ${L.length} แถว และข้อมูลหัวใบจะถูกล้าง`,{ok:'ล้างข้อมูล',danger:true}))return;H=freshH();L=[];LPH={};PV=null;SEL.clear();RMFOCUS=null;renderPreview();setStep(1)}
 $('#btnClear').onclick=clearForm;
 $('#btnAddRow').onclick=()=>{const l=newLine();if(CUF&&CUF!==(H.custName||'').trim())setLF(l,'custName',CUF);renderItems();const el=$(`tr[data-id="${l.id}"] input[data-f="material"]`);el&&el.focus()};
 function renderItemsKeepFocus(rm){if(rm){const a=document.activeElement,id=a&&a.dataset&&a.dataset.f==='remark'?a.closest('tr').dataset.id:null,pos=id?a.selectionStart:0;renderItems();
@@ -7022,14 +7037,14 @@ function splBad(l){if(!l||!l.sg)return '';const t=splTot(l),s=splSum(l);if(Math.
 function splSumHTML(l){const t=splTot(l),s=splSum(l),b=splBad(l);return `<small class="spl-s ${b?'bad':'ok'}" data-spls title="จำนวนจาก SAP ${fmtN(t)} — แบ่ง ${splG(l).length} แถว">รวม ${fmtN(s)}/${fmtN(t)}${b?' · '+b:' ✓'}</small>`}
 /** คัดลอกช่องที่ใช้ร่วมจากแถวแรกไปแถวที่แบ่ง · เหลือแถวเดียว = กลับเป็นรายการปกติ (จำนวน = SAP) */
 function splSync(){const gs={};L.forEach(l=>{if(l.sg)(gs[l.sg]=gs[l.sg]||[]).push(l)});
-  Object.values(gs).forEach(g=>{const m=g[0];if(g.length<2){if(toNum(m.qtyT)>0)m.qty=String(m.qtyT);delete m.sg;delete m.qtyT;return}
+  Object.values(gs).forEach(g=>{const m=g[0];if(g.length<2){if(toNum(m.qtyT)>0)m.qty=String(m.qtyT);if(LPH[m.sg])LPH['i'+m.id]=LPH[m.sg];delete m.sg;delete m.qtyT;return}
     g.forEach(x=>{if(!x.qtyT)x.qtyT=m.qtyT});g.slice(1).forEach(x=>SPL_SH.forEach(k=>x[k]=m[k]))})}
 function splRefresh(){$$('#itemsBody [data-spls]').forEach(el=>{const tr=el.closest('tr'),l=tr&&L.find(x=>x.id==tr.dataset.id);if(l&&l.sg)el.outerHTML=splSumHTML(l)});
   L.forEach(l=>{if(!l.sg)return;const i=$(`#itemsBody tr.it[data-id="${l.id}"] [data-f=qty]`);if(i)i.classList.toggle('err',lineErrs(l).includes('qty'))})}
 /** ＋ เพิ่ม Sloc (แถวใหม่ Sloc ว่าง) · ＋ เพิ่ม Batch (Sloc เดียวกับแถวนี้) · จำนวนเริ่ม = ส่วนที่ยังขาด */
 function splAdd(l,kind){const m=splMain(l);if(!m.sg&&!(toNum(m.qty)>0)){toast('ใส่จำนวนของรายการนี้ก่อน แล้วค่อยแบ่ง Sloc / Batch','bad');return}
   if(kind==='sloc'&&!l.sloc){toast('เลือก Sloc แรกก่อน แล้วค่อยเพิ่ม Sloc','bad');return}
-  if(!m.sg){m.sg='g'+m.id;m.qtyT=String(toNum(m.qty))}
+  if(!m.sg){m.sg='g'+m.id;m.qtyT=String(toNum(m.qty));if(LPH['i'+m.id])LPH[m.sg]=LPH['i'+m.id]}
   const g=splG(m),left=+(splTot(m)-splSum(m)).toFixed(3);
   const n={id:++uid,qty:left>0?String(left):'',sloc:kind==='batch'?l.sloc:'',batch:'',qa:l.qa,auto:{},isNew:true,rmUse:true,sg:m.sg,qtyT:m.qtyT};
   SPL_SH.forEach(k=>n[k]=m[k]);L.splice(L.indexOf(g[g.length-1])+1,0,n);renderItems();checkDups();
@@ -7188,13 +7203,15 @@ async function submit(){if(!has('create')||$('#ld').classList.contains('on')||$(
   if(hdrCustNeed()&&!D.cust[H.custCode]&&!CUST_ASKED.has(H.custCode)){const a=await uiConfirm('ลูกค้านี้ยังไม่อยู่ในฐานข้อมูล',`<b>${esc(H.custCode)}</b> · ${esc(short(H.custName,40))}<br>เพิ่มเข้าฐานข้อมูลลูกค้าไว้ใช้ครั้งหน้าไหม?`,{ok:'เพิ่มเข้าฐานข้อมูล',cancel:'ส่งโดยไม่เพิ่ม'});
     if(a===null)return;if(a){openAddCust();return}CUST_ASKED.add(H.custCode)}
   if(L.some(l=>l.sg)&&!splOK()){toast('เซิร์ฟเวอร์ยังไม่รองรับการแบ่ง Sloc / Batch — แจ้ง Nine Engineer (Tel 2521) ให้อัปเดตก่อน หรือลบแถวที่แบ่งออก','bad');return}
+  {const I=refPlan().imgs;if(I.length>REF_ALL){toast(`รูปให้คนคัดรวมทั้งใบ ${I.length} รูป — ส่งได้ครั้งละไม่เกิน ${REF_ALL} รูป (ลดรูปบางรายการ หรือแบ่งส่ง 2 ใบ)`,'bad');return}
+    if(I.length>REF_MAX&&!lphOK()){toast(`เซิร์ฟเวอร์ยังเป็นเวอร์ชันเก่า — แนบรูปรวมทั้งใบได้ไม่เกิน ${REF_MAX} รูป · แจ้ง Nine Engineer (Tel 2521) ให้อัปเดต`,'bad');return}}
   if(!await confirmSubmit())return;
   const RP=refPlan();const lines=L.map(l=>({refs:RP.per(l),so:soOf(l),custCode:l.custCode,custName:l.custName,shipDate:shipOf(l),item:l.item,material:l.material,desc:l.desc,qty:toNum(l.qty),grade:l.grade,batch:l.batch,sloc:l.sloc,itemCat:l.itemCat,gsale:l.gsale,gprod:l.gprod,type:l.type,remark:finalRemark(splMain(l)),qa:!!l.qa,sg:l.sg||'',dupOk:!!(DUPS[l.id]&&l.dupOk),dupNote:DUPS[l.id]&&l.dupOk?l.dupOk:''}));
   const j=await task('กำลังส่งใบสั่งงาน',['ตรวจความครบถ้วน','บันทึกลงฐานข้อมูล','ออกเลขที่เอกสาร'],async ld=>{ld.step(1,`${lines.length} รายการ`);const r=await api('create',{header:{custCode:H.custCode,custName:H.custName,so:H.so,shipDate:H.shipDate,remark:''},lines,refImgs:RP.imgs.map(x=>({data:x.data,thumb:x.thumb,tag:x.tag}))});ld.step(2);return r},r=>`ออกเลขที่เอกสาร ${r.records.length} ใบแล้ว`);
   if(!j){checkDups(true);return}
   lines.forEach(l=>{const b=String(l.batch||'').trim().toUpperCase(),m=String(l.material||'').trim().toUpperCase(),sl=String(l.sloc||'').trim().toUpperCase();if(b&&m&&sl&&!BAT_FREE.includes(sl))batPut(m,sl,b)});   // Batch ใหม่ใช้เป็นตัวเลือกได้ทันที
   const hd={custName:H.custName,custCode:H.custCode,shipDate:H.shipDate};
-  merge(j.records);H=freshH();L=[];REF=[];REFON=false;DUPS={};SEL.clear();RMFOCUS=null;LS.del('svwh_draft_'+ME.emp);SVSTEP=1;LS.set('svwh_step_'+ME.emp,1);renderSV();renderCounts();showDone(j.records,hd)}
+  merge(j.records);H=freshH();L=[];LPH={};DUPS={};SEL.clear();RMFOCUS=null;LS.del('svwh_draft_'+ME.emp);SVSTEP=1;LS.set('svwh_step_'+ME.emp,1);renderSV();renderCounts();showDone(j.records,hd)}
 /** สรุปก่อนส่ง — ยืนยันอีกครั้ง */
 function confirmSubmit(){return new Promise(ok=>{const MC_=multiCust();const n=L.length,qa=L.filter(l=>l.qa).length,pc=L.reduce((t,l)=>t+(toNum(l.qty)||0),0),sos=uniq(L.map(soOf)),noCat=L.filter(l=>!l.itemCat).length,nr=L.filter(l=>finalRemark(l)).length;
   const fc={};L.forEach(l=>{const f=((D.fac||{})[l.sloc]||[])[0]||'';const k=l.sloc+(f?' · '+f:'');fc[k]=(fc[k]||0)+1});
@@ -7203,10 +7220,10 @@ function confirmSubmit(){return new Promise(ok=>{const MC_=multiCust();const n=L
    <div class="cf-b cfs-g">
     <div class="cfs-l">
      <div class="cf-cu"><div>${(()=>{const cs={};L.forEach(l=>{const c=custOf(l);cs[c.name]=cs[c.name]||{code:c.code,n:0,d:shipOf(l)};cs[c.name].n++});const ks=Object.keys(cs);
-       return ks.length>1?`<small>ลูกค้า ${ks.length} ราย</small><div class="cf-cus">${ks.map(k=>`<span title="${esc(k)}">${esc(short(k,34))} <b>×${cs[k].n}</b>${cs[k].d?` <i>📅 ${fmtD(cs[k].d)}</i>`:''}${REF.length?` <i>📷 ${REF.filter(x=>!x.cu||x.cu===k).length}</i>`:''}</span>`).join('')}</div>`
+       return ks.length>1?`<small>ลูกค้า ${ks.length} ราย</small><div class="cf-cus">${ks.map(k=>`<span title="${esc(k)}">${esc(short(k,34))} <b>×${cs[k].n}</b>${cs[k].d?` <i>📅 ${fmtD(cs[k].d)}</i>`:''}${(c=>c?` <i>📷 ${c}</i>`:'')(lphCuN(k))}</span>`).join('')}</div>`
        :`<small>ลูกค้า</small><b title="${esc(ks[0]||'')}">${esc(ks[0]||'')}</b><span>Sold-to pt ${esc((cs[ks[0]]||{}).code||'-')}</span>`})()}</div><div>${(()=>{const ds=uniq(L.map(shipOf).filter(Boolean)).sort();return ds.length>1?`<small>วันที่ขึ้นของ</small><b>${ds.length} วัน</b><span>${ds.map(fmtD).join(' · ')}</span>`:`<small>วันที่ขึ้นของ</small><b>${fmtThai(ds[0]||H.shipDate)}</b><span class="due ${dueClass(ds[0]||H.shipDate)}">${dueText(ds[0]||H.shipDate)}</span>`})()}</div></div>
      <div class="cf-st"><div><b>${n}</b><span>รายการ</span></div><div><b>${sos.length}</b><span>SO</span></div><div><b>${fmtN(pc)}</b><span>PC.</span></div><div class="q"><b>${qa}</b><span>ไป QA ก่อน</span></div><div class="w"><b>${n-qa}</b><span>ไป WH เลย</span></div></div>
-     <div class="cf-fac">${Object.entries(fc).map(([k,v])=>`<span>🏭 ${esc(k)} <b>×${v}</b></span>`).join('')}${(()=>{const I=refPlan().imgs;if(!I.length)return '';return `<span>📷 รูปตัวอย่าง <b>${I.length}</b> รูป (เอา ${I.filter(x=>x.tag==='want').length} · ไม่เอา ${I.filter(x=>x.tag==='avoid').length})${MC_&&I.some(x=>x.cu)?' · แยกตามลูกค้า':''}</span>`})()}${(()=>{const k=L.filter(l=>l.dupOk).length;return k?`<span>♻ เปิดซ้ำ <b>${k}</b> รายการ</span>`:''})()}</div>
+     <div class="cf-fac">${Object.entries(fc).map(([k,v])=>`<span>🏭 ${esc(k)} <b>×${v}</b></span>`).join('')}${(()=>{const I=refPlan().imgs;if(!I.length)return '';return `<span>📷 รูปตัวอย่าง <b>${I.length}</b> รูป (เอา ${I.filter(x=>x.tag==='want').length} · ไม่เอา ${I.filter(x=>x.tag==='avoid').length})${' · แนบ '+L.filter(l=>splMain(l)===l&&lphOf(l).length).length+' รายการ'}</span>`})()}${(()=>{const k=L.filter(l=>l.dupOk).length;return k?`<span>♻ เปิดซ้ำ <b>${k}</b> รายการ</span>`:''})()}</div>
      ${noCat?`<div class="cf-w">⚠ มี <b>${noCat}</b> รายการที่ยังไม่มี Item Cat. — ส่งต่อได้ หรือกลับไปเลือกก่อน</div>`:''}
      <div class="cf-n">ผู้จัดทำ <b>${esc(ME.creator||ME.nickname)}</b> · ${esc(ME.dep||'')} · มี Remark ${nr}/${n} รายการ</div>
     </div>
@@ -7788,42 +7805,47 @@ $('#whSel').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if
   if(a==='assign'){const st=staffFor(rec(ds[0]));return openList(b,[{v:'',t:'— ไม่ระบุ (ใครในโรงงานก็หยิบได้) —'},...st.map(s=>({v:s.emp,t:s.nickname+(ROLE_SH[s.role]?` (${ROLE_SH[s.role]})`:''),sub:s.dep}))],
     it=>whCall(b,'whAssign',{docNos:ds,emp:it.v},j=>it.v?`มอบหมาย ${j.records.length} รายการให้ <b>${esc(it.t)}</b> แล้ว`:'ยกเลิกการมอบหมายแล้ว'),220)}});
 
-/* ---- รูปตัวอย่างจาก SV (ไม่บังคับ · สูงสุด 4 รูป · ใช้ร่วมทุกรายการในใบสั่งงาน) — ช่อง 21–24 = เอาแบบนี้ · 31–34 = ไม่เอาแบบนี้ ---- */
-const REF_MAX=4,svImgN=r=>+r.svImg||0;
-let REF=[],REFON=false;   // [{data,thumb,tag:'want'|'avoid'}] — อยู่ในหน่วยความจำ (ไม่เก็บในฉบับร่าง เพราะไฟล์รูปใหญ่)
+/* ---- รูปตัวอย่างจาก SV ต่อรายการ (17 ธ.ค. 2569 · ผู้ใช้สั่ง: แนบท้ายแต่ละ Item · ไม่ใช้รวมทั้งใบแล้ว) ----
+ *  ไม่บังคับ · สูงสุด 4 รูปต่อรายการ · ช่อง 21–24 = เอาแบบนี้ · 31–34 = ไม่เอาแบบนี้ (นับต่อเอกสาร)
+ *  LPH[key] key = กลุ่มแบ่ง Sloc / Batch (sg) หรือ 'i'+id — อยู่ในหน่วยความจำ (ไม่เก็บในฉบับร่าง เพราะไฟล์รูปใหญ่)
+ *  ส่ง: refImgs = รูปไม่ซ้ำ (tag + data) · lines[].refs = ลำดับรูปของรายการ · รวมทั้งใบ ≤ REF_ALL (api 2.6.9 / Code.gs 2.7.3 · เก่ากว่า ≤ 4) */
+const svImgN=r=>+r.svImg||0;
+const lphK=l=>l.sg||'i'+l.id;
+const lphOf=l=>LPH[lphK(splMain(l))]||[];
+const lphOK=()=>!!GSV&&!verLt(GSV,isSB()?'2.6.9':'2.7.3');
+/** รายการก่อนหน้า (ลูกค้าเดียวกัน) ที่มีรูป → ปุ่ม "รูปเหมือนรายการ n" */
+function lphPrev(l){for(let j=L.indexOf(l)-1;j>=0;j--){const m=L[j];if(splMain(m)===m&&lphOf(m).length&&sameCu(m,l))return m}return null}
+function lphHTML(l){const a=lphOf(l),p=a.length?null:lphPrev(l);
+  return `<span class="lph ${a.length?'on':''}" data-lph>${a.map((x,k)=>`<span class="lph-s ${x.tag}"><img src="${x.thumb||x.data}" data-lpz="${k}" alt="รูปให้คนคัด ${k+1}"><button type="button" class="lph-t" data-lpt="${k}" title="กดเพื่อสลับ เอาแบบนี้ / ไม่เอาแบบนี้">${x.tag==='want'?'✓ เอา':'✕ ไม่เอา'}</button><button type="button" class="lph-x" data-lpx="${k}" title="ลบรูป">×</button></span>`).join('')}`
+    +(a.length<REF_MAX?`<label class="lph-a" title="แนบรูปตัวอย่างให้คนคัดของรายการนี้ (ไม่บังคับ · สูงสุด ${REF_MAX} รูป · กดป้ายใต้รูปเพื่อสลับ เอาแบบนี้ / ไม่เอาแบบนี้)"><input type="file" accept="image/*" multiple hidden data-lpin>📷 ${a.length?'เพิ่มรูป':'รูปให้คนคัด'} <small>${a.length}/${REF_MAX}</small></label>`:'')
+    +(p?`<button type="button" class="lph-c" data-lpcp title="ใช้รูปชุดเดียวกับรายการที่ ${L.indexOf(p)+1} (ส่งรูปครั้งเดียว)">↑ รูปเหมือนรายการ ${L.indexOf(p)+1}</button>`:'')+`</span>`}
+function lphRefresh(){L.forEach(l=>{if(splMain(l)!==l)return;const el=$(`#itemsBody tr.rmr[data-id="${l.id}"] [data-lph]`);if(el)el.outerHTML=lphHTML(l)});renderDock()}
+/** จำนวนรูปของลูกค้า (หน้ายืนยันส่ง) */
+function lphCuN(name){const s=new Set();L.forEach(l=>{if(splMain(l)===l&&custOf(l).name===name)lphOf(l).forEach(x=>s.add(x.tag+'|'+x.data))});return s.size}
+/** รูปที่ส่งจริง (ไม่ซ้ำ) + ลำดับรูปของแต่ละรายการ (แถวที่แบ่ง Sloc / Batch ใช้รูปของรายการ SAP เดียวกัน) */
+function refPlan(){const imgs=[],ix=new Map();
+  const per=l=>[...new Set(lphOf(l).map(x=>{const k=x.tag+'|'+x.data;if(!ix.has(k)){ix.set(k,imgs.length);imgs.push(x)}return ix.get(k)}))];
+  L.forEach(per);return {imgs,per}}
+async function lphAdd(l,files){const key=lphK(splMain(l)),a=(LPH[key]||[]).slice();files=[...files].filter(f=>/^image\//.test(f.type)).slice(0,REF_MAX-a.length);if(!files.length)return;
+  for(const f of files){try{const c=await compressImg(f);a.push({data:c.data,thumb:c.thumb||'',tag:'want'})}catch(e){toast('เปิดรูปไม่ได้: '+esc(e.message),'bad')}}
+  LPH[key]=a;lphRefresh()}
+tbody.addEventListener('change',e=>{const i=e.target;if(!i.matches||!i.matches('[data-lpin]'))return;const tr=i.closest('tr'),l=tr&&L.find(x=>x.id==tr.dataset.id);if(l)lphAdd(l,i.files);i.value=''});
+tbody.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-lpt],[data-lpx],[data-lpz],[data-lpcp]');if(!t)return;const tr=t.closest('tr'),l=tr&&L.find(x=>x.id==tr.dataset.id);if(!l)return;
+  const key=lphK(splMain(l)),a=(LPH[key]||[]).slice();
+  if(t.dataset.lpz!=null){const x=a[+t.dataset.lpz];if(x)zoomImg(x.data);return}
+  if(t.dataset.lpt!=null){const k=+t.dataset.lpt;if(a[k])a[k]=Object.assign({},a[k],{tag:a[k].tag==='want'?'avoid':'want'})}   // สร้างใหม่ — รูปที่ใช้ร่วมกับรายการอื่นสลับแยกกันได้
+  if(t.dataset.lpx!=null)a.splice(+t.dataset.lpx,1);
+  if(t.dataset.lpcp!=null){const p=lphPrev(splMain(l));if(p)lphOf(p).slice(0,REF_MAX-a.length).forEach(x=>a.push(x))}
+  LPH[key]=a;lphRefresh()});
 const refTag=no=>no>=31?'avoid':'want';
 function refImgs(doc){return (IMGC[doc]||[]).filter(x=>x.no>=21&&x.no<=34).sort((a,b)=>a.no-b.no)}
 /** กล่องแสดงรูปตัวอย่าง SV (หน้า WH / QA / รายละเอียด) */
 const REFLD=new Set();
 function refBox(doc,dr){const r=rec(doc);if(!r||!svImgN(r))return '';const L2=refImgs(doc);if(!L2.length&&!REFLD.has(doc)){REFLD.add(doc);setTimeout(()=>loadImgs(doc).finally(()=>setTimeout(()=>REFLD.delete(doc),30000)),0)}
   const it=x=>`<figure class="rf ${refTag(x.no)}"><img src="${x.thumb||x.data}" data-full="${x.data}" data-rz loading="lazy" alt="รูปตัวอย่าง SV"><figcaption>${refTag(x.no)==='want'?'✓ เอาแบบนี้':'✕ ไม่เอาแบบนี้'}</figcaption></figure>`;
-  return `<section class="ref-v ${dr?'dr-imb':''}"><div class="ref-vh"><b>📷 รูปตัวอย่างจาก SV</b><span>${esc(r.creator||'')} · ใช้ร่วมทุกรายการในใบนี้</span></div>
+  return `<section class="ref-v ${dr?'dr-imb':''}"><div class="ref-vh"><b>📷 รูปตัวอย่างจาก SV</b><span>${esc(r.creator||'')} · ของรายการนี้</span></div>
     <div class="ref-vl">${L2.length?L2.map(it).join(''):Array.from({length:svImgN(r)},()=>'<span class="rf ld"></span>').join('')}</div></section>`}
-function renderRef(){const el=$('#refBar');if(!el)return;const n=REF.length;el.classList.toggle('on',REFON);
-  const cl=cuList().filter(g=>g.name),mc=cl.length>1;REF.forEach(x=>{if(x.cu&&!cl.some(g=>g.name===x.cu))x.cu=''});
-  const head=`<div class="ref-h ref-sw" role="switch" aria-checked="${REFON}" tabindex="0" data-refon><span class="tg ${REFON?'on':''}"></span><span class="ref-l">📷 แนบรูปตัวอย่างให้คนคัด</span><span class="hint">${REFON?`สูงสุด ${REF_MAX} รูป · ${mc?'เลือกลูกค้าใต้แต่ละรูปได้':'ใช้ร่วมทุกรายการในใบนี้'} · กดป้ายเพื่อสลับ "เอาแบบนี้ / ไม่เอาแบบนี้"`:'ปิดอยู่ — ติ๊กเพื่อแนบรูป (ไม่บังคับ)'}</span>${n?`<em class="ref-n">${n} รูป</em>`:''}</div>`;
-  if(!REFON){el.innerHTML=head;return}
-  el.innerHTML=head+`
-    <div class="ref-l2">${REF.map((x,i)=>`<div class="rf-s ${x.tag}"><img src="${x.thumb||x.data}" data-full="${x.data}" data-rfz="${i}" alt="รูปตัวอย่าง ${i+1}">
-      <button type="button" class="rf-t" data-rft="${i}" title="กดเพื่อสลับ">${x.tag==='want'?'✓ เอาแบบนี้':'✕ ไม่เอาแบบนี้'}</button><button type="button" class="rf-x" data-rfx="${i}" title="ลบรูป">×</button>${mc?`<select class="rf-cu ${x.cu?'on':''}" data-rfc="${i}" title="ใช้รูปนี้กับลูกค้าไหน"><option value="">👥 ทุกลูกค้า</option>${cl.map(g=>`<option value="${esc(g.name)}" ${x.cu===g.name?'selected':''}>${esc(short(g.name,26))}</option>`).join('')}</select>`:''}</div>`).join('')}
-    ${n<REF_MAX?`<label class="rf-add"><input type="file" accept="image/*" multiple hidden id="refIn"><span>＋</span><small>เพิ่มรูป<br>(${n}/${REF_MAX})</small></label>`:''}</div>${mc&&n?`<p class="rf-cuh">ใบนี้มีลูกค้า ${cl.length} ราย — เลือกใต้แต่ละรูปว่าใช้กับ <b>ทุกลูกค้า</b> หรือ <b>ลูกค้าไหน</b> · ${refCuSum()}</p>`:''}`}
-/** สรุปจำนวนรูปที่แต่ละลูกค้าจะได้ */
-function refCuSum(){return cuList().filter(g=>g.name).map(g=>`${esc(short(g.name,22))} <b>${REF.filter(x=>!x.cu||x.cu===g.name).length}</b> รูป`).join(' · ')}
-/** รูปที่ส่งจริง (มีรายการใช้อย่างน้อย 1) + ลำดับรูปของแต่ละรายการ */
-function refPlan(){const used=REF.map((x,k)=>k).filter(k=>L.some(l=>!REF[k].cu||REF[k].cu===custOf(l).name));
-  return {imgs:used.map(k=>REF[k]),per:l=>used.map((k,j)=>(!REF[k].cu||REF[k].cu===custOf(l).name)?j:-1).filter(j=>j>=0)}}
-/** เปิด / ปิดการแนบรูปตัวอย่าง · ปิดตอนมีรูปแล้ว → ถามก่อนลบรูปออก */
-async function toggleRef(){if(REFON&&REF.length&&!await uiConfirm('ปิดการแนบรูปตัวอย่าง?',`รูปที่แนบไว้ <b>${REF.length}</b> รูปจะถูกเอาออก และไม่ส่งไปกับใบสั่งงาน`,{ok:'เอารูปออก',danger:true}))return;
-  REFON=!REFON;if(!REFON)REF=[];renderRef();renderDock();if(REFON)setTimeout(()=>{const a=$('#refBar .rf-add');a&&a.scrollIntoView({block:'nearest',behavior:'smooth'})},50)}
-async function addRefFiles(files){files=[...files].filter(f=>/^image\//.test(f.type)).slice(0,REF_MAX-REF.length);if(!files.length)return;
-  for(const f of files){try{const c=await compressImg(f);REF.push({data:c.data,thumb:c.thumb||'',tag:'want',cu:CUF||''})}catch(e){toast('เปิดรูปไม่ได้: '+esc(e.message),'bad')}}
-  renderRef();renderDock()}
 document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('img[data-rz]');if(im){e.stopPropagation();zoomImg(im.dataset.full||im.src)}},true);
-$('#refBar').addEventListener('change',e=>{if(e.target.id==='refIn'){addRefFiles(e.target.files);e.target.value='';return}const c=e.target.closest('[data-rfc]');if(c){const x=REF[+c.dataset.rfc];if(x){x.cu=c.value;renderRef()}}});
-$('#refBar').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.closest('[data-refon]')){e.preventDefault();toggleRef()}});
-$('#refBar').addEventListener('click',e=>{if(e.target.closest('[data-refon]'))return toggleRef();const t=e.target.closest('[data-rft]');if(t){const x=REF[+t.dataset.rft];x.tag=x.tag==='want'?'avoid':'want';return renderRef()}
-  const d=e.target.closest('[data-rfx]');if(d){REF.splice(+d.dataset.rfx,1);renderRef();renderDock();return}
-  const z=e.target.closest('[data-rfz]');if(z)zoomImg(z.dataset.full)});
 /* ---- หน้าต่างเอกสาร ---- */
 function openDoc(doc){const r=rec(doc);if(!r)return;closePop();if(!WD[doc])WEDIT.delete(doc);WDOC=doc;WHCTX=r;WSTART=null;$('#modal').className='modal whm wd'+(isPhone()?' pdm':'');renderDoc();openModal();loadImgs(doc)}
 async function loadImgs(doc,force){const r=rec(doc),tot=imgN(r||{})+qaImgN(r||{})+svImgN(r||{});if(!r||(!force&&((IMGC[doc]&&IMGC[doc].length>=tot)||!tot)))return;   // ได้รูปไม่ครบ (เช่นเซิร์ฟเวอร์เก่า) → โหลดใหม่ทุกครั้งที่เปิด
