@@ -8205,35 +8205,48 @@ function renderNpHaul(){const box=$('#npHaul');if(!box||!ME)return;
       <div class="card nhp-w"><table class="nhp-t">${NH_TH}${xs.map(x=>nhRows(x,i++)).join('')}</table></div></section>`).join('')}
   $('#nhDocs').innerHTML=html;
   $('#nhFoot').textContent=ls.length?`${ls.length} สาขา · ${ls.reduce((a,x)=>a+x.ls.length,0)} รายการ · จุดรวมตั้งที่หน้า Overview (Center) · เรียง วันที่ขึ้น → จุดรวม → น้ำหนักมาก`:''}
-/** Print WH Plan (ผู้ใช้สั่ง 17 ธ.ค. 2569: ประหยัดกระดาษ · สาขารายการน้อยอยู่หน้าเดียวกันได้ · 1 สาขา = เต็มความกว้างแนวนอน (ไม่แบ่ง 2 คอลัมน์ — ดูยาก)): A4 แนวนอน · กล่องสาขาต่อกันลงมา (กล่องไม่ขาดกลาง)
- * วันที่ขึ้น = หัวคั่นในเนื้อ (ไม่ขึ้นหน้าใหม่) · หัวใบครั้งเดียว: วันที่สั่งงาน + สรุปต่อจุดรวม + รวม */
+/** Print WH Plan (ผู้ใช้สั่ง 17 ธ.ค. 2569): A4 แนวนอน · ตัวใหญ่อ่านง่าย · เกิน 1 หน้าได้ · 1 ลูกค้า · สาขา = 1 ตาราง เต็มความกว้าง
+ * รายการจัดกลุ่มตามโรง (ส่วนงาน) / Sloc — กลุ่มจุดรวมขึ้นก่อน แล้วตามน้ำหนัก · หัวสาขาอยู่ใน <thead> → ขึ้นหน้าใหม่ หัวสาขา + หัวคอลัมน์พิมพ์ซ้ำเอง
+ * สาขาเล็ก (≤ NH_KEEP แถว) ไม่ขาดกลางหน้า · วันที่ขึ้น = หัวคั่น (ไม่ขึ้นหน้าใหม่) */
+const NH_KEEP=14;
+function nhGroups(x){const m=new Map();
+  x.ls.forEach(l=>{const s=String(l.sloc||'').trim().toUpperCase(),f=s?npSl2f(s):'',k=f||(s?'?'+s:'');if(!m.has(k))m.set(k,{k,sec:f,bl:!s,ss:new Set(),w:0,ls:[]});
+    const g=m.get(k);g.ls.push(l);g.w+=npWt(l.wt);if(s)g.ss.add(s)});
+  return [...m.values()].map(g=>Object.assign(g,{ls:g.ls.sort((a,c)=>String(a.sloc||'').localeCompare(String(c.sloc||''))||String(a.do).localeCompare(String(c.do)))}))
+    .sort((a,c)=>(c.sec&&c.sec===x.sec)-(a.sec&&a.sec===x.sec)||!a.sec-!c.sec||c.w-a.w||a.k.localeCompare(c.k))}
 function nhPrintHTML(){const {ls}=nhData(),now=new Date().toLocaleString('th-TH'),g=new Map();ls.forEach(x=>{if(!g.has(x.d))g.set(x.d,[]);g.get(x.d).push(x)});
-  let i=0;const box=x=>{const b=x.b,rm=nhRm(x);i++;
-    return `<div class="bx"><div class="bh"><span class="no">${i}</span><b class="cu">${esc(b.cust)}${b.branch?` <span>· ${esc(b.branch)}</span>`:''}</b><span class="pt${x.sec?'':' x'}">${x.sec?'จุดรวม '+esc(x.sec):'ยังไม่ระบุจุดรวม'}</span></div>
-      ${rm.length?`<div class="rm">${rm.map(esc).join(' · ')}</div>`:''}
-      ${x.ls.length?`<table><colgroup><col class="c-no"><col class="c-do"><col><col class="c-bt"><col class="c-q"><col class="c-w"><col class="c-sl"></colgroup><thead><tr><th>#</th><th>DO</th><th>Description</th><th>Batch</th><th class="r">จำนวน</th><th class="r">กก.</th><th>Sloc</th></tr></thead><tbody>${x.ls.map((l,k)=>`<tr><td class="r k">${k+1}</td><td>${esc(l.do)}</td><td>${esc(l.desc||l.mat)}</td><td>${esc(l.batch||'-')}</td><td class="r"><b>${esc(l.qty||'')}</b></td><td class="r">${l.wt?npKg(npWt(l.wt)):'-'}</td><td>${esc(l.sloc||'-')}</td></tr>`).join('')}</tbody></table>`
-        :`<div class="em">${b.dos.length?`ยังไม่มีข้อมูล SAP · DO ${b.dos.map(esc).join(', ')}`:'ไม่มี DO'}</div>`}</div>`};
-  const body=[...g].map(([d,xs])=>`<div class="dh">ขึ้น ${esc(npDayL(d))} <span>${xs.length} สาขา · ${xs.reduce((a,x)=>a+x.ls.length,0)} รายการ</span></div>${xs.map(box).join('')}`).join('');
+  let i=0;const tb=x=>{const b=x.b,rm=nhRm(x),gs=nhGroups(x),w=x.ls.reduce((a,l)=>a+npWt(l.wt),0);i++;let k=0;
+    const head=`<thead><tr class="bh"><th colspan="7"><div class="bhi"><span class="no">${i}</span><b class="cu">${esc(b.cust)}${b.branch?` <span>· ${esc(b.branch)}</span>`:''}</b>
+        <span class="mt">DO ${b.dos.length} ใบ · ${x.ls.length} รายการ${x.ls.length?` · ${npKg(w)} กก.`:''}</span><span class="pt${x.sec?'':' x'}">${x.sec?'จุดรวม '+esc(x.sec):'ยังไม่ระบุจุดรวม'}</span></div></th></tr>
+      ${x.ls.length?'<tr class="ch"><th class="r">#</th><th>DO</th><th>Description</th><th>Batch</th><th class="r">จำนวน</th><th class="r">กก.</th><th>Sloc</th></tr>':''}</thead>`;
+    const rmR=rm.length?`<tr class="rm"><td colspan="7">${rm.map(esc).join(' · ')}</td></tr>`:'';
+    const body=x.ls.length?gs.map(o=>`<tr class="sg${o.sec&&o.sec===x.sec?' on':''}"><td colspan="7"><b>${o.sec?'โรง '+esc(o.sec):o.bl?'Sloc ว่าง':'Sloc '+esc([...o.ss].join(', '))}</b>${o.sec?` <span>Sloc ${esc([...o.ss].sort().join(', '))}</span>`:o.bl?'':' <span>ไม่อยู่ในส่วนงาน</span>'}${o.sec&&o.sec===x.sec?' <em>จุดรวม</em>':''}<i>${o.ls.length} รายการ · ${npKg(o.w)} กก.</i></td></tr>`
+        +o.ls.map(l=>`<tr><td class="r k">${++k}</td><td>${esc(l.do)}</td><td>${esc(l.desc||l.mat)}</td><td>${esc(l.batch||'-')}</td><td class="r"><b>${esc(l.qty||'')}</b></td><td class="r">${l.wt?npKg(npWt(l.wt)):'-'}</td><td>${esc(l.sloc||'-')}</td></tr>`).join('')).join('')
+      :`<tr><td colspan="7" class="em">${b.dos.length?`ยังไม่มีข้อมูล SAP · DO ${b.dos.map(esc).join(', ')}`:'ไม่มี DO'}</td></tr>`;
+    return `<table class="bx${x.ls.length+gs.length<=NH_KEEP?' kp':''}"><colgroup><col class="c-no"><col class="c-do"><col><col class="c-bt"><col class="c-q"><col class="c-w"><col class="c-sl"></colgroup>${head}<tbody>${rmR}${body}</tbody></table>`};
+  const body=[...g].map(([d,xs])=>`<div class="dh">ขึ้น ${esc(npDayL(d))} <span>${xs.length} สาขา · ${xs.reduce((a,x)=>a+x.ls.length,0)} รายการ</span></div>${xs.map(tb).join('')}`).join('');
   const sm=nhSum(ls);
-  return `<!doctype html><html><head><meta charset="utf-8"><title>WH Plan ${esc(fmtD(npD()))}</title><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet"><style>@page{size:A4 landscape;margin:7mm}
-   body{font-family:Kanit,Tahoma,sans-serif;font-size:10px;color:#111;margin:0;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-   .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:2.5px solid #F37021;padding-bottom:3px;margin-bottom:5px}
-   .hd h1{margin:0;font-size:15px;color:#0F2A4A;font-weight:600}.hd h1 small{font-size:10.5px;font-weight:400;color:#444;margin-left:6px}
-   .sm{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:3px}.sm span{border:1px solid #8f9bad;border-radius:3px;padding:0 6px;font-size:9.5px}.sm b{color:#0F2A4A}.sm .x{border-color:#B42318;color:#9B2C2C}
-   .hr{text-align:right;font-size:9.5px;color:#333;flex:none}
-   .dh{break-after:avoid;page-break-after:avoid;font-size:12px;font-weight:600;color:#0F2A4A;border-bottom:1.5px solid #0F2A4A;margin:4px 0 4px;padding-bottom:1px}.dh span{font-size:9.5px;font-weight:400;color:#555;margin-left:6px}
-   .bx{break-inside:avoid;page-break-inside:avoid;border:1px solid #5d6b80;margin:0 0 3mm}
-   .bh{display:flex;align-items:center;gap:8px;background:#EEF3FA;border-bottom:1px solid #5d6b80;padding:2px 6px}
-   .bh .no{flex:none;min-width:18px;text-align:center;font-weight:600;color:#fff;background:#0F2A4A;border-radius:3px;font-size:9.5px}
-   .bh .cu{flex:1;min-width:0;font-size:12px;color:#0F2A4A}.bh .cu span{font-weight:400;color:#222}
-   .bh .pt{flex:none;font-weight:700;font-size:11px;color:#0F2A4A;border:1.5px solid #F37021;background:#FFF1E6;border-radius:3px;padding:0 8px}.bh .pt.x{color:#B42318;border-color:#B42318;background:#fff;font-size:10px}
-   .rm{font-size:9.5px;color:#B4500F;padding:1px 6px;border-bottom:1px solid #dde2ea}
-   table{width:100%;border-collapse:collapse;table-layout:fixed}
-   th{font-weight:500;font-size:9px;color:#33404f;text-align:left;border-bottom:1px solid #8f9bad;padding:1px 5px;white-space:nowrap}
-   td{padding:1.5px 5px;border-top:1px solid #e3e7ee;vertical-align:top;white-space:nowrap}td:nth-child(3){white-space:normal;overflow-wrap:anywhere}td+td,th+th{border-left:1px solid #e3e7ee}
-   td.k{color:#666;font-size:9px}
-   .c-no{width:7mm}.c-do{width:24mm}.c-bt{width:30mm}.c-q{width:16mm}.c-w{width:18mm}.c-sl{width:16mm}.r{text-align:right}
-   .em{padding:2px 6px;color:#9B2C2C;font-size:9.5px}</style></head><body>
+  return `<!doctype html><html><head><meta charset="utf-8"><title>WH Plan ${esc(fmtD(npD()))}</title><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet"><style>@page{size:A4 landscape;margin:8mm}
+   body{font-family:Kanit,Tahoma,sans-serif;font-size:12.5px;color:#111;margin:0;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+   .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:3px solid #F37021;padding-bottom:4px;margin-bottom:6px}
+   .hd h1{margin:0;font-size:19px;color:#0F2A4A;font-weight:600}.hd h1 small{font-size:13px;font-weight:400;color:#444;margin-left:8px}
+   .sm{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px}.sm span{border:1px solid #8f9bad;border-radius:4px;padding:0 8px;font-size:12px}.sm b{color:#0F2A4A}.sm .x{border-color:#B42318;color:#9B2C2C}
+   .hr{text-align:right;font-size:12px;color:#333;flex:none}
+   .dh{break-after:avoid;page-break-after:avoid;font-size:15px;font-weight:600;color:#0F2A4A;border-bottom:2px solid #0F2A4A;margin:6px 0 5px;padding-bottom:1px}.dh span{font-size:12px;font-weight:400;color:#555;margin-left:8px}
+   table.bx{width:100%;border-collapse:collapse;table-layout:fixed;border:1.5px solid #5d6b80;margin:0 0 4mm}table.bx.kp{break-inside:avoid;page-break-inside:avoid}
+   thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}
+   tr.bh th{background:#E3EAF4;border-bottom:1.5px solid #5d6b80;padding:4px 8px;text-align:left;font-weight:400}
+   .bhi{display:flex;align-items:center;gap:10px}.bhi .no{flex:none;min-width:24px;text-align:center;font-weight:600;color:#fff;background:#0F2A4A;border-radius:4px;font-size:12.5px;padding:0 4px}
+   .bhi .cu{flex:1;min-width:0;font-size:16px;font-weight:600;color:#0F2A4A}.bhi .cu span{font-weight:400;color:#222}.bhi .mt{flex:none;font-size:12px;color:#333}
+   .bhi .pt{flex:none;font-weight:700;font-size:14px;color:#0F2A4A;border:2px solid #F37021;background:#FFF1E6;border-radius:4px;padding:0 10px}.bhi .pt.x{color:#B42318;border-color:#B42318;background:#fff;font-size:13px}
+   tr.ch th{font-weight:500;font-size:11.5px;color:#33404f;text-align:left;background:#F6F8FB;border-bottom:1px solid #8f9bad;padding:2px 7px;white-space:nowrap}tr.ch th.r{text-align:right}
+   td{padding:3px 7px;border-top:1px solid #dfe4ec;vertical-align:top;white-space:nowrap}td:nth-child(3){white-space:normal;overflow-wrap:anywhere}td+td,tr.ch th+th{border-left:1px solid #dfe4ec}
+   tr.sg td{break-after:avoid;page-break-after:avoid;background:#FFF7EF;border-top:1.5px solid #c9a98a;padding:3px 8px;font-size:12.5px;white-space:normal}tr.sg b{color:#0F2A4A;font-size:13.5px}tr.sg span{color:#555;margin-left:4px}
+   tr.sg em{font-style:normal;font-weight:700;color:#C2410C;border:1px solid #F37021;border-radius:3px;padding:0 6px;margin-left:8px;font-size:11.5px}tr.sg i{float:right;font-style:normal;color:#333}
+   tr.rm td{color:#B4500F;font-size:12px;white-space:normal;border-top:0}
+   td.k{color:#666;font-size:11.5px}td b{font-size:13.5px}
+   .c-no{width:9mm}.c-do{width:30mm}.c-bt{width:36mm}.c-q{width:20mm}.c-w{width:22mm}.c-sl{width:20mm}.r{text-align:right}
+   .em{color:#9B2C2C;white-space:normal}</style></head><body>
    <div class="hd"><div><h1>WH Plan · แผนจัดเตรียมรายสาขา<small>${esc(npOdL(npD()))}${NHP?` · จุดรวม ${NHP==='-'?'ยังไม่ระบุ':esc(NHP)}`:''}</small></h1>
      <div class="sm">${sm.map(([k,o])=>`<span class="${k==='-'?'x':''}"><b>${k==='-'?'ยังไม่ระบุจุดรวม':'จุดรวม '+esc(k)}</b> ${o.n} สาขา</span>`).join('')}</div></div>
      <div class="hr">${ls.length} สาขา · ${ls.reduce((a,x)=>a+x.ls.length,0)} รายการ<br>พิมพ์โดย ${esc(ME.nickname||ME.emp)} · ${esc(now)}</div></div>
@@ -8688,7 +8701,7 @@ function plbPrint(){const P=PLB;if(!P)return;const sel=P.rs.filter(r=>P.on.has(r
 /* ---- ใบ Print แบบป้าย (17 ธ.ค. 2569 · ผู้ใช้สั่ง: ออกแบบใหม่ให้ยัดลงหน้าได้ + เลือกจำนวนป้ายต่อหน้า) · ใช้กับ WH Plan (nw) + Special-Ops (gp) ----
  * 17 ธ.ค. 2569 (ผู้ใช้สั่งต่อ): **ป้ายเล็ก 1 รายการ = 1 ป้าย** (Desc. · Batch · จำนวน · Gate + กอง) จัดเป็นตาราง A4 มีเส้นประไว้ตัดแบ่ง · slipN(k) = 4 / 6 / 8 / 10 / 12 ป้ายต่อหน้า (ค่าเริ่ม 8)
  * 0 = ตารางรวม 1 ป้ายใหญ่ต่อสาขา / Gate ต่อกันเต็มหน้า (slipDoc) · จำต่อผู้ใช้ slip_<k>_<emp> */
-const SLIP_OPT=[[1,'ป้ายพอดีเนื้อหา (ประหยัดกระดาษ)'],[4,'ป้ายเล็ก 4 / หน้า'],[6,'ป้ายเล็ก 6 / หน้า'],[8,'ป้ายเล็ก 8 / หน้า'],[10,'ป้ายเล็ก 10 / หน้า'],[12,'ป้ายเล็ก 12 / หน้า'],[0,'ตารางรวม (ต่อกันเต็มหน้า)']];
+const SLIP_OPT=[[1,'ป้ายพอดีเนื้อหา · ตัวใหญ่ (เต็มความกว้าง)'],[4,'ป้ายเล็ก 4 / หน้า'],[6,'ป้ายเล็ก 6 / หน้า'],[8,'ป้ายเล็ก 8 / หน้า'],[10,'ป้ายเล็ก 10 / หน้า'],[12,'ป้ายเล็ก 12 / หน้า'],[0,'ตารางรวม (ต่อกันเต็มหน้า)']];
 const TAG_GRID={4:[2,2],6:[2,3],8:[2,4],10:[2,5],12:[3,4]};
 const slipK=k=>'slip_'+k+'_'+(ME?ME.emp:'');
 const slipN=k=>{const v=LS.get(slipK(k),1),n=v===''||v==null?1:+v;return SLIP_OPT.some(o=>o[0]===n)?n:1};   // 1 = พอดีเนื้อหา 2 คอลัมน์ (ค่าเริ่ม · ผู้ใช้สั่ง: ให้กระชับ)
@@ -8711,11 +8724,11 @@ function slipDoc(title,slips,n){const land=n===1,H=land?190:277,slot=n>1?` style
 /** ป้ายเล็ก (ตัดแบ่ง) · 17 ธ.ค. 2569 (ผู้ใช้สั่ง): **1 ป้าย = 1 Gate** (Gate เดียวกันคนละกอง = ป้ายเดียวกัน) · ตารางกระชับ กอง / Desc. / Batch / จำนวน / ✓
  * g: {big, bl (Gate/ทีม/''), x (ไม่พบ = แดง), top, side, sub (HTML), c1 (หัวคอลัมน์แรก), c1w (มม.), rows: [{c1, c1s, desc, mat, batch, qty, qs, note}]}
  * แถวเกินช่อง → แบ่งเป็นป้ายต่อ (หัวป้ายซ้ำ + "ต่อ 2/2") · ประมาณความสูงจากความยาว Desc. (กันข้อความล้นช่อง) */
-const tagZ=n=>n===1?1:n>=12?.86:n>=10?.92:n>=8?1:n>=6?1.06:1.12;
+const tagZ=n=>n===1?1.35:n>=12?.86:n>=10?.92:n>=8?1:n>=6?1.06:1.12;
 /** CSS ของป้าย (ใช้ทั้งตอนวัดใน Shadow DOM และในหน้า Print) */
 function tagCSS(gs,n){const [c,r]=TAG_GRID[n]||TAG_GRID[8],z=tagZ(n),px=v=>(v*z).toFixed(1)+'px';
   return `.pg{display:grid;grid-template-columns:repeat(${c},minmax(0,1fr));grid-template-rows:repeat(${r},minmax(${(279/r).toFixed(2)}mm,auto));width:194mm;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}
-   .fl{column-count:2;column-gap:0;width:194mm}.fl .tg{display:block;width:100%;break-inside:avoid;page-break-inside:avoid}
+   .fl{width:194mm}.fl .tg{display:block;width:100%;break-inside:avoid;page-break-inside:avoid;margin-bottom:-1px}
    .tg{box-sizing:border-box;border:1px dashed #8a94a3;margin:0 -1px -1px 0;padding:2.4mm 2.8mm;min-width:0;font-family:Kanit,Tahoma,sans-serif;color:#111;font-size:${px(9.5)};line-height:1.28}
    .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;border-bottom:2px solid #F37021;padding-bottom:1px}.gk{display:flex;align-items:baseline;gap:4px;min-width:0}.gk small{font-size:${px(9)};color:#555}
    .gk b{font-size:${px(18)};font-weight:600;color:#0F2A4A;line-height:1.15;overflow-wrap:anywhere}.gk.x b{color:#B42318;font-size:${px(13)}}.hr{flex:none;text-align:right;font-size:${px(8.5)};color:#333}.hr em{font-style:normal;color:#B4500F}
@@ -8733,7 +8746,7 @@ const tagHTML=({g,rows,i,n:nn})=>`<div class="tg"><div class="hd"><div class="gk
       <td class="c1"><b>${esc(x.c1||'-')}</b>${x.c1s?`<small>${esc(x.c1s)}</small>`:''}</td><td class="ds-c"><span class="ds">${esc(x.desc||'-')}</span>${x.mat?`<small>${esc(x.mat)}</small>`:''}${x.note?`<i>${esc(x.note)}</i>`:''}</td>
       <td class="bt">${esc(x.batch||'-')}</td><td class="n"><b>${esc(x.qty)}</b>${x.qs?`<small>${esc(x.qs)}</small>`:''}</td></tr>`).join('')}</tbody></table></div>`;
 /** แบ่งแถวลงป้าย: วัดความสูงจริงใน Shadow DOM (ฟอนต์ / ความกว้างเดียวกับตอน Print) · แถวเกินช่อง → ป้ายต่อ (หัวซ้ำ "ป้าย 2/2") */
-function tagCells(gs,n){const fit=n===1,[c,r]=fit?[2,1]:TAG_GRID[n]||TAG_GRID[8],out=[],host=document.createElement('div'),base=9.5*tagZ(n);
+function tagCells(gs,n){const fit=n===1,[c,r]=fit?[1,1]:TAG_GRID[n]||TAG_GRID[8],out=[],host=document.createElement('div'),base=9.5*tagZ(n);
   host.style.cssText=`position:fixed;left:-10000px;top:0;width:${(194/c).toFixed(2)}mm;visibility:hidden;pointer-events:none`;document.body.appendChild(host);
   try{const sh=host.attachShadow({mode:'open'});
     gs.forEach(g=>{delete g.fs;delete g.wr;
