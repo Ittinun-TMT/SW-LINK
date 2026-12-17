@@ -3999,6 +3999,29 @@ body.phone .gal-gc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar
 .nwp-loc span.nwg-ot{opacity:.45}.nwp-loc span.nwg-pk b{color:var(--o5)}
 @media(max-width:560px){.nwg-h,.nwg-bd,.nwg-f{padding-left:14px;padding-right:14px}.nwg-f .btn{flex:1}}
 
+/* ===== Night-Prep · WH Plan ใหม่ (ลูกค้า / สาขา · รายการ · จุดรวม · 17 ธ.ค. 2569) · prefix nhp- ===== */
+.nhp-pb{white-space:nowrap}
+.nhp-sum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin-bottom:14px}
+.nhp-sl{font-size:calc(12.5px*var(--fz,1));color:var(--muted)}
+.nhp-ch{display:flex;flex-wrap:wrap;gap:8px}
+.nhp-c{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:0 8px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer;text-align:left}
+.nhp-c span{font-size:calc(13px*var(--fz,1));color:var(--text);font-weight:500}.nhp-c b{font-size:calc(16px*var(--fz,1));color:var(--n8)}.nhp-c small{grid-column:1/-1;font-size:calc(11.5px*var(--fz,1));color:var(--muted)}
+.nhp-c.on{border-color:var(--n5);background:var(--n1)}.nhp-c.no span{color:var(--sx-stop)}
+.nhp-day{margin-bottom:16px}
+.nhp-w{padding:0;overflow-x:auto}
+.nhp-t{width:100%;border-collapse:collapse;font-size:calc(13px*var(--fz,1));min-width:1100px}
+.nhp-t th{position:sticky;top:0;background:#F4F7FB;font-size:calc(12px*var(--fz,1));font-weight:500;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.nhp-t td{padding:6px 10px;border-bottom:1px solid var(--line2,#EEF1F5);vertical-align:top;color:var(--text)}
+.nhp-t tbody tr:first-child td{border-top:1px solid var(--line)}
+.nhp-t td small{display:block;font-size:calc(11.5px*var(--fz,1));color:var(--muted)}
+.nhp-t .nhp-r{text-align:right;white-space:nowrap}
+.nhp-no{color:var(--muted);text-align:center;width:28px}
+.nhp-br{min-width:190px;border-right:1px solid var(--line2,#EEF1F5)}.nhp-br b{display:block;font-size:calc(14px*var(--fz,1));color:var(--n8)}.nhp-br span{display:block}.nhp-br em{display:block;font-style:normal;font-size:calc(12px*var(--fz,1));color:var(--sx-att);margin-top:3px}
+.nhp-pt{text-align:center;vertical-align:middle!important;background:#FFF6EE;min-width:84px}.nhp-pt b{font-size:calc(15px*var(--fz,1));color:var(--n8)}
+.nhp-pt.no{background:var(--sx-stop1,#FDECEC)}.nhp-pt.no b{font-size:calc(13px*var(--fz,1));color:var(--sx-stop)}
+.nhp-vh{text-align:center;vertical-align:middle!important;min-width:90px;border-right:1px solid var(--line2,#EEF1F5)}.nhp-vh b{display:block}
+.nhp-do,.nhp-m{white-space:nowrap}.nhp-e{color:var(--sx-stop)}
+
 </style>
 </head>
 <body>
@@ -4280,6 +4303,7 @@ body.phone .gal-gc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar
       <section class="page" id="p-nl"><div id="npList"></div></section>
       <section class="page" id="p-ns"><div id="npSap"></div></section>
       <section class="page" id="p-no"><div id="npOv"></div></section>
+      <section class="page" id="p-nh"><div id="npHaul"></div></section>
       <section class="page" id="p-nw"><div id="npPlan"></div></section>
       <section class="page" id="p-gr"><div id="galReq"></div></section>
       <section class="page" id="p-gs"><div id="galStock"></div></section>
@@ -5818,14 +5842,15 @@ function gas(action,data={}){if(typeof GAS_URL==='undefined'||!GAS_URL)return Pr
 
 /* ================= nav / shell ================= */
 let curView='sv';
-const PAGES={no:['Overview','Night-Prep · จุดรวมและประเภทรถของแต่ละสาขา'],nw:['WH Plan','Night-Prep · Stock สินค้า → Gate / กอง ของแต่ละสาขา · Print ใบจัดเตรียม'],nm:['แจ้งเตรียมสินค้า','Night-Prep · แจ้งเตรียม (วันที่ขึ้น / วันที่ส่ง / ลูกค้า / สาขา / DO) → WH เตรียม + ติ๊ก Print'],ns:['Center SAP','Night-Prep · วางข้อมูล DO จาก SAP (รายการ / Sloc / Batch) → จำคู่กับ DO ในใบแจ้ง · แก้ Sloc ว่าง → WH แต่ละส่วนงานรู้ว่ามีงานอะไร'],nl:['งานเตรียม (WH)','Night-Prep · วันที่ขึ้น → ลูกค้า + สาขา · ทุกส่วนงานติ๊ก Print เรียบร้อย / ไม่มีงาน · รายการ SAP · คัดลอก DO'],gr:['ขอ PR/PO','งานจ้างชุบ · กรอก SO + รายการ แล้วส่งให้ Service Stock เปิด PR/PO ใน SAP'],gs:['คิวเปิด PR/PO','Service Stock · ใส่ PR / PO จาก SAP + ข้อมูลส่งชุบ แล้วกดส่งชุบ'],
+const PAGES={no:['Overview','Night-Prep · จุดรวมและประเภทรถของแต่ละสาขา'],nh:['WH Plan','Night-Prep · แต่ละลูกค้า / สาขามีรายการอะไร · จุดรวมที่ส่วนงานไหน · Print A4 แนวนอน'],nw:['WH Operation','Night-Prep · Stock สินค้า → Gate / กอง ของแต่ละสาขา · Print ป้ายจัดเตรียม'],nm:['แจ้งเตรียมสินค้า','Night-Prep · แจ้งเตรียม (วันที่ขึ้น / วันที่ส่ง / ลูกค้า / สาขา / DO) → WH เตรียม + ติ๊ก Print'],ns:['Center SAP','Night-Prep · วางข้อมูล DO จาก SAP (รายการ / Sloc / Batch) → จำคู่กับ DO ในใบแจ้ง · แก้ Sloc ว่าง → WH แต่ละส่วนงานรู้ว่ามีงานอะไร'],nl:['งานเตรียม (WH)','Night-Prep · วันที่ขึ้น → ลูกค้า + สาขา · ทุกส่วนงานติ๊ก Print เรียบร้อย / ไม่มีงาน · รายการ SAP · คัดลอก DO'],gr:['ขอ PR/PO','งานจ้างชุบ · กรอก SO + รายการ แล้วส่งให้ Service Stock เปิด PR/PO ใน SAP'],gs:['คิวเปิด PR/PO','Service Stock · ใส่ PR / PO จาก SAP + ข้อมูลส่งชุบ แล้วกดส่งชุบ'],
   gp:['Print ใบงาน','Special-Ops · เลือกงานแยกตาม Gate / ทีม → Print ป้ายเล็กตัดแบ่ง (เลือก 4–12 ป้ายต่อหน้า) หรือตารางรวมต่อ Gate / ทีม'],gl:['ติดตามงานจ้างชุบ','Special-Ops · ขอ PR/PO → โอน SO & QI → WH เตรียมเสร็จ → Pick เรียบร้อย → รอเข้าคลัง / ส่งตรง'],gt:['ระบุ Gate','Material ที่ยังไม่มี Gate / ทีม ในชีท Mat.Gate — WH ที่ดูแล Sloc ระบุให้'],sv:['สร้างใบสั่งงาน','บันทึกข้อมูลจาก SAP แล้วส่งให้ QA / Warehouse'],qa:['QA คัดสภาพ','ตรวจสภาพสินค้าก่อนส่ง Warehouse จัดเตรียม'],wh:['Warehouse','จัดเตรียมตามเลขที่เอกสาร · บันทึกผลและแนบรูป'],tk:['ติดตามงาน','สถานะใบสั่งงานทุกขั้นตอน'],us:['ผู้ใช้งาน','จัดการผู้ใช้และบทบาท'],cf:['ข้อมูล Config','ผู้ใช้ ลูกค้า สินค้า โรงงาน ค่าตั้งค่า · อัปโหลดจาก Excel หรือแก้ในหน้าเว็บ · ย้ายงานเก่าไปคลัง'],db:['สรุปภาพรวม','ระยะเวลาแต่ละช่วง · งานล่าช้า · No stock / QA ไม่ผ่าน แยกตามทีมและโรงงาน']};
 /** เมนูตั้งค่าระบบ — ใช้ร่วมทุก Project (สิทธิ์ users / config = ADMIN) */
 const navSet=()=>[{v:'us',g:'s',t:'ผู้ใช้งาน',ic:'us',show:has('users')},{v:'cf',g:'s',t:'ข้อมูล Config',ic:'cf_cfg',show:has('config')}];
 function navDefs(){if(PROJ==='p3')return [
   {v:'nm',g:'w',t:tpUser()?'Urgent':'แจ้งเตรียม',ic:'doc',show:npSV(),n:()=>NJ.filter(j=>j.byEmp===ME.emp&&npTabOk('up',j)).length||''},
   {v:'nl',g:'w',t:'งานเตรียม (WH)',ic:'wh',show:npWhPage(),n:()=>npUndone(NJ.filter(j=>npTabOk('up',j)))||''},
-  {v:'nw',g:'w',t:'WH Plan',ic:'wh',show:npPlanUser()},
+  {v:'nh',g:'w',t:'WH Plan',ic:'doc',show:npHaulUser()},
+  {v:'nw',g:'w',t:'WH Operation',ic:'wh',show:npPlanUser()},
   {v:'ns',g:'w',t:'Center SAP',ic:'tk',show:npSapUser(),n:()=>(npWaitDos().size+npBlankN())||''},
   {v:'no',g:'r',t:'Overview',ic:'db',show:true,n:()=>npSapUser()?npOvWait()||'':''},...navSet()].filter(x=>x.show);
   if(PROJ==='p2')return [
@@ -5873,7 +5898,7 @@ $('#hamb').onclick=()=>document.body.classList.add('navopen');
 $('#sync').onclick=()=>refresh(false);$('#btnRefresh').onclick=()=>refresh(false);
 $('#bellBtn').onclick=e=>{e.stopPropagation();renderBell();$('#bellPanel').classList.toggle('on')};
 document.addEventListener('click',e=>{if(!e.target.closest('#bellPanel,#bellBtn'))$('#bellPanel').classList.remove('on')});
-function renderView(){if(!ME)return;if(curView==='no')renderNpOv();if(curView==='nw')renderNpPlan();if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='ns')renderNpSap();if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='gp')renderGalPrint();if(curView==='sv')renderSV();if(curView==='qa')renderQA();if(curView==='wh')renderWH();if(curView==='tk')renderTK();if(curView==='us')renderUsers();if(curView==='gt')renderGT();if(curView==='cf')renderCfg();if(curView==='db')renderDash();renderDock();renderCounts()}
+function renderView(){if(!ME)return;if(curView==='no')renderNpOv();if(curView==='nh')renderNpHaul();if(curView==='nw')renderNpPlan();if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='ns')renderNpSap();if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='gp')renderGalPrint();if(curView==='sv')renderSV();if(curView==='qa')renderQA();if(curView==='wh')renderWH();if(curView==='tk')renderTK();if(curView==='us')renderUsers();if(curView==='gt')renderGT();if(curView==='cf')renderCfg();if(curView==='db')renderDash();renderDock();renderCounts()}
 function afterSync(){renderCounts();if(curView==='gt')renderGT();if(curView==='sv')renderSum();if(curView==='qa')renderQA(true);if(curView==='wh')renderWH(true);if(curView==='tk')renderTK(true);if(curView==='db')renderDash(true);if($('#drawer').classList.contains('on')&&DRDOC)openDetail(DRDOC)}
 function renderCounts(){if(!ME)return;const t=todayISO();
   {const pg=$('#pnGt');if(pg){const n=gtShow()?gtOpenN():0;pg.textContent=n||'';pg.hidden=!n}}
@@ -7898,7 +7923,7 @@ async function npApi(a,d={}){for(let i=0;;i++){try{return await api1(a,d,null,NP
 function npLoad(silent){if(!ME||!(hubOK()||tpUser()))return Promise.resolve();if(NP_LOADING)return NP_LOADING;
   NP_LOADING=(async()=>{try{const j=await npApi('npList',{days:60});NJ=(j.jobs||[]).map(npFix);npSapSet(j.sapRows||[],true);NPT=new Map((j.points||[]).map(x=>[x.load+'|'+x.key,x]));NFAC=j.fac||[];NSC=j.scope===undefined?null:j.scope;NCANSAP=!!j.canSap;NP_AT=Date.now();npAfter()}
     catch(e){if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}finally{NP_LOADING=null}})();return NP_LOADING}
-function npAfter(){if(PROJ==='p3'&&ME){renderCounts();if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='ns')renderNpSap();if(curView==='no')renderNpOv();if(curView==='nw')renderNpPlan()}
+function npAfter(){if(PROJ==='p3'&&ME){renderCounts();if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='ns')renderNpSap();if(curView==='no')renderNpOv();if(curView==='nw')renderNpPlan();if(curView==='nh')renderNpHaul()}
   const c=$('#hbGrid [data-proj=p3] .hb-st');if(c)c.innerHTML=npHubStats().map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}
 function npHubStats(){if(!NP_AT)return [['—','สั่งงานวันนี้'],['—','สาขา'],['—','DO']];const t=NJ.filter(j=>j.orderDate===todayISO());   // ยึดวันที่สั่งงาน (16 ธ.ค. 2569)
   return [[t.length,'สั่งงานวันนี้'],[npBranchN(t),'สาขา'],[npDoN(t),'DO']]}
@@ -8131,7 +8156,70 @@ async function npOvPick(v,el){if(NOVB)return;const p=v.lastIndexOf('|'),x=NOV[+v
   try{const r=await npApi('npPoint',{load:x.d,cust:x.b.cust,branch:x.b.branch,sec}),k=x.d+'|'+x.b.k;
     if(r.point)NPT.set(k,r.point);else NPT.delete(k);toast(sec?`จุดรวม ${esc(label)} = ${esc(sec)}`:`ยกเลิกจุดรวม ${esc(label)}`,'okk');renderCounts()}
   catch(e){toast(esc(e.message),'bad')}finally{NOVB=false;renderNpOv()}}
-/* ================= WH Plan (16 ธ.ค. 2569 · ผู้ใช้สั่ง · night-prep 1.7.0) =================
+/* ================= WH Plan (ใหม่ · 17 ธ.ค. 2569 · ผู้ใช้สั่ง: แต่ละลูกค้า / สาขามีรายการอะไร · จุดรวมที่ไหน · ตาราง A4 แนวนอน) =================
+ * หน้า nh · ยึดวันที่สั่งงาน (แถบร่วม npDb · prefix nh) · สาขา = วันที่ขึ้น + ลูกค้า + สาขา (npBranches) · จุดรวม = ส่วนงานจาก Overview (npPtSec · npOvBr = น้ำหนัก / ประเภทรถ)
+ * กรองจุดรวม NHP ('' ทั้งหมด · '-' ยังไม่ระบุ · ชื่อส่วนงาน) · เรียง วันที่ขึ้น → จุดรวม → น้ำหนักมาก · เมนู WH Operation (nw) = หน้าเดิม (Stock → Gate / กอง) */
+let NHP='';
+const npHaulUser=()=>!!ME&&!isPhone()&&(ME.group==='WH'||ME.role==='ADMIN'||npSapUser());
+function nhData(){const D=npD(),q=($('#nhQ')||{value:''}).value.trim(),ql=q.toLowerCase(),byL=new Map(),S=npSecs();
+  const hit=j=>!q||npMatch(j,q)||(j.dos||[]).some(d=>(NSAP.get(d)||[]).some(l=>[l.mat,l.desc,l.batch,l.sloc].some(x=>String(x||'').toLowerCase().includes(ql))));
+  NJ.filter(j=>j.orderDate===D&&hit(j)).forEach(j=>{if(!byL.has(j.loadDate))byL.set(j.loadDate,[]);byL.get(j.loadDate).push(j)});
+  const all=[...byL].sort((a,b)=>a[0].localeCompare(b[0])).flatMap(([d,js])=>npBranches(js).map(b=>{const o=npOvBr(d,b),sec=npPtSec(o.pt),v=o.lines?npVeh(o.w):null;
+    const ls=b.dos.flatMap(x=>(NSAP.get(x)||[]).map(l=>Object.assign({},l,{do:x,sec:npSl2f(l.sloc)})));
+    return {d,b,o,sec,v,ls,rm:o.pt&&o.pt.remark||'',jr:[...new Set(b.ls.map(j=>j.remark).filter(Boolean))],key:d+'|'+b.k}}))
+    .sort((a,c)=>a.d.localeCompare(c.d)||(a.sec?0:1)-(c.sec?0:1)||S.indexOf(a.sec)-S.indexOf(c.sec)||c.o.w-a.o.w||a.b.cust.localeCompare(c.b.cust,'th'));
+  const ok=x=>!NHP||(NHP==='-'?!x.sec:x.sec===NHP);
+  return {all,ls:all.filter(ok)}}
+/** สรุปต่อจุดรวม: [[ชื่อ, สาขา, น้ำหนัก]] · '-' = ยังไม่ระบุ */
+function nhSum(all){const m=new Map();all.forEach(x=>{const k=x.sec||'-';if(!m.has(k))m.set(k,{n:0,w:0});const o=m.get(k);o.n++;o.w+=x.o.w});
+  const S=npSecs();return [...m].sort((a,b)=>(a[0]==='-')-(b[0]==='-')||S.indexOf(a[0])-S.indexOf(b[0]))}
+/** แถวตาราง 1 สาขา (ใช้ทั้งหน้าจอและ Print) · คอลัมน์สาขา / จุดรวม / รถ ใช้ rowspan */
+function nhRows(x,i,pr){const b=x.b,n=Math.max(1,x.ls.length),rs=` rowspan="${n}"`,rm=[...x.jr.map(r=>'ผู้แจ้ง: '+r),...(x.rm?['Overview: '+x.rm]:[])];
+  const head=`<td${rs} class="nhp-no">${i+1}</td><td${rs} class="nhp-br"><b>${esc(b.cust)}</b>${b.branch?`<span>${esc(b.branch)}</span>`:''}<small>DO ${b.dos.length} ใบ · ${x.ls.length} รายการ${pr?'':' · ขึ้น '+esc(fmtD(x.d))}</small>${rm.length?`<em>${rm.map(esc).join('<br>')}</em>`:''}</td>
+    <td${rs} class="nhp-pt${x.sec?'':' no'}">${x.sec?`<b>${esc(x.sec)}</b>`:'<b>ยังไม่ระบุ</b>'}</td><td${rs} class="nhp-vh">${x.v?`<b>${esc(x.v[1])}</b><small>${npKg(x.o.w)} กก.</small>`:'<small>รอ SAP</small>'}</td>`;
+  if(!x.ls.length)return `<tbody class="nhp-tb"><tr>${head}<td colspan="7" class="nhp-e">${x.b.dos.length?`ยังไม่มีข้อมูล SAP (DO ${x.b.dos.map(esc).join(', ')})`:'ไม่มี DO'}</td></tr></tbody>`;
+  return `<tbody class="nhp-tb">${x.ls.map((l,k)=>`<tr>${k?'':head}<td class="nhp-do">${esc(l.do)}</td><td class="nhp-m">${esc(l.mat)}</td><td>${esc(l.desc)}</td><td>${esc(l.batch||'-')}</td><td class="nhp-r"><b>${esc(l.qty||'')}</b></td><td class="nhp-r">${l.wt?npKg(npWt(l.wt)):'-'}</td><td>${esc(l.sloc||'-')}${l.sec?`<small>${esc(l.sec)}</small>`:''}</td></tr>`).join('')}</tbody>`}
+const NH_TH='<thead><tr><th>#</th><th>ลูกค้า · สาขา</th><th>จุดรวม</th><th>รถ · น้ำหนัก</th><th>DO</th><th>Material</th><th>Description</th><th>Batch</th><th class="nhp-r">จำนวน</th><th class="nhp-r">น้ำหนัก (กก.)</th><th>Sloc</th></tr></thead>';
+function renderNpHaul(){const box=$('#npHaul');if(!box||!ME)return;
+  if(box.dataset.k!==ME.emp){box.dataset.k=ME.emp;NHP='';
+    box.innerHTML=`${npDbHTML('nh','nhQ','ค้นหา ลูกค้า / สาขา / DO / Material / Sloc','<button type="button" class="btn pri nhp-pb" id="nhPr">🖨 Print A4 แนวนอน</button>')}
+     <div class="card nhp-sum fx" style="--i:1"><span class="nhp-sl">จุดรวม</span><div class="nhp-ch" id="nhCh"></div></div>
+     <div id="nhDocs"></div><p class="hint gal-foot" id="nhFoot"></p>`;
+    npDbBind('nh','nhQ',()=>renderNpHaul());
+    $('#nhCh').onclick=e=>{const b=e.target.closest('[data-pt]');if(b){NHP=b.dataset.pt;renderNpHaul()}};
+    $('#nhPr').onclick=()=>nhPrint()}
+  const D=npD(),{all,ls}=nhData(),q=$('#nhQ').value.trim();
+  npDbFill('nh',d=>npBranches(NJ.filter(j=>j.orderDate===d)).length);
+  const sm=nhSum(all),tw=all.reduce((a,x)=>a+x.o.w,0);
+  $('#nhCh').innerHTML=`<button type="button" class="nhp-c${!NHP?' on':''}" data-pt=""><span>ทั้งหมด</span><b>${all.length}</b><small>${npKg(tw)} กก.</small></button>`+sm.map(([k,o])=>`<button type="button" class="nhp-c${NHP===k?' on':''}${k==='-'?' no':''}" data-pt="${esc(k)}"><span>${k==='-'?'ยังไม่ระบุ':esc(k)}</span><b>${o.n}</b><small>${npKg(o.w)} กก.</small></button>`).join('');
+  $('#nhPr').disabled=!ls.length;
+  let html='';
+  if(!NP_AT)html='<div class="card np-empty">กำลังโหลด…</div>';
+  else if(!ls.length)html=`<div class="card np-empty">${q||NHP?'ไม่พบสาขาที่ตรงกับตัวกรอง':`ไม่มีรายการ${esc(npOdL(D))}`}</div>`;
+  else{const g=new Map();ls.forEach(x=>{if(!g.has(x.d))g.set(x.d,[]);g.get(x.d).push(x)});let i=0;
+    html=[...g].map(([d,xs])=>`<section class="nhp-day"><header class="np-gh"><b>ขึ้น ${esc(npDayL(d))}</b><span>${xs.length} สาขา · ${npKg(xs.reduce((a,x)=>a+x.o.w,0))} กก.</span></header>
+      <div class="card nhp-w"><table class="nhp-t">${NH_TH}${xs.map(x=>nhRows(x,i++,true)).join('')}</table></div></section>`).join('')}
+  $('#nhDocs').innerHTML=html;
+  $('#nhFoot').textContent=ls.length?`${ls.length} สาขา · ${ls.reduce((a,x)=>a+x.ls.length,0)} รายการ · จุดรวมตั้งที่หน้า Overview (Center) · เรียง วันที่ขึ้น → จุดรวม → น้ำหนักมาก`:''}
+function nhPrintHTML(){const {ls}=nhData(),now=new Date().toLocaleString('th-TH'),g=new Map();ls.forEach(x=>{if(!g.has(x.d))g.set(x.d,[]);g.get(x.d).push(x)});
+  const sm=nhSum(ls);let i=0;
+  const pages=[...g].map(([d,xs])=>`<section class="pg"><div class="hd"><div><div class="k">WH Plan · แผนจัดเตรียมรายสาขา · ${esc(npOdL(npD()))}</div><h1>ขึ้น ${esc(npDayL(d))}</h1>
+      <div class="sm">${nhSum(xs).map(([k,o])=>`<span class="${k==='-'?'no':''}"><b>${k==='-'?'ยังไม่ระบุจุดรวม':esc(k)}</b> ${o.n} สาขา · ${npKg(o.w)} กก.</span>`).join('')}</div></div>
+      <div class="r">${xs.length} สาขา · ${xs.reduce((a,x)=>a+x.ls.length,0)} รายการ<br>${npKg(xs.reduce((a,x)=>a+x.o.w,0))} กก.${NHP?`<br>จุดรวม: ${NHP==='-'?'ยังไม่ระบุ':esc(NHP)}`:''}<br><small>พิมพ์โดย ${esc(ME.nickname||ME.emp)} · ${esc(now)}</small></div></div>
+    <table class="nhp-t">${NH_TH}${xs.map(x=>nhRows(x,i++,true)).join('')}</table></section>`).join('');
+  return `<!doctype html><html><head><meta charset="utf-8"><title>WH Plan ${esc(fmtD(npD()))}</title><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet"><style>@page{size:A4 landscape;margin:8mm}
+   body{font-family:Kanit,Tahoma,sans-serif;font-size:9.5px;color:#111;margin:0}.pg{page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}
+   .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid #F37021;padding-bottom:5px;margin-bottom:6px}.k{font-size:9px;color:#555}h1{margin:0;font-size:17px;color:#0F2A4A;font-weight:600}
+   .sm{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:3px}.sm span{border:1px solid #c3cbd7;border-radius:4px;padding:1px 6px;font-size:9px}.sm span b{color:#0F2A4A}.sm span.no{border-color:#E4A0A0;color:#9B2C2C}
+   .r{text-align:right;font-size:10px;line-height:1.45;flex:none}.r small{color:#555;font-size:8.5px}
+   table{width:100%;border-collapse:collapse;border:1px solid #8f9bad}th{background:#EEF3FA;font-weight:500;font-size:8.5px;text-align:left;border:1px solid #8f9bad;padding:3px 4px;white-space:nowrap}
+   td{border:1px solid #c3cbd7;padding:2px 4px;vertical-align:top;overflow-wrap:anywhere}tbody{page-break-inside:avoid;break-inside:avoid}tbody tr:first-child td{border-top:1.5px solid #8f9bad}
+   td small{display:block;color:#555;font-size:8px}.nhp-r{text-align:right;white-space:nowrap}.nhp-no{text-align:center;color:#555;width:16px}.nhp-br{width:150px}.nhp-br b{display:block;font-size:10.5px}.nhp-br span{display:block}.nhp-br em{display:block;font-style:normal;font-size:8px;color:#B4500F;margin-top:2px}
+   .nhp-pt{width:58px;text-align:center;vertical-align:middle;background:#FFF6EE}.nhp-pt b{font-size:12px;color:#0F2A4A}.nhp-pt.no{background:#FDF0F0}.nhp-pt.no b{font-size:9px;color:#9B2C2C}
+   .nhp-vh{width:58px;text-align:center;vertical-align:middle}.nhp-vh b{font-size:10.5px}.nhp-do,.nhp-m{white-space:nowrap}.nhp-e{color:#9B2C2C}</style></head><body>${pages}</body></html>`}
+function nhPrint(){const {ls}=nhData();if(!ls.length)return toast('ไม่มีสาขาให้ Print','wh');printDoc(nhPrintHTML());toast(`กำลัง Print WH Plan ${ls.length} สาขา (A4 แนวนอน)`,'ok')}
+
+/* ================= WH Operation (เดิมชื่อ WH Plan · 16 ธ.ค. 2569 · ผู้ใช้สั่ง · night-prep 1.7.0 · เปลี่ยนชื่อ 17 ธ.ค. 2569) =================
  * WH (คอม) / ADMIN: อัปโหลด Stock สินค้า (วางจาก Excel: Material Code · Description · Batch · จำนวนรวม · Gate · กองที่ · แทนที่เฉพาะ Gate ที่อยู่ในข้อมูล)
  * รายการของสาขา (วันที่สั่งงานที่เลือก · ข้อมูล SAP ของ Center) จับคู่ Stock ด้วย Material + Batch → Gate / กอง · Batch ไม่ตรง / SAP ไม่มี Batch → แสดงทุกตำแหน่งของ Material (เตือน)
  * Print = 1 แผ่นต่อสาขา (A4 แนวนอน · แบบใบจัดเตรียม) · เลือกได้หลายสาขา · กรองตามส่วนงาน (NWSEC) · CSS prefix nwp- */
@@ -8167,6 +8255,9 @@ function nwRec(x){const fx=new Map(),out=new Map(),cmp=(a,b)=>{for(let i=0;i<a.l
       :cov>1?`Gate นี้มีรายการหลาย Gate ของสาขานี้อีก ${cov-1} รายการ · ของพอ (${fmtN(g.qty)})`:`ของพอใน Gate เดียว (${fmtN(g.qty)})`;
     out.set(nwLK(x,l),{gate:g.gate,why,en});fx.set(g.gate,n+1);pend=pend.filter(o=>o!==l)}
   return out}
+/** รูปแบบ Gate + กอง (ผู้ใช้กำหนด 17 ธ.ค. 2569): Gate เดียวกันคนละกอง = "03-2 (กอง 1,2,3)" · rs = แถว Stock */
+const nwGP=g=>g.gate+(g.piles.some(p=>p&&p!=='-')?` (กอง ${g.piles.join(',')})`:'');
+const nwGPs=rs=>nwGates({loc:{rs}}).map(nwGP);
 /** Gate ที่เลือกไว้ (ยังมีอยู่ใน Stock) หรือ '' */
 const nwPicked=(x,l)=>{const v=nwGsMap().get(nwLK(x,l));return v!=null&&nwGates(l).some(g=>g.gate===v)?v:''};
 /** แถว Stock ที่ใช้ Print: หลาย Gate = เฉพาะ Gate ที่เลือก (ยังไม่เลือก = แนะนำ) */
@@ -8180,7 +8271,7 @@ function nwGsOpen(keys,onOk,all){const xs=nwBranches().filter(x=>keys.includes(x
   let br='';const body=its.map((it,i)=>{const {x,l,rec}=it,cur=nwPicked(x,l)||(rec&&rec.gate),b=x.b,h=br!==x.key?(br=x.key,`<h4 class="nwg-br">${esc(b.cust)}${b.branch?' · '+esc(b.branch):''} <small>ขึ้น ${esc(fmtD(x.d))}</small></h4>`):'';
     return h+`<div class="nwg-it" data-i="${i}"><div class="nwg-l"><b>${esc(l.desc||l.mat)}</b><small>${esc(l.mat)} · Batch ${esc(l.batch||'-')} · DO ${esc(l.do)} · ต้องการ <b>${esc(l.qty||'-')}</b></small></div>
       <div class="nwg-op">${nwGates(l).map(g=>{const r=rec&&rec.gate===g.gate,lack=nwNum(l.qty)>0&&g.qty<nwNum(l.qty);
-        return `<label class="nwg-o${r?' rec':''}"><input type="radio" name="nwg${i}" value="${esc(g.gate)}"${cur===g.gate?' checked':''}><span class="nwg-g">Gate <b>${esc(g.gate)}</b></span><span class="nwg-d">กอง ${g.piles.map(esc).join(', ')} · Stock <b class="${lack?'nwg-lk':''}">${fmtN(g.qty)}</b>${l.loc.k!=='ok'?` · Batch ${g.batches.map(esc).join(', ')}`:''}${lack?' · ไม่พอ':''}</span>${r?`<em>★ แนะนำ · ${esc(rec.why)}</em>`:''}</label>`}).join('')}</div></div>`}).join('');
+        return `<label class="nwg-o${r?' rec':''}"><input type="radio" name="nwg${i}" value="${esc(g.gate)}"${cur===g.gate?' checked':''}><span class="nwg-g">Gate <b>${esc(g.gate)}</b> (กอง ${g.piles.map(esc).join(',')})</span><span class="nwg-d">Stock <b class="${lack?'nwg-lk':''}">${fmtN(g.qty)}</b>${l.loc.k!=='ok'?` · Batch ${g.batches.map(esc).join(', ')}`:''}${lack?' · ไม่พอ':''}</span>${r?`<em>★ แนะนำ · ${esc(rec.why)}</em>`:''}</label>`}).join('')}</div></div>`}).join('');
   $('#modal').className='modal form nwg';
   $('#modal').innerHTML=`<div class="nwg-h"><h3>เลือก Gate ที่จะไปเตรียม</h3><p>${its.length} รายการมีของมากกว่า 1 Gate · ★ = Gate ที่แนะนำ (ไม่ต้องย้ายของมารวมกัน · ใช้ Gate ที่สาขานี้ต้องไปอยู่แล้ว · ของพอ)</p></div>
     <div class="nwg-bd">${body}</div><div class="nwg-f"><button type="button" class="btn" id="nwgX">ยกเลิก</button><button type="button" class="btn ghost" id="nwgRec">ใช้ตามแนะนำทั้งหมด</button><button type="button" class="btn pri" id="nwgOk">${onOk?'ยืนยัน แล้ว Print':'บันทึกที่เลือก'}</button></div>`;
@@ -8242,10 +8333,10 @@ function renderNpPlan(){const box=$('#npPlan');if(!box||!ME)return;
     html=[...g].map(([d,xs])=>`<section class="nwp-day"><header class="np-gh"><b>ขึ้น ${esc(npDayL(d))}</b><span>${xs.length} สาขา</span></header>${xs.map(nwCard).join('')}</section>`).join('')}
   $('#nwDocs').innerHTML=html;
   const lt=all.reduce((a,x)=>a+x.ls.length,0),lf=all.reduce((a,x)=>a+x.ls.filter(l=>l.loc.rs.length).length,0);
-  $('#nwFoot').textContent=all.length?`${NWSEC?'ส่วนงาน '+NWSEC+' · ':''}${lt} รายการ · พบตำแหน่งใน Stock ${lf} · จับคู่ด้วย Material + Batch (Batch ไม่ตรง = แสดงทุกกองของ Material นั้น) · Print = 1 แผ่นต่อสาขา (A4 แนวนอน)`:''}
+  $('#nwFoot').textContent=all.length?`${NWSEC?'ส่วนงาน '+NWSEC+' · ':''}${lt} รายการ · พบตำแหน่งใน Stock ${lf} · จับคู่ด้วย Material + Batch (Batch ไม่ตรง = แสดงทุกกองของ Material นั้น) · Print = ป้ายต่อ Gate (หลาย Gate → เลือกก่อน Print)`:''}
 function nwCard(x){const b=x.b,label=b.cust+(b.branch?' · '+b.branch:''),on=NWSEL.has(x.key),f=x.ls.filter(l=>l.loc.rs.length).length,can=x.ls.length>0,ld=NSTK_ST==='load',rm=x.pt&&x.pt.remark||'',rec=nwRec(x);
   const rows=x.ls.map(l=>{const L=NW_LK[l.loc.k],mg=nwGates(l).length>1,pk=mg?nwPicked(x,l):'',rg=mg?(rec.get(nwLK(x,l))||{}).gate:'';
-    return `<tr class="${L[1]?'nwp-'+L[1]:''}"><td class="nwp-loc">${mg?`<button type="button" class="nwg-b${pk?' on':''}" data-gs="${esc(x.key)}">${pk?`✓ Gate ${esc(pk)}`:`⚑ ${nwGates(l).length} Gate · เลือก (แนะนำ ${esc(rg)})`}</button>`:''}${l.loc.rs.length?l.loc.rs.map(s=>`<span class="${mg&&String(s.gate)===(pk||rg)?'nwg-pk':mg?'nwg-ot':''}"><b>${esc(s.gate)}</b> · กอง ${esc(s.pile||'-')}${l.loc.k!=='ok'?` <small>Batch ${esc(s.batch||'-')}</small>`:''}</span>`).join(''):`<em>${ld?'กำลังโหลด…':'ไม่พบใน Stock'}</em>`}${l.loc.k!=='ok'&&l.loc.rs.length?`<small class="nwp-wn">${L[0]}</small>`:''}</td><td>${esc(l.mat)}</td><td>${esc(l.desc)}</td><td>${esc(l.batch||'-')}</td><td class="nwp-r">${esc(l.qty||'')}</td><td>${esc(l.sloc||'-')}${l.sec?`<small>${esc(l.sec)}</small>`:''}</td><td><button type="button" class="np-do w" data-do="${esc(l.do)}" title="คัดลอก DO">${esc(l.do)}</button></td></tr>`}).join('');
+    return `<tr class="${L[1]?'nwp-'+L[1]:''}"><td class="nwp-loc">${mg?`<button type="button" class="nwg-b${pk?' on':''}" data-gs="${esc(x.key)}">${pk?`✓ Gate ${esc(pk)}`:`⚑ ${nwGates(l).length} Gate · เลือก (แนะนำ ${esc(rg)})`}</button>`:''}${l.loc.rs.length?nwGates(l).map(g=>`<span class="${mg&&g.gate===(pk||rg)?'nwg-pk':mg?'nwg-ot':''}"><b>${esc(g.gate)}</b> (กอง ${g.piles.map(esc).join(',')})${l.loc.k!=='ok'?` <small>Batch ${g.batches.map(esc).join(', ')}</small>`:''}</span>`).join(''):`<em>${ld?'กำลังโหลด…':'ไม่พบใน Stock'}</em>`}${l.loc.k!=='ok'&&l.loc.rs.length?`<small class="nwp-wn">${L[0]}</small>`:''}</td><td>${esc(l.mat)}</td><td>${esc(l.desc)}</td><td>${esc(l.batch||'-')}</td><td class="nwp-r">${esc(l.qty||'')}</td><td>${esc(l.sloc||'-')}${l.sec?`<small>${esc(l.sec)}</small>`:''}</td><td><button type="button" class="np-do w" data-do="${esc(l.do)}" title="คัดลอก DO">${esc(l.do)}</button></td></tr>`}).join('');
   return `<article class="card nwp-br${on?' on':''}"><header class="nwp-bh"><label class="nwp-ck">${can?`<input type="checkbox" data-sel="${esc(x.key)}"${on?' checked':''} aria-label="เลือก ${esc(label)}">`:''}<span><b>${esc(label)}</b><small>DO ${b.dos.length} ใบ · ${x.ls.length} รายการ${NWSEC?' ('+esc(NWSEC)+')':''}${x.ls.length?` · พบตำแหน่ง ${f}/${x.ls.length}`:''}</small></span></label>${can?`<button type="button" class="btn sm" data-p1="${esc(x.key)}">🖨 Print สาขานี้</button>`:''}</header>
     ${rm?`<p class="nwp-rm">💬 ${esc(rm)}</p>`:''}${x.ls.length?`<div class="nwp-tw"><table class="nwp-t"><thead><tr><th>Gate · กอง</th><th>Material</th><th>Description</th><th>Batch</th><th class="nwp-r">จำนวน</th><th>Sloc</th><th>DO</th></tr></thead><tbody>${rows}</tbody></table></div>`
       :`<p class="nwp-e">${x.all.length?`ไม่มีรายการของส่วนงาน ${esc(NWSEC)}`:'ยังไม่มีข้อมูล SAP — รอ Center วาง'}</p>`}${x.noSap.length&&x.all.length?`<p class="nwp-e">รอ Center วาง SAP ${x.noSap.length} DO: ${x.noSap.map(esc).join(', ')}</p>`:''}</article>`}
@@ -8275,24 +8366,24 @@ const NW_PS={nb:['Batch ไม่ตรง','w'],nob:['SAP ไม่มี Batch
 /** ป้ายต่อสาขา (ลูกค้า + สาขา) · ส่วนงานที่เลือก */
 function nwSlips(keys){const xs=nwBranches().filter(x=>keys.includes(x.key)&&x.ls.length),now=new Date().toLocaleString('th-TH');
   return xs.map(x=>{const b=x.b,rm=x.pt&&x.pt.remark||'',jr=[...new Set(b.ls.map(j=>j.remark).filter(Boolean))];
-    const rec=nwRec(x),rows=x.ls.map((l,i)=>{const nt=NW_PS[l.loc.k],e=nwEff(x,l,rec);return `<tr><td>${i+1}</td><td class="g">${e.map(s=>esc(s.gate)).join('<br>')||'-'}</td><td class="g">${e.map(s=>esc(s.pile||'-')).join('<br>')||'-'}</td><td>${esc(l.mat)}</td><td>${esc(l.desc)}</td><td>${esc(l.batch||'-')}${l.loc.k==='nb'||l.loc.k==='nob'?'<small>Stock: '+e.map(s=>esc(s.batch||'-')).join(', ')+'</small>':''}</td><td class="n"><b>${esc(l.qty||'')}</b></td><td>${esc(l.sloc||'-')}</td><td>${esc(l.do)}</td><td class="${nt?nt[1]:''}">${nt?esc(nt[0]):''}</td><td></td></tr>`}).join('');
+    const rec=nwRec(x),rows=x.ls.map((l,i)=>{const nt=NW_PS[l.loc.k],e=nwEff(x,l,rec);return `<tr><td>${i+1}</td><td class="g">${nwGPs(e).map(esc).join('<br>')||'-'}</td><td>${esc(l.mat)}</td><td>${esc(l.desc)}</td><td>${esc(l.batch||'-')}${l.loc.k==='nb'||l.loc.k==='nob'?'<small>Stock: '+e.map(s=>esc(s.batch||'-')).join(', ')+'</small>':''}</td><td class="n"><b>${esc(l.qty||'')}</b></td><td>${esc(l.sloc||'-')}</td><td>${esc(l.do)}</td><td class="${nt?nt[1]:''}">${nt?esc(nt[0]):''}</td><td></td></tr>`}).join('');
     return {n:x.ls.length,s:['ผู้จัดเตรียม','ผู้ตรวจสอบ','ผู้รับสินค้า / คนขับ'],
-      h:`<div class="h"><div><div class="k">ใบจัดเตรียมสินค้า · WH Plan · ส่วนงาน <b>${esc(NWSEC||'ทุกส่วนงาน')}</b></div><div class="t">${esc(b.cust)}${b.branch?' · '+esc(b.branch):''}</div><div class="m">DO ${b.dos.length} ใบ: ${b.dos.map(esc).join(', ')}</div>${jr.length||rm?`<div class="m rm">${jr.length?'<b>Remark ผู้แจ้ง:</b> '+jr.map(esc).join(' · '):''}${rm&&jr.length?'<br>':''}${rm?'<b>Remark Overview:</b> '+esc(rm):''}</div>`:''}</div>
+      h:`<div class="h"><div><div class="k">ใบจัดเตรียมสินค้า · WH Operation · ส่วนงาน <b>${esc(NWSEC||'ทุกส่วนงาน')}</b></div><div class="t">${esc(b.cust)}${b.branch?' · '+esc(b.branch):''}</div><div class="m">DO ${b.dos.length} ใบ: ${b.dos.map(esc).join(', ')}</div>${jr.length||rm?`<div class="m rm">${jr.length?'<b>Remark ผู้แจ้ง:</b> '+jr.map(esc).join(' · '):''}${rm&&jr.length?'<br>':''}${rm?'<b>Remark Overview:</b> '+esc(rm):''}</div>`:''}</div>
         <div class="r">วันที่ขึ้น <b>${esc(fmtD(x.d))}</b><br>สั่งงาน ${esc(fmtD(npD()))} · แจ้งโดย ${esc([...new Set(b.ls.map(j=>j.by))].join(', '))}<br>พิมพ์โดย ${esc(ME.nickname)} · ${esc(now)}</div></div>`,
-      t:`<table><thead><tr><th>#</th><th>Gate</th><th>กอง</th><th>Material</th><th>Description</th><th>Batch</th><th class="n">จำนวน</th><th>Sloc</th><th>DO</th><th>หมายเหตุ</th><th style="width:52px">จ่ายจริง</th></tr></thead><tbody>${rows}</tbody></table>`}})}
+      t:`<table><thead><tr><th>#</th><th>Gate (กอง)</th><th>Material</th><th>Description</th><th>Batch</th><th class="n">จำนวน</th><th>Sloc</th><th>DO</th><th>หมายเหตุ</th><th style="width:52px">จ่ายจริง</th></tr></thead><tbody>${rows}</tbody></table>`}})}
 /** ป้ายเล็ก WH Plan: 1 ป้าย = 1 สาขา × 1 Gate (Gate เดียวกันคนละกอง = ป้ายเดียวกัน · หลาย Gate = Gate ที่เลือก / แนะนำ) */
 function nwTags(keys){return nwBranches().filter(x=>keys.includes(x.key)&&x.ls.length).flatMap(x=>{const b=x.b,m=new Map(),rec=nwRec(x);
   x.ls.forEach(l=>{const e=nwEff(x,l,rec),g=e.length?String(e[0].gate||''):'';if(!m.has(g))m.set(g,[]);m.get(g).push([l,e])});
   return [...m.entries()].sort((a,c)=>(a[0]?0:1)-(c[0]?0:1)||nwCmp(a[0],c[0])).map(([g,ls])=>{
     const rows=ls.sort((a,c)=>nwCmp((a[1][0]||{}).pile,(c[1][0]||{}).pile)).map(([l,e])=>{const nt=NW_PS[l.loc.k];
-      return {c1:[...new Set(e.map(s=>s.pile||'-'))].join(', ')||'-',desc:l.desc,mat:`${l.mat} · DO ${l.do}`,batch:l.batch,qty:l.qty||'',
+      return {c1:nwGPs(e).join(' ')||'-',desc:l.desc,mat:'',batch:l.batch,qty:l.qty||'',
         note:nt&&l.loc.k!=='none'?nt[0]+' · Stock: '+[...new Set(e.map(s=>s.batch||'-'))].join(', '):''}});
     return {big:g||'ไม่พบใน Stock',bl:g?'Gate':'',x:!g,top:`<b>${esc(b.cust)}</b>${b.branch?' · '+esc(b.branch):''}`,side:'ขึ้น <b>'+esc(fmtD(x.d))+'</b>',
-      sub:`${NWSEC?esc(NWSEC)+' · ':''}DO ${[...new Set(ls.map(([l])=>l.do))].map(esc).join(', ')}`,c1:'กอง',rows}})})}
-function nwPrintHTML(keys){const n=slipN('nw');return n?tagDoc('WH Plan '+fmtD(npD()),nwTags(keys),n):slipDoc('WH Plan '+fmtD(npD()),nwSlips(keys),0)}
+      sub:NWSEC?esc(NWSEC):'',c1:'Gate (กอง)',c1w:17,rows}})})}
+function nwPrintHTML(keys){const n=slipN('nw');return n?tagDoc('WH Operation '+fmtD(npD()),nwTags(keys),n):slipDoc('WH Operation '+fmtD(npD()),nwSlips(keys),0)}
 function nwPrint(keys){keys=keys||[...NWSEL];if(!keys.length)return toast('เลือกสาขาที่จะ Print ก่อน','wh');if(NSTK_ST!=='ok')return toast('รอโหลด Stock สักครู่ แล้วกด Print อีกครั้ง','wh');
   if(!nwBranches().some(x=>keys.includes(x.key)&&x.ls.length))return toast('สาขาที่เลือกไม่มีรายการ SAP ของส่วนงานนี้','wh');
-  const go=()=>slipPrint('nw','WH Plan '+fmtD(npD()),nwSlips(keys),nwTags(keys));nwGsTodo(keys).length?nwGsOpen(keys,go):go()}
+  const go=()=>slipPrint('nw','WH Operation '+fmtD(npD()),nwSlips(keys),nwTags(keys));nwGsTodo(keys).length?nwGsOpen(keys,go):go()}
 function renderNpSap(){const box=$('#npSap');if(!box||!ME)return;
   if(box.dataset.k!==ME.emp){box.dataset.k=ME.emp;
     box.innerHTML=`<div class="np-kp fx" id="nsKp"></div>
@@ -8608,15 +8699,16 @@ function tagCSS(gs,n){const [c,r]=TAG_GRID[n]||TAG_GRID[8],z=tagZ(n),px=v=>(v*z)
    .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;border-bottom:2px solid #F37021;padding-bottom:1px}.gk{display:flex;align-items:baseline;gap:4px;min-width:0}.gk small{font-size:${px(9)};color:#555}
    .gk b{font-size:${px(18)};font-weight:600;color:#0F2A4A;line-height:1.15;overflow-wrap:anywhere}.gk.x b{color:#B42318;font-size:${px(13)}}.hr{flex:none;text-align:right;font-size:${px(8.5)};color:#333}.hr em{font-style:normal;color:#B4500F}
    .tp{margin-top:2px;font-size:${px(9.5)};overflow-wrap:anywhere}.sb{font-size:${px(8.3)};color:#555;overflow-wrap:anywhere;line-height:1.25}
-   table{width:100%;border-collapse:collapse;margin-top:3px;table-layout:fixed}th{font-size:${px(8)};font-weight:500;color:#555;text-align:left;border-bottom:1px solid #9aa7b8;padding:1px 3px 1px 0}
-   td{border-bottom:1px solid #dde2ea;padding:2px 3px 2px 0;vertical-align:top;overflow-wrap:anywhere}tr{page-break-inside:avoid;break-inside:avoid}
+   table{width:100%;border-collapse:collapse;margin-top:4px;table-layout:fixed;border:1px solid #8f9bad}
+   th{font-size:${px(8)};font-weight:500;color:#33404f;text-align:left;background:#EEF3FA;border:1px solid #8f9bad;padding:1px 4px;vertical-align:middle;white-space:nowrap;overflow:hidden}
+   td{border:1px solid #c3cbd7;padding:2px 4px;vertical-align:middle;overflow-wrap:anywhere}tr{page-break-inside:avoid;break-inside:avoid}
    .c1{width:${(Math.max(10,...gs.map(x=>x.c1w||10))*z).toFixed(1)}mm}.c1 b{font-size:${px(12)};font-weight:600;color:#0F2A4A}td small{display:block;font-size:${px(7.8)};color:#666;line-height:1.2}
-   .ds{font-weight:500}td i{display:block;font-style:normal;font-size:${px(7.8)};color:#B4500F;line-height:1.2}th:nth-child(3),.bt{width:${(17*z).toFixed(1)}mm}.bt{font-size:${px(9)}}
-   .n{width:${(12*z).toFixed(1)}mm;text-align:right;padding-right:0}.n b{font-size:${px(12)};font-weight:600}.ck{width:${(5*z).toFixed(1)}mm;padding:0}td.ck{border-left:1px solid #dde2ea}`}
+   .ds{font-weight:500}td i{display:block;font-style:normal;font-size:${px(7.8)};color:#B4500F;line-height:1.2}th:nth-child(3),.bt{width:${(15*z).toFixed(1)}mm}.bt{font-size:${px(9)}}
+   .n{width:${(13*z).toFixed(1)}mm;text-align:right}.n b{font-size:${px(12)};font-weight:600}th.ck,td.ck{width:${(6*z).toFixed(1)}mm;padding:0;text-align:center}th.n{text-align:right}`}
 const tagHTML=({g,rows,i,n:nn})=>`<div class="tg"><div class="hd"><div class="gk${g.x?' x':''}">${g.bl?`<small>${esc(g.bl)}</small>`:''}<b>${esc(g.big)}</b></div><div class="hr">${g.side||''}${nn>1?`<br><em>ป้าย ${i}/${nn}</em>`:''}</div></div>
     <div class="tp">${g.top||''}</div>${g.sub?`<div class="sb">${g.sub}</div>`:''}
     <table><thead><tr><th class="c1">${esc(g.c1||'กอง')}</th><th>Desc.</th><th>Batch</th><th class="n">จำนวน</th><th class="ck">✓</th></tr></thead><tbody>${rows.map(x=>`<tr>
-      <td class="c1"><b>${esc(x.c1||'-')}</b>${x.c1s?`<small>${esc(x.c1s)}</small>`:''}</td><td><span class="ds">${esc(x.desc||'-')}</span><small>${esc(x.mat||'')}</small>${x.note?`<i>${esc(x.note)}</i>`:''}</td>
+      <td class="c1"><b>${esc(x.c1||'-')}</b>${x.c1s?`<small>${esc(x.c1s)}</small>`:''}</td><td><span class="ds">${esc(x.desc||'-')}</span>${x.mat?`<small>${esc(x.mat)}</small>`:''}${x.note?`<i>${esc(x.note)}</i>`:''}</td>
       <td class="bt">${esc(x.batch||'-')}</td><td class="n"><b>${esc(x.qty)}</b>${x.qs?`<small>${esc(x.qs)}</small>`:''}</td><td class="ck"></td></tr>`).join('')}</tbody></table></div>`;
 /** แบ่งแถวลงป้าย: วัดความสูงจริงใน Shadow DOM (ฟอนต์ / ความกว้างเดียวกับตอน Print) · แถวเกินช่อง → ป้ายต่อ (หัวซ้ำ "ป้าย 2/2") */
 function tagCells(gs,n){if(n===1)return gs.map(g=>({g,rows:g.rows,i:1,n:1}));   // พอดีเนื้อหา: 1 Gate = 1 ป้าย ไม่แบ่ง
