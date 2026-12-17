@@ -4173,6 +4173,44 @@ table.gal-st2{min-width:880px}.gal-st2 th,.gal-st2 td{padding-left:6px;padding-r
 .lph-x:hover{background:#D93A3A}
 @media (max-width:600px){.lph{width:100%}}
 
+/* ---- Project 2 · หน้ามือถือ WH (17 ธ.ค. 2569 · หน้าตาแบบแอปเหมือน Project 1 + Barcode SO/Item) · prefix gmo- ---- */
+body.phone.gmo[data-v=gl] .bar{display:none}
+body.phone.gmo[data-v=gl] .wrap{padding-top:0}
+.gmo-tabs button{min-width:0}
+.gmo-tabs span{font-size:calc(10.5px*var(--fz,1));white-space:nowrap}
+.gmo-due .gmo-sep{flex:none;width:1px;align-self:stretch;margin:4px 2px;background:var(--line)}
+.gmo-ls{display:flex;flex-direction:column;gap:12px;padding-bottom:92px}
+.gmo-qh{font-size:calc(13px*var(--fz,1));color:var(--n6);padding:2px 4px}
+.gmo-c{--c:var(--sx-prog2);position:relative;background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:18px;padding:13px 14px 12px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 22px rgba(10,30,60,.07);cursor:pointer;outline:none;min-width:0;transition:box-shadow .2s,transform .2s}
+.gmo-c:focus-visible{box-shadow:0 0 0 3px rgba(243,112,33,.4)}
+.gmo-c.rqs{--c:var(--sx-wait2)}.gmo-c.done{--c:var(--sx-done2)}.gmo-c.cx{--c:var(--sx-stop2)}.gmo-c.late{--c:var(--sx-stop2)}
+.gmo-c.hit{box-shadow:0 0 0 3px var(--o4),0 10px 26px rgba(243,112,33,.3)}
+.gmo-t{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.gmo-t>b{font-size:calc(18px*var(--fz,1));font-weight:600;color:var(--n8);letter-spacing:.2px}
+.gmo-t .gal-st{font-size:calc(11.5px*var(--fz,1));white-space:normal;line-height:1.3}
+.gmo-t small{margin-left:auto;font-size:calc(12px*var(--fz,1));color:var(--n6);background:var(--n05);border-radius:8px;padding:2px 8px}
+.gmo-t small.bad{color:var(--sx-stop);background:var(--sx-stop1);font-weight:600}
+.gmo-so{font-size:calc(14px*var(--fz,1));color:var(--n7);display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
+.gmo-so b{font-weight:600;color:var(--n8);font-variant-numeric:tabular-nums}
+.gmo-so span{flex-basis:100%;color:var(--text);font-size:calc(13.5px*var(--fz,1))}
+.gmo-m{display:flex;flex-direction:column;gap:2px}
+.gmo-m code{align-self:flex-start;font-size:calc(13px*var(--fz,1));background:var(--n05);border-radius:7px;padding:1px 8px;color:var(--n8);word-break:break-all}
+.gmo-m span{font-size:calc(13px*var(--fz,1));color:var(--n6)}
+.gmo-q{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.gmo-q>b{font-size:calc(26px*var(--fz,1));font-weight:600;color:var(--n8);line-height:1}
+.gmo-q>i{font-style:normal;font-size:calc(12px*var(--fz,1));color:var(--muted);margin-left:-4px}
+.gmo-q em{font-style:normal;font-size:calc(12px*var(--fz,1));color:var(--sx-prog);background:var(--sx-prog1);border-radius:8px;padding:2px 8px}
+.gmo-sl{font-size:calc(12.5px*var(--fz,1));color:var(--n7);background:#F1F5FB;border-radius:8px;padding:2px 8px}
+.gmo-i{font-size:calc(12px*var(--fz,1));color:var(--muted);line-height:1.45}
+.gmo-rm{font-size:calc(12.5px*var(--fz,1));line-height:1.45;background:var(--sx-att1);color:var(--sx-att);border-radius:10px;padding:6px 10px}
+.gmo-rm b{display:block;font-size:calc(11.5px*var(--fz,1));font-weight:600}
+.gmo-rm.cx{background:var(--sx-stop1);color:var(--sx-stop)}
+.gmo-a{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:4px}
+.gmo-a.n2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.gmo-a .btn{justify-content:center;padding:11px 8px;font-size:calc(15px*var(--fz,1));border-radius:13px;min-width:0;white-space:normal;line-height:1.25}
+.gmo-bcw{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0 4px}
+.gmo-bcw .pd-bc{width:min(100%,420px)}
+
 </style>
 </head>
 <body>
@@ -4825,7 +4863,7 @@ function galHubStats(){const sv=galSV(),ac=galActor();if(!GAL_AT)return [['—',
 /** เปลี่ยน Project ที่ใช้งาน → เมนู / หัวเมนู / แถบล่างมือถือ ตาม Project */
 function projApply(k,goFirst){PROJ=projK(k);document.body.dataset.proj=PROJ;const sm=$('.sb-bt small');if(sm)sm.textContent=PROJ==='p2'?'SPECIAL-OPS':PROJ==='p3'?'NIGHT-PREP':'LINK-ORDER';
   $('#brandT').textContent=PROJ==='p2'?'งานจ้างชุบ':PROJ==='p3'?'แจ้งเตรียม':ME.group==='WH'?'WH Prepare':ME.group==='QA'?'QA':'SV → WH';
-  const pn=$('#pNav [data-n]');if(PROJ==='p2'){pn.dataset.n='gl';$('i',pn).textContent='🏭';$('span',pn).textContent='ติดตามงาน'}
+  const pn=$('#pNav [data-n]');if(PROJ==='p2'){pn.dataset.n='gl';$('i',pn).textContent=galWH()?'📦':'🏭';$('span',pn).textContent=galWH()?'งานของฉัน':'ติดตามงาน'}
   else if(PROJ==='p3'){const f=projFirst();pn.dataset.n=f;$('i',pn).textContent=f==='nl'?'📦':tpUser()?'🚚':'🌙';$('span',pn).textContent=f==='nl'?'งานเตรียม':tpUser()?'Urgent':'แจ้งเตรียม'}
   else{pn.dataset.n=ME.group==='QA'?'qa':'wh';$('i',pn).textContent=ME.group==='QA'?'🔍':'📦';$('span',pn).textContent='งานของฉัน'}
   {const g=PROJ==='wo'&&gtShow();$('#pNav [data-n=gt]').hidden=!g;$('#pNav').classList.toggle('n3',g)}scanVis();
@@ -4884,7 +4922,7 @@ function renderGalIn(){const box=$('#galIn');if(!box||!ME)return;
   $('#gwDocs').innerHTML=ls.length?`<article class="tkc tk-flat"><div class="tkc-l">${hd}${ls.map((j,i,a)=>(!i||gk(a[i-1])!==gk(j)?`<div class="gal-gh gwk-h ${galInK(j)}"><span>${esc(gl(j))}</span><b>${gn[gk(j)]} งาน</b></div>`:'')+galRow(j,i)).join('')}</div></article>`
     :`<div class="gal-empty">${!GAL_AT?'กำลังโหลด…':q||GWF?'ไม่พบงานตามที่เลือก':'ไม่มีงานที่รอเข้าคลัง 🎉'}</div>`;
   $('#gwFoot').textContent=GAL_AT?`แสดง ${ls.length} รายการ · เรียงตามวันที่จะเข้าคลัง · อัปเดต ${new Date(GAL_AT).toTimeString().slice(0,5)}`:''}
-function renderGal(){const box=$('#galList');if(!box||!ME)return;
+function renderGal(){const box=$('#galList');if(!box||!ME)return;document.body.classList.toggle('gmo',galPhW());if(galPhW())return renderGalPh(box);
   if(box.dataset.k!==ME.emp+'|'+ME.role){box.dataset.k=ME.emp+'|'+ME.role;GMINE=false;
     box.innerHTML=`<div class="gal-kp fx" id="galKp"></div>
      <div class="card gal-tool fx" style="--i:1"><div class="seg gal-tabs" id="galTabs"></div>
@@ -4920,6 +4958,80 @@ function renderGal(){const box=$('#galList');if(!box||!ME)return;
   $('#galDocs').innerHTML=show.length?`<article class="tkc tk-flat"><div class="tkc-l">${hd}${show.map((j,i,a)=>(grp&&(!i||galGK(a[i-1])!==galGK(j))?galGHead(galGK(j),gn[galGK(j)]):'')+galRow(j,i)).join('')}</div></article>`
     :`<div class="gal-empty">${!GAL_AT?'กำลังโหลด…':q?'ไม่พบงานที่ค้นหา':G&&galGCur()?`ไม่มีงานใน${esc(galGLbl(galGCur()))} ในแท็บนี้<br><button type="button" class="btn sm gal-gall" data-gg="">ดูทุก Gate / ทีม</button>`:'ไม่มีงานในแท็บนี้'}</div>`;
   $('#galFoot').textContent=GAL_AT?`แสดง ${show.length}${ls.length>show.length?' จาก '+ls.length:''} รายการ · งานที่ปิด/ยกเลิกแสดงย้อนหลัง 90 วัน · อัปเดต ${new Date(GAL_AT).toTimeString().slice(0,5)}`:''}
+/* ---------- Project 2 · หน้ามือถือ WH (17 ธ.ค. 2569 · ผู้ใช้สั่ง: หน้าตาแบบแอปเหมือน Project 1 + Barcode SO/Item) ----------
+ * galPhW() = มือถือ + กลุ่ม WH (WH_OP ใช้มือถือเสมอ) → หน้า gl เป็นการ์ด (prefix gmo-) แทนตาราง · แท็บ GMT (GM_TABS) · ชิปวันเข้าคลัง GMD + Gate (galGCur ชุดเดิม)
+ * ค้นหา / สแกน → galFind(v): เลขที่ SP… หรือ Barcode soBar() = SO 10 หลัก + Item 6 หลัก (รูปแบบเดียวกับ Link-Order) · ป้ายติดสินค้า openLabels ร่วมกับ Project 1 (galLblR) */
+const galPhW=()=>isPhone()&&galWH();
+let GMT='do',GMD='',GMLS=[],GMU=false;   // GMU = ผู้ใช้เลือกแท็บเองแล้ว (ยังไม่เลือก + แท็บว่าง → ไปแท็บแรกที่มีงาน: ต้องทำ → รอรับเข้า)
+const GM_TABS=[['do','📦','ต้องทำ',j=>galNext(j).length>0],['in','📥','รอรับเข้า',galRecvOk],['run','⏳','ดำเนินการ',j=>galLive(j)&&!galTurn(j)],['done','✅','เสร็จแล้ว',galClosed],['cx','⛔','ยกเลิก',j=>j.status===GS.CANCEL]];
+const gmTab=j=>(GM_TABS.find(t=>t[3](j))||GM_TABS[2])[0];
+const gmQ=(j,q)=>{if(!q)return true;const b=q.replace(/\s/g,'');return galMatch(j,q)||(/^\d{8,}$/.test(b)&&soBar(j).startsWith(b))};
+const galLblR=j=>({docNo:j.docNo,so:j.so,item:j.item,custName:j.cust,material:j.material,desc:j.desc,qty:j.qty,sloc:j.sloc,batch:j.batch,remark:j.svRemark,shipDate:j.vendorDate||''});
+function gmActs(j){const a=[];
+  if(galRecvOk(j))a.push('<button type="button" class="btn navy" data-a="recv">📥 รับสินค้าเข้า</button>');
+  galNext(j).forEach(t=>{a.push(`<button type="button" class="btn ${t===GS.OUT||t===GS.PDO?'pp':'ok'}" data-a="step" data-to="${esc(t)}">${esc(GS_BTN[t])}</button>`);if(t===GS.PREP)a.push('<button type="button" class="btn bad" data-a="fail">⛔ สภาพไม่ผ่าน</button>')});
+  return a}
+function gmCard(j,i){const st=GS_CLS[j.status]||'',f=galFac(j.sloc),a=gmActs(j),k=j.status===GS.OUT?galInK(j):'';
+  const due=j.status===GS.OUT?(j.inDate?({late:'เลยกำหนด · ',today:'วันนี้ · ',tmr:'พรุ่งนี้ · '}[k]||'')+'เข้าคลัง '+fmtD(j.inDate):'ยังไม่ระบุวันเข้าคลัง'):galClosed(j)&&j.doneAt?'ปิด '+fmtD(j.doneAt):j.vendorDate?'ขึ้นของ '+fmtD(j.vendorDate):'';
+  const inf=[j.po&&'PO '+j.po,j.dummy&&'DO ออก '+j.dummy,j.doIn&&'DO เข้า '+j.doIn,j.batch&&'Batch '+j.batch].filter(Boolean);
+  return `<article class="gmo-c ${st}${k==='late'?' late':''}" data-doc="${esc(j.docNo)}" tabindex="0" style="--i:${Math.min(i,12)}">
+   <div class="gmo-t"><b>${esc(j.docNo)}</b><span class="gal-st ${st}">${esc(galStLbl(j))}</span>${due?`<small class="${k==='late'?'bad':''}">${esc(due)}</small>`:''}</div>
+   <div class="gmo-so">SO <b>${esc(j.so)}</b> / ${esc(j.item||'-')}<span>${esc(j.cust||'-')}</span></div>
+   <div class="gmo-m"><code>${esc(j.material)}</code>${j.desc?`<span>${esc(j.desc)}</span>`:''}</div>
+   <div class="gmo-q"><b>${fmtN(j.qty)}</b><i>PC.</i>${galRecvd(j)?`<em>รับแล้ว ${fmtN(+j.recvQty)}</em>`:''}<span class="gmo-sl">${esc(j.sloc||'-')}${f?' · '+esc(f):''}</span>${j.status===GS.REQ?'':gateTag(j).replace('class="gt','class="gt gal-gt')}</div>
+   ${inf.length?`<div class="gmo-i">${inf.map(esc).join(' · ')}</div>`:''}
+   ${j.svRemark&&j.status!==GS.CANCEL?`<div class="gmo-rm"><b>Remark SV</b>${esc(j.svRemark)}</div>`:''}${j.status===GS.CANCEL&&j.cancelReason?`<div class="gmo-rm cx"><b>ยกเลิก</b>${esc(j.cancelReason)}</div>`:''}
+   ${a.length?`<div class="gmo-a n${a.length}">${a.join('')}</div>`:''}</article>`}
+function renderGalPh(box){const kk='ph|'+ME.emp+'|'+ME.role;
+  if(box.dataset.k!==kk){box.dataset.k=kk;GMU=false;
+    box.innerHTML=`<div class="p-head gmo-hd" id="gmHead">
+      <div class="ph-top"><div class="ph-hi"><span class="av">${AV_IC}</span><div><small>สวัสดี</small><b>${esc(ME.nickname||'')}</b><span id="gmSec"></span></div></div>
+       <button class="ph-ib" data-p="lbl" title="ปริ้นป้ายติดสินค้า" aria-label="ปริ้นป้ายติดสินค้า"><svg class="i" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg></button>
+       <button class="ph-ib" data-p="refresh" title="อัปเดต" aria-label="อัปเดต"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>
+      <div class="ph-search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gmQ" placeholder="สแกน / พิมพ์ SO + Item หรือเลขที่" autocomplete="off" enterkeyhint="search"><button type="button" id="gmClr" hidden aria-label="ล้างคำค้นหา">✕</button></div>
+      <div class="ph-tabs gmo-tabs" id="gmTabs">${GM_TABS.map(([k,ic,l])=>`<button type="button" data-t="${k}"><i>${ic}</i><b>0</b><span>${l}</span></button>`).join('')}</div></div>
+     <div class="ph-due gmo-due" id="gmDue"></div><div class="gmo-ls" id="gmLs"></div><p class="hint gal-foot" id="gmFoot"></p>`;
+    const q=$('#gmQ');q.addEventListener('input',deb(()=>renderGal(),140));
+    q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();galFind(q.value);q.blur()}});
+    $('#gmClr').onclick=()=>{q.value='';renderGal();q.focus()};
+    $('#gmTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;GMT=b.dataset.t;GMU=true;GMD='';if(q.value){q.value=''}renderGal();window.scrollTo({top:0,behavior:'smooth'})};
+    $('#gmDue').onclick=e=>{const g=e.target.closest('[data-gg]');if(g){galGSet(g.dataset.gg);return renderGal()}const d=e.target.closest('[data-d]');if(d){GMD=GMD===d.dataset.d?'':d.dataset.d;renderGal()}};
+    $('#gmHead').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='refresh')galLoad(false);if(b.dataset.p==='lbl')openLabels(GMLS.map(galLblR))});
+    $('#gmLs').onclick=e=>{const c=e.target.closest('[data-doc]');if(!c)return;const a=e.target.closest('[data-a]');if(a)return galAct(a.dataset.a,c.dataset.doc,a.dataset.to);galOpen(c.dataset.doc)};
+    $('#gmLs').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.gmo-c'))galOpen(e.target.dataset.doc)})}
+  const gc=galGCur();$('#gmSec').textContent='🏭 '+((ME.whScope||[]).join(' · ')||ME.dep||'ทุกส่วนงาน')+' · งานจ้างชุบ'+(gc?' · '+(gc==='?'?'ไม่ระบุ Gate':galGLbl(gc)):'');
+  const q=$('#gmQ').value.trim();$('#gmClr').hidden=!q;
+  const G=galGChips(GJ,j=>(q?gmQ(j,q):gmTab(j)===GMT&&GM_TABS.find(t=>t[0]===GMT)[3](j))),base=G?GJ.filter(galGOk):GJ;
+  if(!GMU&&!q&&GAL_AT){const n=k=>base.filter(GM_TABS.find(t=>t[0]===k)[3]).length;if(!n(GMT)){const f=['do','in'].find(k=>n(k));if(f)GMT=f}}
+  $$('#gmTabs [data-t]').forEach(b=>{const t=GM_TABS.find(x=>x[0]===b.dataset.t),n=base.filter(j=>t[3](j)).length;b.classList.toggle('on',!q&&GMT===t[0]);$('b',b).textContent=n});
+  const inT=!q&&GMT==='in',tab=GM_TABS.find(t=>t[0]===GMT);
+  let ls=base.filter(j=>q?gmQ(j,q):tab[3](j));
+  const dn=k=>ls.filter(j=>galInK(j)===k).length;
+  const dch=inT?[['','ทั้งหมด',ls.length],['late','เลยกำหนด',dn('late')],['today','เข้าวันนี้',dn('today')],['tmr','พรุ่งนี้',dn('tmr')],['none','ไม่ระบุวัน',dn('none')]].filter(([k,,n])=>!k||n||GMD===k):[];
+  if(inT&&GMD)ls=ls.filter(j=>galInK(j)===GMD);
+  const gch=G?[['',G.allT,G.tot],...G.keys.map(k=>[k,k==='?'?'ไม่ระบุ Gate':gateIc(k)+' '+gateName(k),G.c[k]])]:[];
+  $('#gmDue').innerHTML=dch.map(([k,l,n])=>`<button type="button" data-d="${k}" class="${GMD===k?'on':''} ${k==='late'&&n?'hot':''}">${l}<b>${n}</b></button>`).join('')+(dch.length&&gch.length?'<i class="gmo-sep" aria-hidden="true"></i>':'')
+    +gch.map(([k,l,n])=>`<button type="button" data-gg="${esc(k)}" class="${(G.g||'')===k?'on':''}">${l}<b>${n}</b></button>`).join('');
+  const O=GAL_ORD;
+  ls.sort(q?(a,b)=>galTurn(b)-galTurn(a)||galLive(b)-galLive(a)||galDocC(b,a):GMT==='in'?(a,b)=>(a.inDate||'9999').localeCompare(b.inDate||'9999')||galDocC(a,b):GMT==='do'?(a,b)=>O[a.status]-O[b.status]||galDocC(a,b):GMT==='done'?(a,b)=>String(b.doneAt||'').localeCompare(String(a.doneAt||''))||galDocC(b,a):GMT==='cx'?(a,b)=>String(b.cancelAt||'').localeCompare(String(a.cancelAt||''))||galDocC(b,a):(a,b)=>galDocC(b,a));
+  GMLS=ls.slice(0,150);
+  $('#gmLs').innerHTML=(q?`<div class="gmo-qh">ผลค้นหา "${esc(q)}" · ${ls.length} งาน · ทุกสถานะ</div>`:'')+(GMLS.length?GMLS.map(gmCard).join('')
+    :`<div class="gal-empty">${!GAL_AT?'กำลังโหลด…':q?'ไม่พบงานที่ค้นหา — ลองพิมพ์ SO / เลขที่ / Material':GMT==='do'?'ไม่มีงานที่ต้องทำตอนนี้ 🎉':GMT==='in'?'ไม่มีงานที่รอรับเข้า':'ไม่มีงานในแท็บนี้'}</div>`);
+  $('#gmFoot').textContent=GAL_AT?`แสดง ${GMLS.length}${ls.length>GMLS.length?' จาก '+ls.length:''} งาน · อัปเดต ${new Date(GAL_AT).toTimeString().slice(0,5)}`:'';
+  $$('#pNav [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===curView))}
+/** หางานจากเลขที่ / Barcode SO + Item (ช่องค้นหา Enter · กล้องสแกน) — เจอ 1 งาน = เปิดรายละเอียด · หลายงาน = แสดงรายการให้เลือก */
+function galFind(v){v=String(v||'').trim();if(!v)return;const b=v.replace(/\s/g,''),U=b.toUpperCase(),ph=galPhW();
+  const hit=GJ.filter(j=>String(j.docNo).toUpperCase()===U||soBar(j)===b);
+  const list=t=>{if(ph){if(curView!=='gl')go('gl');$('#gmQ').value=t;renderGal()}else{GQPRE=t;if(curView!=='gl')go('gl');else renderGal()}};
+  if(!hit.length){const m=GJ.filter(j=>gmQ(j,v));if(m.length===1)return galFindGo(m[0]);list(v);
+    return toast(m.length?`พบ ${m.length} งานที่ตรงกับ "${esc(v)}" — แตะเลือกงาน`:`ไม่พบงาน "${esc(v)}" — ตรวจ SO / Item หรือเลขที่อีกครั้ง`,m.length?'wh':'bad')}
+  const tn=hit.filter(galTurn),lv=hit.filter(galLive),pick=tn.length?tn:lv.length?lv:hit;
+  if(pick.length>1){list(b);return toast(`SO / Item นี้มี ${pick.length} งาน — แตะเลือกงาน`,'wh')}
+  galFindGo(pick[0])}
+function galFindGo(j){if(curView!=='gl')go('gl');GMT=gmTab(j);GMU=true;GMD='';const i=$('#gmQ');if(i)i.value='';renderGal();galOpen(j.docNo);
+  const c=$(`.gmo-c[data-doc="${CSS.escape(j.docNo)}"]`);if(c){c.scrollIntoView({block:'center'});c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),2000)}}
+function galBcZoom(doc){const j=GJ.find(x=>x.docNo===doc);if(!j)return;const s=soBar(j),z=document.createElement('div');z.className='zoom bcz';
+  z.innerHTML=`<div class="bcz-b">${code128svg(s,120)}<b>${esc(s)}</b><small>SO ${esc(j.so)} · Item ${esc(j.item||'')} · ${esc(j.docNo)}</small></div><button type="button" aria-label="ปิด">✕</button>`;z.onclick=()=>z.remove();document.body.appendChild(z)}
 const galAge=at=>{const d=Math.max(0,Math.round((Date.parse(todayISO())-Date.parse(String(at||'').slice(0,10)))/864e5));return isNaN(d)?'':d?`รอ ${d} วัน`:'วันนี้'};
 function galCopy(){const q=$('#galQ').value.trim(),gOn=!$('#galGc').hidden,ls=GJ.filter(j=>(!GMINE||j.creatorEmp===ME.emp)&&galTabOk(GTAB,j)&&galMatch(j,q)&&(!gOn||galGOk(j)));if(!ls.length)return toast('ไม่มีรายการให้คัดลอก','bad');
   const H=['วันที่ได้รับเอกสาร','PR No.','PO No.','SO.','Item','ลูกค้า','Material','Description','จำนวน','น้ำหนักรวม','Sloc.','Batch','รายละเอียด','วันที่ขึ้นของ','Dummy ออก ไปชุบ','GR.','วันที่สินค้าถึง WN','DO รับเข้า','ระยะเวลาชุบ / ค้าง (วัน)','สถานะงาน','รวม Lead Time (วัน)','เลขที่เอกสาร','สถานะในระบบ','รับเข้าแล้ว','Gate / ทีม','วันสินค้าเข้าคลัง (กำหนด)'];
@@ -5022,6 +5134,7 @@ function galOpen(doc){const j=GJ.find(x=>x.docNo===doc);if(!j)return;const st=GS
   $('#modal').innerHTML=`<div class="gal-mh"><div><small>งานจ้างชุบ</small><h3>${esc(j.docNo)}</h3></div><span class="gal-st ${st}">${esc(galStLbl(j))}</span></div>
    ${j.status!==GS.REQ&&j.status!==GS.CANCEL?galWsHTML(j):''}
    <div class="gal-mq"><div><small>จำนวน</small><b>${fmtN(j.qty)}</b></div><div><small>รับเข้าแล้ว</small><b>${fmtN(+j.recvQty||0)}</b></div><div><small>คงเหลือที่โรงชุบ</small><b>${fmtN(galLeft(j))}</b></div><div><small>น้ำหนัก (กก.)</small><b>${fmtN(j.weight)}</b></div></div>
+   ${j.so?`<div class="gmo-bcw"><div class="pd-bc pd-bc2" data-a="bcz" title="แตะเพื่อขยายให้สแกนง่าย">${code128svg(soBar(j),56)}<span>${esc(soBar(j))}</span></div>${galWH()?'<button type="button" class="btn sm" data-a="lbl">🖨 ปริ้นป้ายติดสินค้า</button>':''}</div>`:''}
    <dl class="gal-dl">${F.map(([l,v,w])=>`<div class="${w?'w':''}"><dt>${l}</dt><dd>${esc(v||'–')}</dd></div>`).join('')}</dl>
    ${galInfoHTML(j.info)?`<h4 class="gal-h4">ข้อมูลจากใบสั่งขาย</h4>${galInfoHTML(j.info)}`:''}
    <h4 class="gal-h4">ประวัติ</h4><ul class="gal-tl">${tl.sort((a,b)=>String(a[1]||'').localeCompare(String(b[1]||''))).map(([h,at,c,raw])=>`<li class="${c}"><span>${raw?h:esc(h)}</span><small>${fmtDT(at)}</small></li>`).join('')}</ul>
@@ -5039,7 +5152,7 @@ function galActs(j){const a=[];
   if(galRecvOk(j))a.push('<button type="button" class="btn navy" data-a="recv">📥 รับสินค้าเข้าแล้ว</button>');
   galNext(j).forEach(t=>{if(t===GS.PREP)a.push('<button type="button" class="btn bad" data-a="fail">⛔ สภาพไม่ผ่าน</button>');a.push(`<button type="button" class="btn ${t===GS.OUT||t===GS.PDO?'pp':'ok'}" data-a="step" data-to="${esc(t)}">${esc(GS_BTN[t])}</button>`)});
   return a}
-function galAct(a,doc,to){if(a==='x')return closeOverlays();if(a==='fail')return galPrep(doc,true);if(a==='recv')return galRecv(doc);if(a==='step')return galStep(doc,to);if(a==='edit')return galEdit(doc);if(a==='cancel')return galCancel(doc);if(a==='undo')return galUndo(doc);
+function galAct(a,doc,to){if(a==='x')return closeOverlays();if(a==='bcz')return galBcZoom(doc);if(a==='lbl'){const j=GJ.find(x=>x.docNo===doc);if(j){closeOverlays();setTimeout(()=>openLabels([galLblR(j)]),60)}return}if(a==='fail')return galPrep(doc,true);if(a==='recv')return galRecv(doc);if(a==='step')return galStep(doc,to);if(a==='edit')return galEdit(doc);if(a==='cancel')return galCancel(doc);if(a==='undo')return galUndo(doc);
   if(a==='send'){const j=GJ.find(x=>x.docNo===doc);if(j){GSEL=j.reqNo||'';go('gs')}}}
 /** เรียกคำสั่งที่แก้งาน 1 ใบ → อัปเดตในเครื่อง · คืน true เมื่อสำเร็จ */
 async function galRun(action,data,btn,msg){if(btn)btn.disabled=true;
@@ -9028,13 +9141,13 @@ setInterval(()=>{if(PROJ==='p3'&&ME&&TOKEN&&document.visibilityState==='visible'
  *   ใช้ BarcodeDetector ของเบราว์เซอร์ถ้ามี (Android Chrome) ไม่งั้นโหลด ZXing จาก CDN ตอนกดครั้งแรก (iPhone) · ไม่มีสิทธิ์กล้อง → ไปช่องพิมพ์แทน
  * คอม: หน้าติดตามงานจอกว้าง ≥ 1440px → รายละเอียดเปิดเป็นแผงขวา (ไม่มีพื้นหลังทึบ · กดแถวอื่นเปลี่ยนได้ทันที) · (ค้นหาเร็ว Ctrl+K เอาออกแล้ว 17 ธ.ค. 2569 · ผู้ใช้สั่ง) */
 const ZX_SRC='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';let SCN=null;
-function scanVis(){const b=$('#pNav [data-n=scan]');if(b)b.hidden=!(ME&&PROJ==='wo'&&ME.group==='WH')}
-function scanTyped(){if(curView!=='wh')go('wh');setTimeout(()=>{const p=$('#pSearch');if(p)p.focus()},220)}
+function scanVis(){const b=$('#pNav [data-n=scan]');if(b)b.hidden=!(ME&&(PROJ==='wo'&&ME.group==='WH'||PROJ==='p2'&&galWH()))}   // Project 2: WH ทุกบทบาท (สแกน Barcode SO + Item → galFind)
+function scanTyped(){const p2=PROJ==='p2',v=p2?'gl':'wh';if(curView!==v)go(v);setTimeout(()=>{const p=$(p2?'#gmQ':'#pSearch');if(p)p.focus()},220)}
 async function openScan(){if(SCN)return;
   const el=document.createElement('div');el.className='scn';el.setAttribute('role','dialog');el.setAttribute('aria-label','สแกนบาร์โค้ด');
   el.innerHTML=`<div class="scn-v"><video playsinline muted></video><i class="scn-f"></i><p class="scn-t">เล็งบาร์โค้ดบนใบงาน หรือป้ายติดสินค้า</p></div><div class="scn-a"><button type="button" class="btn" data-s="type">พิมพ์เลขแทน</button><button type="button" class="btn pri" data-s="x">ปิด</button></div>`;
   document.body.appendChild(el);SCN={el,stop:()=>{}};const v=$('video',el);
-  const hit=t=>{closeScan();if(!t)return;if(navigator.vibrate)navigator.vibrate(60);whFind(t)};
+  const hit=t=>{closeScan();if(!t)return;if(navigator.vibrate)navigator.vibrate(60);PROJ==='p2'?galFind(t):whFind(t)};
   el.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;closeScan();if(b.dataset.s==='type')scanTyped()});
   try{
     const bdOk='BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats().catch(()=>[])).includes('code_128');
