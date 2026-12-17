@@ -4101,6 +4101,11 @@ body.phone #gsWork .gal-shg{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* งานรอเข้าคลัง (gw · 17 ธ.ค. 2569) */
 #gwDocs{display:block}.gwk-h{cursor:default}.gwk-h.late>span{color:var(--sx-stop)}.gwk-h.today>span{color:var(--sx-done)}.gwk-h.none>span{color:var(--sx-wait)}
 .gal-k.gwr b{color:var(--sx-stop)}#gwKp .gal-k.on{border-color:var(--o5);box-shadow:0 0 0 2px var(--o1,#FFE8D6)}
+/* คิวเปิด PR/PO กระชับ + รายละเอียดช่องกว้าง (ผู้ใช้สั่ง 17 ธ.ค. 2569) */
+table.gal-st2{min-width:880px}.gal-st2 th,.gal-st2 td{padding-left:6px;padding-right:6px}.gal-st2 td{vertical-align:top}
+.gal-st2 .gal-tm{max-width:250px}.gal-st2 td.r>b{display:inline-block;padding-top:8px}
+.gal-st2 td:nth-child(4) .in{width:64px}.gal-st2 td:nth-child(5) .in{width:72px}.gal-st2 td:nth-child(6) .in{width:90px}.gal-st2 td:nth-child(7) .in{width:68px}
+.gal-st2 th.gsk-dt,.gal-st2 td.gsk-dt{width:38%}.gal-st2 td.gsk-dt textarea{width:100%;min-width:240px;min-height:54px;resize:vertical;line-height:1.45;display:block}
 
 </style>
 </head>
@@ -5500,15 +5505,15 @@ function gsWork(g){if(!g)return `<div class="gal-empty">${galReqOpenN()?'เล�
    <div class="gal-sh"><h4>ข้อมูลจาก SAP <small>ใช้กับทุกรายการที่เลือก · Dummy หนึ่งเลข = 1 รอบส่ง · เลือก Item และจำนวนที่ไปกับ Dummy นี้ · ส่วนที่ไม่ส่งค้างในคิวรอรอบถัดไป</small></h4>
     <div class="gal-shg">${hf('pr','PR No. <span class="rq">*</span>','num','8 หลัก')}${hf('po','PO No. <span class="rq">*</span>','num','8 หลัก')}${hf('docDate','วันที่ได้รับเอกสาร','date')}${hf('vendorDate','วันที่ขึ้นของ','date')}${hf('inDate','วันสินค้าเข้าคลัง <small>ถ้าทราบ</small>','date')}${hf('dummy','Dummy / DO สั่งออก','num','10 หลัก')}</div>
     <div class="fld gsk-rm"><label>Remark SV <small>ถึง WH · กรอก DO สั่งออกแล้วเติมข้อความให้อัตโนมัติ (แก้ได้) · ใช้กับทุกรายการที่เลือก</small></label><textarea class="in" data-h="svRemark" rows="2" maxlength="1000" placeholder="เช่น ของด่วน · แยกกองไว้ให้ · ติดต่อก่อนส่ง">${esc(d.h.svRemark||'')}</textarea></div></div>
-   <div class="gal-tw gal-stw"><table class="gal-tb gal-st2"><thead><tr><th><input type="checkbox" data-all ${g.jobs.every(j=>d.l[j.docNo].on)?'checked':''} title="เลือกทั้งหมด"></th><th>Item · Material / Description</th><th class="r">ค้างส่ง <small>ตาม SO</small></th><th class="r">ส่งรอบนี้ <span class="rq">*</span></th>
-     <th>Sloc. <span class="rq">*</span></th><th>Batch</th><th class="r">น้ำหนักสเปค <small>→ น้ำหนัก กก.</small></th><th>รายละเอียด</th></tr></thead>
+   <div class="gal-tw gal-stw"><table class="gal-tb gal-st2"><thead><tr><th><input type="checkbox" data-all ${g.jobs.every(j=>d.l[j.docNo].on)?'checked':''} title="เลือกทั้งหมด"></th><th>Item · Material / Description</th><th class="r">ค้างส่ง</th><th class="r">ส่งรอบนี้ <span class="rq">*</span></th>
+     <th>Sloc. <span class="rq">*</span></th><th>Batch</th><th class="r">นน.สเปค</th><th class="gsk-dt">รายละเอียด</th></tr></thead>
     <tbody>${g.jobs.map(j=>{const l=d.l[j.docNo],sl=gsSlocs(j.material),f=galFac(l.sloc);
       const ci=(k,a)=>`<input class="in" data-d="${esc(j.docNo)}" data-k="${k}" value="${esc(l[k]||'')}" ${a||''}>`;
       return `<tr data-row="${esc(j.docNo)}" class="${l.on?'':'off'}"><td><input type="checkbox" data-d="${esc(j.docNo)}" data-k="on" ${l.on?'checked':''}></td>
        <td class="gal-tm"><b><i class="gal-it">${esc(j.item)}</i>${esc(j.material)}</b><br><small>${esc(j.desc||'')}</small>${j.backWhy?`<span class="gsk-bk ${galBackBad(j)?'bad':''}">${galBackBad(j)?'⛔':'↩'} ${esc(j.backWhy)}</span>`:''}</td>
        <td class="r"><b>${fmtN(j.qty)}</b>${(s=>s.t!==+j.qty?`<small class="gsk-so">SO ${fmtN(s.t)} · ส่งแล้ว ${fmtN(s.sent)}</small>`:'')(gsSO(g,j.item))}</td><td class="r">${ci('sq','inputmode="decimal"')}</td>
        <td>${ci('sloc',`maxlength="10" list="gsl_${esc(j.docNo)}" autocapitalize="characters"`)}<datalist id="gsl_${esc(j.docNo)}">${sl.map(x=>`<option value="${esc(x)}">${esc(galFac(x))}</option>`).join('')}</datalist><small data-f>${esc(f)}</small></td>
-       <td>${ci('batch','maxlength="40"')}</td><td class="r">${ci('wspec','inputmode="decimal"')}<small data-w></small></td><td>${ci('detail','maxlength="1000"')}</td></tr>
+       <td>${ci('batch','maxlength="40"')}</td><td class="r">${ci('wspec','inputmode="decimal"')}<small data-w></small></td><td class="gsk-dt"><textarea class="in" data-d="${esc(j.docNo)}" data-k="detail" rows="2" maxlength="1000" placeholder="รายละเอียดงานชุบของ Item นี้">${esc(l.detail||'')}</textarea></td></tr>
        <tr class="gal-msg e" data-m="${esc(j.docNo)}" hidden><td></td><td colspan="7"></td></tr>`}).join('')}</tbody></table></div>
    <div class="gal-pf"><span class="hint" id="gsSum"></span><button type="button" class="btn pp" id="gsGo">✓ เปิด PR/PO แล้ว · โอน SO &amp; QI</button></div>`}
 function gsSync(g){const d=gsDraft(g),c=gsCheck(g,d);
