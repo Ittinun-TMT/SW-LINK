@@ -8518,7 +8518,7 @@ function npDbFill(p,cnt){const d=npD(),di=$('#'+p+'Di');$('#'+p+'Dl').textConten
 async function npApi(a,d={}){for(let i=0;;i++){try{return await api1(a,d,null,NP_URL)}
   catch(e){if(a==='npList'&&(e.code==='RETRY'||e.code==='NET')&&i<2){await sleep(800*2**i);continue}throw e}}}
 function npLoad(silent){if(!ME||!(hubOK()||tpUser()))return Promise.resolve();if(NP_LOADING)return NP_LOADING;
-  NP_LOADING=(async()=>{try{const j=await npApi('npList',{days:60});NJ=(j.jobs||[]).map(npFix);npSapSet(j.sapRows||[],true);NPT=new Map((j.points||[]).map(x=>[x.load+'|'+x.key,x]));NPICK=j.picks===undefined?null:npPickSet(j.picks);NFAC=j.fac||[];NSC=j.scope===undefined?null:j.scope;NCANSAP=!!j.canSap;NP_AT=Date.now();npAfter()}
+  NP_LOADING=(async()=>{try{const j=await npApi('npList',{days:60});NJ=(j.jobs||[]).map(npFix);npSapSet(j.sapRows||[],true);NPT=new Map((j.points||[]).map(x=>[x.load+'|'+x.key,x]));NPICK=j.picks===undefined?null:npPickSet(j.picks);NDS=j.special===undefined?null:j.special;NFAC=j.fac||[];NSC=j.scope===undefined?null:j.scope;NCANSAP=!!j.canSap;NP_AT=Date.now();npAfter();ndMigrate()}
     catch(e){if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}finally{NP_LOADING=null}})();return NP_LOADING}
 function npAfter(){if(PROJ==='p3'&&ME){renderCounts();if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='ns')renderNpSap();if(curView==='no')renderNpOv();if(curView==='nw')renderNpPlan();if(curView==='nh')renderNpHaul();if(curView==='nd')renderNpSpecial()}
   const c=$('#hbGrid [data-proj=p3] .hb-st');if(c)c.innerHTML=npHubStats().map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}
@@ -8849,11 +8849,21 @@ function nhPrint(){const {ls}=nhData();if(!ls.length)return toast('ไม่ม�
 
 /* ================= WH Special (หน้า nd · ผู้ใช้สั่ง 17 ธ.ค. 2569) =================
  * งานพิเศษ: WH วางตาราง SAP เอง (รูปแบบเดียวกับ Center SAP · npSapParse) → แสดงเฉพาะ DO ที่วาง · แยกตาม DO (ไม่แยก Gate · ไม่ใช้ Stock)
- * เก็บในเครื่องของผู้ใช้ localStorage nd_sap_<emp> {rows, at, by} · วาง DO เดิมซ้ำ = แทนที่ DO นั้น · ลบทีละ DO / ล้างทั้งหมด
+ * เก็บที่เซิร์ฟเวอร์ (night-prep 1.10.0 · wh.np_special · ผู้ใช้สั่ง 21 ธ.ค. 2569): NDS = แถวจาก npList (null = เซิร์ฟเวอร์เก่า → localStorage nd_sap_<emp> {rows, at, by} แบบเดิม)
+ *   ทุกคนใน WH เห็นชุดเดียวกัน · วาง DO เดิมซ้ำ = แทนที่ DO นั้น · ลบทีละ DO (WH) / ล้างทั้งหมด (หัวหน้า WH / ADMIN) · ข้อมูลเดิมในเครื่อง → ndMigrate ส่งขึ้นเฉพาะ DO ที่เซิร์ฟเวอร์ยังไม่มี แล้วลบในเครื่อง
  * ลูกค้า: DO อยู่ในใบแจ้งเตรียม → ลูกค้า · สาขา + จุดรวม · ไม่อยู่ → Sold-to จาก SAP · ผู้เห็น = npHaulUser() (WH คอม + ADMIN) · CSS prefix nsd- */
-let NDSEC='',NDSEL=new Set(),NDP=null;
+let NDSEC='',NDSEL=new Set(),NDP=null,NDS=null,NDMIG=false;
 const ndK=()=>'nd_sap_'+(ME?ME.emp:'');
-const ndStore=()=>{const o=LS.get(ndK(),null);return o&&Array.isArray(o.rows)?o:{rows:[],at:'',by:''}};
+const ndLocal=()=>{const o=LS.get(ndK(),null);return o&&Array.isArray(o.rows)?o:{rows:[],at:'',by:''}};
+const ndStore=()=>{if(!NDS)return ndLocal();let at='',by='';NDS.forEach(r=>{if(String(r.at||'')>at){at=r.at;by=r.by}});return {rows:NDS,at,by,srv:true}};
+const ndClrOk=()=>!NDS||canWHSup();   // ล้างทั้งหมด: ข้อมูลใช้ร่วมกัน → หัวหน้า WH / ADMIN
+/** ย้ายข้อมูลเดิมในเครื่องขึ้นเซิร์ฟเวอร์ครั้งเดียว — ส่งทีละไม่เกิน 3,000 แถว (ไม่ตัด DO กลางชุด) · เฉพาะ DO ที่เซิร์ฟเวอร์ยังไม่มี (onlyNew) · สำเร็จ = ลบในเครื่อง */
+async function ndMigrate(){if(!NDS||NDMIG||!ME||!npHaulUser())return;const lo=ndLocal().rows;if(!lo.length)return;NDMIG=true;
+  try{const by=new Map();lo.forEach(r=>{const d=String(r.do);if(!by.has(d))by.set(d,[]);by.get(d).push(r)});let ch=[],n=0;
+    const send=async()=>{if(!ch.length)return;const j=await npApi('npSpSave',{rows:ch,onlyNew:true});NDS=j.special||NDS;n+=(j.dos||[]).length;ch=[]};
+    for(const ls of by.values()){if(ch.length+ls.length>3000)await send();ch=ch.concat(ls)}await send();
+    LS.del(ndK());if(n)toast(`ย้ายข้อมูล WH Special เดิมในเครื่องนี้ขึ้นระบบแล้ว ${n} DO — ทุกคนใน WH เห็นแล้ว`,'ok');if($('#npSpecial')&&curView==='nd')renderNpSpecial()}
+  catch(e){NDMIG=false;console.warn('ndMigrate',e)}}
 function ndData(){const st=ndStore(),q=($('#ndQ')||{value:''}).value.trim(),ql=q.toLowerCase(),by=new Map();
   st.rows.forEach(r=>{const d=String(r.do);if(!by.has(d))by.set(d,[]);by.get(d).push(Object.assign({},r,{sec:npSl2f(r.sloc)}))});
   const out=[...by].map(([d,all])=>{const j=NJ.filter(x=>(x.dos||[]).map(String).includes(d)).sort((x,y)=>String(y.orderDate).localeCompare(String(x.orderDate)))[0]||null,ls=all.filter(l=>!NDSEC||l.sec===NDSEC);
@@ -8865,7 +8875,7 @@ const ndQty=ls=>{const n=ls.reduce((a,l)=>a+nwNum(l.qty),0);return n?fmtN(n):'-'
 const ndPtTag=(u,cls)=>u.j?`<em class="${cls}${u.pt?'':' x'}">${u.pt?'จุดรวม '+esc(u.pt):'ยังไม่ระบุจุดรวม'}</em>`:'';
 function ndCard(u){const on=NDSEL.has(u.key);
   return `<article class="card nsd-do${on?' on':''}"><header class="nsd-h"><label class="nwp-ck"><input type="checkbox" data-sel="${esc(u.key)}"${on?' checked':''} aria-label="เลือก DO ${esc(u.do)}"><span><b class="nsd-no">DO ${esc(u.do)}</b><span class="nsd-cu">${ndCust(u)} ${ndPtTag(u,'nsd-pt')}</span>
-      <small>${u.ls.length} รายการ · จำนวนรวม ${ndQty(u.ls)} · ${npKg(u.w)} กก.${NDSEC?' ('+esc(NDSEC)+')':''}${u.j?` · ขึ้น ${esc(fmtD(u.j.loadDate))}`:' · ไม่อยู่ในใบแจ้งเตรียม'}${u.j&&u.j.remark?` · ผู้แจ้ง: ${esc(u.j.remark)}`:''}</small></span></label>
+      <small>${u.ls.length} รายการ · จำนวนรวม ${ndQty(u.ls)} · ${npKg(u.w)} กก.${NDSEC?' ('+esc(NDSEC)+')':''}${u.j?` · ขึ้น ${esc(fmtD(u.j.loadDate))}`:' · ไม่อยู่ในใบแจ้งเตรียม'}${u.j&&u.j.remark?` · ผู้แจ้ง: ${esc(u.j.remark)}`:''}${NDS&&u.all[0].by?` · วางโดย ${esc(u.all[0].by)} ${u.all[0].at?esc(fmtDT(u.all[0].at)):''}`:''}</small></span></label>
       <span class="nsd-ac"><button type="button" class="btn sm" data-p1="${esc(u.key)}">🖨 Print DO นี้</button><button type="button" class="btn sm ghost" data-ddel="${esc(u.key)}" title="เอา DO ${esc(u.do)} ออก" aria-label="เอา DO ${esc(u.do)} ออก">✕ เอาออก</button></span></header>
     <div class="nsd-tw"><table class="nhp-t nsd-t"><thead><tr><th>#</th><th>Material</th><th>Description</th><th>Batch</th><th class="nhp-r">จำนวน</th><th class="nhp-r">น้ำหนัก (กก.)</th><th>Sloc</th></tr></thead><tbody>${u.ls.map((l,i)=>`<tr><td class="nhp-no">${i+1}</td><td class="nhp-m">${esc(l.mat)}</td><td>${esc(l.desc||'-')}</td><td>${esc(l.batch||'-')}</td><td class="nhp-r"><b>${esc(l.qty||'')}</b></td><td class="nhp-r">${l.wt?npKg(npWt(l.wt)):'-'}</td><td>${esc(l.sloc||'-')}${l.sec?`<small>${esc(l.sec)}</small>`:''}</td></tr>`).join('')}</tbody></table></div></article>`}
 /** วาง SAP → ตรวจก่อนบันทึก (แทนที่ DO เดิมที่ซ้ำ) */
@@ -8873,17 +8883,24 @@ function ndPreview(t){const {rows,skip}=npSapParse(t);if(!rows.length)return toa
   if(rows.length>3000)return toast(`วางได้ไม่เกิน 3,000 แถวต่อครั้ง (วางมา ${rows.length} แถว)`,'bad');
   const by=new Map();rows.forEach(r=>{if(!by.has(r.do))by.set(r.do,[]);by.get(r.do).push(r)});const old=new Set(ndStore().rows.map(r=>String(r.do))),rep=[...by.keys()].filter(d=>old.has(d)).length;
   NDP=rows;
-  openForm(`<h3>📥 ตรวจข้อมูล SAP (WH Special)</h3>
+  openForm(`<h3>📥 ตรวจข้อมูล SAP (WH Special)</h3>${NDS?'<p class="hint">บันทึกแล้วทุกคนใน WH เห็นข้อมูลชุดนี้</p>':''}
    <div class="np-spv"><span><b>${by.size}</b> DO</span><span><b>${rows.length}</b> รายการ</span>${rep?`<span class="w"><b>${rep}</b> DO แทนที่ข้อมูลเดิม</span>`:''}${skip?`<span class="w">ข้าม <b>${skip}</b> แถว (ไม่มีเลข DO)</span>`:''}</div>
-   <div class="nsd-pv">${[...by].map(([d,ls])=>`<div><b>DO ${esc(d)}</b><span>${esc(ls[0].sold||'')}</span><small>${ls.length} รายการ · จำนวนรวม ${ndQty(ls)}${old.has(d)?' · แทนที่ของเดิม':''}</small></div>`).join('')}</div>`,'บันทึก',()=>ndSave())}
-function ndSave(){if(!NDP)return;const st=ndStore(),nd=new Set(NDP.map(r=>String(r.do))),keep=['slip','do','sold','mat','desc','sloc','batch','qty','wt'];
-  const rows=st.rows.filter(r=>!nd.has(String(r.do))).concat(NDP.map(r=>{const o={};keep.forEach(k=>{o[k]=r[k]||''});return o}));
+   <div class="nsd-pv">${[...by].map(([d,ls])=>`<div><b>DO ${esc(d)}</b><span>${esc(ls[0].sold||'')}</span><small>${ls.length} รายการ · จำนวนรวม ${ndQty(ls)}${old.has(d)?' · แทนที่ของเดิม':''}</small></div>`).join('')}</div>`,'บันทึก',b=>ndSave(b))}
+async function ndSave(btn){if(!NDP)return;const st=ndStore(),nd=new Set(NDP.map(r=>String(r.do))),keep=['slip','do','sold','mat','desc','sloc','batch','qty','wt'];
+  const add=NDP.map(r=>{const o={};keep.forEach(k=>{o[k]=r[k]||''});return o});
+  if(NDS){if(btn){btn.disabled=true;btn.textContent='กำลังบันทึก…'}
+    try{const j=await npApi('npSpSave',{rows:add});NDS=j.special||[]}catch(e){if(btn){btn.disabled=false;btn.textContent='บันทึก'}return toast('บันทึกไม่สำเร็จ: '+esc(e.message||e),'bad')}
+    NDP=null;closeOverlays();toast(`บันทึก ${nd.size} DO แล้ว — ทุกคนใน WH เห็นข้อมูลนี้`,'ok');return renderNpSpecial()}
+  const rows=st.rows.filter(r=>!nd.has(String(r.do))).concat(add);
   LS.set(ndK(),{rows,at:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString(),by:ME.nickname||ME.emp});NDP=null;closeOverlays();
   toast(`บันทึก ${nd.size} DO แล้ว (เก็บในเครื่องนี้)`,'ok');renderNpSpecial()}
-function ndDel(keys,all){const st=ndStore();const rows=all?[]:st.rows.filter(r=>!keys.includes(String(r.do)));LS.set(ndK(),{rows,at:st.at,by:st.by});keys.forEach(k=>NDSEL.delete(k));if(all)NDSEL=new Set();renderNpSpecial()}
+async function ndDel(keys,all){
+  if(NDS){try{const j=await npApi('npSpDel',all?{all:true}:{dos:keys});NDS=j.special||[]}catch(e){return toast('เอาออกไม่สำเร็จ: '+esc(e.message||e),'bad')}}
+  else{const st=ndStore();const rows=all?[]:st.rows.filter(r=>!keys.includes(String(r.do)));LS.set(ndK(),{rows,at:st.at,by:st.by})}
+  keys.forEach(k=>NDSEL.delete(k));if(all)NDSEL=new Set();renderNpSpecial()}
 function renderNpSpecial(){const box=$('#npSpecial');if(!box||!ME)return;if(!npHaulUser()){box.innerHTML='<div class="card np-empty">หน้านี้สำหรับ WH เท่านั้น</div>';box.dataset.k='';return}
   if(box.dataset.k!==ME.emp){box.dataset.k=ME.emp;NDSEL=new Set();NDSEC='';
-    box.innerHTML=`<div class="card nwp-st fx"><div class="nwp-sth"><div><b>📥 วางข้อมูล SAP (งานพิเศษ)</b><small>คัดลอกตารางจาก SAP (คอลัมน์เดียวกับ Center SAP: Delivery · Sold-to · Material · Description · Sloc · Batch · Quantity · Weight) แล้ววางที่นี่ · <b>แสดงเฉพาะ DO ที่วาง</b> · วาง DO เดิมซ้ำ = แทนที่</small></div><span id="ndStS"></span></div>
+    box.innerHTML=`<div class="card nwp-st fx"><div class="nwp-sth"><div><b>📥 วางข้อมูล SAP (งานพิเศษ)</b><small>คัดลอกตารางจาก SAP (คอลัมน์เดียวกับ Center SAP: Delivery · Sold-to · Material · Description · Sloc · Batch · Quantity · Weight) แล้ววางที่นี่ · <b>แสดงเฉพาะ DO ที่วาง</b> · วาง DO เดิมซ้ำ = แทนที่<span id="ndShr"></span></small></div><span id="ndStS"></span></div>
       <textarea class="in nwp-in" id="ndIn" rows="2" placeholder="คลิกที่นี่แล้วกด Ctrl+V (วางตาราง SAP)" spellcheck="false"></textarea></div>
      <div class="card nwp-tb fx" style="--i:1"><div class="nsd-tl"><div class="nwp-sec"><span>ส่วนงาน</span><div class="seg" id="ndSec"></div></div><input class="in nsd-q" id="ndQ" type="search" placeholder="ค้นหา DO / ลูกค้า / Material / Batch / Sloc" aria-label="ค้นหา"></div>
       <div class="nwp-act"><label class="nwp-ck"><input type="checkbox" id="ndAll"> เลือกทุก DO</label><button type="button" class="btn ghost" id="ndClr">ล้างข้อมูลทั้งหมด</button><span class="nsd-pr"><button type="button" class="btn" id="ndPr1" title="รวมจำนวนต่อรายการ (Material + Batch + Sloc) ของ DO ที่เลือก">🖨 Print 1 · จำนวนรวม</button><button type="button" class="btn pri" id="ndPr" title="1 DO = 1 ตาราง บอกรายการและจำนวน">🖨 Print 2 · แยกตาม DO</button></span></div></div>
@@ -8894,11 +8911,12 @@ function renderNpSpecial(){const box=$('#npSpecial');if(!box||!ME)return;if(!npH
     $('#ndSec').onclick=e=>{const b=e.target.closest('[data-sec]');if(b){NDSEC=b.dataset.sec;renderNpSpecial()}};
     $('#ndAll').onchange=e=>{NDSEL=e.target.checked?new Set(ndData().ls.map(u=>u.key)):new Set();renderNpSpecial()};
     $('#ndPr').onclick=()=>ndPrint();$('#ndPr1').onclick=()=>ndPrint(null,1);
-    $('#ndClr').onclick=()=>{const n=ndData().all.length;if(!n)return;openForm(`<h3>ล้างข้อมูล WH Special</h3><p>เอาข้อมูล SAP ที่วางไว้ทั้งหมด <b>${n} DO</b> ออกจากเครื่องนี้</p>`,'ล้างข้อมูล',()=>{closeOverlays();ndDel([],true)},'bad')};
+    $('#ndClr').onclick=()=>{const n=ndData().all.length;if(!n)return;openForm(`<h3>ล้างข้อมูล WH Special</h3><p>เอาข้อมูล SAP ที่วางไว้ทั้งหมด <b>${n} DO</b> ${NDS?'ออกจากระบบ — <b>ทุกคนใน WH จะไม่เห็นข้อมูลนี้อีก</b>':'ออกจากเครื่องนี้'}</p>`,'ล้างข้อมูล',()=>{closeOverlays();ndDel([],true)},'bad')};
     $('#ndDocs').onchange=e=>{const c=e.target.closest('input[data-sel]');if(c){if(c.checked)NDSEL.add(c.dataset.sel);else NDSEL.delete(c.dataset.sel);renderNpSpecial()}};
     $('#ndDocs').onclick=e=>{const p=e.target.closest('[data-p1]');if(p)return ndPrint([p.dataset.p1]);const d=e.target.closest('[data-ddel]');if(d)return ndDel([d.dataset.ddel])}}
   const {st,all,ls}=ndData(),q=$('#ndQ').value.trim();
-  $('#ndStS').textContent=all.length?`${all.length} DO · ${st.rows.length} รายการ · วางโดย ${st.by} ${st.at?fmtDT(st.at):''}`:'ยังไม่มีข้อมูล';
+  $('#ndStS').textContent=all.length?`${all.length} DO · ${st.rows.length} รายการ · ${NDS?'วางล่าสุดโดย':'วางโดย'} ${st.by} ${st.at?fmtDT(st.at):''}`:'ยังไม่มีข้อมูล';
+  $('#ndShr').textContent=NDS?' · ทุกคนใน WH เห็นข้อมูลชุดเดียวกัน':' · เก็บในเครื่องนี้เท่านั้น';$('#ndClr').hidden=!ndClrOk();
   const secs=[...new Set(all.flatMap(u=>u.all.map(l=>l.sec)).filter(Boolean))].sort(nwCmp);if(NDSEC&&!secs.includes(NDSEC))secs.push(NDSEC);
   $('#ndSec').innerHTML=[['','ทุกส่วนงาน'],...secs.map(x=>[x,x])].map(([v,l])=>`<button type="button" data-sec="${esc(v)}" class="${NDSEC===v?'on':''}" aria-pressed="${NDSEC===v}">${esc(l)}</button>`).join('');
   const ok=new Set(ls.map(u=>u.key));[...NDSEL].forEach(k=>{if(!ok.has(k))NDSEL.delete(k)});
