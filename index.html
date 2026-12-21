@@ -4234,6 +4234,9 @@ body.phone.gmo[data-v=gl] .wrap{padding-top:0}
 .pd-main:has(.qcd-miss){flex-direction:column;gap:1px}
 .qcd-miss{display:block;font-size:calc(12px*var(--fz,1));font-weight:400;opacity:.92}
 .qtm-in .in::placeholder{font-family:'Kanit',system-ui,sans-serif;letter-spacing:0;font-size:calc(14px*var(--fz,1));text-transform:none}
+/* ฟอร์มยืนยัน (21 ธ.ค. 2569 · ตรวจ Bug UI): เลขเอกสาร / คำปุ่มไม่ตัดกลางคำ · มือถือ ปุ่มยืนยันกินที่เหลือของแถว */
+.fmw-no{white-space:nowrap}
+@media (max-width:560px){.modal.form #fmOk{flex:1 1 auto}}
 
 </style>
 </head>
@@ -7512,7 +7515,7 @@ $('#qaDetail').addEventListener('click',async e=>{const b=e.target.closest('[dat
 /** QA รับทราบงานที่ไม่ผ่าน → กลับไปรอ WH จัดเตรียม (Edge Function wh-gate · สำรอง = Code.gs) · ต้องมีหมายเหตุ */
 const QAK_CHIPS=['ลูกค้ายืนยันรับตามสภาพ','SV แจ้งลูกค้าแล้ว ลูกค้าต้องการสินค้า','ลูกค้ายอมรับตำหนิ'];
 function qaAckOpen(doc){const r=rec(doc);if(!r||r.qaAck)return;if(!qaAckW(r))return toast('รอ SV ยืนยันส่งงาน หรือ WH ยืนยันจัดเตรียมก่อน — QA จึงกดรับทราบได้','wh');QDOC=null;
-  openForm(`<h3>✋ QA รับทราบ · #${esc(doc)}</h3><p class="hint">${r.status==='No pass'?'ใช้เมื่อ QA ไม่ผ่าน แต่ลูกค้ายังต้องการสินค้านี้ — งานจะกลับไป <b>รอ WH จัดเตรียม</b> พร้อมป้าย "QA ไม่ผ่าน · รับทราบแล้ว" ให้ WH เห็นเหตุผล':`WH ยืนยันจัดเตรียมงานที่ QA ไม่ผ่านแล้ว (ตอนนี้: <b>${esc((ST[r.status]||[r.status])[0])}</b>) — QA กดรับทราบเพื่อปิดเรื่อง · สถานะงานไม่เปลี่ยน`}</p>
+  openForm(`<h3>✋ QA รับทราบ · <span class="fmw-no">#${esc(doc)}</span></h3><p class="hint">${r.status==='No pass'?'ใช้เมื่อ QA ไม่ผ่าน แต่ลูกค้ายังต้องการสินค้านี้ — งานจะกลับไป <b>รอ WH จัดเตรียม</b> พร้อมป้าย "QA ไม่ผ่าน · รับทราบแล้ว" ให้ WH เห็นเหตุผล':`WH ยืนยันจัดเตรียมงานที่ QA ไม่ผ่านแล้ว (ตอนนี้: <b>${esc((ST[r.status]||[r.status])[0])}</b>) — QA กดรับทราบเพื่อปิดเรื่อง · สถานะงานไม่เปลี่ยน`}</p>
     ${r.qaRemark?`<div class="qak qak-pv"><b>เหตุผลที่ไม่ผ่าน</b><span>${esc(r.qaRemark)}</span></div>`:''}${svCfBox(r,'qak-pv')}${whCfBox(r,'qak-pv')}
     <div class="fld" style="margin-top:4px"><label>หมายเหตุการรับทราบ <span class="rq">*</span></label><textarea class="in" id="qakNote" rows="2" maxlength="300" placeholder="เช่น ลูกค้ายืนยันรับตามสภาพ"></textarea></div>
     <div class="qak-ch">${QAK_CHIPS.map(c=>`<button type="button" class="chip" data-qk="${esc(c)}">${esc(c)}</button>`).join('')}</div>`,r.status==='No pass'?'✋ รับทราบ · ส่งต่อ WH':'✋ รับทราบ',async btn=>{
@@ -7527,10 +7530,10 @@ const whCfBox=(r,cls)=>r&&r.whCf?`<div class="qak svcf ${cls||''}"><b>✅ WH ย
 const WHCF_CHIPS=['ลูกค้ายืนยันรับตามสภาพ','SV แจ้งให้จัดเตรียมต่อ','ไม่มีของอื่นทดแทน'];
 /** WH ยืนยันจัดเตรียมงานที่ QA ไม่ผ่าน (21 ธ.ค. 2569 · ผู้ใช้สั่ง) → รอเตรียมทันที · QA รับทราบตามหลัง (wh-gate whConfirm · สำรอง = Code.gs) · ต้องมีหมายเหตุ */
 function whCfOpen(doc){const r=rec(doc);if(!canWhCf(r))return;
-  openForm(`<h3>✅ ยืนยันจัดเตรียม · #${esc(doc)}</h3><p class="hint">QA ไม่ผ่าน แต่จะจัดเตรียมต่อ — งานจะไป <b>รอ WH จัดเตรียม</b> ทันที (เริ่มเตรียมได้ตามปกติ) และแจ้ง <b>QA รับทราบ</b> ตามหลัง</p>
+  openForm(`<h3>✅ ยืนยันจัดเตรียม · <span class="fmw-no">#${esc(doc)}</span></h3><p class="hint">QA ไม่ผ่าน แต่จะจัดเตรียมต่อ — งานจะไป <b>รอ WH จัดเตรียม</b> ทันที (เริ่มเตรียมได้ตามปกติ) และแจ้ง <b>QA รับทราบ</b> ตามหลัง</p>
     ${r.qaRemark?`<div class="qak qak-pv"><b>เหตุผลที่ QA ไม่ผ่าน · ${esc(r.qaBy||'')}</b><span>${esc(r.qaRemark)}</span></div>`:''}${svCfBox(r,'qak-pv')}
     <div class="fld" style="margin-top:4px"><label>หมายเหตุถึง QA <span class="rq">*</span></label><textarea class="in" id="whcNote" rows="2" maxlength="300" placeholder="เช่น ลูกค้ายืนยันรับตามสภาพ"></textarea></div>
-    <div class="qak-ch">${WHCF_CHIPS.map(c=>`<button type="button" class="chip" data-qk="${esc(c)}">${esc(c)}</button>`).join('')}</div>`,'✅ ยืนยันจัดเตรียม · แจ้ง QA',async btn=>{
+    <div class="qak-ch">${WHCF_CHIPS.map(c=>`<button type="button" class="chip" data-qk="${esc(c)}">${esc(c)}</button>`).join('')}</div>`,'✅ ยืนยันจัดเตรียม',async btn=>{
     const note=$('#whcNote').value.trim();if(!note){toast('กรุณาใส่หมายเหตุถึง QA','bad');return $('#whcNote').focus()}
     btn.disabled=true;let j=null;
     try{for(let i=0;;i++){try{j=await api1('whConfirm',{docNo:doc,note},null,GATE_URL);break}catch(e){if(i<2&&['RETRY','NET','BUSY'].includes(e.code)){await new Promise(z=>setTimeout(z,900*(i+1)));continue}throw e}}}
@@ -7540,10 +7543,10 @@ function whCfOpen(doc){const r=rec(doc);if(!canWhCf(r))return;
   $('#modal .qak-ch').onclick=e=>{const c=e.target.closest('[data-qk]');if(!c)return;const t=$('#whcNote');t.value=t.value.trim()?t.value.trim()+' · '+c.dataset.qk:c.dataset.qk;t.focus()}}
 /** SV ยืนยันส่งงานที่ QA ไม่ผ่าน (ลูกค้ายังต้องการ) → รอ QA รับทราบ (wh-gate svConfirm · สำรอง = Code.gs) · ต้องมีหมายเหตุ */
 function svCfOpen(doc){const r=rec(doc);if(!canSvCf(r))return;
-  openForm(`<h3>✅ ยืนยันส่งงาน · #${esc(doc)}</h3><p class="hint">QA ไม่ผ่าน แต่ลูกค้ายังต้องการสินค้านี้ — ระบบจะแจ้ง <b>รอ QA รับทราบ</b> · เมื่อ QA กดรับทราบแล้ว งานจะไปรอ WH จัดเตรียม</p>
+  openForm(`<h3>✅ ยืนยันส่งงาน · <span class="fmw-no">#${esc(doc)}</span></h3><p class="hint">QA ไม่ผ่าน แต่ลูกค้ายังต้องการสินค้านี้ — ระบบจะแจ้ง <b>รอ QA รับทราบ</b> · เมื่อ QA กดรับทราบแล้ว งานจะไปรอ WH จัดเตรียม</p>
     ${r.qaRemark?`<div class="qak qak-pv"><b>เหตุผลที่ QA ไม่ผ่าน · ${esc(r.qaBy||'')}</b><span>${esc(r.qaRemark)}</span></div>`:''}
     <div class="fld" style="margin-top:4px"><label>หมายเหตุถึง QA <span class="rq">*</span></label><textarea class="in" id="svcNote" rows="2" maxlength="300" placeholder="เช่น ลูกค้ายืนยันรับตามสภาพ"></textarea></div>
-    <div class="qak-ch">${QAK_CHIPS.map(c=>`<button type="button" class="chip" data-qk="${esc(c)}">${esc(c)}</button>`).join('')}</div>`,'✅ ยืนยันส่งงาน · แจ้ง QA',async btn=>{
+    <div class="qak-ch">${QAK_CHIPS.map(c=>`<button type="button" class="chip" data-qk="${esc(c)}">${esc(c)}</button>`).join('')}</div>`,'✅ ยืนยันส่งงาน',async btn=>{
     const note=$('#svcNote').value.trim();if(!note){toast('กรุณาใส่หมายเหตุถึง QA','bad');return $('#svcNote').focus()}
     btn.disabled=true;let j=null;
     try{for(let i=0;;i++){try{j=await api1('svConfirm',{docNo:doc,note},null,GATE_URL);break}catch(e){if(i<2&&['RETRY','NET','BUSY'].includes(e.code)){await new Promise(z=>setTimeout(z,900*(i+1)));continue}throw e}}}
@@ -7978,7 +7981,7 @@ function docCard(r,i,ani){const st=r.status,sel=WSEL.has(r.docNo),w=st==='รอ
    <div class="dc-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div>
    <div class="dc-q"><b>${fmtN(r.qty)}</b><small>PC.</small>${r.whQty!==''&&r.whQty!=null&&String(r.whQty)!==String(r.qty)?`<em class="wq">จ่ายจริง ${fmtN(r.whQty)}</em>`:''}${facTag(r)}${gateTag(r)}<span class="sl">${esc(r.sloc||'-')}</span>${r.itemCat?`<span class="ic">${esc(r.itemCat)}</span>`:''}${r.grade?`<span class="ic">${esc(r.grade)}</span>`:''}</div>
    ${WH_CX.includes(st)?`<div class="dc-cx">⛔ ${st==='SV Cancel'?'SV ยกเลิก':'WH ยกเลิก'}${r.cancelBy?' โดย '+esc(r.cancelBy):''}${r.cancelReason?' · '+esc(r.cancelReason):''}</div>`:st==='No stock'&&r.whRemark?`<div class="dc-cx ns">⚠️ No stock · ${esc(r.whRemark)}</div>`:''}
-   ${r.remark?`<div class="dc-rm" title="${esc(r.remark)}">💬 ${esc(r.remark)}</div>`:''}${r.qaAck||r.whCf?qaAckBox(r,'dc-qak'):np?`<div class="dc-qx"><b>${r.svCf?'⏳ QA ไม่ผ่าน · SV ยืนยันส่ง — รอ QA รับทราบ':'⛔ QA ไม่ผ่าน'}${canWhCf(r)?' · ลูกค้ายังต้องการ → กด ✅ ยืนยันจัดเตรียม':''}</b>${r.qaRemark?`<span>${esc(r.qaRemark)}</span>`:''}</div>`:qp?`<div class="dc-qok"><b>✅ QA ผ่าน · จัดเตรียมได้</b>${r.qaRemark?`<span>${esc(r.qaRemark)}</span>`:''}</div>`:r.qaRemark?`<div class="dc-qa">QA: ${esc(r.qaRemark)}</div>`:''}
+   ${r.remark?`<div class="dc-rm" title="${esc(r.remark)}">💬 ${esc(r.remark)}</div>`:''}${r.qaAck||r.whCf?qaAckBox(r,'dc-qak'):np?`<div class="dc-qx"><b>${r.svCf?'⏳ QA ไม่ผ่าน · SV ยืนยันส่ง — รอ QA รับทราบ':'⛔ QA ไม่ผ่าน'}${canWhCf(r)?' · ลูกค้ายังต้องการ → กด <span class="fmw-no">✅ ยืนยันจัดเตรียม</span>':''}</b>${r.qaRemark?`<span>${esc(r.qaRemark)}</span>`:''}</div>`:qp?`<div class="dc-qok"><b>✅ QA ผ่าน · จัดเตรียมได้</b>${r.qaRemark?`<span>${esc(r.qaRemark)}</span>`:''}</div>`:r.qaRemark?`<div class="dc-qa">QA: ${esc(r.qaRemark)}</div>`:''}
    <div class="dc-f">${np?`<span class="pp">🔍 ตรวจโดย ${esc(r.qaBy||'-')}</span>`:qw?'<span class="pp qwait">🔍 รอ QA คัดสภาพ · เตรียมของให้ QA ตรวจ</span>':r.startTime||r.whPrep?`<span class="pp">${r.startTime?`👷 ${esc(r.prepBy||'-')} · 🔍 ${esc(r.checkBy||'-')}`:`📌 ${esc(r.prepBy)}`}</span>`:'<span class="pp mut">ยังไม่เริ่ม</span>'}
      ${!w&&!qw&&!np?`<span class="ph ${imgN(r)?'ok':''}">📷 ${imgN(r)}/2</span>`:''}${dr?'<span class="dr" title="มีข้อมูลที่ยังไม่บันทึก">● ร่าง</span>':''}<span class="sp"></span>${btn}</div></article>`}
 function renderWH(fromSync){if(!ME||!has('whView'))return;if(isSecRole()&&curView==='wh'&&!secChosen()&&!HUBWANT)openSecPicker(true);renderWHKpis();renderWHFac();renderGate();if(isPhone())renderPhone();if(isPhone()&&curView==='wh'&&!GPK&&!HUBWANT&&needGatePick())openGatePick(true);
@@ -8292,7 +8295,7 @@ const WCX_CHIPS=['ลูกค้ายกเลิก','สั่งซ้ำ',
 /** แถบ QA ไม่ผ่าน ในหน้าเอกสารของ WH: เหตุผล + ผู้ตรวจ + รูป QA (ถ้าโหลดแล้ว) */
 /** กล่อง "QA ไม่ผ่าน · รับทราบแล้ว" (WH / SV เห็นเหตุผลที่ไม่ผ่าน + หมายเหตุการรับทราบ) */
 const qaAckBox=(r,cls)=>r&&(r.qaAck||r.whCf)?`<div class="qak ${cls||''}"><b>${r.qaAck?'✋ QA ไม่ผ่าน · QA รับทราบแล้ว — จัดเตรียมได้':'✅ QA ไม่ผ่าน · WH ยืนยันจัดเตรียม — จัดเตรียมได้ · รอ QA รับทราบ'}</b>${r.qaRemark?`<span>เหตุผลที่ไม่ผ่าน: ${esc(r.qaRemark)}</span>`:''}${r.whCf?`<span>WH ยืนยัน: ${esc(r.whCf.note)} <small>· ${esc(r.whCf.by)} · ${fmtDT(r.whCf.at)}</small></span>`:''}${r.qaAck?`<span>รับทราบ: ${esc(r.qaAck.note)} <small>· ${esc(r.qaAck.by)} · ${fmtDT(r.qaAck.at)}</small></span>`:''}</div>`:'';
-const qfBanner=(r,cls)=>{const im=(IMGC[r.docNo]||[]).filter(x=>x.no>10);return `<div class="${cls} qfail">⛔ <b>QA ไม่ผ่าน${canWhCf(r)?' — ถ้าลูกค้ายังต้องการ กด ✅ ยืนยันจัดเตรียม (QA รับทราบตามหลัง)':''}</b>${r.qaRemark?`<br><span>เหตุผล: ${esc(r.qaRemark)}</span>`:''}<br><small>ตรวจโดย ${esc(r.qaBy||'-')} · ${fmtDT(r.qaTime)} · แจ้ง SV ผู้สั่งแล้ว</small>${im.length?`<div class="qf-im">${im.map(x=>`<img src="${x.thumb||x.data}" data-full="${x.data}" data-zoom="${x.no}" alt="รูป QA ${x.no-10}" loading="lazy">`).join('')}</div>`:''}</div>`};
+const qfBanner=(r,cls)=>{const im=(IMGC[r.docNo]||[]).filter(x=>x.no>10);return `<div class="${cls} qfail">⛔ <b>QA ไม่ผ่าน${canWhCf(r)?' — ถ้าลูกค้ายังต้องการ กด <span class="fmw-no">✅ ยืนยันจัดเตรียม</span> (QA รับทราบตามหลัง)':''}</b>${r.qaRemark?`<br><span>เหตุผล: ${esc(r.qaRemark)}</span>`:''}<br><small>ตรวจโดย ${esc(r.qaBy||'-')} · ${fmtDT(r.qaTime)} · แจ้ง SV ผู้สั่งแล้ว</small>${im.length?`<div class="qf-im">${im.map(x=>`<img src="${x.thumb||x.data}" data-full="${x.data}" data-zoom="${x.no}" alt="รูป QA ${x.no-10}" loading="lazy">`).join('')}</div>`:''}</div>`};
 const wcxBanner=(r,cls)=>`<div class="${cls} wcx">⛔ <b>${r.status==='SV Cancel'?'SV ยกเลิกงานนี้แล้ว':'WH ยกเลิกงานนี้แล้ว'}</b> — ${esc(r.cancelReason||'-')}<br><small>โดย ${esc(r.cancelBy||'-')} · ${fmtDT(r.cancelTime||r.whTime)}</small></div>`;
 function whCancelDoc(doc){const r=rec(doc);if(!r)return;
   openForm(`<h3>⛔ ยกเลิกงาน (WH Cancel)</h3><p class="mut" style="margin-top:0">#${esc(doc)} · ${esc(r.material)} · ${fmtN(r.qty)} PC.<br>${esc(r.custName||'')}</p>
