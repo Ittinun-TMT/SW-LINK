@@ -4211,6 +4211,30 @@ body.phone.gmo[data-v=gl] .wrap{padding-top:0}
 .gmo-bcw{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0 4px}
 .gmo-bcw .pd-bc{width:min(100%,420px)}
 
+/* ---- QA ตรวจคัดสภาพ: TMT No. หลายค่า + สภาพสินค้า (คำล่าสุด) · 21 ธ.ค. 2569 · prefix qtm- / qcd- ---- */
+.pd-card.qtm h4{margin-bottom:2px}
+.qtm-in{display:flex;align-items:center;gap:8px;margin-top:10px}
+.qtm-in .in{flex:1;min-width:0;font-family:Consolas,'Courier New',monospace;font-size:calc(17px*var(--fz,1));letter-spacing:1.5px;text-transform:uppercase}
+.qtm-in .btn{flex:none;white-space:nowrap}
+.qtm-cnt{flex:none;font-size:calc(12px*var(--fz,1));color:var(--muted);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.qtm-cnt.ok{color:var(--sx-done);font-weight:600}
+.qtm-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qtm-c{display:inline-flex;align-items:center;gap:7px;background:var(--sx-chk1);color:var(--sx-chk);border:1px solid #CFC8F3;border-radius:11px;padding:4px 5px 4px 6px}
+.qtm-c i{font-style:normal;font-size:calc(11px*var(--fz,1));font-weight:600;min-width:20px;height:20px;border-radius:7px;display:grid;place-items:center;background:#fff;color:var(--sx-chk2)}
+.qtm-c b{font-family:Consolas,'Courier New',monospace;font-size:calc(15px*var(--fz,1));font-weight:600;letter-spacing:1px}
+.qtm-c button{border:0;width:26px;height:26px;border-radius:8px;background:rgba(76,61,168,.1);color:var(--sx-chk);cursor:pointer;font-size:calc(13px*var(--fz,1))}
+.qtm-c button:hover{background:var(--sx-stop1);color:var(--sx-stop)}
+.qtm-e{font-size:calc(12.5px*var(--fz,1));color:var(--muted)}
+.qcd-s{margin-top:10px}
+.qcd-s small{display:block;font-size:calc(11.5px*var(--fz,1));color:var(--muted);margin-bottom:6px}
+.qcd-s>div{display:flex;flex-wrap:wrap;gap:6px}
+.qcd-c{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font:inherit;font-size:calc(13px*var(--fz,1));line-height:1.3;color:var(--n7);cursor:pointer;text-align:left;transition:all .15s}
+.qcd-c:hover{border-color:var(--sx-chk2);color:var(--sx-chk)}
+.qcd-c.on{background:var(--sx-chk1);border-color:var(--sx-chk2);color:var(--sx-chk);font-weight:500}
+.pd-main:has(.qcd-miss){flex-direction:column;gap:1px}
+.qcd-miss{display:block;font-size:calc(12px*var(--fz,1));font-weight:400;opacity:.92}
+.qtm-in .in::placeholder{font-family:'Kanit',system-ui,sans-serif;letter-spacing:0;font-size:calc(14px*var(--fz,1));text-transform:none}
+
 </style>
 </head>
 <body>
@@ -7456,7 +7480,7 @@ function renderQADetail(g,keep){const box=$('#qaDetail');
      <div class="qty">${fmtN(x.qty)}<small>PC.</small></div>
      <div class="qi-st">${qaRm(x.docNo)?`<span>✎ ${esc(short(qaRm(x.docNo),60))}</span>`:'<span class="mut">ยังไม่ใส่ Remark QA</span>'}<span class="ph ${qaImgs(x.docNo).filter(Boolean).length?'ok':''}">📷 ${qaImgs(x.docNo).filter(Boolean).length||qaImgN(x)}/2</span>${QDR[x.docNo]?'<span class="dr">● ร่าง</span>':''}</div>
      <div class="acts"><button class="btn sm pri" data-act="open">🔍 ตรวจ + แนบรูป</button></div></div>`).join('')}</div>
-   <div class="qd-f"><span class="hint">ใส่ Remark QA และแนบรูปอย่างน้อย 1 รูป ก่อนบันทึกผล</span></div>`;
+   <div class="qd-f"><span class="hint">ต้องใส่ครบทุกข้อก่อนบันทึกผล: TMT No. (อย่างน้อย 1 ค่า) · สภาพสินค้า · รูป 2 รูป</span></div>`;
   if(fd){const el=$(`#qaDetail .qi[data-doc="${fd}"] [data-rm]`);if(el){el.focus();try{el.setSelectionRange(caret,caret)}catch(e){}}}}
 $('#qaList').addEventListener('click',e=>{const u=e.target.closest('[data-undo]');if(u){e.stopPropagation();return undoQA(u.dataset.undo)}
   const b=e.target.closest('[data-k]');if(b){QSEL=b.dataset.k;$$('#qaList .job-li').forEach(x=>x.classList.toggle('on',x===b));renderQA(false);return}
@@ -7519,23 +7543,41 @@ function qaImgs(doc){const sv={};(IMGC[doc]||[]).forEach(x=>{if(x.no>10)sv[x.no]
   return QNOS.map(no=>{const d=im[no];if(d)return d.del?null:Object.assign({no,isNew:true},d);return sv[no]||null})}
 const qaRm=doc=>{const d=QDR[doc];return d&&'rm' in d?d.rm:((rec(doc)||{}).qaRemark||'')};
 function qaDr(doc){return QDR[doc]||(QDR[doc]={im:{}})}
+/* Remark QA = "TMT No. A, B · สภาพสินค้า" (21 ธ.ค. 2569 · ผู้ใช้สั่ง: TMT No. หลายค่า 10 ตัวอักษร + สภาพสินค้า มีคำล่าสุดให้เลือก · บังคับครบทุกข้อ + รูป 2 รูป)
+ * เก็บในช่อง qaRemark เดิม (เซิร์ฟเวอร์ไม่มีฟิลด์ใหม่ · ≤ 500 ตัว) · ข้อมูลเก่าที่ไม่มีหัว TMT No. = สภาพทั้งข้อความ */
+const QTM_LEN=10,QTM_MAX=20,QTM_RE=/^TMT No\. ([A-Z0-9]+(?:, [A-Z0-9]+)*)(?: · ([\s\S]*))?$/;
+function qaSplit(s){s=String(s||'').trim();const m=s.match(QTM_RE);return m?{tmt:m[1].split(', '),cond:(m[2]||'').trim()}:{tmt:[],cond:s}}
+const qaJoin=(tmt,cond)=>{cond=String(cond||'').trim();return tmt.length?'TMT No. '+tmt.join(', ')+(cond?' · '+cond:''):cond};
+let QTMV='';   // TMT No. ที่พิมพ์ค้างในช่อง (ยังไม่กดเพิ่ม)
+const qcdK=()=>'qa_cond_'+(ME?ME.emp:'');
+/** คำสภาพสินค้าล่าสุด: ที่ผู้ใช้นี้เคยบันทึก (เครื่องนี้) → ของ QA ทุกคนจากงานล่าสุด · ไม่ซ้ำ · 8 คำ */
+function qaCondSug(){const mine=LS.get(qcdK(),[])||[],all=R.filter(r=>r.qaTime&&r.qaRemark).sort((a,b)=>String(b.qaTime).localeCompare(String(a.qaTime))).map(r=>qaSplit(r.qaRemark).cond);
+  const out=[];[...mine,...all].forEach(c=>{c=String(c||'').trim();if(c&&c.length<=60&&!out.includes(c))out.push(c)});return out.slice(0,8)}
+function qaCondKeep(c){c=String(c||'').trim();if(!c||c.length>60)return;LS.set(qcdK(),[c,...(LS.get(qcdK(),[])||[]).filter(x=>x!==c)].slice(0,12))}
+function qaSetRm(doc,tmt,cond){const d=qaDr(doc);d.rm=qaJoin(tmt,cond);qaClean(doc)}
+/** เพิ่ม TMT No. จากช่องพิมพ์ · คืน true เมื่อเพิ่มได้ (หรือช่องว่าง) */
+function qaTmtAdd(doc,quiet){const v=QTMV.trim().toUpperCase();if(!v)return true;const sp=qaSplit(qaRm(doc)),bad=m=>{if(!quiet||m)toast(m,'bad');const i=$('#modal [data-qf=tmt]');if(i){i.classList.add('err');i.focus()}return false};
+  if(v.length!==QTM_LEN)return bad(`TMT No. ต้องมี ${QTM_LEN} ตัวอักษร (ใส่แล้ว ${v.length})`);
+  if(sp.tmt.includes(v)){QTMV='';toast(`TMT No. ${esc(v)} มีอยู่แล้ว`,'wh');return true}   // ซ้ำ = มีอยู่แล้ว → ล้างช่อง ไม่ขวางการบันทึก
+  if(sp.tmt.length>=QTM_MAX)return bad(`ใส่ TMT No. ได้ไม่เกิน ${QTM_MAX} ค่า`);
+  QTMV='';qaSetRm(doc,[...sp.tmt,v],sp.cond);return true}
 function qaClean(doc){const d=QDR[doc],r=rec(doc);if(!d||!r)return;if('rm' in d&&d.rm===(r.qaRemark||''))delete d.rm;if(!('rm' in d)&&!Object.keys(d.im).length)delete QDR[doc]}
 const inQA=()=>QDOC&&$('#modal').classList.contains('qam')&&$('#modal').classList.contains('on');
-function openQADoc(doc){const r=rec(doc);if(!r)return;closePop();QDOC=doc;$('#modal').className='modal whm qam pdm';renderQADoc();openModal();loadImgs(doc)}
-function qaFoot(){const doc=QDOC,r=rec(doc),st=r.status,w=st==='รอ QA',rm=qaRm(doc).trim(),n=qaImgs(doc).filter(Boolean).length,dirty=!!QDR[doc];
+function openQADoc(doc){const r=rec(doc);if(!r)return;closePop();if(QDOC!==doc)QTMV='';QDOC=doc;$('#modal').className='modal whm qam pdm';renderQADoc();openModal();loadImgs(doc)}
+function qaFoot(){const doc=QDOC,r=rec(doc),st=r.status,w=st==='รอ QA',sp=qaSplit(qaRm(doc)),n=qaImgs(doc).filter(Boolean).length,dirty=!!QDR[doc],miss=[!sp.tmt.length&&'TMT No.',!sp.cond&&'สภาพสินค้า',n<2&&`รูป ${n}/2`].filter(Boolean);
   if(w&&canQA())return `<div class="pd-f">${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':''}<div class="pd-acts"><button class="btn ghost" data-a="qsave" ${dirty?'':'disabled'}>💾 บันทึก</button><button class="btn bad" data-a="qfail">✕ ไม่ผ่าน</button></div>
-    <button class="btn ok pd-main" data-a="qpass">✓ ผ่าน QA${!rm&&!n?' (ใส่ Remark + แนบรูปก่อน)':!rm?' (ใส่ Remark ก่อน)':!n?' (แนบรูปก่อน)':''}</button></div>`;
+    <button class="btn ok pd-main" data-a="qpass">✓ ผ่าน QA${miss.length?`<small class="qcd-miss">ยังขาด ${miss.join(' · ')}</small>`:''}</button></div>`;
   if(!w&&r.qaTime)return `<div class="pd-f"><div class="pd-fin">${r.qaAck?'⛔ QA ไม่ผ่าน → ✋ รับทราบแล้ว':st==='No pass'?'⛔ QA ไม่ผ่าน':'✅ ผ่าน QA'} · ${esc(r.qaBy||'')} · ${fmtDT(r.qaTime)}${r.qaAck?`<small class="qak-f">✋ ${esc(r.qaAck.by)} · ${fmtDT(r.qaAck.at)} — ${esc(r.qaAck.note)}</small>`:r.svCf?`<small class="qak-f">✅ SV ยืนยันส่ง · ${esc(r.svCf.by)} · ${fmtDT(r.svCf.at)} — ${esc(r.svCf.note)}</small>`:st==='No pass'?'<small class="qak-f">รอ SV ยืนยันส่งงาน (ถ้าลูกค้ายังต้องการ) — จากนั้น QA จึงกดรับทราบได้</small>':''}</div>${qaAckW(r)&&canQA()?'<button class="btn pri qak-btn" data-a="qack" title="ลูกค้ายังต้องการสินค้านี้ — ส่งกลับให้ WH จัดเตรียม">✋ QA รับทราบ · ส่งต่อ WH</button>':''}${canUndo(r)?'<button class="btn ghost" data-a="qundo">↺ ย้อนผล QA</button>':''}</div>`;
   return `<div class="pd-f"><div class="pd-fin">ดูอย่างเดียว</div></div>`}
-function qaSteps(){const doc=QDOC,r=rec(doc),st=r.status,w=st==='รอ QA',S=[['Remark QA',!!qaRm(doc).trim()],['แนบรูป',qaImgs(doc).some(Boolean)],[st==='No pass'?'ไม่ผ่าน':'ผลตรวจ',!w]];
-  return `<div class="pd-stp">${S.map(([t,ok],k)=>`<div class="${ok?'ok':''} ${!ok&&S.slice(0,k).every(x=>x[1])?'cur':''} ${st==='No pass'&&k===2?'x':''}"><b>${ok?'✓':k+1}</b><span>${t}</span></div>`).join('<i></i>')}</div>`}
+function qaSteps(){const doc=QDOC,r=rec(doc),st=r.status,w=st==='รอ QA',sp=qaSplit(qaRm(doc)),S=[['TMT No.',sp.tmt.length>0],['สภาพสินค้า',!!sp.cond],['รูป 2 รูป',qaImgs(doc).filter(Boolean).length>=2],[st==='No pass'?'ไม่ผ่าน':'ผลตรวจ',!w]];
+  return `<div class="pd-stp">${S.map(([t,ok],k)=>`<div class="${ok?'ok':''} ${!ok&&S.slice(0,k).every(x=>x[1])?'cur':''} ${st==='No pass'&&k===3?'x':''}"><b>${ok?'✓':k+1}</b><span>${t}</span></div>`).join('<i></i>')}</div>`}
 function renderQADoc(keep){const doc=QDOC,r=rec(doc),box=$('#modal');if(!r)return closeOverlays();
   const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.qf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,sc=keep&&$('.pd-b',box)?$('.pd-b',box).scrollTop:0;
-  const st=r.status,w=st==='รอ QA',ed=canQA()&&w,ims=qaImgs(doc),n=ims.filter(Boolean).length,i=QLIST.indexOf(doc),loading=qaImgN(r)&&!IMGC[doc];
+  const st=r.status,w=st==='รอ QA',ed=canQA()&&w,ims=qaImgs(doc),n=ims.filter(Boolean).length,i=QLIST.indexOf(doc),loading=qaImgN(r)&&!IMGC[doc],sp=qaSplit(qaRm(doc)),sug=ed?qaCondSug():[];
   const slot=no=>{const x=ims[no-11],k=no-10;if(loading&&!x&&k<=qaImgN(r))return `<div class="pp-s ld"><span class="spin"></span><small>กำลังโหลด…</small></div>`;
     if(x)return `<div class="pp-s has ${x.isNew?'new':''}"><img src="${x.thumb||x.data}" data-full="${x.data}" alt="รูป QA ${k}" data-zoom="${no}" loading="lazy"><span class="pp-n">${k}</span>${x.isNew?'<span class="pp-new">ยังไม่บันทึก</span>':''}
       <div class="pp-b"><button type="button" data-dl="${no}">⤓</button>${ed?`<button type="button" data-rp="${no}">↻</button><button type="button" data-rm="${no}">✕</button>`:''}</div></div>`;
-    return ed?`<div class="pp-s add"><span class="pp-i">📷</span><b>${k===1?'รูปที่ 1 *':'รูปที่ 2'}</b><div class="pp-a"><label class="cam"><input type="file" accept="image/*" capture="environment" data-qup="${no}" hidden>ถ่ายรูป</label><label><input type="file" accept="image/*" data-qup="${no}" hidden>เลือกรูป</label></div></div>`
+    return ed?`<div class="pp-s add"><span class="pp-i">📷</span><b>รูปที่ ${k} *</b><div class="pp-a"><label class="cam"><input type="file" accept="image/*" capture="environment" data-qup="${no}" hidden>ถ่ายรูป</label><label><input type="file" accept="image/*" data-qup="${no}" hidden>เลือกรูป</label></div></div>`
       :`<div class="pp-s none"><small>ไม่มีรูป ${k}</small></div>`};
   box.innerHTML=`<div class="pd">
    <div class="pd-bar"><button type="button" class="pd-ib" data-a="close" aria-label="กลับ">‹</button><div class="pd-t"><small>ตรวจ QA · เลขที่เอกสาร</small><b>${esc(r.docNo)}</b></div>
@@ -7545,7 +7587,6 @@ function renderQADoc(keep){const doc=QDOC,r=rec(doc),box=$('#modal');if(!r)retur
       <div class="pd-r1">${stTag(st)}${qaResTag(r)}${w?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:`<span class="pd-tm">${fmtDT(r.qaTime)}</span>`}</div>
       <div class="pd-so">${soK(r.so)} <b>${esc(r.so)}</b> · Item <b>${esc(r.item||'-')}</b></div><div class="pd-cu">${esc(r.custName)}</div>
       <div class="pd-mat"><div><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div><div class="pd-q"><b>${fmtN(r.qty)}</b><small>PC.</small></div></div>
-      ${r.so?`<div class="pd-bc" data-a="bczoom">${code128svg(soBar(r),56)}<span>${esc(soBar(r))}</span></div>`:''}
     </div>
     <div class="pd-chips"><div><small>Sloc · โรงงาน${layOf(r)?' · Layout':''}</small><b>${esc(r.sloc||'-')} · ${esc(facOf(r)||'-')}${layOf(r)?' · 📍 '+esc(layOf(r)):''}</b></div><div><small>Item Cat. · เกรด</small><b>${esc(r.itemCat||'-')} · ${esc(r.grade||'-')}</b></div>
       <div><small>วันขึ้นของ</small><b>${r.shipDate?fmtD(r.shipDate):'-'}</b></div><div><small>Batch · Type</small><b>${esc(r.batch||'-')} · ${esc(r.type||'-')}</b></div></div>
@@ -7553,40 +7594,52 @@ function renderQADoc(keep){const doc=QDOC,r=rec(doc),box=$('#modal');if(!r)retur
     <div class="pd-who">สั่งโดย <b>${esc(r.creator||'-')}</b> · ${esc(r.team||'-')} · ${fmtDT(r.svTime)}</div>
     </div><div class="pd-cr">
     ${qaSteps()}
-    <div class="pd-card"><h4>Remark QA ${ed?'<span class="need">ต้องใส่</span>':''}</h4>
-      <textarea class="in qa-rm" data-qf="rm" rows="3" placeholder="เลข Coil/Heat + สภาพ เช่น 031D132585 เรียบสวย / สนิมระดับ 2" ${ed?'':'disabled'}>${esc(qaRm(doc))}</textarea></div>
-    <div class="pd-card"><h4>รูป QA <span class="${n?'ok':'need'}">${n}/2</span>${n?'<button type="button" class="lnk" data-a="dlall">⤓ ทั้งหมด</button>':''}</h4><div class="pp-g">${slot(11)}${slot(12)}</div>${ed?'<p class="pp-h">อย่างน้อย 1 รูป · ระบบย่อรูปให้อัตโนมัติ</p>':''}</div>
+    <div class="pd-card qtm"><h4>TMT No. <span class="${sp.tmt.length?'ok':'need'}">${sp.tmt.length?sp.tmt.length+' ค่า':'ต้องใส่อย่างน้อย 1'}</span></h4>
+      ${ed?`<div class="qtm-in"><input class="in" data-qf="tmt" maxlength="${QTM_LEN}" value="${esc(QTMV)}" placeholder="${QTM_LEN} ตัว เช่น 031D132585" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-label="TMT No."><span class="qtm-cnt">${QTMV.length}/${QTM_LEN}</span><button type="button" class="btn pri" data-a="tadd">＋ เพิ่ม</button></div>`:''}
+      <div class="qtm-l">${sp.tmt.length?sp.tmt.map((t,k)=>`<span class="qtm-c"><i>${k+1}</i><b>${esc(t)}</b>${ed?`<button type="button" data-tdel="${k}" aria-label="ลบ ${esc(t)}">✕</button>`:''}</span>`).join(''):`<span class="qtm-e">${ed?'ยังไม่มี — พิมพ์แล้วกด ＋ เพิ่ม หรือ Enter · ใส่ได้หลายค่า':'–'}</span>`}</div></div>
+    <div class="pd-card"><h4>Remark QA · สภาพสินค้า <span class="${sp.cond?'ok':'need'}">${sp.cond?'✓':'ต้องใส่'}</span></h4>
+      <textarea class="in qa-rm" data-qf="rm" rows="2" maxlength="200" placeholder="สภาพสินค้า เช่น เรียบสวย / สนิมระดับ 2" ${ed?'':'disabled'}>${esc(sp.cond)}</textarea>
+      ${sug.length?`<div class="qcd-s"><small>คำล่าสุด · แตะเพื่อเลือก</small><div>${sug.map(c=>`<button type="button" class="qcd-c ${sp.cond===c?'on':''}" data-qcs="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`:''}</div>
+    <div class="pd-card"><h4>รูป QA <span class="${n>=2?'ok':'need'}">${n}/2</span>${n?'<button type="button" class="lnk" data-a="dlall">⤓ ทั้งหมด</button>':''}</h4><div class="pp-g">${slot(11)}${slot(12)}</div>${ed?'<p class="pp-h">ต้องแนบครบ 2 รูป · ระบบย่อรูปให้อัตโนมัติ</p>':''}</div>
    </div></div>${qaFoot()}</div>`;
   if(sc)$('.pd-b',box).scrollTop=sc;
   if(fk){const el=$(`#modal [data-qf="${fk}"]`);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(caret,caret)}catch(e){}}}}
 async function addQAImg(doc,no,file){if(!file||!/^image\//.test(file.type))return toast('รองรับเฉพาะไฟล์รูปภาพ','bad');topline(true);
   try{const x=await compressImg(file);qaDr(doc).im[no]={data:x.data,kb:x.kb,thumb:x.thumb};if(QDOC===doc)renderQADoc(true);toast(`แนบรูป QA ${no-10} แล้ว (${x.kb} KB)`,'okk')}
   catch(e){toast('อ่านรูปไม่ได้: '+esc(e.message||e),'bad')}finally{topline(false)}}
-async function qaSaveDoc(btn,result){const doc=QDOC,r=rec(doc),d=QDR[doc]||{im:{}},rm=qaRm(doc).trim(),n=qaImgs(doc).filter(Boolean).length;
-  if(result){if(!rm){toast('กรุณาใส่ Remark QA','bad');const t=$('#modal [data-qf=rm]');if(t){t.classList.add('err');t.focus()}return}
-    if(!n){toast('กรุณาแนบรูป QA อย่างน้อย 1 รูป','bad');shakeEl($('#modal .pp-g'));return}
-    const ps=result==='pass',sm=`<b>${esc(r.material)}</b> · ${fmtN(r.qty)} PC.<br>${soK(r.so)} ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName||'')}<br>Remark QA: ${esc(rm)} · 📷 ${n} รูป`;
+async function qaSaveDoc(btn,result){const doc=QDOC,r=rec(doc);if(QTMV.trim()&&!qaTmtAdd(doc,!result)){renderQADoc(true);return}
+  const d=QDR[doc]||{im:{}},rm=qaRm(doc).trim(),sp=qaSplit(rm),n=qaImgs(doc).filter(Boolean).length;
+  if(result){const need=(m,sel)=>{toast(m,'bad');renderQADoc(true);const t=$(sel);if(t){t.classList.add('err');t.focus()}};
+    if(!sp.tmt.length)return need('กรุณาเพิ่ม TMT No. อย่างน้อย 1 ค่า','#modal [data-qf=tmt]');
+    if(!sp.cond)return need('กรุณาใส่ Remark QA (สภาพสินค้า)','#modal [data-qf=rm]');
+    if(n<2){toast(`กรุณาแนบรูป QA ให้ครบ 2 รูป (ตอนนี้ ${n} รูป)`,'bad');renderQADoc(true);shakeEl($('#modal .pp-g'));return}
+    const ps=result==='pass',sm=`<b>${esc(r.material)}</b> · ${fmtN(r.qty)} PC.<br>${soK(r.so)} ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName||'')}<br>TMT No. ${sp.tmt.map(esc).join(', ')}<br>สภาพสินค้า: ${esc(sp.cond)} · 📷 ${n} รูป`;
     if(!await uiConfirm(ps?`ยืนยัน ✓ ผ่าน QA #${esc(doc)}?`:`ยืนยัน ✕ QA ไม่ผ่าน #${esc(doc)}?`,sm+(ps?'<br><br>✓ ส่งเข้าคิว WH รอจัดเตรียม':'<br><br>⛔ WH จะเห็นว่า "ไม่ผ่าน · ไม่ต้องจัดเตรียม" และแจ้ง SV ผู้สั่ง'),{ok:ps?'✓ ยืนยันผ่าน':'✕ ยืนยันไม่ผ่าน',danger:!ps}))return}
   const imgs=Object.entries(d.im).map(([no,x])=>x.del?{no:+no,del:true}:{no:+no,data:x.data,...(isSB()&&x.thumb?{thumb:x.thumb}:{})}),body={docNo:doc,imgs,result:result||''};
   if('rm' in d||result)body.remark=rm;
   const j=await whCall(btn,'qaSave',body,()=>result==='pass'?`✓ #${esc(doc)} ผ่าน QA → ส่งคิว WH`:result==='fail'?`#${esc(doc)} QA ไม่ผ่าน`:`บันทึก #${esc(doc)} แล้ว`);
   if(j&&j.records.length){const sv={};(IMGC[doc]||[]).forEach(x=>sv[x.no]=x);Object.entries(d.im).forEach(([no,x])=>{if(x.del)delete sv[no];else sv[no]={no:+no,data:x.data,kb:x.kb,thumb:x.thumb}});
-    IMGC[doc]=Object.values(sv);delete QDR[doc];renderQA(true);
+    IMGC[doc]=Object.values(sv);delete QDR[doc];if(result)qaCondKeep(sp.cond);renderQA(true);
     if(result){const nx=QLIST.find(x=>x!==doc&&rec(x)&&rec(x).status==='รอ QA');if(nx){openQADoc(nx);return}closeOverlays();return}
     renderQADoc(true)}}
-$('#modal').addEventListener('input',e=>{if(!inQA())return;const el=e.target;if(el.dataset.qf!=='rm')return;
-  const d=qaDr(QDOC);d.rm=el.value;qaClean(QDOC);el.classList.remove('err');
+$('#modal').addEventListener('input',e=>{if(!inQA())return;const el=e.target;
+  if(el.dataset.qf==='tmt'){const v=el.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,QTM_LEN);if(el.value!==v)el.value=v;QTMV=v;el.classList.remove('err');const c=$('#modal .qtm-cnt');if(c){c.textContent=v.length+'/'+QTM_LEN;c.classList.toggle('ok',v.length===QTM_LEN)}return}
+  if(el.dataset.qf!=='rm')return;
+  qaSetRm(QDOC,qaSplit(qaRm(QDOC)).tmt,el.value);el.classList.remove('err');$$('#modal [data-qcs]').forEach(b=>b.classList.toggle('on',b.dataset.qcs===el.value.trim()));
   const f=$('#modal .pd-f');if(f)f.outerHTML=qaFoot();const s=$('#modal .pd-stp');if(s)s.outerHTML=qaSteps()});
+$('#modal').addEventListener('keydown',e=>{if(!inQA()||e.key!=='Enter'||e.target.dataset.qf!=='tmt')return;e.preventDefault();if(qaTmtAdd(QDOC))renderQADoc(true)});
 $('#modal').addEventListener('change',e=>{if(!inQA())return;const el=e.target;if(el.dataset.qup){const f=el.files[0];el.value='';if(f)addQAImg(QDOC,+el.dataset.qup,f)}});
 $('#modal').addEventListener('click',async e=>{if(!inQA())return;const t=e.target,doc=QDOC;
   const z=t.closest('[data-zoom]');if(z)return zoomImg(z.dataset.full||z.src);
   const dl=t.closest('[data-dl]');if(dl){const x=qaImgs(doc)[+dl.dataset.dl-11];if(x)dlData(x.data,`${doc}_QA_รูป${dl.dataset.dl-10}.jpg`);return}
   const rm=t.closest('[data-rm]');if(rm){const no=+rm.dataset.rm,d=qaDr(doc),saved=(IMGC[doc]||[]).some(x=>x.no===no);if(saved)d.im[no]={del:true};else delete d.im[no];qaClean(doc);return renderQADoc(true)}
   const rp=t.closest('[data-rp]');if(rp){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{if(i.files[0])addQAImg(doc,+rp.dataset.rp,i.files[0])};i.click();return}
+  const td=t.closest('[data-tdel]');if(td){const sp=qaSplit(qaRm(doc));sp.tmt.splice(+td.dataset.tdel,1);qaSetRm(doc,sp.tmt,sp.cond);return renderQADoc(true)}
+  const cs=t.closest('[data-qcs]');if(cs){const sp=qaSplit(qaRm(doc)),c=cs.dataset.qcs;qaSetRm(doc,sp.tmt,!sp.cond?c:sp.cond.split(' · ').includes(c)?sp.cond:sp.cond+' · '+c);renderQADoc(true);const ta=$('#modal [data-qf=rm]');if(ta){ta.focus({preventScroll:true});ta.setSelectionRange(ta.value.length,ta.value.length)}return}
   const nv=t.closest('[data-nav]');if(nv){const i=QLIST.indexOf(doc)+ +nv.dataset.nav;if(QLIST[i])openQADoc(QLIST[i]);return}
   const b=t.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
   if(a==='close'){QDOC=null;return closeOverlays()}
-  if(a==='bczoom'){const r=rec(doc),s=soBar(r),zz=document.createElement('div');zz.className='zoom bcz';zz.innerHTML=`<div class="bcz-b">${code128svg(s,120)}<b>${esc(s)}</b><small>${soK(r.so)} ${esc(r.so)} · Item ${esc(r.item||'')} · #${esc(r.docNo)}</small></div><button>✕</button>`;zz.onclick=()=>zz.remove();document.body.appendChild(zz);return}
+  if(a==='tadd'){if(qaTmtAdd(doc))renderQADoc(true);const i=$('#modal [data-qf=tmt]');if(i)i.focus();return}
   if(a==='dlall'){qaImgs(doc).forEach((x,i)=>{if(x)setTimeout(()=>dlData(x.data,`${doc}_QA_รูป${x.no-10}.jpg`),i*400)});return}
   if(a==='qsave')return qaSaveDoc(b,'');if(a==='qpass')return qaSaveDoc(b,'pass');if(a==='qfail')return qaSaveDoc(b,'fail');
   if(a==='qundo'){closeOverlays();QDOC=null;return undoQA(doc)}
