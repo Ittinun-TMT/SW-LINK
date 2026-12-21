@@ -4272,6 +4272,19 @@ body.phone.gmo[data-v=gl] .wrap{padding-top:0}
 .arq-f1.w{grid-column:1/-1}
 @media (max-width:560px){.modal.arq{padding-left:14px;padding-right:14px}.arq-g{gap:6px}.arq-f1{padding:7px 10px}.arq-l1 small{margin-left:0}}
 
+/* ---- ปรับ UI 21 ธ.ค. 2569 (ผู้ใช้สั่ง) ---- */
+.cfx-hint{margin-right:auto;align-self:center;border:0;background:none;padding:4px 2px;font:inherit;font-size:calc(13px*var(--fz,1));font-weight:600;color:var(--sx-stop);cursor:pointer;text-align:left;line-height:1.35}
+.cfx-hint:hover{text-decoration:underline}
+@keyframes cfxFl{0%,100%{background:transparent}30%,70%{background:var(--sx-stop2)}}
+.cfx-ack.cfx-fl{animation:cfxFl 1.1s ease 1;border-radius:8px}
+.pdx-more{position:relative;display:block;min-width:0}
+.pdx-more>summary{list-style:none;width:100%;height:100%;justify-content:center}.pdx-more>summary::-webkit-details-marker{display:none}
+.pdx-more[open]>summary{background:var(--n05,#EEF2F8)}
+.pdx-m{position:absolute;right:0;bottom:calc(100% + 8px);z-index:6;display:grid;gap:6px;min-width:210px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(7,24,48,.22)}
+.pd-f .pdx-m .btn{width:100%;justify-content:flex-start;text-align:left;min-height:46px;padding-left:12px;padding-right:12px;font-size:calc(14px*var(--fz,1))}
+.wd-ph .ph-s.add,.wd-ph .ph-s.none{aspect-ratio:auto;min-height:104px}
+.wd-ph .ph-s.add .ph-i{font-size:calc(24px*var(--fz,1))}
+
 </style>
 </head>
 <body>
@@ -7422,12 +7435,14 @@ function confirmSubmit(){return new Promise(ok=>{const MC_=multiCust();const n=L
      <div class="cf-l ${n>9?'two three':n>6?'two':''}">${L.map((l,i)=>`<div><i>${i+1}</i><div class="m"><div class="mt"><code>${esc(l.material)}</code><b class="q">${fmtN(l.qty)}</b></div><div class="d">${esc(l.desc||'')}</div><small>${MC_?`<b class="cf-lc">${esc(short(custOf(l).name,28))}${shipOf(l)!==(H.shipDate||'')?` · 📅 ${fmtD(shipOf(l))}`:''}</b> · `:''}${soK(soOf(l))} ${esc(soOf(l))}/${esc(l.item)} · ${esc(l.sloc)}${l.batch?' · Batch '+esc(l.batch):''}${l.sg?` · <em class="spl">แบ่ง ${splG(l).indexOf(l)+1}/${splG(l).length}</em>`:''} · ${esc(l.itemCat||'ไม่มี Item Cat.')}${l.qa?' · <em class="qa">QA</em>':''}${finalRemark(l)?` · <span class="rm" title="${esc(finalRemark(l))}">💬 ${esc(finalRemark(l))}</span>`:''}</small></div></div>`).join('')}</div>
     </div>
    </div>
-   <div class="cf-f"><button class="btn ghost" id="cfNo">← กลับไปแก้ไข</button><button class="btn pri lg" id="cfOk">ยืนยันส่ง ${n} รายการ</button></div>`;
+   <div class="cf-f"><button type="button" class="cfx-hint" id="cfHint" hidden>⚠ ติ๊ก “วันที่นี้ถูกต้อง ส่งได้” ก่อน ถึงจะส่งได้</button><button class="btn ghost" id="cfNo">← กลับไปแก้ไข</button><button class="btn pri lg" id="cfOk">ยืนยันส่ง ${n} รายการ</button></div>`;
   let done=false;const fin=v=>{if(done)return;done=true;document.removeEventListener('keydown',kd,true);if(!v)closeOverlays();else{$('#modal').classList.remove('on');$('#scrim').classList.remove('on')}ok(v)};
-  const kd=e=>{if(!$('#modal').classList.contains('cfs')||!$('#modal').classList.contains('on'))return fin(false);if(e.key==='Enter'&&e.target.id!=='cfAck'){e.preventDefault();e.stopPropagation();if(!$('#cfOk').disabled)fin(true)}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(false)}};
+  const kd=e=>{if(!$('#modal').classList.contains('cfs')||!$('#modal').classList.contains('on'))return fin(false);if(e.key==='Enter'&&e.target.id!=='cfAck'){e.preventDefault();e.stopPropagation();if(!$('#cfOk').disabled)fin(true);else cfFlash()}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(false)}};
   document.addEventListener('keydown',kd,true);$('#cfNo').onclick=()=>fin(false);$('#cfOk').onclick=()=>fin(true);
-  const ack=$('#cfAck');if(ack){$('#cfOk').disabled=true;ack.onchange=()=>{$('#cfOk').disabled=!ack.checked;$('#cfOk').title=ack.checked?'':'ติ๊กยืนยันวันที่ขึ้นของก่อน'}}
-  $('#scrim').addEventListener('click',()=>fin(false),{once:true});openModal();setTimeout(()=>$('#cfOk').focus(),80)})}
+  const ack=$('#cfAck'),hint=$('#cfHint');   // ปุ่มส่งปิด → บอกเหตุผลข้างปุ่ม · แตะข้อความ / Enter = พาไปที่ช่องติ๊ก (ผู้ใช้สั่ง 21 ธ.ค. 2569)
+  const cfFlash=()=>{if(!ack)return;const lb=ack.closest('.cfx-ack');lb.scrollIntoView({block:'center',behavior:'smooth'});lb.classList.toggle('cfx-fl',false);void lb.offsetWidth;lb.classList.add('cfx-fl');ack.focus({preventScroll:true})};
+  if(ack){$('#cfOk').disabled=true;hint.hidden=false;hint.onclick=cfFlash;ack.onchange=()=>{$('#cfOk').disabled=!ack.checked;hint.hidden=ack.checked;$('#cfOk').title=ack.checked?'':'ติ๊กยืนยันวันที่ขึ้นของก่อน'}}
+  $('#scrim').addEventListener('click',()=>fin(false),{once:true});openModal();setTimeout(()=>(ack&&!ack.checked?ack:$('#cfOk')).focus(),80)})}
 /** หน้าสำเร็จ — สรุปใบสั่งงานที่ส่งแล้ว (กว้าง อ่านครบ ไม่ตัดข้อความ) */
 function showDone(out,hd){hd=hd||{};const qa=out.filter(r=>r.qaReq==='YES').length,wh=out.length-qa,pc=out.reduce((t,r)=>t+(+r.qty||0),0),
     rs=out.slice().sort((a,b)=>docSort(a.docNo).localeCompare(docSort(b.docNo))),ds=rs.map(r=>r.docNo),
@@ -8127,7 +8142,7 @@ function renderDoc(keep){$('#modal').classList.remove('st2m');const doc=WDOC,r=r
     if(x)return `<div class="ph-s has ${x.isNew?'new':''}"><img src="${x.thumb||x.data}" data-full="${x.data}" alt="รูป ${no}" data-zoom="${no}" loading="lazy"><div class="ph-b"><span>รูป ${no}${x.kb?` · ${x.kb} KB`:''}${x.isNew?' · <em>ยังไม่บันทึก</em>':''}</span><button type="button" data-dl="${no}" title="ดาวน์โหลด">⤓</button>${ed?`<button type="button" data-rp="${no}" title="เปลี่ยนรูป">↻</button><button type="button" data-rm="${no}" title="ลบรูป">✕</button>`:''}</div></div>`;
     return ed?`<label class="ph-s add"><input type="file" accept="image/*" data-up="${no}" hidden><span class="ph-i">📷</span><b>${no===1?'ถ่ายรูป / เลือกรูป':'รูปที่ 2'}</b><small>หรือกด Ctrl+V วางรูป</small></label>`:`<div class="ph-s none"><small>ไม่มีรูป ${no}</small></div>`};
   box.innerHTML=`<div class="whm-h wd-h"><div class="whm-t"><small class="lb">เลขที่เอกสาร</small><div class="wd-no">${esc(r.docNo)} ${stTag(st)}${qaResTag(r)}${OPEN.includes(st)?`<span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span>`:''}</div>
-     <div class="whm-cu">${soK(r.so)} ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName)} <span>(${esc(r.custCode)})</span></div></div>
+     <div class="whm-cu">${soK(r.so)} ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName||'-')}${r.custCode?` <span>(${esc(r.custCode)})</span>`:''}</div></div>
      <div class="wd-nav"><button type="button" data-nav="-1" ${i>0?'':'disabled'} title="เอกสารก่อนหน้า">‹</button><small>${i>=0?`${i+1}/${WLIST.length}`:''}</small><button type="button" data-nav="1" ${i>=0&&i<WLIST.length-1?'':'disabled'} title="เอกสารถัดไป">›</button></div>
      <button class="whm-x" data-a="close" title="ปิด (Esc)">✕</button></div>
    <div class="whm-b">
@@ -8199,7 +8214,7 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
       <label class="pf"><span>หมายเหตุ ${ed?'<em>(No stock ต้องใส่)</em>':''}</span><textarea class="in" data-wf="whRemark" rows="2" placeholder="เช่น จ่ายครบ / ขาด 3 แผ่น" ${ed?'':'disabled'}>${esc(wdF(doc,'whRemark'))}</textarea></label>${whRmChips(doc,ed)}</div>
     <div class="pd-card"><h4>รูปภาพ <span class="${n?'ok':'opt'}">${n}/2 · ไม่บังคับ</span>${n?'<button type="button" class="lnk" data-a="dlall">⤓ ทั้งหมด</button>':''}</h4><div class="pp-g">${slot(1)}${slot(2)}</div>${ed?'<p class="pp-h">ไม่บังคับแนบรูป · ระบบย่อรูปให้อัตโนมัติ</p>':''}</div>`}
    </div></div>
-   <div class="pd-f">${w&&canWH()?`<div class="pd-acts"><button class="btn ghost wcx-b" data-a="whcancel">⛔ ยกเลิกงาน</button><button class="btn ghost ret-b" data-a="whret" title="ส่งกลับให้ SV แก้ไขรายละเอียด (เลขที่เดิม)">↩ ส่งกลับ SV แก้</button></div><button class="btn pri pd-main" data-a="start">▶ เริ่มเตรียมงาน</button>`:dn&&ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':'<span class="pd-dirty ed">✎ กำลังแก้ไข · สถานะยังเป็น '+esc(st)+'</span>'}<div class="pd-acts"><button class="btn ghost" data-a="wcancel">ยกเลิก</button><button class="btn ok" data-a="save" ${dirty?'':'disabled'}>💾 บันทึกการแก้ไข</button></div>`:ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':''}<div class="pd-acts"><button class="btn ghost" data-a="save" ${dirty?'':'disabled'}>💾 บันทึก</button><button class="btn bad" data-a="nostock">No stock</button><button class="btn ghost wcx-b" data-a="whcancel" title="ยกเลิกงาน">⛔ ยกเลิก</button><button class="btn ghost ret-b" data-a="whret" title="ส่งกลับให้ SV แก้ไขรายละเอียด">↩ ส่งกลับ SV</button></div><button class="btn ok pd-main" data-a="done">✓ เตรียมเสร็จ</button>`
+   <div class="pd-f">${w&&canWH()?`<div class="pd-acts"><button class="btn ghost wcx-b" data-a="whcancel">⛔ ยกเลิกงาน</button><button class="btn ghost ret-b" data-a="whret" title="ส่งกลับให้ SV แก้ไขรายละเอียด (เลขที่เดิม)">↩ ส่งกลับ SV แก้</button></div><button class="btn pri pd-main" data-a="start">▶ เริ่มเตรียมงาน</button>`:dn&&ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':'<span class="pd-dirty ed">✎ กำลังแก้ไข · สถานะยังเป็น '+esc(st)+'</span>'}<div class="pd-acts"><button class="btn ghost" data-a="wcancel">ยกเลิกการแก้ไข</button><button class="btn ok" data-a="save" ${dirty?'':'disabled'}>💾 บันทึกการแก้ไข</button></div>`:ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':''}<div class="pd-acts"><button class="btn ghost" data-a="save" ${dirty?'':'disabled'}>💾 บันทึก</button><button class="btn bad" data-a="nostock">No stock</button><details class="pdx-more"><summary class="btn ghost" title="คำสั่งอื่น">⋯ อื่น ๆ</summary><div class="pdx-m"><button class="btn ghost wcx-b" data-a="whcancel">⛔ ยกเลิกงาน</button><button class="btn ghost ret-b" data-a="whret" title="ส่งกลับให้ SV แก้ไขรายละเอียด (เลขที่เดิม)">↩ ส่งกลับ SV แก้</button></div></details></div><button class="btn ok pd-main" data-a="done">✓ เตรียมเสร็จ</button>`
      :`<div class="pd-fin">${dn?`${st==='Complete'?'✅ เตรียมเสร็จแล้ว':'⚠️ No stock'} · ${fmtDT(r.whTime)}`:wc?`⛔ ${st==='SV Cancel'?'SV':'WH'} ยกเลิกงาน · ${fmtDT(r.cancelTime||r.whTime)}`:qw?'🔍 รอ QA คัดสภาพ · ดูอย่างเดียว':np?'⛔ QA ไม่ผ่าน':'ดูอย่างเดียว'}</div>${canWhCf(r)?`<button class="btn pri pd-main" data-a="whcf">✅ ยืนยันจัดเตรียม · แจ้ง QA</button>`:''}${dn&&canWH()?'<button class="btn pri pd-main" data-a="unlock">✎ แก้ไข</button>':''}`}</div></div>`;
   box.classList.add('pdm');if(sc)$('.pd-b',box).scrollTop=sc;
   if(fk){const el=$(`#modal [data-wf="${fk}"]`);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(caret,caret)}catch(e){}}}}
@@ -8415,6 +8430,7 @@ $('#modal').addEventListener('change',e=>{if(!inWD())return;const el=e.target;
   if(el.dataset.sel){el.checked?WSTART.sel.add(el.dataset.sel):WSTART.sel.delete(el.dataset.sel);sfSum()}});
 $('#modal').addEventListener('keydown',e=>{if(!inWD()||e.key!=='Enter')return;
   if(WSTART&&e.target.id==='sfPrep'){e.preventDefault();const b=$('#modal [data-a=go]');b&&!b.disabled&&b.click()}});
+document.addEventListener('click',e=>$$('details.pdx-more[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.pdx-m [data-a]'))d.open=false}));   // เมนู ⋯ มือถือ WH: แตะที่อื่น / เลือกคำสั่ง = ปิด
 $('#modal').addEventListener('click',async e=>{if(!inWD())return;const t=e.target;
   const f=t.closest('[data-fill]');if(f){const el=$('#'+f.dataset.fill);el.value=f.dataset.v;el.dispatchEvent(new Event('input',{bubbles:true}));closePop();el.focus();return}
   const wr=t.closest('[data-whr]');if(wr){const c=wr.dataset.whr,ps=whrParts(wdF(WDOC,'whRemark')),v=(ps.includes(c)?ps.filter(x=>x!==c):[...ps,c]).join(' · ');wdSet(WDOC,'whRemark',v);renderDoc(true);
@@ -9427,7 +9443,7 @@ function printPick(g){if(!g||!g.length)return;const r=g[0],rs=[...new Set(g.map(
   const html=`<!doctype html><html><head><meta charset="utf-8"><title>ใบจัดเตรียม ${soK(r.so)} ${esc(r.so)}</title><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet"><style>@page{size:A4 landscape;margin:10mm}body{font-family:Kanit,Tahoma,sans-serif;font-size:11px;color:#111;margin:0}
    h1{font-size:18px;margin:0;color:#0F2A4A}.hd{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid #F37021;padding-bottom:8px}.big{font-size:15px}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #9aa7b8;padding:5px 6px;vertical-align:top}th{background:#EEF3FA;font-weight:500;text-align:left}.r{text-align:right}
    .box{border:1px solid #F3B38A;background:#FFF6EE;padding:6px 10px;margin-top:8px;white-space:pre-line}.sig{display:flex;gap:40px;margin-top:34px}.sig div{flex:1;border-top:1px solid #333;padding-top:4px;text-align:center}</style></head><body>
-   <div class="hd"><div><h1>ใบจัดเตรียมสินค้า · Warehouse</h1><div class="big">${soK(r.so)} <b>${esc(r.so)}</b> · ${esc(r.custName)} (${esc(r.custCode)})</div><div>โรงงาน <b>${esc(facOf(r)||'ไม่ระบุ')}</b>${divOf(r)?' · '+esc(divOf(r)):''}</div></div><div style="text-align:right">วันขึ้นของ <b class="big">${r.shipDate?fmtD(r.shipDate):'-'}</b><br>สั่งโดย ${esc(r.creator)} · ทีม ${esc(r.team||'-')}<br>พิมพ์โดย ${esc(ME.nickname)} · ${new Date().toLocaleString('th-TH')}</div></div>
+   <div class="hd"><div><h1>ใบจัดเตรียมสินค้า · Warehouse</h1><div class="big">${soK(r.so)} <b>${esc(r.so)}</b> · ${esc(r.custName||'-')}${r.custCode?` (${esc(r.custCode)})`:''}</div><div>โรงงาน <b>${esc(facOf(r)||'ไม่ระบุ')}</b>${divOf(r)?' · '+esc(divOf(r)):''}</div></div><div style="text-align:right">วันขึ้นของ <b class="big">${r.shipDate?fmtD(r.shipDate):'-'}</b><br>สั่งโดย ${esc(r.creator)} · ทีม ${esc(r.team||'-')}<br>พิมพ์โดย ${esc(ME.nickname)} · ${new Date().toLocaleString('th-TH')}</div></div>
    ${rs.length===1?`<div class="box"><b>Remark SV:</b> ${esc(rs[0])}</div>`:''}
    <table><thead><tr><th>#</th><th>เลขที่เอกสาร</th><th>Item</th><th>Material</th><th>Description</th><th class="r">จำนวน</th><th>เกรด</th><th>Batch</th><th>Sloc</th><th>Item Cat.</th><th>QA</th><th>${rs.length>1?'Remark SV':''}</th><th style="width:120px">Coil/Heat · กอง</th><th style="width:60px">จ่ายจริง</th></tr></thead><tbody>${rows}</tbody></table>
    <div class="sig"><div>ผู้จัดเตรียม${pp.length?'<br><b>'+esc(pp.join(', '))+'</b>':''}</div><div>ผู้ตรวจสอบ${cc.length?'<br><b>'+esc(cc.join(', '))+'</b>':''}</div><div>ผู้รับสินค้า / คนขับ</div></div></body></html>`;
@@ -10319,12 +10335,13 @@ async function cfeSave(){const c=CFE,x=CFI[c.t];const U=cfeUpd(),A=c.adds.map((a
   const q=c.q;CFE=null;renderCfg();await cfeOpen(c.t);if(CFE){CFE.q=q;renderCfe()}}
 
 /* ================= overlays / toast ================= */
-function openModal(){$('#modal').classList.add('on');$('#scrim').classList.add('on')}
+/** เปิดหน้าต่าง → ปิดข้อความแจ้งเตือนเก่า (ไม่ใช่ข้อผิดพลาด · เกิน 0.7 วินาที) ที่จะบังหัวหน้าต่าง (ผู้ใช้สั่ง 21 ธ.ค. 2569) · ข้อความที่เพิ่งขึ้นจากคำสั่งเดียวกันคงไว้ */
+function openModal(){$('#modal').classList.add('on');$('#scrim').classList.add('on');const now=Date.now();$$('#toasts .toast:not(.bad):not(.out)').forEach(t=>{if(now-(t._at||0)>700){const x=t.querySelector('.x');if(x)x.click()}})}
 function openForm(html,okLabel,onOk,kind){$('#modal').className='modal form';$('#modal').innerHTML=html+`<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn" id="fmX">ยกเลิก</button><button class="btn ${kind==='bad'?'bad':'pri'}" id="fmOk">${okLabel}</button></div>`;
   openModal();$('#fmX').onclick=closeOverlays;$('#fmOk').onclick=()=>onOk($('#fmOk'));setTimeout(()=>{const f=$('#modal input,#modal textarea');f&&f.focus()},60)}
 function closeOverlays(){closePop();WSH=null;ED=null;WDOC=null;WSTART=null;$('#modal').classList.remove('on');$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');DRDOC=null;document.body.classList.remove('tkdock');$$('#tkList .tki.sel').forEach(e=>e.classList.remove('sel'));closeScan()}
 $('#scrim').onclick=()=>{closeOverlays();document.body.classList.remove('navopen')};$('#drX').onclick=closeOverlays;
-function toast(html,type=''){const old=$$('#toasts .toast:not(.out)');if(old.length>=3)old[0].remove();const t=document.createElement('div');t.className='toast '+type;t.innerHTML=`<div>${html}</div><button class="x">✕</button>`;$('#toasts').appendChild(t);
+function toast(html,type=''){const old=$$('#toasts .toast:not(.out)');if(old.length>=3)old[0].remove();const t=document.createElement('div');t.className='toast '+type;t._at=Date.now();t.innerHTML=`<div>${html}</div><button class="x">✕</button>`;$('#toasts').appendChild(t);
   const kill=()=>{t.classList.add('out');setTimeout(()=>t.remove(),440)};t.querySelector('.x').onclick=kill;setTimeout(kill,type==='bad'||/data-(undo|x)/.test(html)?6500:3800);return t}
 function toastChooser(v,f){$$('.toast.ch').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast ch'+(f?'':' bad');
   t.innerHTML=`<div style="flex:1">${f?`วาง <b>"${esc(short(v,28))}"</b> → <b style="color:var(--o3)">${FL[f]}</b> ✓ <button class="lnk" data-ch>เปลี่ยน</button>`:`ไม่แน่ใจว่า <b>"${esc(short(v,28))}"</b> คือช่องไหน — เลือกให้หน่อย`}
