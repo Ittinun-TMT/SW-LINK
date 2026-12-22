@@ -4285,6 +4285,78 @@ body.phone.gmo[data-v=gl] .wrap{padding-top:0}
 .wd-ph .ph-s.add,.wd-ph .ph-s.none{aspect-ratio:auto;min-height:104px}
 .wd-ph .ph-s.add .ph-i{font-size:calc(24px*var(--fz,1))}
 
+/* ===== Project 2 · Claim — งานรอเคลม (21 ธ.ค. 2569 · prefix clm- / clk-) · สีสถานะใช้ --sx-* ===== */
+.clm-st{display:inline-block;font-size:calc(12.5px*var(--fz,1));padding:3px 10px;border-radius:99px;font-weight:600;line-height:1.35;white-space:normal}
+.clm-st.WAIT{background:var(--sx-att1);color:var(--sx-att)}.clm-st.REPL{background:var(--sx-prog1);color:var(--sx-prog)}
+.clm-st.BACK{background:var(--sx-chk1);color:var(--sx-chk)}.clm-st.DONE{background:var(--sx-done1);color:var(--sx-done)}.clm-st.CXL{background:var(--sx-stop1);color:var(--sx-stop)}
+.clm-pi{display:block;font-size:calc(11.5px*var(--fz,1));color:var(--muted);margin-top:3px}
+.clm-kp{grid-template-columns:repeat(6,minmax(0,1fr))}.clm-kp .gal-k span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+.clm-kp .gal-k.on{border-color:var(--o5);box-shadow:0 0 0 2px var(--o1,#FFE8D6)}
+.gal-k.clk-w b{color:var(--sx-att)}.gal-k.clk-r b{color:var(--sx-prog)}.gal-k.clk-b b{color:var(--sx-chk)}
+.clm-gh{cursor:default;align-items:center}.clm-gh span{font-weight:600}.clm-gh b{font-size:calc(12.5px*var(--fz,1));font-weight:500;color:var(--muted)}
+.clm-gh.WAIT{border-bottom-color:var(--sx-att2)}.clm-gh.REPL{border-bottom-color:var(--sx-prog2)}.clm-gh.BACK{border-bottom-color:var(--sx-chk2)}.clm-gh.DONE{border-bottom-color:var(--sx-done2)}.clm-gh.CXL{border-bottom-color:var(--sx-stop2)}
+.clm-ro{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--sx-wait1);color:var(--sx-wait)}
+.clm-wsb li{align-items:center}
+.clm-phw{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
+.clm-pa img{display:block;max-width:220px;max-height:180px;border-radius:10px;object-fit:cover;box-shadow:var(--sh1)}
+.clm-pb{display:inline-flex;flex-wrap:wrap;gap:8px}
+.clm-rd{display:grid;gap:8px}.clm-rd label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.clm-rd label:has(input:checked){border-color:var(--o5);background:#FFF6EE}.clm-rd input{margin-top:3px;flex:none}
+.clm-rd span{display:flex;flex-direction:column;gap:2px}.clm-rd small{color:var(--muted);line-height:1.4}
+.clm-ck{display:flex;gap:8px;align-items:flex-start;margin:12px 0 4px;cursor:pointer;line-height:1.4}.clm-ck input{margin-top:3px;flex:none}
+.modal.clm-fm{width:min(720px,calc(100vw - 24px))}
+.clm-fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:12px}.clm-fg .fld.w{grid-column:1/-1}
+.clm-tw{color:var(--muted);font-size:calc(13px*var(--fz,1))}.clm-tw b{color:var(--n8);font-size:calc(15px*var(--fz,1))}
+.clm-cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.clm-dx summary{cursor:pointer;font-weight:600;color:var(--n6);padding:4px 0}
+.modal.clm-imp{width:min(1100px,calc(100vw - 24px))}
+.clm-ta{width:100%;min-height:84px;margin-top:10px;font-family:inherit}
+.clm-ims{margin:12px 0 8px}
+.clm-imw{max-height:min(52vh,460px);overflow:auto;border:1px solid var(--line);border-radius:12px}
+.clm-imt{width:100%;border-collapse:collapse;font-size:calc(13px*var(--fz,1))}
+.clm-imt th{position:sticky;top:0;background:#F4F6FA;text-align:left;font-weight:600;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
+.clm-imt td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.clm-imt td small{display:block;color:var(--muted)}.clm-imt tr.off td{opacity:.55;background:#FAFAFA}.clm-imt select{min-width:150px;padding:5px 8px}
+@media(max-width:900px){.clm-kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.clm-kp{grid-template-columns:repeat(2,minmax(0,1fr))}.clm-fg{grid-template-columns:1fr}.clm-pa img{max-width:100%}}
+body.phone .clm-kp{grid-template-columns:repeat(2,minmax(0,1fr))}body.phone .clm-fg{grid-template-columns:1fr}
+#clDocs{display:block}#clDocs>.gal-empty{margin:0}#clDocs .tkc-l>.gal-gh{margin:10px 16px 2px}
+#clDocs .tkc-l>.gal-gh{width:auto;box-sizing:border-box}
+/* ตรวจ UI งานรอเคลม (21 ธ.ค. 2569 · ผู้ใช้สั่ง · t_clui.py): คอลัมน์จำนวน / DO กว้างขึ้น · Material ยาวขึ้นบรรทัดใหม่ (ไม่ตัด …) · เลขที่ไม่แตกบรรทัด · มือถือ ปุ่มสูง 38px · แถบเครื่องมือไม่ถูกตัด */
+@container (min-width:1051px){.tkf-h.clm-h,.tki.tkf.clm{grid-template-columns:118px minmax(170px,1.15fr) minmax(0,1.5fr) 84px 106px 100px 180px 28px}}
+@container (min-width:641px) and (max-width:1050px){.tkf-h.clm-h,.tki.tkf.clm{grid-template-columns:108px minmax(150px,1fr) minmax(0,1.3fr) 80px 128px 30px}}
+.tki.clm .m code{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;max-width:100%}
+.tki.clm .d b{white-space:nowrap}.tki.clm .q small{display:block;white-space:nowrap}.tki.clm .sl,.tki.clm .sl small{white-space:nowrap}
+@container (max-width:640px){.tki.tkf.clm .d{flex-wrap:wrap;row-gap:2px}.tki.clm .gtk-a .btn{min-height:38px;padding:7px 14px;font-size:calc(13.5px*var(--fz,1))}}
+.clm-tool .gal-tbar .btn{white-space:nowrap}
+@media(max-width:560px){.clm-tool .gal-tbar .btn{flex:1 1 auto}.clm-tool .gal-tbar .btn.pri{flex:1 1 100%}.clm-fm .qcd-c{min-height:36px}}
+body.phone .clm-tool .gal-tbar .btn{flex:1 1 auto}body.phone .clm-tool .gal-tbar .btn.pri{flex:1 1 100%}body.phone .clm-fm .qcd-c{min-height:36px}
+/* งานรอเคลม: ค้างนาน · WH แจ้งพบตำหนิ · สรุป Vendor (21 ธ.ค. 2569 · ผู้ใช้สั่ง) */
+.clm-kp{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+.gal-k.clk-l b{color:var(--sx-stop)}.gal-k.clk-n{border-color:var(--sx-att2,#F37021);background:var(--sx-att1)}.gal-k.clk-n b{color:var(--sx-att)}
+.clm-late{color:var(--sx-stop);font-weight:700}
+.tki.clm.clm-lt{box-shadow:inset 3px 0 0 var(--sx-stop)}
+.clm-wn{display:block;margin-top:4px;color:var(--sx-att);font-weight:600;white-space:nowrap}
+.clm-nv{color:var(--mute,#8A94A6);font-style:normal;font-weight:500}
+.clm-wnb{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:var(--sx-att1);color:var(--sx-att);font-size:calc(13.5px*var(--fz,1));line-height:1.45}
+.clm-sp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 10px}.clm-sp .hint{margin:0 0 0 4px}
+.clm-sw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.clm-tb{width:100%;border-collapse:collapse;font-size:calc(13.5px*var(--fz,1));min-width:820px}
+.clm-tb th,.clm-tb td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.clm-tb th{background:#F6F8FB;font-weight:600;font-size:calc(12.5px*var(--fz,1));color:#475569}.clm-tb .r{text-align:right}
+.clm-tb tbody tr{cursor:pointer}.clm-tb tbody tr:hover,.clm-tb tbody tr:focus{background:#FFF6EE;outline:none}
+.clm-tb tfoot td{font-weight:700;background:#F6F8FB;border-bottom:0}.clm-z{color:#C3CAD5}
+#modal.modal.clm-sum{width:min(1080px,96vw);max-width:min(1080px,96vw)}
+/* หน้าข้อมูล Config: ชื่อหมวดในแถบบนไม่ตัด "…" (22 ธ.ค. 2569 · จอ 1024 "สำรอง & คลังเอกสาร" ถูกตัด) */
+:is(#p-cf,#usUpHost) .cf-nt b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* สรุป Vendor: ปุ่มช่วงเวลาบนมือถือสูง 34px (เดิม 26px กดยาก) */
+@media(max-width:640px){.clm-sp .gc{min-height:34px;padding-left:12px;padding-right:12px}}
+/* สรุป Vendor: คอลัมน์ผู้ผลิตติดซ้ายตอนเลื่อน + ตัดบรรทัด (มือถือเห็นตัวเลขข้างชื่อ · 22 ธ.ค. 2569) */
+.clm-tb th:first-child,.clm-tb td:first-child{position:sticky;left:0;z-index:1;white-space:normal;overflow-wrap:anywhere;min-width:150px;max-width:300px;background:#fff;box-shadow:inset -1px 0 0 var(--line)}
+.clm-tb th:first-child,.clm-tb tfoot td:first-child{background:#F6F8FB}
+.clm-tb tbody tr:hover td:first-child,.clm-tb tbody tr:focus td:first-child{background:#FFF6EE}
+@media(max-width:640px){.clm-tb{min-width:760px}.clm-tb th:first-child,.clm-tb td:first-child{min-width:120px;max-width:130px}}
+
 </style>
 </head>
 <body>
@@ -4562,6 +4634,7 @@ body.phone.gmo[data-v=gl] .wrap{padding-top:0}
       <!-- ================= Project 2 · Special-Ops (งานจ้างชุบ) ================= -->
       <section class="page" id="p-gl"><div id="galList"></div></section>
       <section class="page" id="p-gw"><div id="galIn"></div></section>
+      <section class="page" id="p-gc"><div id="clPage"></div></section>
       <section class="page" id="p-gp"><div id="galPrint"></div></section>
       <section class="page" id="p-nm"><div id="npReq"></div></section>
       <section class="page" id="p-nl"><div id="npList"></div></section>
@@ -4860,7 +4933,8 @@ $('#hbOut').onclick=()=>$('#btnOut').click();
  * SV แก้ข้อมูลหลัก / ยกเลิกได้ก่อน WH รับเข้า · ช่องติดตาม (วันที่ขึ้นของ / Dummy / GR / ถึง WN) แก้ได้ตลอด · หัวหน้า WH ย้อนได้ 1 ขั้น
  * หน้า: gr = ขอ PR/PO (SV) · gs = คิวเปิด PR/PO (Service Stock) · gl = ติดตามงาน (SV + WH) · ระบบจำลอง: dev/gasmock/spmock.js · CSS prefix gal- */
 let PROJ='wo';
-let NJ=[],NP_AT=0,NP_LOADING=null,NTAB='',NRTAB='',NRALL=false,NDUP='',NBR=[],NSAP=new Map(),NFAC=[],NSC=null,NCANSAP=false,NSTAB='wait',NOPEN=new Set(),NSP=null,NPT=new Map(),NPICK=null,NPD='',NOF='',NOVH='',NOSL='',NOV=[],NOVB=false;   // Project 3 · Night-Prep (ประกาศก่อนใช้ใน Hub / projApply)
+let CJ=[],CL_AT=0,CL_LOADING=null,CDV=null,CLSV=null,CLERR='',CLF='open',CLV='';   // Project 2 · Claim (งานรอเคลม)
+let NJ=[],NP_AT=0,NP_LOADING=null,NPDV=null,NTAB='',NRTAB='',NRALL=false,NDUP='',NBR=[],NSAP=new Map(),NFAC=[],NSC=null,NCANSAP=false,NSTAB='wait',NOPEN=new Set(),NSP=null,NPT=new Map(),NPICK=null,NPD='',NOF='',NOVH='',NOSL='',NOV=[],NOVB=false;   // Project 3 · Night-Prep (ประกาศก่อนใช้ใน Hub / projApply)
 const projK=k=>k==='p2'||k==='p3'?k:'wo';
 /** หน้าแรกของแต่ละ Project · คีย์จำหน้าที่เปิดล่าสุด */
 const projFirst=()=>PROJ==='p2'?galFirst():PROJ==='p3'?(npSV()&&ME.group!=='WH'?'nm':'nl'):has('create')?'sv':ME.group==='QA'?'qa':has('whView')?'wh':'tk';
@@ -4890,7 +4964,7 @@ const galRecvOk=j=>galWH()&&j.status===GS.OUT;
 const galTurn=j=>galNext(j).length>0||galRecvOk(j);   // งานที่ถึงคิวผู้ใช้คนนี้
 const galActor=()=>galWH()||galStock();
 const galUndoOk=j=>j.status===GS.REQ?false:[GS.OUT,GS.FULL].includes(j.status)&&galRecvd(j)?galLead():(l=>!!l&&(galLead()||(GS_FLOW[l.from]||{})[l.st]==='STOCK'&&galStock()))(galStepLast(j));
-let GJ=[],GAL_AT=0,GAL_LOADING=null,GTAB='run',GMINE=false,GSTOCK=null,GQPRE='',GSPV='',GSORT=null;
+let GJ=[],GAL_AT=0,GAL_LOADING=null,GDV=null,GTAB='run',GMINE=false,GSTOCK=null,GQPRE='',GSPV='',GSORT=null;
 const galSV=()=>!!ME&&['SV','SV_SUP','SV_LEAD','ADMIN'].includes(ME.role);
 const galWH=()=>!!ME&&['WH','WH_OP','WH_SUP','WH_LEAD','ADMIN'].includes(ME.role);
 const galLead=()=>!!ME&&['WH_SUP','WH_LEAD','ADMIN'].includes(ME.role);
@@ -4931,8 +5005,9 @@ const galReqOpenN=()=>galReqs(j=>j.status===GS.REQ).length;
 const galOpenN=()=>GJ.filter(j=>galActor()?galTurn(j):galLive(j)).length;   // ตัวเลขบนเมนู = งานที่ถึงคิวฉัน (คนทำ) / กำลังดำเนินการ (SV)
 async function spApi(a,d={}){for(let i=0;;i++){try{return await api1(a,d,null,SP_URL)}
   catch(e){if(a==='spList'&&(e.code==='RETRY'||e.code==='NET')&&i<2){await sleep(800*2**i);continue}throw e}}}
-function galLoad(silent){if(!ME||!hubOK())return Promise.resolve();if(GAL_LOADING)return GAL_LOADING;
-  GAL_LOADING=(async()=>{try{const j=await spApi('spList',{days:90});GJ=j.jobs||[];if(j.stock!=null)GSTOCK=!!j.stock;if(j.version)GSPV=j.version;GAL_AT=Date.now();galAfter()}
+/** โหลดงาน Project 2 · ส่ง dv (เวอร์ชันข้อมูลที่มีอยู่) → เซิร์ฟเวอร์ตอบ same เมื่อไม่มีอะไรเปลี่ยน (sw-special 1.7.0 · ประหยัดโควตา) · full = ขอทั้งหมด (หลังข้อผิดพลาด) */
+function galLoad(silent,full){if(!ME||!hubOK())return Promise.resolve();if(GAL_LOADING)return GAL_LOADING;
+  GAL_LOADING=(async()=>{try{const j=await spApi('spList',{days:90,...(GDV&&!full?{dv:GDV}:{})});GAL_AT=Date.now();if(j.version)GSPV=j.version;GDV=j.dv||null;if(j.same)return;GJ=j.jobs||[];if(j.stock!=null)GSTOCK=!!j.stock;galAfter()}
     catch(e){if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}finally{GAL_LOADING=null}})();return GAL_LOADING}
 function galAfter(){if(PROJ==='p2'&&ME){if(GSTOCK!=null&&!!$('.nav-it[data-v="gs"]')!==galStock())buildNav();renderCounts();if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='gp')renderGalPrint();if(curView==='gw')renderGalIn()}
   const c=$('#hbGrid [data-proj=p2] .hb-st');if(c)c.innerHTML=galHubStats().map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}
@@ -4949,9 +5024,283 @@ function projApply(k,goFirst){PROJ=projK(k);document.body.dataset.proj=PROJ;cons
   else{pn.dataset.n=ME.group==='QA'?'qa':'wh';$('i',pn).textContent=ME.group==='QA'?'🔍':'📦';$('span',pn).textContent='งานของฉัน'}
   {const g=PROJ==='wo'&&gtShow();$('#pNav [data-n=gt]').hidden=!g;$('#pNav').classList.toggle('n3',g)}scanVis();
   buildNav();if(goFirst)go(projFirst());
-  if(PROJ==='p2'&&Date.now()-GAL_AT>15000)galLoad(true);if(PROJ==='p3'&&Date.now()-NP_AT>15000)npLoad(true)}
+  if(PROJ==='p2'&&Date.now()-GAL_AT>15000)galLoad(true);if(PROJ==='p2'&&Date.now()-CL_AT>15000)clLoad(true);if(PROJ==='p3'&&Date.now()-NP_AT>15000)npLoad(true)}
 function galFirst(){return galStock()?'gs':galSV()?'gr':'gl'}
 setInterval(()=>{if(PROJ==='p2'&&ME&&TOKEN&&document.visibilityState==='visible'&&Date.now()-GAL_AT>30000)galLoad(true)},5000);
+/* ===================== Project 2 · Claim — งานรอเคลม (Edge Function sw-claim 1.0.0 · 21 ธ.ค. 2569 · ผู้ใช้สั่ง) =====================
+ * แทนแท็บ "เหล็กรอเคลม" ใน Google Sheet · ผู้ใช้ตัดสิน: SV บันทึก / เดินสถานะ · WH ดูอย่างเดียว · สถานะเป็นขั้นตอน · รูปตำหนิ 1 รูป ไม่บังคับ · วางงานเดิมจาก Excel
+ * WAIT รอ Vendor ยืนยัน → REPL รอเปลี่ยนสินค้า (Vendor มาส่ง / TMT ไปรับ) → BACK รอส่งคืน (ของเสียยังอยู่) → DONE (ต้องมี DO ออก)
+ *      └→ BACK ลดหนี้ → DONE        └→ DONE คืนทันที (ฝากรถ Vendor กลับ)        · CXL ยกเลิก (ผู้บันทึก / หัวหน้า SV)
+ * ประหยัด: clList{dv} → same เมื่อไม่มีอะไรเปลี่ยน · รูปโหลดเฉพาะตอนเปิดรายละเอียด (clImg) · CSS prefix clm- */
+const CL_URL=/\/functions\/v1\/api$/.test(API_URL)?API_URL.replace(/\/api$/,'/sw-claim'):API_URL;
+const CL_ST={WAIT:'รอ Vendor ยืนยัน',REPL:'รอเปลี่ยนสินค้า',BACK:'รอส่งคืน Vendor',DONE:'เคลมเสร็จสิ้น',CXL:'ยกเลิก'},CL_OPEN=['WAIT','REPL','BACK'],CL_ORD={WAIT:0,REPL:1,BACK:2,DONE:3,CXL:4};
+const CL_M={replace:'เปลี่ยนสินค้า',credit:'ลดหนี้',return:'คืนทันที'},CL_R={vendor:'Vendor มาส่ง',tmt:'TMT ไปรับเอง'};
+const CL_DEF=['เสียรูป','เหล็กแหว่ง','โก่งงอ','บุบ','เป็นสนิม','ผิวไม่เรียบ','ชุบไม่ติด','รอยแตก'];
+const clSV=()=>CLSV!=null?CLSV:galSV();
+const clSeeOk=()=>!!ME&&(galSV()||galWH());
+const clOpenS=c=>CL_OPEN.includes(c.status);
+function clLbl(c){const s=c.status;if(s==='REPL')return 'รอเปลี่ยนสินค้า'+(c.route?' · '+CL_R[c.route]:'');if(s==='BACK')return (c.method==='credit'?'ลดหนี้แล้ว':'เปลี่ยนแล้ว')+' · รอส่งคืน';if(s==='DONE')return 'เสร็จ'+(c.method?' · '+CL_M[c.method]:'');return CL_ST[s]||s}
+const clAge=c=>{const d=Math.round((Date.parse(todayISO())-Date.parse(c.found||''))/864e5);return isNaN(d)?null:Math.max(0,d)};
+const clMatch=(c,q)=>!q||[c.docNo,c.vendor,c.heat,c.material,c.desc,c.defect,c.note,c.ref,c.doIn,c.doOut,c.creditNo,c.by].some(x=>String(x||'').toLowerCase().includes(q));
+const clPut=c=>{if(!c)return;const i=CJ.findIndex(x=>x.docNo===c.docNo);if(i>=0)CJ[i]=c;else CJ.unshift(c)};
+const clOpenN=()=>CJ.filter(clOpenS).length;
+/* 21 ธ.ค. 2569 (ผู้ใช้สั่ง · ทำทุกข้อที่แนะนำ): งานค้างนาน · WH แจ้งพบตำหนิ + SV รับเรื่อง (sw-claim 1.1.0) · สรุปตาม Vendor */
+const CL_LATE=14;   // ค้างเกินกี่วัน (นับจากวันที่พบ) = เน้นสีแดง
+const clLate=c=>clOpenS(c)&&(clAge(c)||0)>CL_LATE;
+const clWhNew=c=>{const s=(c.steps||[])[0];return c.status==='WAIT'&&(c.steps||[]).length===1&&!!s&&!!s.wh&&!s.ack};
+const clWhOwn=c=>!!ME&&c.byEmp===ME.emp&&clWhNew(c);   // WH แก้ / ยกเลิก / แนบรูป ได้จนกว่า SV รับเรื่อง
+const clF=(c,f)=>f==='open'?clOpenS(c):f==='all'?true:f==='late'?clLate(c):f==='new'?clWhNew(c):c.status===f;
+const clVd=c=>c.vendor?esc(c.vendor):'<i class="clm-nv">ยังไม่ระบุผู้ผลิต</i>';
+const CL_NV='~nv~';   // ค่ากรอง "ยังไม่ระบุผู้ผลิต" (ไม่ใช่ '' ซึ่งหมายถึงทุกผู้ผลิต)
+const clVk=v=>v?v:CL_NV,clVdOk=c=>!CLV||clVk(c.vendor)===CLV;
+/** SV: WH แจ้งรายการใหม่ที่ยังไม่เคยเห็น → แจ้งเตือน (จำต่อเครื่อง cl_wn_<emp>) */
+function clWhAlert(){if(!ME||!clSV()||!CL_AT)return;const k='cl_wn_'+ME.emp,ns=CJ.filter(clWhNew).map(c=>c.docNo),seen=LS.get(k,[])||[];
+  const fresh=ns.filter(d=>!seen.includes(d));LS.set(k,ns);if(fresh.length)toast(`📣 WH แจ้งพบตำหนิใหม่ <b>${fresh.length}</b> รายการ — ดูที่ งานรอเคลม › WH แจ้งใหม่`,'okk')}
+async function clApi(a,d={}){for(let i=0;;i++){try{return await api1(a,d,null,CL_URL)}
+  catch(e){if(a==='clList'&&(e.code==='RETRY'||e.code==='NET')&&i<2){await sleep(800*2**i);continue}throw e}}}
+/** โหลดงานเคลม · ส่ง dv → same เมื่อไม่เปลี่ยน · full = ขอทั้งหมด */
+function clLoad(silent,full){if(!clSeeOk())return Promise.resolve();if(CL_LOADING)return CL_LOADING;
+  CL_LOADING=(async()=>{try{const j=await clApi('clList',{...(CDV&&!full?{dv:CDV}:{})});CL_AT=Date.now();CLERR='';CDV=j.dv||null;if(j.same)return;CJ=j.claims||[];if(j.sv!=null)CLSV=!!j.sv;clAfter()}
+    catch(e){CLERR=e.code==='AUTH'?'':e.message||'โหลดไม่สำเร็จ';if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad');if(curView==='gc')renderClaims()}finally{CL_LOADING=null}})();return CL_LOADING}
+function clAfter(){if(PROJ==='p2'&&ME){renderCounts();if(curView==='gc')renderClaims();clWhAlert()}}
+/** แถบขั้นตอนเล็กในแถว */
+function clStpHTML(c){const cx=c.status==='CXL',k=CL_ORD[c.status],L=['รอ Vendor ยืนยัน',c.method==='credit'?'ลดหนี้':c.method==='return'?'คืนทันที':'เปลี่ยนสินค้า','รอส่งคืน','เสร็จ'];
+  return `<span class="stp">${L.map((t,i)=>{const cl=cx?(i?'s':'x'):i<k||(k===3)?'d':i===k?'c':'';return `${i?`<i class="ln ${cl==='d'||cl==='c'?'on':''}"></i>`:''}<b class="${cl}" title="${esc(t)}"></b>`}).join('')}</span>`}
+/** ปุ่มเดินสถานะ (SV) */
+function clNextBtns(c,xs){if(!clSV())return [];const b=(k,t,cl)=>`<button type="button" class="btn ${xs?'xs':''} ${cl}" data-a="st" data-k="${k}">${t}</button>`;
+  if(clWhNew(c))return [`<button type="button" class="btn ${xs?'xs':''} pri" data-a="ack">✋ รับเรื่อง</button>`];
+  if(c.status==='WAIT'&&!c.vendor)return [`<button type="button" class="btn ${xs?'xs':''}" data-a="edit">✎ ใส่ผู้ผลิต</button>`];
+  if(c.status==='WAIT')return [b('repl','🔄 เปลี่ยนสินค้า','pp'),b('credit','💳 ลดหนี้','navy'),b('ret','↩ คืนทันที','ok')];
+  if(c.status==='REPL')return [b('in','📥 ของใหม่เข้าแล้ว','ok')];
+  if(c.status==='BACK')return [b('out','📤 ส่งคืนแล้ว · ปิดงาน','ok')];
+  return []}
+function clRow(c,i){const st=c.status,age=clAge(c),acts=clNextBtns(c,1),lt=clLate(c);
+  return `<div class="tki tkf gtk clm${lt?' clm-lt':''}" style="--i:${Math.min(i,14)}" data-cl="${esc(c.docNo)}" tabindex="0">
+   <span class="d"><b>${esc(c.docNo)}</b><small class="due">พบ ${esc(fmtD(c.found))}${clOpenS(c)&&age!=null?` · <span class="${lt?'clm-late':''}">${age} วัน${lt?' ⚠':''}</span>`:''}</small></span>
+   <span class="so"><b>${clVd(c)}</b><span class="cu">${esc(c.defect||'-')}</span>${c.note?`<small>${esc(c.note)}</small>`:''}</span>
+   <span class="m"><code>${esc(c.material||'-')}</code><small>${esc(c.desc||'')}${c.heat&&c.heat!=='-'?' · Heat '+esc(c.heat):''}</small></span>
+   <span class="q">${fmtN(c.qty)}${c.weight!=null?`<small>${fmtN(c.weight)} กก.</small>`:''}</span>
+   <span class="sl">${c.doIn?'เข้า '+esc(c.doIn):'-'}${c.doOut?`<small>ออก ${esc(c.doOut)}</small>`:''}</span>${clStpHTML(c)}
+   <span class="s"><span class="clm-st ${st}">${esc(clLbl(c))}</span>${clWhNew(c)?'<small class="clm-wn">📣 WH แจ้ง · รอรับเรื่อง</small>':''}${c.photo?'<small class="clm-pi">📷 มีรูป</small>':''}</span>
+   <span class="a"><i>›</i></span>
+   ${st==='CXL'&&c.cancelWhy?`<div class="gtk-b cx">ยกเลิก: ${esc(c.cancelWhy)}</div>`:''}${acts.length?`<div class="gtk-a">${acts.join('')}</div>`:''}</div>`}
+const CL_KP=[['new','WH แจ้งใหม่','clk-n'],['open','ค้างทั้งหมด','n'],['late',`ค้างเกิน ${CL_LATE} วัน`,'clk-l'],['WAIT','รอ Vendor ยืนยัน','clk-w'],['REPL','รอเปลี่ยนสินค้า','clk-r'],['BACK','รอส่งคืน Vendor','clk-b'],['DONE','เสร็จแล้ว','g'],['all','ทั้งหมด','o']];
+function renderClaims(){const box=$('#clPage');if(!box||!ME)return;const sv=clSV();
+  if(box.dataset.k!==ME.emp+'|'+sv){box.dataset.k=ME.emp+'|'+sv;
+    box.innerHTML=`<div class="gal-kp clm-kp fx" id="clKp"></div>
+     <div class="card gal-tool clm-tool fx" style="--i:1"><div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="clQ" placeholder="ค้นหา เลขที่ / ผู้ผลิต / Heat / Material / ลักษณะ / DO" autocomplete="off" enterkeyhint="search"></div>
+      <div class="gal-tbar"><select class="in gtk-sort" id="clVd" title="กรองตามผู้ผลิต"></select><button type="button" class="btn sm" id="clSm" title="จำนวน / น้ำหนัก / ระยะเวลาปิดงาน แยกตามผู้ผลิต">📊 สรุป Vendor</button><button type="button" class="btn sm" id="clXl" title="ดาวน์โหลดตามหัวข้อเดิมของชีท เหล็กรอเคลม">⬇ Excel</button>${sv?'<button type="button" class="btn sm" id="clImp" title="Copy แถวจาก Google Sheet / Excel แล้ววาง">📋 วางจาก Excel</button><button type="button" class="btn sm pri" id="clAdd">＋ บันทึกเคลม</button>':'<button type="button" class="btn sm pri" id="clAdd">📣 แจ้งพบตำหนิ</button>'}</div>
+      ${sv?'':'<p class="hint clm-ro">📣 พบเหล็กมีตำหนิ → กด <b>แจ้งพบตำหนิ</b> (แนบรูปได้) · Service รับเรื่องและดำเนินการเคลมต่อ · แก้ / ยกเลิกรายการที่แจ้งได้จนกว่า Service รับเรื่อง</p>'}</div>
+     <div class="gal-docs" id="clDocs"></div><p class="hint gal-foot" id="clFoot"></p>`;
+    $('#clQ').addEventListener('input',deb(()=>renderClaims(),120));
+    $('#clVd').onchange=e=>{CLV=e.target.value;renderClaims()};
+    $('#clKp').onclick=e=>{const b=e.target.closest('[data-f]');if(b){CLF=b.dataset.f;renderClaims()}};
+    $('#clXl').onclick=clXlsx;$('#clSm').onclick=()=>clSum();if($('#clImp'))$('#clImp').onclick=()=>clImpOpen('');if($('#clAdd'))$('#clAdd').onclick=()=>clForm('');
+    $('#clDocs').onclick=e=>{const r=e.target.closest('[data-cl]');if(!r)return;const a=e.target.closest('[data-a]');if(a)return clAct(a.dataset.a,r.dataset.cl,a.dataset.k);clOpen(r.dataset.cl)};
+    $('#clDocs').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.cl)clOpen(e.target.dataset.cl)}}
+  const n=f=>CJ.filter(c=>clF(c,f)).length;
+  if(CLF==='new'&&!n('new'))CLF='open';
+  $('#clKp').innerHTML=CL_KP.filter(([k])=>k!=='new'||(sv&&n('new'))).map(([k,l,c])=>`<button type="button" class="gal-k ${c}${CLF===k?' on':''}" data-f="${k}"><b>${n(k)}</b><span>${l}</span></button>`).join('');
+  const vs=[...CJ.reduce((m,c)=>m.set(c.vendor,(m.get(c.vendor)||0)+(clOpenS(c)?1:0)),new Map())].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0]),'th'));
+  if(CLV&&!vs.some(v=>clVk(v[0])===CLV))CLV='';
+  $('#clVd').innerHTML=`<option value="">ทุกผู้ผลิต</option>`+vs.map(([v,k])=>`<option value="${esc(clVk(v))}"${clVk(v)===CLV?' selected':''}>${v?esc(v):'(ยังไม่ระบุผู้ผลิต)'}${k?` · ค้าง ${k}`:''}</option>`).join('');
+  const q=$('#clQ').value.trim().toLowerCase();
+  const ls=CJ.filter(c=>clF(c,CLF)&&clVdOk(c)&&clMatch(c,q))
+    .sort((a,b)=>CL_ORD[a.status]-CL_ORD[b.status]||(clOpenS(a)?String(a.found).localeCompare(String(b.found)):String(b.doneAt||b.updatedAt||'').localeCompare(String(a.doneAt||a.updatedAt||'')))||a.docNo.localeCompare(b.docNo));
+  const gn={};ls.forEach(c=>gn[c.status]=(gn[c.status]||0)+1);
+  const hd=`<div class="tkf-h clm-h"><span>เลขที่ · วันที่พบ</span><span>ผู้ผลิต · ลักษณะ</span><span>Material · รายการ</span><span class="r">จำนวน (เส้น)</span><span>DO เข้า / ออก</span><span>ขั้นตอน</span><span>สถานะ</span><span></span></div>`;
+  $('#clDocs').innerHTML=ls.length?`<article class="tkc tk-flat"><div class="tkc-l">${hd}${ls.map((c,i,a)=>(!i||a[i-1].status!==c.status?`<div class="gal-gh clm-gh ${c.status}"><span>${esc(CL_ST[c.status])}</span><b>${gn[c.status]} รายการ</b></div>`:'')+clRow(c,i)).join('')}</div></article>`
+    :`<div class="gal-empty">${CLERR&&!CL_AT?'โหลดงานเคลมไม่สำเร็จ — '+esc(CLERR):!CL_AT?'กำลังโหลด…':q||CLV||CLF!=='open'?'ไม่พบงานเคลมตามที่เลือก':'ไม่มีงานเคลมค้าง 🎉'}${sv&&CL_AT&&!CJ.length?'<br><small>มีงานเดิมในชีท "เหล็กรอเคลม" → Copy แถวแล้วกด 📋 วางจาก Excel</small>':''}</div>`;
+  $('#clFoot').textContent=CL_AT?`แสดง ${ls.length} รายการ · น้ำหนักรวม ${fmtN(Math.round(ls.reduce((s,c)=>s+(+c.weight||0),0)*100)/100)} กก. · อัปเดต ${new Date(CL_AT).toTimeString().slice(0,5)}`:''}
+/** รายละเอียด */
+function clOpen(doc){const c=CJ.find(x=>x.docNo===doc);if(!c)return;const sv=clSV(),age=clAge(c),own=!sv&&clWhOwn(c),ed=sv||own;
+  const P=c.method==='credit'?['WAIT','ลดหนี้ · รอส่งคืน','DONE']:c.method==='return'?['WAIT','DONE']:['WAIT','REPL','BACK','DONE'];
+  const k=c.status==='CXL'?-1:c.status==='BACK'&&c.method==='credit'?1:P.indexOf(c.status);
+  const F=[['วันที่พบ',galDT(c.found)],['ผู้ผลิต (Vendor)',c.vendor],['เลขที่ Heat.NO',c.heat],['Material',c.material],['รายการสินค้า',c.desc,1],['ลักษณะ',c.defect],['หมายเหตุ',c.note,1],['อ้างอิง (PO / MD …)',c.ref,1],
+    ['วิธีเคลม',CL_M[c.method]||''],['กรณีรับ-ส่ง',CL_R[c.route]||''],['วันนัดเปลี่ยน',galDT(c.planDate)],['เลขที่ลดหนี้',c.creditNo],['วันที่ทำลดหนี้',galDT(c.creditDate)],
+    ['DO เข้า (ของใหม่)',c.doIn?c.doIn+(c.doInDate?' · '+galDT(c.doInDate):''):''],['DO ออก (ส่งของเสียคืน)',c.doOut?c.doOut+(c.doOutDate?' · '+galDT(c.doOutDate):''):''],['ผู้บันทึก',[c.by,c.team].filter(Boolean).join(' · ')]];
+  const acts=[...clNextBtns(c,0)];
+  if(ed&&c.status!=='CXL'&&!(sv&&clWhNew(c)&&!c.vendor))acts.unshift('<button type="button" class="btn" data-a="edit">✎ แก้ไข</button>');
+  if(sv&&(c.steps||[]).length>1&&(c.steps[c.steps.length-1]||{}).from)acts.unshift('<button type="button" class="btn sm" data-a="undo">↺ ย้อน</button>');
+  if(own||sv&&clOpenS(c)&&(c.byEmp===ME.emp||['SV_SUP','SV_LEAD','ADMIN'].includes(ME.role)))acts.unshift('<button type="button" class="btn bad" data-a="st" data-k="cxl">ยกเลิกงาน</button>');
+  $('#modal').className='modal form gal-md gal-wide clm-md';
+  $('#modal').innerHTML=`<div class="gal-mh"><div><small>งานรอเคลม</small><h3>${esc(c.docNo)}</h3></div><span class="clm-st ${c.status}">${esc(clLbl(c))}</span></div>
+   ${c.status==='CXL'?`<div class="gtk-b cx">ยกเลิก: ${esc(c.cancelWhy||'-')}</div>`:`<ol class="gal-wsb clm-wsb">${P.map((s,i)=>`<li class="${i===k&&s!=='DONE'?'cur':i<k||(c.status==='DONE')?'ok':''}"><i>${i===k&&s!=='DONE'?'●':i<k||c.status==='DONE'?'✓':''}</i><span>${esc(CL_ST[s]||s)}</span></li>`).join('')}</ol>`}
+   ${clWhNew(c)?`<div class="clm-wnb">📣 WH แจ้งพบตำหนิ โดย ${esc(c.by||'-')} · ${fmtDT((c.steps[0]||{}).at)} — ${sv?'ตรวจข้อมูล'+(c.vendor?'':' ใส่ผู้ผลิต')+' แล้วกด <b>รับเรื่อง</b>':'รอ Service รับเรื่อง (แก้ / ยกเลิก / เปลี่ยนรูปได้จนกว่าจะรับเรื่อง)'}</div>`:''}
+   <div class="gal-mq"><div><small>จำนวน (เส้น)</small><b>${fmtN(c.qty)}</b></div><div><small>Weight / pc.</small><b>${c.wpc==null?'–':fmtN(c.wpc)}</b></div><div><small>น้ำหนักรวม (กก.)</small><b>${c.weight==null?'–':fmtN(c.weight)}</b></div><div><small>${clOpenS(c)?'ค้างมาแล้ว':'ปิดเมื่อ'}</small><b class="${clLate(c)?'clm-late':''}">${clOpenS(c)?(age==null?'–':age+' วัน'+(clLate(c)?' ⚠':'')):esc(fmtD(c.doneAt||c.updatedAt))}</b></div></div>
+   <div class="clm-phw" id="clPh">${c.photo?'<span class="hint">กำลังโหลดรูป…</span>':'<span class="hint">ไม่มีรูปตำหนิ</span>'}${ed&&c.status!=='CXL'?`<span class="clm-pb"><label class="btn sm">📷 ${c.photo?'เปลี่ยนรูป':'แนบรูปตำหนิ'}<input type="file" accept="image/*" id="clPf" hidden></label>${c.photo?'<button type="button" class="btn sm ghost" data-a="phdel">ลบรูป</button>':''}</span>`:''}</div>
+   <dl class="gal-dl">${F.filter(([,v],i)=>v!=null&&(i<8||i>14||v)).map(([l,v,w])=>`<div class="${w?'w':''}"><dt>${l}</dt><dd>${esc(v||'–')}</dd></div>`).join('')}</dl>
+   <h4 class="gal-h4">ประวัติ</h4><ul class="gal-tl">${(c.steps||[]).map(s=>`<li class="${s.st==='DONE'?'g':s.st==='CXL'?'x':'p'}"><span>${s.from?esc(CL_ST[s.from]||s.from)+' → ':''}<b>${esc(CL_ST[s.st]||s.st)}</b> โดย ${esc(s.by||'-')}${s.info?' · '+esc(s.info):''}${s.note?' · '+esc(s.note):''}</span><small>${fmtDT(s.at)}</small></li>${s.ack?`<li class="p"><span>✋ <b>รับเรื่อง</b> โดย ${esc(s.ack.by||'-')}</span><small>${fmtDT(s.ack.at)}</small></li>`:''}`).join('')}</ul>
+   <div class="gal-mf">${acts.join('')}<button type="button" class="btn ghost" data-a="x">ปิด</button></div>`;
+  openModal();$('#modal').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!$('#modal').classList.contains('clm-md'))return;clAct(b.dataset.a,doc,b.dataset.k)};
+  const pf=$('#clPf');if(pf)pf.onchange=()=>{const f=pf.files&&pf.files[0];if(f)clPhoto(doc,f)};
+  if(c.photo)clApi('clImg',{docNo:doc}).then(j=>{const b=$('#clPh');if(!b||!$('#modal').classList.contains('clm-md'))return;const h=$('.hint',b);if(h)h.outerHTML=j.url?`<a href="${esc(j.url)}" target="_blank" rel="noopener" class="clm-pa" title="แตะเพื่อดูรูปเต็ม"><img src="${esc(j.thumb||j.url)}" alt="รูปตำหนิ ${esc(doc)}"></a>`:'<span class="hint">ไม่มีรูปตำหนิ</span>'}).catch(e=>{const h=$('#clPh .hint');if(h)h.textContent='โหลดรูปไม่ได้: '+e.message})}
+function clAct(a,doc,k){if(a==='x')return closeOverlays();if(a==='ack')return clAck(doc);if(a==='edit')return clForm(doc);if(a==='st')return clStep(doc,k);if(a==='undo')return clUndo(doc);if(a==='phdel')return clPhoto(doc,null)}
+/** เรียกคำสั่งที่แก้งาน 1 ใบ */
+async function clRun(action,data,btn,msg){if(btn)btn.disabled=true;
+  try{const r=await clApi(action,data);clPut(r.claim);closeOverlays();clAfter();toast(msg(r.claim),'okk');return r.claim}
+  catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad');if(e.code==='STATE'||e.code==='GONE')clLoad(true,1);return null}finally{if(btn)btn.disabled=false}}
+const clDoIn=(id,lb,v)=>`<div class="fld"><label>${lb} <span class="rq">*</span></label><input class="in" id="${id}" inputmode="numeric" maxlength="10" placeholder="29xxxxxxxx" value="${esc(v||'')}"></div>`;
+const clDtIn=(id,lb,v,rq)=>`<div class="fld"><label>${lb}${rq?' <span class="rq">*</span>':''}</label><input class="in" type="date" id="${id}" value="${esc(v||'')}" max="${todayISO()}"></div>`;
+const clDoOk=v=>/^\d{10}$/.test(v);
+/** เดินสถานะ · k = repl / credit / ret / in / out / cxl */
+function clStep(doc,k){const c=CJ.find(x=>x.docNo===doc);if(!c)return;const t=todayISO(),hd=`<p class="hint">${esc(c.docNo)} · ${esc(c.vendor)} · ${esc(c.material||c.desc)} · ${fmtN(c.qty)} เส้น · ${esc(c.defect)}</p>`;
+  const nt=`<div class="fld"><label>หมายเหตุ</label><input class="in" id="clSn" maxlength="300" placeholder="ไม่บังคับ"></div>`;
+  const go=(to,f,btn,msg)=>clRun('clStep',{docNo:doc,to,f:Object.assign(f,{note:($('#clSn')||{value:''}).value.trim()})},btn,()=>msg);
+  const V=id=>($('#'+id)||{value:''}).value.trim();
+  if(k==='repl')return openForm(`<h3>🔄 Vendor ยืนยัน · เปลี่ยนสินค้า</h3>${hd}
+     <div class="fld" style="margin-top:12px"><label>กรณีรับ-ส่ง <span class="rq">*</span></label><div class="clm-rd">
+      <label><input type="radio" name="clRt" value="vendor"><span><b>กรณี 1 · Vendor มาส่งให้</b><small>ฝากของเสียไว้ที่คลัง รอ Vendor นำของใหม่มาเปลี่ยน · SV เปิด Inbound ลงของ + รับคืน</small></span></label>
+      <label><input type="radio" name="clRt" value="tmt"><span><b>กรณี 2 · TMT ไปรับ / นำไปเปลี่ยนเอง</b><small>SV เปิด Inbound ขอจัดรถขึ้นสินค้าไปเปลี่ยนที่ร้าน</small></span></label></div></div>
+     <div class="gtk-io">${clDtIn('clPd','วันนัดเปลี่ยน / วันเข้าส่ง','',0).replace(` max="${t}"`,'')}</div>${nt}`,'🔄 รอเปลี่ยนสินค้า',btn=>{const r=$('input[name=clRt]:checked');if(!r)return toast('เลือกกรณีรับ-ส่งก่อน','bad');
+      go('REPL',{route:r.value,planDate:V('clPd')},btn,`${esc(doc)} → รอเปลี่ยนสินค้า`)});
+  if(k==='credit')return openForm(`<h3>💳 Vendor ยืนยัน · ทำลดหนี้</h3>${hd}<div class="gtk-io"><div class="fld"><label>เลขที่ลดหนี้ / เอกสาร</label><input class="in" id="clCn" maxlength="40" placeholder="ไม่บังคับ"></div>${clDtIn('clCd','วันที่ทำลดหนี้',t,1)}</div>
+     <p class="hint">หลังลดหนี้ → สถานะ "ลดหนี้แล้ว · รอส่งคืน" จนกว่าจะส่งของเสียคืน Vendor (ใส่ DO ออก)</p>${nt}`,'💳 บันทึกลดหนี้',btn=>{if(!V('clCd'))return toast('ใส่วันที่ทำลดหนี้','bad');go('BACK',{creditNo:V('clCn'),creditDate:V('clCd')},btn,`${esc(doc)} → ลดหนี้แล้ว · รอส่งคืน`)});
+  if(k==='ret'||k==='out')return openForm(`<h3>${k==='ret'?'↩ คืนทันที (ฝากรถ Vendor กลับไปเลย)':'📤 ส่งของเสียคืน Vendor แล้ว'}</h3>${hd}<div class="gtk-io">${clDoIn('clDo','DO ออก (ขาออก)',c.doOut)}${clDtIn('clDod','วันที่ DO ออก',c.doOutDate||t,1)}</div>
+     <p class="hint">SV เก็บเอกสาร DO ออก (29xxxxxxxx) ไว้เป็นหลักฐาน → ปิดงาน</p>${nt}`,'✓ ปิดงาน',btn=>{if(!clDoOk(V('clDo')))return toast('DO ออก ต้องเป็นตัวเลข 10 หลัก (29xxxxxxxx)','bad');if(!V('clDod'))return toast('ใส่วันที่ DO ออก','bad');
+      go('DONE',{doOut:V('clDo'),doOutDate:V('clDod')},btn,`${esc(doc)} → เคลมเสร็จสิ้น`)});
+  if(k==='in'){openForm(`<h3>📥 ของใหม่เข้าคลังแล้ว</h3>${hd}<div class="gtk-io">${clDoIn('clDi','DO เข้า (ของใหม่)',c.doIn)}${clDtIn('clDid','วันที่ DO เข้า',c.doInDate||t,1)}</div>
+     <label class="clm-ck"><input type="checkbox" id="clOutNow"><span>ส่งของเสียคืนไปพร้อมกันแล้ว (มี DO ออก) → ปิดงานเลย</span></label>
+     <div class="gtk-io" id="clOutF" hidden>${clDoIn('clDo','DO ออก (ขาออก)',c.doOut)}${clDtIn('clDod','วันที่ DO ออก',c.doOutDate||t,1)}</div>
+     <p class="hint">ไม่ติ๊ก → "เปลี่ยนแล้ว · รอส่งคืน" (ของเสียยังอยู่ที่คลัง)</p>${nt}`,'📥 บันทึก',btn=>{if(!clDoOk(V('clDi')))return toast('DO เข้า ต้องเป็นตัวเลข 10 หลัก (29xxxxxxxx)','bad');if(!V('clDid'))return toast('ใส่วันที่ DO เข้า','bad');
+      const out=$('#clOutNow').checked;if(out&&!clDoOk(V('clDo')))return toast('DO ออก ต้องเป็นตัวเลข 10 หลัก (29xxxxxxxx)','bad');if(out&&!V('clDod'))return toast('ใส่วันที่ DO ออก','bad');
+      go(out?'DONE':'BACK',Object.assign({doIn:V('clDi'),doInDate:V('clDid')},out?{doOut:V('clDo'),doOutDate:V('clDod')}:{}),btn,`${esc(doc)} → ${out?'เคลมเสร็จสิ้น':'เปลี่ยนแล้ว · รอส่งคืน'}`)});
+    $('#clOutNow').onchange=e=>{$('#clOutF').hidden=!e.target.checked};return}
+  if(k==='cxl')return openForm(`<h3>ยกเลิกงานเคลม</h3>${hd}<div class="fld" style="margin-top:12px"><label>เหตุผล <span class="rq">*</span></label><input class="in" id="clSn" maxlength="300" placeholder="เช่น Vendor ไม่รับเคลม / บันทึกซ้ำ"></div>`,'ยกเลิกงาน',btn=>{if(!V('clSn'))return toast('ใส่เหตุผลที่ยกเลิก','bad');
+      clRun('clStep',{docNo:doc,to:'CXL',f:{note:V('clSn')}},btn,()=>`${esc(doc)} ยกเลิกแล้ว`)},'bad')}
+/** SV รับเรื่องที่ WH แจ้ง · ยังไม่มีผู้ผลิต → เปิดฟอร์มแก้ไขก่อน (บันทึก = รับเรื่องให้เอง) */
+async function clAck(doc){const c=CJ.find(x=>x.docNo===doc);if(!c)return;if(!c.vendor){toast('ใส่ผู้ผลิต (Vendor) ก่อน — บันทึกแล้วถือว่ารับเรื่อง');return clForm(doc)}
+  topline(true);try{const r=await clApi('clAck',{docNo:doc});clPut(r.claim);clAfter();toast(`รับเรื่อง ${esc(doc)} แล้ว — WH แก้ / ยกเลิกไม่ได้แล้ว`,'okk');if($('#modal').classList.contains('clm-md'))clOpen(doc)}
+  catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad');if(e.code==='GONE')clLoad(true,1)}finally{topline(false)}}
+function clUndo(doc){const c=CJ.find(x=>x.docNo===doc);if(!c)return;const l=(c.steps||[])[c.steps.length-1]||{};
+  openForm(`<h3>↺ ย้อนสถานะ</h3><p class="hint">${esc(doc)} · ${esc(CL_ST[l.st]||l.st)} → <b>${esc(CL_ST[l.from]||l.from)}</b> · เลขเอกสารที่ใส่ไว้ยังอยู่ (แก้ได้ที่ ✎ แก้ไข)</p>`,'↺ ย้อน',btn=>clRun('clUndo',{docNo:doc},btn,x=>`${esc(doc)} → ${esc(clLbl(x))}`))}
+/** แนบ / เปลี่ยน / ลบรูปตำหนิ (1 รูป · ย่อเป็น WebP แบบเดียวกับ Link-Order) */
+async function clPhoto(doc,file){if(file&&!/^image\//.test(file.type))return toast('รองรับเฉพาะไฟล์รูปภาพ','bad');topline(true);
+  try{let d={docNo:doc};if(file){const x=await compressImg(file);d.data=x.data;d.thumb=x.thumb}else d.del=true;
+    const r=await clApi('clPhoto',d);clPut(r.claim);clAfter();toast(file?'แนบรูปตำหนิแล้ว':'ลบรูปแล้ว','okk');if($('#modal').classList.contains('clm-md'))clOpen(doc)}
+  catch(e){if(e.code!=='AUTH')toast('บันทึกรูปไม่ได้: '+esc(e.message||e),'bad')}finally{topline(false)}}
+/** ฟอร์มบันทึก / แก้ไข · Material ที่เคยเคลม → เติมรายการ / น้ำหนักต่อเส้นให้ */
+function clForm(doc){const c=doc?CJ.find(x=>x.docNo===doc):null;if(doc&&!c)return;const v=c||{found:todayISO()},t=todayISO(),sv=clSV();
+  const vds=[...new Set(CJ.map(x=>x.vendor).filter(Boolean))],dfs=[...new Set([...CL_DEF,...CJ.map(x=>x.defect).filter(Boolean)])].slice(0,14);
+  const I=(id,lb,val,a='')=>`<div class="fld"><label>${lb}</label><input class="in" id="${id}" value="${esc(val==null?'':val)}" ${a}></div>`;
+  openForm(`<h3>${c?'✎ แก้ไข'+(sv?'งานเคลม ':'รายการที่แจ้ง ')+esc(c.docNo):sv?'＋ บันทึกงานเคลม':'📣 แจ้งพบตำหนิ'}</h3><p class="hint">${sv?'เหล็กมีตำหนิที่ WH แจ้ง · บันทึกแล้วสถานะ = รอ Vendor ยืนยัน'+(c&&clWhNew(c)?' · บันทึก = รับเรื่องที่ WH แจ้ง':''):'ส่งให้ Service ทันที · ไม่ทราบผู้ผลิตเว้นว่างได้ (Service ใส่ให้)'}</p>
+   <div class="clm-fg">
+    ${I('clFd','วันที่พบ <span class="rq">*</span>',v.found,`type="date" max="${t}"`)}${I('clFv','ผู้ผลิต (Vendor)'+(sv?' <span class="rq">*</span>':''),v.vendor,`list="clVdL" maxlength="120" autocomplete="off"${sv?'':' placeholder="ไม่ทราบ = เว้นว่าง"'}`)}
+    ${I('clFm','Material',v.material,'maxlength="40" autocomplete="off" placeholder="เช่น 1AK106-040-00110"')}${I('clFh','เลขที่ Heat.NO',v.heat,'maxlength="60" placeholder="ไม่มี = เว้นว่าง"')}
+    <div class="fld w">${'<label>รายการสินค้า</label>'}<input class="in" id="clFs" value="${esc(v.desc||'')}" maxlength="300" placeholder="ประเภท ขนาด ความหนา ความยาว มาตรฐาน"></div>
+    ${I('clFw','Weight / pc. (กก.)',v.wpc,'inputmode="decimal" placeholder="0.00"')}${I('clFq','จำนวน (เส้น) <span class="rq">*</span>',v.qty,'inputmode="decimal"')}
+    <div class="fld w clm-tw">น้ำหนักรวม <b id="clFt">–</b> กก. <small>(Weight / pc. × จำนวน)</small></div>
+    <div class="fld w"><label>ลักษณะ <span class="rq">*</span></label><input class="in" id="clFx" value="${esc(v.defect||'')}" maxlength="120" placeholder="อาการตำหนิ"><div class="clm-cs">${dfs.map(x=>`<button type="button" class="qcd-c" data-dx="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
+    <div class="fld w"><label>หมายเหตุ</label><textarea class="in" id="clFn" rows="2" maxlength="500" placeholder="เช่น ฝากของไว้ที่คลังรอเปลี่ยนรอบหน้า / ชื่อผู้ประสานงาน">${esc(v.note||'')}</textarea></div>
+    <div class="fld w"><label>อ้างอิง (PO / MD …)</label><input class="in" id="clFr" value="${esc(v.ref||'')}" maxlength="300" placeholder="ไม่บังคับ"></div>
+    ${c&&!sv?'':c?`<details class="fld w clm-dx"${c.doIn||c.doOut||c.creditNo?' open':''}><summary>เอกสาร (แก้เลขที่ / วันที่ที่ใส่ผิด)</summary><div class="clm-fg">
+      ${I('clEi','DO เข้า',c.doIn,'inputmode="numeric" maxlength="10" placeholder="29xxxxxxxx"')}${I('clEid','วันที่ DO เข้า',c.doInDate,'type="date"')}
+      ${I('clEo','DO ออก',c.doOut,'inputmode="numeric" maxlength="10" placeholder="29xxxxxxxx"')}${I('clEod','วันที่ DO ออก',c.doOutDate,'type="date"')}
+      ${I('clEc','เลขที่ลดหนี้',c.creditNo,'maxlength="40"')}${I('clEcd','วันที่ทำลดหนี้',c.creditDate,'type="date"')}${I('clEp','วันนัดเปลี่ยน',c.planDate,'type="date"')}</div></details>`
+      :`<div class="fld w"><label>รูปตำหนิ (ไม่บังคับ · 1 รูป)</label><input class="in" type="file" accept="image/*" id="clFp"></div>`}
+   </div><datalist id="clVdL">${vds.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`,c?'💾 บันทึกการแก้ไข':sv?'💾 บันทึก':'📣 แจ้ง Service',async btn=>{
+    const V=id=>($('#'+id)||{value:''}).value.trim(),f={found:V('clFd'),vendor:V('clFv'),material:V('clFm').toUpperCase(),heat:V('clFh'),desc:V('clFs'),wpc:V('clFw'),qty:V('clFq'),defect:V('clFx'),note:$('#clFn').value.trim(),ref:V('clFr')};
+    const miss=[!f.found&&'วันที่พบ',sv&&!f.vendor&&'ผู้ผลิต',!f.material&&!f.desc&&'Material หรือรายการสินค้า',!(toNum(f.qty)>0)&&'จำนวน (เส้น)',!f.defect&&'ลักษณะ'].filter(Boolean);
+    if(miss.length)return toast('ยังไม่ได้ใส่: '+miss.join(' · '),'bad');if(f.found>todayISO())return toast('วันที่พบต้องไม่เกินวันนี้','bad');
+    if(f.wpc!==''&&!(toNum(f.wpc)>=0))return toast('Weight / pc. ต้องเป็นตัวเลข','bad');f.wpc=f.wpc===''?'':toNum(f.wpc);f.qty=toNum(f.qty);
+    if(c&&sv){Object.assign(f,{doIn:V('clEi'),doInDate:V('clEid'),doOut:V('clEo'),doOutDate:V('clEod'),creditNo:V('clEc'),creditDate:V('clEcd'),planDate:V('clEp')});
+      for(const [x,l] of [[f.doIn,'DO เข้า'],[f.doOut,'DO ออก']])if(x&&!clDoOk(x))return toast(l+' ต้องเป็นตัวเลข 10 หลัก (29xxxxxxxx)','bad')}
+    const pf=$('#clFp')&&$('#clFp').files&&$('#clFp').files[0];
+    const r=await clRun('clSave',{docNo:doc||'',f},btn,x=>c?`บันทึก ${esc(x.docNo)} แล้ว`:sv?`บันทึกงานเคลม <b>${esc(x.docNo)}</b> · รอ Vendor ยืนยัน`:`แจ้งพบตำหนิ <b>${esc(x.docNo)}</b> แล้ว — Service จะเห็นในเมนู งานรอเคลม`);
+    if(r&&pf)clPhoto(r.docNo,pf)});
+  $('#modal').classList.add('clm-fm');
+  const tw=()=>{const w=toNum($('#clFw').value),q=toNum($('#clFq').value);$('#clFt').textContent=w>=0&&q>0?fmtN(Math.round(w*q*1000)/1000):'–'};tw();
+  $('#clFw').oninput=tw;$('#clFq').oninput=tw;
+  $('#clFm').addEventListener('change',()=>{const m=$('#clFm').value.trim().toUpperCase();$('#clFm').value=m;const p=CJ.find(x=>x.material===m);if(!p)return;if(!$('#clFs').value)$('#clFs').value=p.desc||'';if(!$('#clFw').value&&p.wpc!=null)$('#clFw').value=p.wpc;tw()});
+  $('#modal .clm-cs').onclick=e=>{const b=e.target.closest('[data-dx]');if(b){$('#clFx').value=b.dataset.dx;$('#clFx').focus()}}}
+/* ---- วางจาก Excel (แท็บ "เหล็กรอเคลม" · หัวคอลัมน์ตามไฟล์ตัวอย่าง หรือ 14 คอลัมน์เรียง A–N) ---- */
+const CL_H=[['no',/^ลำดับ/],['found',/วันที่พบ/],['vendor',/ผู้ผลิต|vendor/i],['heat',/heat/i],['wpc',/w(e)?ight\s*\/\s*pc|น้ำหนักต่อ/i],['weight',/^weight\s*\(|น้ำหนักรวม/i],['material',/^material|รหัสสินค้า/i],['desc',/รายการสินค้า|description/i],
+  ['qty',/จำนวน/],['defect',/ลักษณะ/],['note',/หมายเหตุ/],['st',/สถานะ/],['m',/do\.?\s*เข้า/i],['n',/do\.?\s*ออก/i]];
+const CL_POS=['no','found','vendor','heat','material','desc','wpc','qty','weight','defect','note','st','m','n'];
+function clDate(s){const x=String(s||'').trim().match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})/);if(!x){const y=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return y?y[0]:''}
+  let yy=+x[3];if(yy<100)yy=yy>=60?2500+yy-543:2000+yy;else if(yy>2400)yy-=543;const d=+x[1],m=+x[2];if(m<1||m>12||d<1||d>31)return '';return `${yy}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
+function clRefParse(m,n,stx){const o={doIn:'',doInDate:'',doOut:'',doOutDate:'',creditNo:'',creditDate:'',ref:''},dt=s=>{const x=String(s||'').match(/\d{1,2}[./-]\d{1,2}[./-]\d{2,4}/);return x?clDate(x[0]):''};
+  m=String(m||'').trim();n=String(n||'').trim();let x=n.match(/29\d{8}/);if(x){o.doOut=x[0];o.doOutDate=dt(n.slice(x.index))}
+  x=m.match(/DO\.?\s*ออก\D{0,4}(29\d{8})/i);if(x&&!o.doOut){o.doOut=x[1];o.doOutDate=dt(m.slice(x.index))}
+  x=m.match(/(29\d{8})\s*ลดหนี้/);if(x)o.creditNo=x[1];
+  x=m.match(/^(?:DO\.?\s*)?(29\d{8})\s*(?:วันที่\s*)?(\d{1,2}[./-]\d{1,2}[./-]\d{2,4})?\s*$/i);if(x){o.doIn=x[1];o.doInDate=x[2]?clDate(x[2]):''}else if(m)o.ref=m;
+  x=String(stx||'').match(/ลดหนี้\D{0,12}(\d{1,2}[./-]\d{1,2}[./-]\d{2,4})/);if(x)o.creditDate=clDate(x[1]);return o}
+function clGuess(t,o){t=String(t||'');if(/ยกเลิก/.test(t))return 'CXL';if(o.doOut||/เสร็จ|รับของคืนแล้ว|ปิดงาน/.test(t))return 'DONE';
+  if(/ลดหนี้/.test(t)||o.creditNo||/เปลี่ยนแล้ว/.test(t)||o.doIn)return 'BACK';if(/รอเปลี่ยน|นัด/.test(t))return 'REPL';return 'WAIT'}
+/** ข้อความจาก Excel → แถวงานเคลม (หาแถวหัวคอลัมน์ก่อน · ไม่มี = เรียงตาม A–N) */
+function clParse(text){const rows=String(text||'').replace(/\r\n?/g,'\n').split('\n').map(l=>l.split('\t').map(x=>x.replace(/^"([\s\S]*)"$/,'$1').trim())).filter(r=>r.some(Boolean));if(!rows.length)return [];
+  let map=null,s=0;const hi=rows.findIndex(r=>r.filter(c=>CL_H.some(([,re])=>re.test(c))).length>=4);
+  if(hi>=0){map={};rows[hi].forEach((c,i)=>{const h=CL_H.find(([k,re])=>re.test(c)&&!(k in map));if(h)map[h[0]]=i});s=hi+1}
+  return rows.slice(s).map(r=>{let o={};if(map)Object.keys(map).forEach(k=>o[k]=r[map[k]]||'');else{const sh=clDate(r[0])&&!clDate(r[1])?1:0;CL_POS.forEach((k,i)=>{if(i>=sh)o[k]=r[i-sh]||''})}
+    const d=clRefParse(o.m,o.n,o.st),st=clGuess(o.st,d),method=/ลดหนี้/.test(o.st||'')||d.creditNo?'credit':['REPL','BACK','DONE'].includes(st)&&d.doIn?'replace':'';
+    const heat=(o.heat||'').trim()==='-'?'':o.heat;
+    return Object.assign({found:clDate(o.found),vendor:o.vendor||'',heat:heat||'',material:(o.material||'').toUpperCase(),desc:o.desc||'',wpc:o.wpc===''||o.wpc==null?'':toNum(o.wpc),qty:toNum(o.qty),defect:o.defect||'',
+      note:[o.note,o.st?'สถานะเดิม: '+o.st:''].filter(Boolean).join(' · '),status:st,method,route:'',_st:o.st||''},d)}).filter(x=>x.vendor||x.material||x.desc)}
+function clImpOpen(text){if(!clSV())return;
+  openForm(`<h3>📋 วางงานเคลมจาก Excel</h3><p class="hint">Copy แถวจากแท็บ "เหล็กรอเคลม" (มีหรือไม่มีแถวหัวข้อก็ได้ · คอลัมน์ ลำดับ … เลขที่ DO.ออก) แล้ววางในช่องนี้ → ระบบเดาสถานะจากข้อความ / DO ให้ ตรวจและแก้ก่อนนำเข้า · แถวที่มีอยู่ในระบบแล้วจะข้าม</p>
+   <textarea class="in clm-ta" id="clImT" rows="4" placeholder="วาง (Ctrl+V) ที่นี่"></textarea><div id="clImP"></div>`,'นำเข้า',async btn=>{const R=CLIMP||[],sel=R.filter(r=>r._ok);if(!sel.length)return toast('ไม่มีแถวที่นำเข้าได้','bad');
+    btn.disabled=true;try{const j=await clApi('clImport',{rows:sel.map(clImpRow)});if(j.dry)return clImpShow(j,sel);
+      toast(`นำเข้างานเคลม <b>${j.added.length}</b> รายการ${j.skip.length?` · ข้าม ${j.skip.length} (มีอยู่แล้ว)`:''}`,'okk');closeOverlays();CLF='all';clLoad(true,1)}
+    catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad')}finally{btn.disabled=false}});
+  $('#modal').classList.add('clm-imp');CLIMP=null;const ta=$('#clImT');
+  ta.addEventListener('paste',e=>{const t=e.clipboardData&&e.clipboardData.getData('text');if(!t)return;e.preventDefault();ta.value=t;clImpPrev(t)});
+  ta.addEventListener('input',deb(()=>clImpPrev(ta.value),400));if(text){ta.value=text;clImpPrev(text)}}
+let CLIMP=null;
+const clImpRow=r=>{const o={};['found','vendor','heat','material','desc','wpc','qty','defect','note','ref','status','method','route','doIn','doInDate','doOut','doOutDate','creditNo','creditDate'].forEach(k=>o[k]=r[k]==null?'':r[k]);return o};
+async function clImpPrev(t){const R=clParse(t);CLIMP=R;const p=$('#clImP');if(!p)return;if(!R.length){p.innerHTML=t.trim()?'<p class="hint">ไม่พบแถวข้อมูล (ต้องมีผู้ผลิต / Material)</p>':'';return}
+  p.innerHTML='<p class="hint">กำลังตรวจกับข้อมูลในระบบ…</p>';
+  try{const j=await clApi('clImport',{rows:R.map(clImpRow),dry:true});clImpShow(j,R)}catch(e){p.innerHTML=`<p class="hint bad-t">${esc(e.message)}</p>`}}
+function clImpShow(j,R){const p=$('#clImP');if(!p)return;const bad=new Map((j.bad||[]).map(x=>[x.i,x.why])),sk=new Map((j.skip||[]).map(x=>[x.i,x.why]));R.forEach((r,i)=>{r._why=bad.get(i)||sk.get(i)||'';r._ok=!r._why});
+  const n=R.filter(r=>r._ok).length;
+  p.innerHTML=`<p class="clm-ims"><b>${n}</b> รายการพร้อมนำเข้า${sk.size?` · ข้าม <b>${sk.size}</b> (ซ้ำ)`:''}${bad.size?` · <span class="bad-t">ข้อมูลไม่ครบ <b>${bad.size}</b> — แก้ในชีทแล้ววางใหม่</span>`:''}</p>
+   <div class="clm-imw"><table class="clm-imt"><thead><tr><th>วันที่พบ</th><th>ผู้ผลิต</th><th>Material · รายการ</th><th>จำนวน</th><th>ลักษณะ</th><th>DO เข้า / ออก</th><th>สถานะเดิม</th><th>สถานะในระบบ</th></tr></thead><tbody>
+   ${R.map((r,i)=>`<tr class="${r._ok?'':'off'}"><td>${esc(galDT(r.found)||'?')}</td><td>${esc(r.vendor)}</td><td>${r.material?`<code>${esc(r.material)}</code>`:''}<small>${esc(r.desc)}</small></td><td>${fmtN(r.qty)}</td><td>${esc(r.defect)}</td>
+     <td>${esc(r.doIn||'-')}<small>${r.doOut?'ออก '+esc(r.doOut):''}${r.creditNo?' ลดหนี้ '+esc(r.creditNo):''}</small></td><td><small>${esc(r._st||'-')}</small></td>
+     <td>${r._ok?`<select class="in" data-ci="${i}">${Object.keys(CL_ST).map(k=>`<option value="${k}"${k===r.status?' selected':''}>${esc(CL_ST[k])}</option>`).join('')}</select>`:`<small class="bad-t">${esc(r._why)}</small>`}</td></tr>`).join('')}</tbody></table></div>`;
+  p.onchange=e=>{const s=e.target.closest('[data-ci]');if(s){const r=R[+s.dataset.ci];r.status=s.value;if(r.status==='WAIT')r.method=''}};
+  const ok=$('#fmOk');if(ok)ok.textContent=n?`นำเข้า ${n} รายการ`:'นำเข้า'}
+/** Export Excel ตามหัวข้อเดิมของชีท + สถานะ / เอกสาร · รหัสเป็นข้อความ */
+async function clXlsx(){const q=$('#clQ').value.trim().toLowerCase(),ls=CJ.filter(c=>clF(c,CLF)&&clVdOk(c)&&clMatch(c,q)).sort((a,b)=>a.docNo.localeCompare(b.docNo));
+  if(!ls.length)return toast('ไม่มีรายการให้ Export','bad');
+  const H=['ลำดับ','เลขที่','วันที่พบ','ผู้ผลิต','เลขที่ Heat.NO','Material','รายการสินค้า','Weight/pc.','จำนวน(เส้น)','Weight(KG.)','ลักษณะ','หมายเหตุ','สถานะการคืนสินค้า','วิธีเคลม','เลขที่ลดหนี้','วันที่ลดหนี้','เลขที่ DO.เข้า','วันที่ DO.เข้า','เลขที่ DO.ออก','วันที่ DO.ออก','อ้างอิง','ผู้บันทึก'];
+  const s=v=>({t:'s',v:String(v==null?'':v),z:'@'}),nm=v=>v==null||v===''?s(''):{t:'n',v:+v,z:'#,##0.###'},d=v=>{const n=xSerial(v,false);return n==null?s(''):{t:'n',v:n,z:'dd/mm/yyyy'}};
+  try{const X=await cfXLSX(),aoa=[H.map(s),...ls.map((c,i)=>[{t:'n',v:i+1},s(c.docNo),d(c.found),s(c.vendor),s(c.heat),s(c.material),s(c.desc),nm(c.wpc),nm(c.qty),nm(c.weight),s(c.defect),s(c.note),s(clLbl(c)),s(CL_M[c.method]||''),s(c.creditNo),d(c.creditDate),s(c.doIn),d(c.doInDate),s(c.doOut),d(c.doOutDate),s(c.ref),s(c.by)])];
+    const ws=X.utils.aoa_to_sheet(aoa);ws['!cols']=H.map((h,i)=>({wch:[6,14,11,16,16,20,40,10,10,11,16,30,24,12,14,11,13,11,13,11,30,14][i]}));ws['!autofilter']={ref:X.utils.encode_range({s:{r:0,c:0},e:{r:ls.length,c:H.length-1}})};
+    const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'เหล็กรอเคลม');X.writeFile(wb,`Claim_${todayISO()}.xlsx`,{compression:true});toast(`Export Excel ${ls.length} รายการ`,'okk')}
+  catch(e){toast('Export ไม่สำเร็จ: '+esc(e.message),'bad')}}
+/* ---- สรุปตาม Vendor (21 ธ.ค. 2569 · ผู้ใช้สั่ง) · คิดจากรายการที่โหลดแล้ว (ค้างทั้งหมด + ปิด / ยกเลิกภายใน 365 วัน) · ช่วงเวลา = วันที่พบ ---- */
+const CL_SP=[['m','เดือนนี้'],['3','3 เดือน'],['6','6 เดือน'],['12','12 เดือน']];let CLSP='3';
+function clSumFrom(p){const t=todayISO();if(p==='m')return t.slice(0,8)+'01';const d=new Date(Date.UTC(+t.slice(0,4),+t.slice(5,7)-1-(+p),+t.slice(8,10)));return d.toISOString().slice(0,10)}
+function clSumData(p){const from=clSumFrom(p),M=new Map();
+  CJ.filter(c=>(c.found||'')>=from).forEach(c=>{const k=c.vendor||'';let x=M.get(k);if(!x)M.set(k,x={v:k,n:0,open:0,late:0,qty:0,w:0,done:0,dd:0,ddn:0,rep:0,cr:0,ret:0,cxl:0});
+    if(c.status==='CXL'){x.cxl++;return}x.n++;x.qty+=+c.qty||0;x.w+=+c.weight||0;if(clOpenS(c))x.open++;if(clLate(c))x.late++;
+    if(c.method==='replace')x.rep++;else if(c.method==='credit')x.cr++;else if(c.method==='return')x.ret++;
+    if(c.status==='DONE'){x.done++;const d=(Date.parse((c.doneAt||'').slice(0,10))-Date.parse(c.found))/864e5;if(d>=0){x.dd+=d;x.ddn++}}});
+  return {from,rows:[...M.values()].sort((a,b)=>b.n-a.n||b.w-a.w||a.v.localeCompare(b.v,'th'))}}
+function clSum(){const D=clSumData(CLSP),r2=v=>fmtN(Math.round(v*100)/100),avg=x=>x.ddn?r2(x.dd/x.ddn):'–',T=D.rows.reduce((t,x)=>{for(const k in x)if(typeof x[k]==='number')t[k]=(t[k]||0)+x[k];return t},{});
+  const cell=(n,cl='')=>`<td class="r ${cl}">${n?fmtN(n):'<span class="clm-z">0</span>'}</td>`;
+  $('#modal').className='modal form gal-md gal-wide clm-sum';
+  $('#modal').innerHTML=`<div class="gal-mh"><div><small>งานรอเคลม</small><h3>📊 สรุปตามผู้ผลิต (Vendor)</h3></div></div>
+   <div class="clm-sp">${CL_SP.map(([k,l])=>`<button type="button" class="gc${k===CLSP?' on':''}" data-sp="${k}">${l}</button>`).join('')}<small class="hint">วันที่พบตั้งแต่ ${esc(fmtD(D.from))} · ไม่นับงานที่ยกเลิก (แสดงแยก)</small></div>
+   ${D.rows.length?`<div class="clm-sw"><table class="clm-tb"><thead><tr><th>ผู้ผลิต</th><th class="r">งาน</th><th class="r">ค้าง</th><th class="r">เกิน ${CL_LATE} วัน</th><th class="r">เส้น</th><th class="r">น้ำหนัก (กก.)</th><th class="r">เสร็จ</th><th class="r">เฉลี่ยปิดงาน (วัน)</th><th class="r">เปลี่ยน</th><th class="r">ลดหนี้</th><th class="r">คืนทันที</th><th class="r">ยกเลิก</th></tr></thead>
+    <tbody>${D.rows.map(x=>`<tr data-vd="${esc(x.v)}" tabindex="0" title="ดูรายการของผู้ผลิตนี้"><td>${x.v?esc(x.v):'<i class="clm-nv">ยังไม่ระบุผู้ผลิต</i>'}</td>${cell(x.n)}${cell(x.open)}${cell(x.late,x.late?'clm-late':'')}${cell(x.qty)}<td class="r">${r2(x.w)}</td>${cell(x.done)}<td class="r">${avg(x)}</td>${cell(x.rep)}${cell(x.cr)}${cell(x.ret)}${cell(x.cxl)}</tr>`).join('')}</tbody>
+    <tfoot><tr><td>รวม ${D.rows.length} ผู้ผลิต</td>${cell(T.n)}${cell(T.open)}${cell(T.late,T.late?'clm-late':'')}${cell(T.qty)}<td class="r">${r2(T.w||0)}</td>${cell(T.done)}<td class="r">${avg(T)}</td>${cell(T.rep)}${cell(T.cr)}${cell(T.ret)}${cell(T.cxl)}</tr></tfoot></table></div>
+    <p class="hint">แตะแถว = ดูรายการของผู้ผลิตนั้น · เฉลี่ยปิดงาน = วันที่พบ → วันที่ปิดงาน (เฉพาะงานที่เสร็จ)</p>`:'<div class="gal-empty">ไม่มีงานเคลมในช่วงนี้</div>'}
+   <div class="gal-mf">${D.rows.length?'<button type="button" class="btn" data-a="xl">⬇ Excel</button>':''}<button type="button" class="btn ghost" data-a="x">ปิด</button></div>`;
+  openModal();$('#modal').onclick=e=>{if(!$('#modal').classList.contains('clm-sum'))return;const sp=e.target.closest('[data-sp]');if(sp){CLSP=sp.dataset.sp;return clSum()}
+    const tr=e.target.closest('tr[data-vd]');if(tr){CLV=clVk(tr.dataset.vd);CLF='all';closeOverlays();return renderClaims()}
+    const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='x')return closeOverlays();if(a.dataset.a==='xl')clSumXl(D)};
+  $('#modal').onkeydown=e=>{const tr=e.target.closest&&e.target.closest('tr[data-vd]');if(e.key==='Enter'&&tr)tr.click()}}
+async function clSumXl(D){const H=['ผู้ผลิต','งาน','ค้าง',`เกิน ${CL_LATE} วัน`,'เส้น','น้ำหนัก (กก.)','เสร็จ','เฉลี่ยปิดงาน (วัน)','เปลี่ยนสินค้า','ลดหนี้','คืนทันที','ยกเลิก'];
+  const s=v=>({t:'s',v:String(v==null?'':v),z:'@'}),n=v=>({t:'n',v:Math.round((+v||0)*100)/100,z:'#,##0.##'});
+  try{const X=await cfXLSX(),aoa=[H.map(s),...D.rows.map(x=>[s(x.v||'(ยังไม่ระบุ)'),n(x.n),n(x.open),n(x.late),n(x.qty),n(x.w),n(x.done),x.ddn?n(x.dd/x.ddn):s(''),n(x.rep),n(x.cr),n(x.ret),n(x.cxl)])];
+    const ws=X.utils.aoa_to_sheet(aoa);ws['!cols']=H.map((h,i)=>({wch:i?12:28}));const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'สรุป Vendor');
+    X.writeFile(wb,`Claim_Vendor_${D.from}_${todayISO()}.xlsx`,{compression:true});toast(`Export สรุป ${D.rows.length} ผู้ผลิต`,'okk')}
+  catch(e){toast('Export ไม่สำเร็จ: '+esc(e.message),'bad')}}
+/* วาง (Ctrl+V) ที่หน้างานรอเคลม (SV · ไม่ได้อยู่ในช่องกรอก) → เปิดหน้าวางจาก Excel */
+document.addEventListener('paste',e=>{if(PROJ!=='p2'||curView!=='gc'||!ME||!clSV()||e.defaultPrevented||$('#modal').classList.contains('on'))return;
+  const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;const s=(e.clipboardData||window.clipboardData).getData('text');if(!s||!/\t/.test(s))return;e.preventDefault();clImpOpen(s)},true);
+setInterval(()=>{if(PROJ==='p2'&&ME&&TOKEN&&document.visibilityState==='visible'&&Date.now()-CL_AT>30000)clLoad(true)},5000);
 
 /* ---------- แบ่งตาม Gate / ทีม (17 ธ.ค. 2569 · ผู้ใช้สั่ง: เหมือนใบสั่งงาน) ----------
  * ใช้ Mat.Gate (Material + Sloc → Gate / ทีม) ชุดเดียวกับ Link-Order (gateOf / gateKey / gateSort) · ไม่พบ = '?' ไม่ระบุ Gate
@@ -5238,7 +5587,7 @@ function galAct(a,doc,to){if(a==='x')return closeOverlays();if(a==='bcz')return 
 /** เรียกคำสั่งที่แก้งาน 1 ใบ → อัปเดตในเครื่อง · คืน true เมื่อสำเร็จ */
 async function galRun(action,data,btn,msg){if(btn)btn.disabled=true;
   try{const r=await spApi(action,data);galPut(r.job);closeOverlays();galAfter();toast(msg(r.job),'okk');return true}
-  catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad');if(e.code==='STATE'||e.code==='GONE')galLoad(true);return false}finally{if(btn)btn.disabled=false}}
+  catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad');if(e.code==='STATE'||e.code==='GONE')galLoad(true,1);return false}finally{if(btn)btn.disabled=false}}
 function galRecv(doc){const j=GJ.find(x=>x.docNo===doc);if(!j)return;const left=galLeft(j);
   openForm(`<h3>📥 รับสินค้าเข้าแล้ว</h3><p class="hint">${esc(j.docNo)} · ${esc(j.material)} · รับแล้ว ${fmtN(+j.recvQty||0)} / ${fmtN(j.qty)}</p>
    <div class="fld" style="margin-top:14px"><label>จำนวนที่รับครั้งนี้ <span class="rq">*</span></label><div class="gal-step"><button type="button" class="btn" data-s="-1">−</button><input class="in" id="galRq" inputmode="decimal" value="${left}"><button type="button" class="btn" data-s="1">+</button><button type="button" class="btn sm" data-s="all">= ที่เหลือ ${fmtN(left)}</button></div>
@@ -5263,7 +5612,7 @@ function galPrep(doc,bad){const j=GJ.find(x=>x.docNo===doc);if(!j)return;const q
     btn.disabled=true;
     try{const r=await spApi('spStep',{docNo:doc,to:GS.PREP,fail:f||0,failNote:note});galPut(r.job);if(r.back)galPut(r.back);closeOverlays();galAfter();
       toast(!f?`${esc(doc)} → ${esc(GS.PREP)}`:f>=q-1e-9?`${esc(doc)} สภาพไม่ผ่านทั้งหมด → กลับคิวเปิด PR/PO`:`${esc(doc)} → ${esc(GS.PREP)} ${fmtN(q-f)} · ไม่ผ่าน ${fmtN(f)} → ${esc(r.back?r.back.docNo:'')} กลับคิวเปิด PR/PO`,'okk')}
-    catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad');if(e.code==='STATE'||e.code==='GONE')galLoad(true)}finally{btn.disabled=false}});
+    catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad');if(e.code==='STATE'||e.code==='GONE')galLoad(true,1)}finally{btn.disabled=false}});
   $('#modal').classList.add('gal-md2');
   const sync=()=>{const f=toNum($('#galFq').value),ok=f>=0&&f<=q+1e-9,all=ok&&f>=q-1e-9,b=$('#fmOk');$('#galFw').hidden=!(f>0);
     $('#galFs').className='gtk-fs'+(!ok?' e':f>0?' bad':'');
@@ -5725,7 +6074,7 @@ function galReqCancel(req){const g=galReqs(j=>j.reqNo===req&&j.status===GS.REQ)[
    <div class="fld" style="margin-top:14px"><label>เหตุผล <span class="rq">*</span></label><textarea class="in" id="galCx" rows="3" maxlength="300"></textarea></div>`,'ยกเลิกคำขอ',async btn=>{
     const why=$('#galCx').value.trim();if(!why)return toast('กรุณาระบุเหตุผล','bad');btn.disabled=true;
     try{const r=await spApi('spCancel',{reqNo:req,reason:why});(r.jobs||[]).forEach(galPut);if(GSD){delete GSD[req];gsSave()}if(GSEL===req)GSEL='';closeOverlays();galAfter();toast(`ยกเลิกคำขอ ${esc(req)} แล้ว`,'okk')}
-    catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad');galLoad(true)}finally{btn.disabled=false}},'bad')}
+    catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad');galLoad(true,1)}finally{btn.disabled=false}},'bad')}
 
 /* ---------- คิวเปิด PR/PO (gs · Service Stock) — ใส่ PR / PO จาก SAP + ข้อมูลส่งชุบ → "ส่งชุบ" ---------- */
 let GSEL='',GSD=null;
@@ -5817,7 +6166,7 @@ async function gsSubmit(g){const d=gsDraft(g),c=gsCheck(g,d);if(!c.ok)return toa
   const rows=on.map(j=>{const l=d.l[j.docNo],sq=toNum(l.sq);return {docNo:j.docNo,...(sq<(+j.qty||0)-1e-9?{sendQty:sq}:{}),pr:d.h.pr,po:d.h.po,docDate:d.h.docDate||'',vendorDate:d.h.vendorDate||'',inDate:d.h.inDate||'',dummy:String(d.h.dummy||'').trim(),...(galV16()?{svRemark:String(l.rm||'').trim()}:{}),
     sloc:String(l.sloc||'').trim().toUpperCase(),batch:String(l.batch||'').trim(),wspec:String(l.wspec).trim()===''?null:toNum(l.wspec),detail:String(l.detail||'').trim()}});
   const r=await task('เปิด PR/PO · ส่งชุบ',['ตรวจข้อมูล','บันทึก'],async LD=>{LD.step(1);return await spApi('spSend',{rows})},x=>`เปิด PR/PO แล้ว ${x.jobs.length} รายการ → โอน SO &amp; QI`);
-  if(!r){galLoad(true);return}(r.jobs||[]).forEach(galPut);
+  if(!r){galLoad(true,1);return}(r.jobs||[]).forEach(galPut);
   const left=g.jobs.filter(j=>!d.l[j.docNo].on),back=(r.jobs||[]).some(x=>x.status===GS.REQ);on.forEach(j=>delete d.l[j.docNo]);
   if(left.length||back){left.forEach(j=>d.l[j.docNo].on=true);d.h.dummy='';d.h.vendorDate='';d.h.inDate=''}else{delete GSD[g.req];GSEL=''}gsSave();$('#galStock').dataset.w='';galAfter()}
 $('#btnHub').onclick=()=>{closeOverlays();showHub()};
@@ -5898,7 +6247,7 @@ function startApp(){$('#login').classList.add('hide');$('#shell').hidden=false;s
   const bt=ME.group==='WH'?'WH Prepare':ME.group==='QA'?'QA':'SV → WH';$('#brandT').textContent=bt;document.title='SW-LINK';
   if(LS.get('svwh_mini',false))document.body.classList.add('navmini');navMiniUI();
   $('#fzSide').innerHTML=fzSeg();
-  GJ=[];GAL_AT=0;NJ=[];NP_AT=0;PROJ=projSaved();projApply(PROJ,false);   // Project ที่เลือกไว้ในแท็บนี้ (รีโหลด) · ไม่เคยเลือก = Link-Order
+  GJ=[];GAL_AT=0;GDV=null;CJ=[];CL_AT=0;CDV=null;CLSV=null;CLERR='';NJ=[];NP_AT=0;NPDV=null;PROJ=projSaved();projApply(PROJ,false);   // Project ที่เลือกไว้ในแท็บนี้ (รีโหลด) · ไม่เคยเลือก = Link-Order
   loadDraft();buildNav();syncLabel();offRestore();quotaPeek();setTimeout(()=>{if(ME&&PROJ==='wo'&&!$('#secp.on')&&!HUBWANT&&!navigator.webdriver)startTour()},1400);   // ชุดทดสอบอัตโนมัติ (webdriver) ไม่เปิดเอง
   go(LS.get(projVK(),projFirst()),true);
 }
@@ -6280,6 +6629,7 @@ function gas(action,data={}){if(typeof GAS_URL==='undefined'||!GAS_URL)return Pr
 /* ================= nav / shell ================= */
 let curView='sv';
 const PAGES={no:['Overview','Night-Prep · จุดรวมและประเภทรถของแต่ละสาขา'],nd:['WH Special','Night-Prep · งานพิเศษ: WH วาง SAP เอง · แยกตาม DO (ไม่แยก Gate) · Print ใบต่อ DO บอกรายการและจำนวน'],nh:['WH Plan','Night-Prep · แต่ละลูกค้า / สาขามีรายการอะไร · จุดรวมที่ส่วนงานไหน · Print A4 แนวนอน'],nw:['WH Operation','Night-Prep · Stock สินค้า → Gate / กอง ของแต่ละสาขา · Print ป้ายจัดเตรียม'],nm:['แจ้งเตรียมสินค้า','Night-Prep · แจ้งเตรียม (วันที่ขึ้น / วันที่ส่ง / ลูกค้า / สาขา / DO) → WH เตรียม + ติ๊ก Print'],ns:['Center SAP','Night-Prep · วางข้อมูล DO จาก SAP (รายการ / Sloc / Batch) → จำคู่กับ DO ในใบแจ้ง · แก้ Sloc ว่าง → WH แต่ละส่วนงานรู้ว่ามีงานอะไร'],nl:['งานเตรียม (WH)','Night-Prep · วันที่ขึ้น → ลูกค้า + สาขา · ทุกส่วนงานติ๊ก Print เรียบร้อย / ไม่มีงาน · รายการ SAP · คัดลอก DO'],gr:['ขอ PR/PO','งานจ้างชุบ · กรอก SO + รายการ แล้วส่งให้ Service Stock เปิด PR/PO ใน SAP'],gs:['รอเปิด PR/PO','Service Stock · ใส่ PR / PO จาก SAP + ข้อมูลส่งชุบ แล้วกดส่งชุบ'],
+  gc:['งานรอเคลม','Special-Ops · เหล็กมีตำหนิรอเคลมกับ Vendor · WH แจ้งพบตำหนิ · SV รับเรื่อง / เดินสถานะ'],
   gw:['งานรอเข้าคลัง','Special-Ops · สินค้าที่รอเข้าคลัง เรียงตามวันที่จะเข้าคลัง · DO รับเข้า · WH กดรับเข้าเมื่อของถึง'],gp:['Print ใบงาน','Special-Ops · เลือกงานแยกตาม Gate / ทีม → Print ป้ายเล็กตัดแบ่ง (เลือก 4–12 ป้ายต่อหน้า) หรือตารางรวมต่อ Gate / ทีม'],gl:['ติดตามงานจ้างชุบ','Special-Ops · ขอ PR/PO → โอน SO & QI → WH เตรียมเสร็จ → Pick เรียบร้อย → รอเข้าคลัง / ส่งตรง'],gt:['ระบุ Gate','Material ที่ยังไม่มี Gate / ทีม ในชีท Mat.Gate — WH ที่ดูแล Sloc ระบุให้'],sv:['สร้างใบสั่งงาน','บันทึกข้อมูลจาก SAP แล้วส่งให้ QA / Warehouse'],qa:['QA คัดสภาพ','ตรวจสภาพสินค้าก่อนส่ง Warehouse จัดเตรียม'],wh:['Warehouse','จัดเตรียมตามเลขที่เอกสาร · บันทึกผลและแนบรูป'],tk:['ติดตามงาน','สถานะใบสั่งงานทุกขั้นตอน'],us:['ผู้ใช้งาน','จัดการผู้ใช้และบทบาท'],cf:['ข้อมูล Config','ผู้ใช้ ลูกค้า สินค้า โรงงาน ค่าตั้งค่า · อัปโหลดจาก Excel หรือแก้ในหน้าเว็บ · ย้ายงานเก่าไปคลัง'],db:['สรุปภาพรวม','ระยะเวลาแต่ละช่วง · งานล่าช้า · No stock / QA ไม่ผ่าน แยกตามทีมและโรงงาน']};
 /** เมนูตั้งค่าระบบ — ใช้ร่วมทุก Project (สิทธิ์ users / config = ADMIN) */
 const navSet=()=>[{v:'us',g:'s',t:'ผู้ใช้งาน',ic:'us',show:has('users')},{v:'cf',g:'s',t:'ข้อมูล Config',ic:'cf_cfg',show:has('config')}];
@@ -6296,7 +6646,8 @@ function navDefs(){if(PROJ==='p3')return [
   {v:'gs',g:'j',t:'รอเปิด PR/PO',ic:'edit',show:galStock(),n:()=>galReqOpenN()||''},
   {v:'gw',g:'j',t:'งานรอเข้าคลัง',ic:'wh',show:true,n:()=>galInList().length||''},
   {v:'gl',g:'j',t:'ติดตามงาน',ic:'tk',show:true,n:()=>galOpenN()||''},
-  {v:'gp',g:'j',t:'Print',ic:'prt',show:!isPhone()},...navSet()].filter(x=>x.show);
+  {v:'gp',g:'j',t:'Print',ic:'prt',show:!isPhone()},
+  {v:'gc',g:'c',t:'งานรอเคลม',ic:'qa',show:clSeeOk(),n:()=>clOpenN()||''},...navSet()].filter(x=>x.show);
   return [
   {v:'sv',g:'w',t:'สร้างใบสั่งงาน',ic:'doc',show:has('create'),n:()=>L.length},
   {v:'qa',g:'w',t:'QA คัดสภาพ',ic:'qa',show:ME.group==='QA'||has('qa'),n:()=>cnt('รอ QA')},
@@ -6305,7 +6656,7 @@ function navDefs(){if(PROJ==='p3')return [
   {v:'tk',g:'r',t:'ติดตามงาน',ic:'tk',show:true},
   {v:'db',g:'r',t:'สรุปภาพรวม',ic:'db',show:isDashRole()},
   ...navSet()].filter(x=>x.show)}
-const NAV_G={j:'งานจ้างชุบ',w:'งานประจำวัน',p:'ขอ / เปิด PR/PO',r:'ติดตาม & รายงาน',i:'นำเข้าข้อมูล',s:'ตั้งค่าระบบ'};
+const NAV_G={j:'งานจ้างชุบ',c:'งานเคลม',w:'งานประจำวัน',p:'ขอ / เปิด PR/PO',r:'ติดตาม & รายงาน',i:'นำเข้าข้อมูล',s:'ตั้งค่าระบบ'};
 function buildNav(){let lg='';$('#navItems').innerHTML='<span class="nav-ind" id="navInd"></span>'+navDefs().map(d=>`${d.g!==lg?(lg=d.g,`<div class="nav-grp" role="presentation"><i></i><span>${NAV_G[d.g]}</span></div>`):''}<button class="nav-it" data-v="${d.v}" data-tip="${d.t}" aria-label="${d.t}"><span class="sb-ic">${ic(d.ic)}</span><span class="sb-tx">${d.t}</span>${d.soon?'<em class="soon">เร็ว ๆ นี้</em>':''}${d.n?`<b class="n" data-n="${d.v}"></b>`:''}</button>`).join('');
   $$('.nav-it').forEach(b=>b.onclick=()=>{go(b.dataset.v);document.body.classList.remove('navopen')})}
 function moveInd(){const b=$('.nav-it.on'),i=$('#navInd');if(!b||!i){if(i)i.style.opacity=0;return}i.style.opacity=1;i.style.transform=`translateY(${b.offsetTop}px)`}
@@ -6337,7 +6688,7 @@ $('#hamb').onclick=()=>document.body.classList.add('navopen');
 $('#sync').onclick=()=>refresh(false);$('#btnRefresh').onclick=()=>refresh(false);
 $('#bellBtn').onclick=e=>{e.stopPropagation();renderBell();$('#bellPanel').classList.toggle('on')};
 document.addEventListener('click',e=>{if(!e.target.closest('#bellPanel,#bellBtn'))$('#bellPanel').classList.remove('on')});
-function renderView(){if(!ME)return;if(curView==='no')renderNpOv();if(curView==='nh')renderNpHaul();if(curView==='nd')renderNpSpecial();if(curView==='nw')renderNpPlan();if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='ns')renderNpSap();if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='gp')renderGalPrint();if(curView==='gw')renderGalIn();if(curView==='sv')renderSV();if(curView==='qa')renderQA();if(curView==='wh')renderWH();if(curView==='tk')renderTK();if(curView==='us')renderUsers();if(curView==='gt')renderGT();if(curView==='cf')renderCfg();if(curView==='db')renderDash();renderDock();renderCounts()}
+function renderView(){if(!ME)return;if(curView==='gc')renderClaims();if(curView==='no')renderNpOv();if(curView==='nh')renderNpHaul();if(curView==='nd')renderNpSpecial();if(curView==='nw')renderNpPlan();if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='ns')renderNpSap();if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='gp')renderGalPrint();if(curView==='gw')renderGalIn();if(curView==='sv')renderSV();if(curView==='qa')renderQA();if(curView==='wh')renderWH();if(curView==='tk')renderTK();if(curView==='us')renderUsers();if(curView==='gt')renderGT();if(curView==='cf')renderCfg();if(curView==='db')renderDash();renderDock();renderCounts()}
 function afterSync(){renderCounts();if(curView==='gt')renderGT();if(curView==='sv')renderSum();if(curView==='qa')renderQA(true);if(curView==='wh')renderWH(true);if(curView==='tk')renderTK(true);if(curView==='db')renderDash(true);if($('#drawer').classList.contains('on')&&DRDOC)openDetail(DRDOC)}
 function renderCounts(){if(!ME)return;const t=todayISO();
   {const pg=$('#pnGt');if(pg){const n=gtShow()?gtOpenN():0;pg.textContent=n||'';pg.hidden=!n}}
@@ -8517,8 +8868,13 @@ function npDbFill(p,cnt){const d=npD(),di=$('#'+p+'Di');$('#'+p+'Dl').textConten
   $('#'+p+'Dq').innerHTML=[[-1,'เมื่อวาน'],[0,'วันนี้'],[1,'พรุ่งนี้']].map(([n,l])=>{const x=addDays(n);return `<button type="button" data-d="${x}" class="${d===x?'on':''}">${l}<b>${cnt(x)}</b></button>`}).join('')}
 async function npApi(a,d={}){for(let i=0;;i++){try{return await api1(a,d,null,NP_URL)}
   catch(e){if(a==='npList'&&(e.code==='RETRY'||e.code==='NET')&&i<2){await sleep(800*2**i);continue}throw e}}}
-function npLoad(silent){if(!ME||!(hubOK()||tpUser()))return Promise.resolve();if(NP_LOADING)return NP_LOADING;
-  NP_LOADING=(async()=>{try{const j=await npApi('npList',{days:60});NJ=(j.jobs||[]).map(npFix);npSapSet(j.sapRows||[],true);NPT=new Map((j.points||[]).map(x=>[x.load+'|'+x.key,x]));NPICK=j.picks===undefined?null:npPickSet(j.picks);NDS=j.special===undefined?null:j.special;NFAC=j.fac||[];NSC=j.scope===undefined?null:j.scope;NCANSAP=!!j.canSap;NP_AT=Date.now();npAfter();ndMigrate()}
+/** โหลด Night-Prep · ส่ง dv → ได้เฉพาะส่วนที่เปลี่ยน (ใบแจ้ง / SAP / WH Special) · full = ขอทั้งหมด (หลังข้อผิดพลาด) */
+function npLoad(silent,full){if(!ME||!(hubOK()||tpUser()))return Promise.resolve();if(NP_LOADING)return NP_LOADING;
+  NP_LOADING=(async()=>{try{const dv=NPDV&&!full?NPDV:null,j=await npApi('npList',{days:60,...(dv?{dv}:{})});NP_AT=Date.now();
+      const part=!!(dv&&j.dv),hasJ=!part||!!j.jobs,hasS=!part||!!j.sapRows,hasD=!part||'special' in j;   // part = ตอบเฉพาะส่วนที่เปลี่ยน (night-prep 1.11.0) · ส่วนที่ไม่ส่งมา = เหมือนเดิม
+      if(hasJ){NJ=(j.jobs||[]).map(npFix);NPT=new Map((j.points||[]).map(x=>[x.load+'|'+x.key,x]));NPICK=j.picks===undefined?null:npPickSet(j.picks);NFAC=j.fac||[];NSC=j.scope===undefined?null:j.scope;NCANSAP=!!j.canSap}
+      if(hasS)npSapSet(j.sapRows||[],true);if(hasD)NDS=j.special===undefined?null:j.special;NPDV=j.dv||null;
+      if(hasJ||hasS||hasD){npAfter();ndMigrate()}}
     catch(e){if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}finally{NP_LOADING=null}})();return NP_LOADING}
 function npAfter(){if(PROJ==='p3'&&ME){renderCounts();if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='ns')renderNpSap();if(curView==='no')renderNpOv();if(curView==='nw')renderNpPlan();if(curView==='nh')renderNpHaul();if(curView==='nd')renderNpSpecial()}
   const c=$('#hbGrid [data-proj=p3] .hb-st');if(c)c.innerHTML=npHubStats().map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}
@@ -9232,7 +9588,7 @@ async function nsSaveSl(key,btn){const inp=$(`#nsDocs input[data-sl="${key}"]`);
   if(!v){toast('ใส่ Sloc ก่อน','bad');return inp.focus()}btn.disabled=true;
   try{const r=await npApi('npSapSloc',{do:d,line:+l,sloc:v});const ls=NSAP.get(d)||[],k=ls.findIndex(x=>x.line===r.row.line);if(k>=0)ls[k]=r.row;npAfter();
     toast(`บันทึก Sloc ${esc(v)} · DO ${esc(d)}${npSl2f(v)?' · '+esc(npSl2f(v)):' · ⚠ Sloc นี้ไม่อยู่ในส่วนงาน WH'}`,npSl2f(v)?'okk':'wh')}
-  catch(e){btn.disabled=false;if(e.code!=='AUTH')toast(esc(e.message),'bad');if(e.code==='GONE')npLoad(true)}}
+  catch(e){btn.disabled=false;if(e.code!=='AUTH')toast(esc(e.message),'bad');if(e.code==='GONE')npLoad(true,1)}}
 function nsDelAsk(d){const ls=NSAP.get(d)||[];openForm(`<h3>ลบข้อมูล SAP ของ DO ${esc(d)}?</h3><p class="np-dq">${ls.length} รายการ · ใช้เมื่อวางผิด — DO นี้จะกลับไปอยู่ใน "รอวาง SAP" (ถ้าอยู่ในใบแจ้ง)</p>`,'🗑 ลบข้อมูล SAP',async btn=>{btn.disabled=true;
   try{await npApi('npSapDel',{do:d});NSAP.delete(d);closeOverlays();npAfter();toast(`ลบข้อมูล SAP · DO ${esc(d)}`,'okk')}catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad')}finally{btn.disabled=false}},'bad')}
 /** แยกตารางที่วางจาก SAP / Excel → แถว {slip, do, sold, mat, desc, sloc, batch, qty, wt} · มีหัวตาราง = จับคอลัมน์ตามชื่อ · ไม่มี = ตามลำดับคอลัมน์ A–I */
@@ -9326,7 +9682,7 @@ async function npSave(btn){const doc=$('#modal').dataset.doc||'',{out,bad}=npDos
   if(dup.length)return toast(`DO ซ้ำกับใบแจ้งอื่น — เอาออกก่อนบันทึก: ${dup.slice(0,3).map(d=>`${esc(d)} (${esc(dm[d].cust)} · ${esc(dm[d].docNo)})`).join(', ')}${dup.length>3?` และอีก ${dup.length-3} เลข`:''}`,'bad');
   btn.disabled=true;try{const r=await npApi('npSave',{docNo:doc||undefined,f});npPut(r.job);closeOverlays();if(!doc&&r.job.orderDate&&r.job.orderDate!==npD())NPD=r.job.orderDate;npAfter();
     toast(`${doc?'บันทึกการแก้ไข':'แจ้งเตรียม'} ${esc(r.job.cust)} · ขึ้น ${esc(fmtD(r.job.loadDate))} · DO ${r.job.dos.length} ใบ`,'okk')}
-  catch(x){if(x.code!=='AUTH')toast(esc(x.message),'bad');if(x.code==='GONE')npLoad(true)}finally{btn.disabled=false}}
+  catch(x){if(x.code!=='AUTH')toast(esc(x.message),'bad');if(x.code==='GONE')npLoad(true,1)}finally{btn.disabled=false}}
 function npDelAsk(doc){const j=NJ.find(x=>x.docNo===doc);if(!j||!npEdit(j))return;
   openForm(`<h3>🗑 ลบรายการแจ้งเตรียม?</h3><p class="np-dq"><b>${esc(j.cust)}</b>${j.branch?' · สาขา '+esc(j.branch):''}<br>ขึ้น ${esc(fmtD(j.loadDate))} · DO ${j.dos.length} ใบ (${esc(j.dos.slice(0,4).join(', '))}${j.dos.length>4?' …':''})</p><p class="hint">WH จะไม่เห็นรายการนี้อีก</p>`,'🗑 ลบรายการ',async btn=>{btn.disabled=true;
     try{await npApi('npDel',{docNo:doc});NJ=NJ.filter(x=>x.docNo!==doc);closeOverlays();npAfter();toast(`ลบรายการ ${esc(j.cust)} แล้ว`,'okk')}
@@ -10228,13 +10584,13 @@ function quotaBanner(q){$$('.qban').forEach(x=>x.remove());document.body.classLi
   document.body.appendChild(b);document.body.classList.add('qb-on')}
 /* ---- ล้างข้อมูลทดสอบ (Admin) — แยกตาม Project (16 ธ.ค. 2569 · ผู้ใช้ขอ) · Link-Order = api clearTest (Supabase) · Special-Ops = sw-special spClear · Night-Prep = night-prep npClear
  *  ทุก Project ไม่แตะผู้ใช้ ลูกค้า สินค้า โรงงาน ค่าตั้งค่า · ต้องพิมพ์ "ล้างข้อมูล" · Project ที่เปิดอยู่ขึ้นก่อน ---- */
-const CLR_P={wo:{d:'ใบสั่งงาน + รูปภาพ',f:()=>clearTest()},p2:{d:'งานจ้างชุบ · ใบคำขอ PR/PO · ประวัติรับเข้า',f:()=>clearSp()},p3:{d:'ใบแจ้งเตรียม · สถานะ WH · ข้อมูล SAP',f:()=>clearNp()}};
+const CLR_P={wo:{d:'ใบสั่งงาน + รูปภาพ',f:()=>clearTest()},p2:{d:'งานจ้างชุบ · ใบคำขอ PR/PO · ประวัติรับเข้า',f:()=>clearSp()},p2c:{d:'งานรอเคลม + รูปตำหนิ',f:()=>clearCl()},p3:{d:'ใบแจ้งเตรียม · สถานะ WH · ข้อมูล SAP',f:()=>clearNp()}};
 function clrCard(){if(!ME||ME.role!=='ADMIN')return '';
-  const ks=['wo','p2','p3'].filter(k=>k!=='wo'||isSB()),cur=projK(PROJ);ks.sort((x,y)=>(y===cur)-(x===cur));
+  const ks=['wo','p2','p2c','p3'].filter(k=>k!=='wo'||isSB()),cur=projK(PROJ),pk=k=>k==='p2c'?'p2':k;ks.sort((x,y)=>(pk(y)===cur)-(pk(x)===cur));
   return `<div class="card cf-card cf-clr" data-t="clr">
     <div class="cf-top"><span class="cf-ic">${ic('cf_trash')}</span><div class="cf-tt"><h3>ล้างข้อมูลทดสอบ</h3><p>แยกตาม Project — ลบเฉพาะข้อมูลงานของ Project ที่เลือก หลังสาธิต / ทดสอบระบบ · ผู้ใช้ ลูกค้า สินค้า โรงงาน และค่าตั้งค่ายังอยู่ครบ</p></div></div>
-    <div class="clr-ps">${ks.map(k=>{const p=PROJECTS.find(x=>x.k===k);return `<div class="clr-pr" data-clp="${k}"><span class="clr-pi"><svg viewBox="0 0 24 24">${p.ic||''}</svg></span>
-      <span class="clr-pt"><b>${esc(p.t)}${k===cur?'<em>Project นี้</em>':''}</b><small>${esc(CLR_P[k].d)}</small></span>
+    <div class="clr-ps">${ks.map(k=>{const p=PROJECTS.find(x=>x.k===pk(k));return `<div class="clr-pr" data-clp="${k}"><span class="clr-pi"><svg viewBox="0 0 24 24">${p.ic||''}</svg></span>
+      <span class="clr-pt"><b>${esc(p.t)}${k==='p2c'?' · Claim':k==='p2'?' · Vendor':''}${pk(k)===cur?'<em>Project นี้</em>':''}</b><small>${esc(CLR_P[k].d)}</small></span>
       <button type="button" class="btn sm danger" data-clr="${k}">${ic('cf_trash')}ล้างข้อมูล</button></div>`}).join('')}</div></div>`}
 const CLR_WORD='ล้างข้อมูล';
 /** กล่องยืนยันล้างข้อมูล (ใช้ร่วมทุก Project) → {confirm, opts} หรือ null · nums = [[จำนวน, ชื่อ]] · opts = [{id,b,s,on}] */
@@ -10271,7 +10627,16 @@ async function clearSp(){
     ok:`ลบ ${(+n.jobs||0).toLocaleString()} งาน`});
   if(!opt)return;
   const j=await task('กำลังล้างข้อมูล Special-Ops',['ลบงาน + ประวัติรับเข้า'],()=>spApi('spClear',opt),r=>`ล้าง Special-Ops แล้ว — ${r.cleared.jobs} งาน${r.cleared.reset?' · เลขที่เริ่มใหม่':''}`);
-  if(j){GJ=[];GAL_AT=0;galLoad(true)}}
+  if(j){GJ=[];GAL_AT=0;GDV=null;galLoad(true,1)}}
+async function clearCl(){
+  const c=await task('กำลังนับข้อมูลงานรอเคลม',['ตรวจข้อมูลในระบบ'],()=>clApi('clClear',{dry:true}));if(!c)return;const n=c.counts;
+  const opt=await clrAsk({title:'ล้างข้อมูลทดสอบ?',proj:'Special-Ops · งานรอเคลม',nums:[[n.claims,'งานเคลม'],[n.logs,'ประวัติการใช้งาน']],
+    note:'ลบงานรอเคลมและรูปตำหนิ<b>ทั้งหมด</b> · ไม่แตะงานจ้างชุบ / Link-Order / Night-Prep ·',
+    opts:[{id:'reset',on:true,b:'เริ่มเลขที่ใหม่ (CL)',s:'งานถัดไปเริ่มที่ -0001'},{id:'logs',on:true,b:'ล้างประวัติการใช้งานของงานเคลม',s:`${(+n.logs||0).toLocaleString()} รายการ · เฉพาะงานเคลม`}],
+    ok:`ลบ ${(+n.claims||0).toLocaleString()} งาน`});
+  if(!opt)return;
+  const j=await task('กำลังล้างงานรอเคลม',['ลบงาน + รูป'],()=>clApi('clClear',opt),r=>`ล้างงานรอเคลมแล้ว — ${r.cleared.claims} งาน${r.cleared.reset?' · เลขที่เริ่มใหม่':''}`);
+  if(j){CJ=[];CL_AT=0;CDV=null;clLoad(true,1)}}
 async function clearNp(){
   const c=await task('กำลังนับข้อมูล Night-Prep',['ตรวจข้อมูลในระบบ'],()=>npApi('npClear',{dry:true}));if(!c)return;const n=c.counts;
   const opt=await clrAsk({title:'ล้างข้อมูลทดสอบ?',proj:'Night-Prep',nums:[[n.jobs,'ใบแจ้งเตรียม'],[n.marks,'สถานะ WH'],[n.points||0,'จุดรวม'],[n.sap,'รายการ SAP'],[n.stock||0,'แถว Stock']],
@@ -10280,7 +10645,7 @@ async function clearNp(){
     ok:`ลบ ${(+n.jobs||0).toLocaleString()} ใบแจ้ง`});
   if(!opt)return;
   const j=await task('กำลังล้างข้อมูล Night-Prep',['ลบใบแจ้ง + สถานะ'],()=>npApi('npClear',opt),r=>`ล้าง Night-Prep แล้ว — ${r.cleared.jobs} ใบแจ้ง${r.cleared.sap?` · SAP ${r.cleared.sap} รายการ`:''}${r.cleared.reset?' · เลขที่เริ่มใหม่':''}`);
-  if(j){NJ=[];NP_AT=0;NSTK_K='';NSTG=[];npLoad(true)}}
+  if(j){NJ=[];NP_AT=0;NPDV=null;NSTK_K='';NSTG=[];npLoad(true,1)}}
 async function bkConnect(){if(!await uiConfirm('เชื่อมต่อ Google Sheet สำรองข้อมูล?','Apps Script จะรับกุญแจซิงก์จาก Supabase และตั้งเวลาสำรองข้อมูลทุก 10 นาที + ย้ายงานเก่าไปคลังทุกวันอาทิตย์ · ระบบเดิมบนชีทจะหยุดรับการบันทึก (ใช้เป็นที่สำรองแทน)',{ok:'เชื่อมต่อ'}))return;
   const j=await task('กำลังเชื่อมต่อ Google Sheet',['ตรวจสิทธิ์ Admin','รับกุญแจซิงก์ + ตั้งเวลา'],async ld=>{const r=await gas('sbConnect');ld.step(1);return r},'เชื่อมต่อแล้ว');if(j){GST=j.status;renderCfg()}}
 async function bkNow(){const j=await task('กำลังสำรองข้อมูลลง Google Sheet',['ดึงข้อมูลจาก Supabase','เขียนลงชีท'],async ld=>{const r=await gas('sbBackupNow');ld.step(1);return r},r=>r.result&&r.result.busy?'กำลังสำรองอยู่แล้ว':`สำรองแล้ว ${r.result.n} รายการที่เปลี่ยน`);if(j){GST=j.status;loadArch()}}
