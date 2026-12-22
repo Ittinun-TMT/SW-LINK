@@ -4356,6 +4356,39 @@ body.phone .clm-tool .gal-tbar .btn{flex:1 1 auto}body.phone .clm-tool .gal-tbar
 .clm-tb th:first-child,.clm-tb tfoot td:first-child{background:#F6F8FB}
 .clm-tb tbody tr:hover td:first-child,.clm-tb tbody tr:focus td:first-child{background:#FFF6EE}
 @media(max-width:640px){.clm-tb{min-width:760px}.clm-tb th:first-child,.clm-tb td:first-child{min-width:120px;max-width:130px}}
+/* ---- เมนู ADMIN: หมวดตามแผนก พับได้ (nvg-) + ปุ่ม ⚙ ตั้งค่าระบบ (nvs-) · 22 ธ.ค. 2569 ---- */
+.sb .nav-items.nvg{gap:2px}
+.sb .nvg-b{display:grid;gap:2px}
+.sb .nvg-b.fold{display:none}
+.sb .nav-grp.nvg-h,.sb .nav-grp.nvg-h:first-of-type{width:224px;height:32px;padding:0 10px 0 12px;border:0;border-radius:10px;background:none;font:inherit;font-size:calc(12.5px*var(--fz,1));color:#9FB2CF;text-align:left;cursor:pointer;pointer-events:auto}
+.sb .nav-grp.nvg-h:hover{color:#fff;background:rgba(255,255,255,.05)}
+.sb .nvg-h:focus-visible{outline:2px solid #FFD08A;outline-offset:-2px}
+.sb .nvg-h svg{width:16px;height:16px;flex:none;margin-left:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.sb .nvg-h.fold svg{transform:rotate(-90deg)}
+.sb .nav-grp.nvg-h.act{color:#fff}
+.sb .nvg-h.act i{background:#F37021;height:3px;border-radius:2px}
+.sb .nvg-n{display:none}
+.sb .nvg-h.fold .nvg-n:not(:empty){display:grid;place-items:center;margin-left:auto;min-width:22px;height:20px;padding:0 7px;border-radius:10px;background:linear-gradient(135deg,#FF9A4D,#F37021);color:#fff;font-size:calc(11.5px*var(--fz,1));font-weight:600}
+.sb .nvg-h.fold .nvg-n:not(:empty)+svg{margin-left:0}
+.nvs-row{display:contents}
+.nvs-row.on{display:flex;gap:4px;width:224px}
+.nvs-row.on #btnHub{flex:1 1 auto;width:auto;min-width:0}
+.sb .nvs-row.on .nvs-b{flex:none;width:44px;padding:0 6px}
+.nvs-b.on .sb-ic{background:linear-gradient(135deg,#FF9A4D,#F37021);color:#fff}
+.nvs-pop{position:fixed;z-index:70;display:grid;gap:2px;padding:8px;border-radius:14px;background:#0F2A52;box-shadow:0 18px 44px rgba(5,16,36,.45),inset 0 0 0 1px rgba(255,255,255,.12)}
+.nvs-pop[hidden]{display:none}
+.nvs-pop .nav-it{display:flex;align-items:center;gap:12px;min-width:200px;height:46px;padding:0 12px 0 8px;border:0;border-radius:10px;background:none;color:#D5DFEE;font:inherit;font-size:calc(14.5px*var(--fz,1));text-align:left;cursor:pointer}
+.nvs-pop .nav-it:hover,.nvs-pop .nav-it.on{color:#fff;background:rgba(255,255,255,.1)}
+.nvs-pop .nav-it:focus-visible{outline:2px solid #FFD08A;outline-offset:-2px}
+.nvs-pop .nav-it.on .sb-ic{background:linear-gradient(135deg,#FF9A4D,#F37021);color:#fff}
+@media(max-height:780px){.sb .nvg .nav-it,.sb .nvg .nav-ind{height:42px}.sb .nav-grp.nvg-h,.sb .nav-grp.nvg-h:first-of-type{height:28px}}
+/* เมนูแบบหุบ (จอ > 900): เหลือไอคอน — แสดงครบทุกเมนู ไม่สนการพับ · หัวหมวด = เส้นคั่น */
+@media(min-width:901px){body.navmini:not(.phone) .sb .nvg-b.fold{display:grid}
+ body.navmini:not(.phone) .sb .nav-grp.nvg-h{width:52px;height:14px;pointer-events:none}
+ body.navmini:not(.phone) .sb .nvg-h svg,body.navmini:not(.phone) .sb .nvg-h .nvg-n:not(:empty){display:none}
+ body.navmini:not(.phone) .nvs-row.on{flex-direction:column;width:52px;gap:2px}
+ body.navmini:not(.phone) .nvs-row.on #btnHub{flex:none;width:52px}
+ body.navmini:not(.phone) .sb .nvs-row.on .nvs-b{width:52px;padding:0 10px}}
 
 </style>
 </head>
@@ -4452,7 +4485,7 @@ body.phone .clm-tool .gal-tbar .btn{flex:1 1 auto}body.phone .clm-tool .gal-tbar
         <button type="button" class="sb-row" id="sync" data-tip="อัปเดตข้อมูล"><span class="sb-ic"><i class="sb-dot"></i></span><span class="sb-tx" id="syncT">—</span></button>
         <div class="sb-row sb-fz" id="fzRow" data-tip="ขนาดตัวอักษร"><button type="button" class="sb-ic" id="fzCyc" aria-label="เปลี่ยนขนาดตัวอักษร"><b>ก</b><small>+</small></button><span class="sb-tx" id="fzSide"></span></div>
         <button type="button" class="sb-row" id="btnLite" data-tip="โหมดประหยัด (เครื่องสเปคต่ำ)"><span class="sb-ic sb-lite">⚡</span><span class="sb-tx" id="liteT">โหมดประหยัด</span></button>
-        <button type="button" class="sb-row" id="btnHub" hidden data-tip="เปลี่ยน Project"><span class="sb-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span class="sb-tx">เปลี่ยน Project</span></button>
+        <div class="nvs-row" id="nvsRow"><button type="button" class="sb-row" id="btnHub" hidden data-tip="เปลี่ยน Project"><span class="sb-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span class="sb-tx">เปลี่ยน Project</span></button><button type="button" class="sb-row nvs-b" id="btnSet" hidden data-tip="ตั้งค่าระบบ" aria-label="ตั้งค่าระบบ" aria-expanded="false" aria-controls="setPop"><span class="sb-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="12" r="6.6"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg></span></button></div>
         <button type="button" class="sb-row" id="btnTour" data-tip="คำแนะนำการใช้งาน"><span class="sb-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6M12 17.2h.01"/></svg></span><span class="sb-tx">คำแนะนำการใช้งาน</span></button>
         <button type="button" class="sb-row" id="btnUI" hidden data-tip="สลับหน้าจอ"></button>
       </div>
@@ -4464,6 +4497,7 @@ body.phone .clm-tool .gal-tbar .btn{flex:1 1 auto}body.phone .clm-tool .gal-tbar
     </div>
    </div>
   </aside>
+  <div class="nvs-pop" id="setPop" hidden></div>
 
   <div class="main">
     <header class="bar">
@@ -5633,7 +5667,7 @@ function galOut(doc){const j=GJ.find(x=>x.docNo===doc);if(!j)return;
     if(!/^\d{1,20}$/.test(di))return toast('ใส่ DO รับเข้า (ตัวเลข)','bad');if(j.dummy&&di===j.dummy)return toast('DO รับเข้าต้องคนละเลขกับ DO สั่งออก','bad');
     if(!/^\d{4}-\d{2}-\d{2}$/.test(dd))return toast('ใส่วันที่จะเข้าคลังสินค้า','bad');if(!galV16())return toast('เซิร์ฟเวอร์ยังไม่อัปเดต (sw-special 1.6.0)','bad');
     await galRun('spStep',{docNo:doc,to:GS.OUT,doIn:di,inDate:dd},btn,()=>`${esc(doc)} → ${esc(GS.OUT)} · DO รับเข้า ${esc(di)} · เข้าคลัง ${galDT(dd)}`)});
-  $('#modal').classList.add('gal-md2');setTimeout(()=>{const i=$('#galDi');if(i)i.focus()},80)}
+  $('#modal').classList.add('gal-md2');setTimeout(()=>fmFoc($('#galDi')),80)}
 async function galStep(doc,to){const j=GJ.find(x=>x.docNo===doc);if(!j||!to)return;if(to===GS.PREP)return galPrep(doc,false);if(to===GS.OUT)return galOut(doc);const fin=to===GS.PDONE;
   if(!await uiConfirm(`เปลี่ยนสถานะเป็น "${esc(to)}"?`,`${esc(doc)} · ${esc(j.material)}<br>${esc(galStLbl(j))} → <b>${esc(to)}</b>${to===GS.OUT?'<br>กรณี 1 · สินค้ากลับเข้าคลัง — WH รับเข้าเมื่อของถึง':to===GS.PDO?'<br>กรณี 2 · ส่งตรงลูกค้า — WH ยืนยัน Pick ส่งตรงเรียบร้อย':''}${fin?'<br>ยืนยันแล้วงานนี้จะปิด':''}`,{ok:GS_BTN[to]||'ยืนยัน'}))return;
   await galRun('spStep',{docNo:doc,to},null,()=>`${esc(doc)} → ${esc(to)}${fin?' — ปิดงานแล้ว':''}`)}
@@ -6657,13 +6691,31 @@ function navDefs(){if(PROJ==='p3')return [
   {v:'db',g:'r',t:'สรุปภาพรวม',ic:'db',show:isDashRole()},
   ...navSet()].filter(x=>x.show)}
 const NAV_G={j:'งานจ้างชุบ',c:'งานเคลม',w:'งานประจำวัน',p:'ขอ / เปิด PR/PO',r:'ติดตาม & รายงาน',i:'นำเข้าข้อมูล',s:'ตั้งค่าระบบ'};
-function buildNav(){let lg='';$('#navItems').innerHTML='<span class="nav-ind" id="navInd"></span>'+navDefs().map(d=>`${d.g!==lg?(lg=d.g,`<div class="nav-grp" role="presentation"><i></i><span>${NAV_G[d.g]}</span></div>`):''}<button class="nav-it" data-v="${d.v}" data-tip="${d.t}" aria-label="${d.t}"><span class="sb-ic">${ic(d.ic)}</span><span class="sb-tx">${d.t}</span>${d.soon?'<em class="soon">เร็ว ๆ นี้</em>':''}${d.n?`<b class="n" data-n="${d.v}"></b>`:''}</button>`).join('');
-  $$('.nav-it').forEach(b=>b.onclick=()=>{go(b.dataset.v);document.body.classList.remove('navopen')})}
-function moveInd(){const b=$('.nav-it.on'),i=$('#navInd');if(!b||!i){if(i)i.style.opacity=0;return}i.style.opacity=1;i.style.transform=`translateY(${b.offsetTop}px)`}
+/* ---- เมนูของ ADMIN: จัดหมวดตามแผนก พับ / กางได้ (22 ธ.ค. 2569 · ผู้ใช้เลือก) · บทบาทอื่นใช้เมนูเดิม
+ *  NV_D[Project][หน้า] = แผนก · เมนูใหม่ที่ยังไม่ระบุ → "ดูร่วมกัน" (ไม่หาย) · พับแล้วหัวหมวดแสดงตัวเลขงานรวม · จำต่อผู้ใช้ nav_fold_<emp>
+ *  เมนูตั้งค่า (g:'s') ย้ายไปปุ่ม ⚙ ข้าง "เปลี่ยน Project" (#btnSet → #setPop) */
+const NV_G={S:'Service',Q:'QA',W:'Warehouse',C:'Center',A:'ดูร่วมกัน'};
+const NV_D={wo:{sv:'S',qa:'Q',wh:'W',gt:'W',tk:'A',db:'A'},p2:{gr:'S',gs:'S',gw:'W',gp:'W',gl:'A',gc:'A'},p3:{nm:'S',nl:'W',nh:'W',nw:'W',nd:'W',ns:'C',no:'A'}};
+const nvDept=()=>!!ME&&ME.role==='ADMIN',nvOf=v=>(NV_D[PROJ]||{})[v]||'A',nvKey=()=>'nav_fold_'+ME.emp;
+const nvFold=g=>!!(LS.get(nvKey(),{})||{})[PROJ+'|'+g];
+function nvToggle(g){const o=LS.get(nvKey(),{})||{},k=PROJ+'|'+g;o[k]=o[k]?0:1;LS.set(nvKey(),o);nvSync()}
+function nvSync(){$$('#navItems .nvg-h').forEach(h=>{const f=nvFold(h.dataset.ng),b=$('#nvg-'+h.dataset.ng);h.classList.toggle('fold',f);h.setAttribute('aria-expanded',String(!f));b.classList.toggle('fold',f);h.classList.toggle('act',f&&!!$('.nav-it.on',b))});moveInd()}
+const navBtn=d=>`<button class="nav-it" data-v="${d.v}" data-tip="${d.t}" aria-label="${d.t}"><span class="sb-ic">${ic(d.ic)}</span><span class="sb-tx">${d.t}</span>${d.n?`<b class="n" data-n="${d.v}"></b>`:''}</button>`;
+function nvBuild(){const ds=navDefs(),dept=nvDept(),set=dept?ds.filter(d=>d.g==='s'):[],pop=$('#setPop');
+  $('#nvsRow').classList.toggle('on',!!set.length);$('#btnSet').hidden=!set.length;setPop(false);pop.innerHTML=set.map(navBtn).join('');$('#navItems').classList.toggle('nvg',dept);
+  if(!dept)return false;
+  $('#navItems').innerHTML='<span class="nav-ind" id="navInd"></span>'+Object.keys(NV_G).map(g=>{const a=ds.filter(d=>d.g!=='s'&&nvOf(d.v)===g);return a.length?`<button type="button" class="nav-grp nvg-h" data-ng="${g}" aria-controls="nvg-${g}"><i></i><span>${NV_G[g]}</span><b class="nvg-n"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><div class="nvg-b" id="nvg-${g}">${a.map(navBtn).join('')}</div>`:''}).join('');
+  $$('#navItems .nvg-h').forEach(h=>h.onclick=()=>nvToggle(h.dataset.ng));nvSync();return true}
+/** หน้าต่างเล็กของปุ่ม ⚙ (ผู้ใช้งาน / ข้อมูล Config) */
+function setPop(on){const p=$('#setPop'),b=$('#btnSet');if(!p||!b)return;p.hidden=!on;b.setAttribute('aria-expanded',String(!!on));if(!on)return;sbTipOff();const r=b.getBoundingClientRect();
+  p.style.left=Math.max(8,Math.min(r.left,innerWidth-p.offsetWidth-8))+'px';p.style.top=Math.max(8,r.top-p.offsetHeight-8)+'px'}
+function buildNav(){let lg='';if(!nvBuild())$('#navItems').innerHTML='<span class="nav-ind" id="navInd"></span>'+navDefs().map(d=>`${d.g!==lg?(lg=d.g,`<div class="nav-grp" role="presentation"><i></i><span>${NAV_G[d.g]}</span></div>`):''}<button class="nav-it" data-v="${d.v}" data-tip="${d.t}" aria-label="${d.t}"><span class="sb-ic">${ic(d.ic)}</span><span class="sb-tx">${d.t}</span>${d.soon?'<em class="soon">เร็ว ๆ นี้</em>':''}${d.n?`<b class="n" data-n="${d.v}"></b>`:''}</button>`).join('');
+  $$('.nav-it').forEach(b=>b.onclick=()=>{go(b.dataset.v);document.body.classList.remove('navopen')});$$('.nav-it').forEach(t=>t.classList.toggle('on',t.dataset.v===curView));nvSync()}
+function moveInd(){const b=$('#navItems .nav-it.on'),i=$('#navInd');if(!b||!i||!b.getClientRects().length){if(i)i.style.opacity=0;return}i.style.opacity=1;i.style.transform=`translateY(${b.offsetTop}px)`}
 function go(v,first){closeOverlays();$('#bellPanel').classList.remove('on');if(!$(`.nav-it[data-v="${v}"]`))v=projFirst();curView=v;document.body.dataset.v=v;$$('#pNav [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));LS.set(projVK(),v);
   $$('.nav-it').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+v));
   $('#pgTitle').textContent=v==='nm'&&tpUser()?'Urgent':PAGES[v][0];$('#pgSub').textContent=v==='nm'&&tpUser()?'Night-Prep · แจ้งเตรียมด่วน (วันที่ขึ้น / วันที่ส่ง / ลูกค้า / สาขา / DO) → WH เห็นรายการ':PAGES[v][1];
-  moveInd();renderView();if(v!=='us'&&(CFU&&CFU.t==='users'||CFE&&CFE.t==='users')){CFU=null;CFE=null;renderCfUp()}if(v==='us'){loadUsers();usCfInfo()}if(v==='cf')loadCfg();if(!first)window.scrollTo({top:0,behavior:'smooth'})}
+  $('#btnSet').classList.toggle('on',v==='us'||v==='cf');setPop(false);nvSync();renderView();if(v!=='us'&&(CFU&&CFU.t==='users'||CFE&&CFE.t==='users')){CFU=null;CFE=null;renderCfUp()}if(v==='us'){loadUsers();usCfInfo()}if(v==='cf')loadCfg();if(!first)window.scrollTo({top:0,behavior:'smooth'})}
 function navMiniUI(){const m=document.body.classList.contains('navmini'),t=$('#navToggle');if(t){t.dataset.tip=m?'ขยายเมนู':'ย่อเมนู';t.setAttribute('aria-label',t.dataset.tip);t.setAttribute('aria-expanded',String(!m))}}
 /* ย่อ/ขยายเมนูแบบลื่น: เนื้อหาเลื่อนด้วย transform (ไม่คำนวณหน้าใหม่ทุกเฟรม) แล้วคืนค่าเป็น none ตอนจบ → ตัวอักษรคมเหมือนเดิม */
 function setNavMini(m){const b=document.body;if(b.classList.contains('navmini')===m)return;const main=$('.main');
@@ -6671,7 +6723,7 @@ function setNavMini(m){const b=document.body;if(b.classList.contains('navmini')=
   const x0=flip?main.getBoundingClientRect().left:0;b.classList.toggle('navmini',m);
   if(flip){const d=Math.round(x0-main.getBoundingClientRect().left);if(d){clearTimeout(main._ft);main.style.transition='none';main.style.transform=`translateX(${d}px)`;void main.offsetWidth;
     main.style.transition='transform var(--navT) var(--navE)';main.style.transform='';main._ft=setTimeout(()=>{main.style.transition=''},600)}}
-  sbTipOff();LS.set('svwh_mini',m);navMiniUI()}
+  sbTipOff();setPop(false);LS.set('svwh_mini',m);navMiniUI();moveInd()}
 $('#navToggle').onclick=()=>setNavMini(!document.body.classList.contains('navmini'));
 /* เมนูแบบหุบ: แสดงชื่อเมนูลอยข้าง ๆ ตอนชี้ / โฟกัส */
 const sbTipOff=()=>{const t=$('#sbTip');if(t)t.hidden=true};
@@ -6681,6 +6733,9 @@ $('#nav').addEventListener('pointerover',e=>{const el=e.target.closest('[data-ti
 $('#nav').addEventListener('pointerleave',sbTipOff);
 $('#nav').addEventListener('scroll',e=>{const n=e.currentTarget;if(n.scrollLeft)n.scrollLeft=0},true);   // กันแถบเมนูเลื่อนข้างตอนโฟกัส (เบราว์เซอร์เก่าที่ไม่รองรับ overflow:clip)
 $('#nav').addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el)sbTipOn(el)});$('#nav').addEventListener('focusout',sbTipOff);
+$('#btnSet').onclick=()=>setPop($('#setPop').hidden);
+document.addEventListener('pointerdown',e=>{if(!$('#setPop').hidden&&!e.target.closest('#setPop,#btnSet'))setPop(false)});window.addEventListener('resize',()=>setPop(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#setPop').hidden){setPop(false);$('#btnSet').focus()}});
 $('#btnLite').onclick=()=>liteSet(!LITE);
 $('#fzCyc').onclick=()=>{const v=((+document.documentElement.dataset.fz||1)%3)+1;LS.set('svwh_fz',v);applyFz(v);toast('ขนาดตัวอักษร: '+FZ[v-1][1],'okk')};
 $('#meAv').onclick=()=>{if(document.body.classList.contains('navmini'))setNavMini(false)};
@@ -6693,6 +6748,7 @@ function afterSync(){renderCounts();if(curView==='gt')renderGT();if(curView==='s
 function renderCounts(){if(!ME)return;const t=todayISO();
   {const pg=$('#pnGt');if(pg){const n=gtShow()?gtOpenN():0;pg.textContent=n||'';pg.hidden=!n}}
   navDefs().forEach(d=>{const el=$(`[data-n="${d.v}"]`);if(el&&d.n){const v=d.n()||'';if(el.textContent!==String(v)){el.textContent=v;el.animate([{transform:'scale(1.4)'},{transform:'none'}],{duration:400,easing:'ease-out'})}}});
+  if(nvDept())$$('#navItems .nvg-h').forEach(h=>{const n=navDefs().filter(d=>d.n&&d.g!=='s'&&nvOf(d.v)===h.dataset.ng).reduce((s,d)=>s+(+d.n()||0),0);$('.nvg-n',h).textContent=n||''});
   const whp=(tab,due)=>()=>{WTAB=tab;$('#whDue').value=due||'';go('wh')},RB=R.filter(tkOwn);
   $('#pills').classList.toggle('whp',ME.group==='WH');const P=ME.group==='WH'?[['late','เลยกำหนด',R.filter(r=>whOpen(r)&&whMine(r)&&r.shipDate&&r.shipDate<t).length,'#FDECEC','#D64545',whp('open','late')],
       ['today','ขึ้นของวันนี้',R.filter(r=>whOpen(r)&&whMine(r)&&r.shipDate===t).length,'#FFF1E6','#F37021',whp('open','today')],
@@ -7470,7 +7526,7 @@ function openAddCust(){custLists();if(ME.group==='SV'&&ME.dep&&!TEAMS.includes(M
   const chk=()=>{const c=$('#ncCode').value.trim(),ex=D.cust[c],el=$('#ncChk');
     el.innerHTML=ex?`<span class="tag wh">รหัสนี้มีแล้ว: ${esc(ex[0])} (${esc(ex[1].map(g=>g[1]).filter(Boolean).join(', ')||'-')}) — เพิ่มได้ถ้าเป็นคนละ Sales Team</span>`:c?'<span class="tag ok">รหัสใหม่ ✓</span>':''};
   $('#ncCode').addEventListener('input',chk);$('#ncTeam').addEventListener('change',e=>{const d=deptOfTeam(e.target.value.trim());if(d)$('#ncDept').value=d});chk();
-  setTimeout(()=>(code?$('#ncName'):$('#ncCode')).focus(),80)}
+  setTimeout(()=>fmFoc(code?$('#ncName'):$('#ncCode')),80)}
 async function saveNewCust(){const cust={code:$('#ncCode').value.trim(),name:$('#ncName').value.replace(/\s+/g,' ').trim(),team:$('#ncTeam').value.trim(),dept:$('#ncDept').value.trim()};
   if(!/^[0-9A-Za-z-]{3,20}$/.test(cust.code)){toast('Sold-to pt ต้องเป็นตัวเลข/ตัวอักษร 3–20 ตัว','bad');return $('#ncCode').focus()}
   if(!cust.name){toast('กรุณาใส่ชื่อลูกค้า','bad');return $('#ncName').focus()}
@@ -9651,7 +9707,7 @@ function npForm(doc){if(!npSV())return;const j=doc?NJ.find(x=>x.docNo===doc):nul
     const ta=e.target,x=ta.tagName==='TEXTAREA'?npXq(t):npXq(t).replace(/\s+/g,' ');ta.setRangeText(x,ta.selectionStart,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input',{bubbles:true}))}));
   $('#npDo').addEventListener('paste',e=>{const t=e.clipboardData&&e.clipboardData.getData('text');if(t==null)return;e.preventDefault();const ta=e.target;   // วางจาก Excel → ตัด "" แล้วจัดเป็น 1 DO ต่อบรรทัด
     ta.setRangeText(' '+npDoTxt(t)+' ',ta.selectionStart,ta.selectionEnd,'end');ta.value=npDoTxt(ta.value).split(/[\s,;]+/).filter(Boolean).join('\n');ta.selectionStart=ta.selectionEnd=ta.value.length;ov()});
-  ov();if(!j)setTimeout(()=>$('#npCu').focus(),80)}
+  ov();if(!j)setTimeout(()=>fmFoc($('#npCu')),80)}
 /* ---- คำแนะนำชื่อลูกค้า / สาขา (ใช้ autocomplete กลาง data-ac แทน datalist ของเบราว์เซอร์) ---- */
 const npNorm=s=>String(s||'').toLowerCase().replace(/ห้างหุ้นส่วนจำกัด|บริษัท|บจก\.?|หจก\.?|จำกัด|\(มหาชน\)|มหาชน|[\s.,()\-]/g,'');
 let NPAC=null;
@@ -10721,7 +10777,9 @@ async function cfeSave(){const c=CFE,x=CFI[c.t];const U=cfeUpd(),A=c.adds.map((a
 /** เปิดหน้าต่าง → ปิดข้อความแจ้งเตือนเก่า (ไม่ใช่ข้อผิดพลาด · เกิน 0.7 วินาที) ที่จะบังหัวหน้าต่าง (ผู้ใช้สั่ง 21 ธ.ค. 2569) · ข้อความที่เพิ่งขึ้นจากคำสั่งเดียวกันคงไว้ */
 function openModal(){$('#modal').classList.add('on');$('#scrim').classList.add('on');const now=Date.now();$$('#toasts .toast:not(.bad):not(.out)').forEach(t=>{if(now-(t._at||0)>700){const x=t.querySelector('.x');if(x)x.click()}})}
 function openForm(html,okLabel,onOk,kind){$('#modal').className='modal form';$('#modal').innerHTML=html+`<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn" id="fmX">ยกเลิก</button><button class="btn ${kind==='bad'?'bad':'pri'}" id="fmOk">${okLabel}</button></div>`;
-  openModal();$('#fmX').onclick=closeOverlays;$('#fmOk').onclick=()=>onOk($('#fmOk'));setTimeout(()=>{const f=$('#modal input,#modal textarea');f&&f.focus()},60)}
+  openModal();$('#fmX').onclick=closeOverlays;$('#fmOk').onclick=()=>onOk($('#fmOk'));setTimeout(()=>fmFoc($('#modal input,#modal textarea')),60)}
+/** ตั้งเคอร์เซอร์หลังเปิดฟอร์ม · ผู้ใช้เริ่มกรอกช่องอื่นไปแล้ว (เครื่องช้า) = ไม่ดึงกลับ */
+function fmFoc(el){const m=$('#modal'),a=document.activeElement;if(el&&(!m.contains(a)||a===$('input,textarea',m)))el.focus()}
 function closeOverlays(){closePop();WSH=null;ED=null;WDOC=null;WSTART=null;$('#modal').classList.remove('on');$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');DRDOC=null;document.body.classList.remove('tkdock');$$('#tkList .tki.sel').forEach(e=>e.classList.remove('sel'));closeScan()}
 $('#scrim').onclick=()=>{closeOverlays();document.body.classList.remove('navopen')};$('#drX').onclick=closeOverlays;
 function toast(html,type=''){const old=$$('#toasts .toast:not(.out)');if(old.length>=3)old[0].remove();const t=document.createElement('div');t.className='toast '+type;t._at=Date.now();t.innerHTML=`<div>${html}</div><button class="x">✕</button>`;$('#toasts').appendChild(t);
