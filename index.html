@@ -1581,8 +1581,8 @@ body.phone .wh-tool{background:rgba(255,255,255,.7);-webkit-backdrop-filter:var(
 @keyframes hotRing{50%{opacity:1}}
 .due.late{animation:none}.stp b.c{animation:none}
 /* รายการยาว: ข้ามการวาดการ์ดที่อยู่นอกจอ */
-.tkc,.dc{content-visibility:auto;contain-intrinsic-size:auto 220px}
-/* รายการที่ทุกแถวอยู่ในกล่องเดียว: วาดใหม่แล้วเบราว์เซอร์นับสูง 220px ชั่วครู่ → จอที่เลื่อนอยู่กระโดด (23 ธ.ค. 2569) */
+.tkc{content-visibility:auto;contain-intrinsic-size:auto 220px}
+/* .dc (การ์ดงานมือถือ) ไม่ใช้ content-visibility ด้วยเหตุผลเดียวกัน · รายการที่ทุกแถวอยู่ในกล่องเดียว: วาดใหม่แล้วเบราว์เซอร์นับสูง 220px ชั่วครู่ → จอที่เลื่อนอยู่กระโดด (23 ธ.ค. 2569) */
 .tkc.tk-flat{content-visibility:visible}
 @media (prefers-reduced-motion:reduce){.ld-orbs i,.lx-bg i{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* หน้าเข้าสู่ระบบ: การ์ดกระจก */
@@ -5362,7 +5362,10 @@ async function spApi(a,d={}){for(let i=0;;i++){try{return await api1(a,d,null,SP
 function galLoad(silent,full){if(!ME||!hubOK())return Promise.resolve();if(GAL_LOADING)return GAL_LOADING;
   GAL_LOADING=(async()=>{rtGo('sp');try{const j=await spApi('spList',{days:90,...(GDV&&!full?{dv:GDV}:{})});GAL_AT=Date.now();if(j.version)GSPV=j.version;GDV=j.dv||null;if(j.same)return;GJ=j.jobs||[];if(j.stock!=null)GSTOCK=!!j.stock;galAfter()}
     catch(e){rtErr('sp',e);if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}finally{GAL_LOADING=null}})();return GAL_LOADING}
-function galAfter(){if(PROJ==='p2'&&ME){if(GSTOCK!=null&&!!$('.nav-it[data-v="gs"]')!==galStock())buildNav();renderCounts();if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='gp')renderGalPrint();if(curView==='gw')renderGalIn()}
+/** ข้อมูลอัปเดตเอง: วาดใหม่แล้วคืนตำแหน่งเลื่อนข้างของตารางในหน้าที่เปิดอยู่ (มือถือเลื่อนดูช่องขวาอยู่ ไม่เด้งกลับซ้าย) */
+function keepX(fn){const p=$('#p-'+curView),xs=()=>{const n={};return p?[...p.querySelectorAll('div')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>{const c=e.className;n[c]=(n[c]||0)+1;return[c+'|'+n[c],e]}):[]},o=new Map(xs().filter(([,e])=>e.scrollLeft>0).map(([k,e])=>[k,e.scrollLeft]));fn();if(o.size)xs().forEach(([k,e])=>{if(o.has(k)&&!e.scrollLeft)e.scrollLeft=o.get(k)})}
+function galAfter(){keepX(galAfter0)}
+function galAfter0(){if(PROJ==='p2'&&ME){if(GSTOCK!=null&&!!$('.nav-it[data-v="gs"]')!==galStock())buildNav();renderCounts();if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='gp')renderGalPrint();if(curView==='gw')renderGalIn()}
   const c=$('#hbGrid [data-proj=p2] .hb-st');if(c)c.innerHTML=galHubStats().map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}
 function galPut(j){if(!j)return;const i=GJ.findIndex(x=>x.docNo===j.docNo);if(i>=0)GJ[i]=j;else GJ.unshift(j)}
 function galHubStats(){const sv=galSV(),ac=galActor();if(!GAL_AT)return [['—',sv?'รอ PR/PO':'ต้องทำ'],['—',sv&&!ac?'กำลังดำเนินการ':sv?'ต้องทำ':'กำลังดำเนินการ'],['—','เสร็จวันนี้']];
@@ -5414,7 +5417,8 @@ async function clApi(a,d={}){for(let i=0;;i++){try{return await api1(a,d,null,CL
 function clLoad(silent,full){if(!clSeeOk())return Promise.resolve();if(CL_LOADING)return CL_LOADING;
   CL_LOADING=(async()=>{rtGo('cl');try{const j=await clApi('clList',{...(CDV&&!full?{dv:CDV}:{})});CL_AT=Date.now();CLERR='';CDV=j.dv||null;if(j.same)return;CJ=j.claims||[];if(j.sv!=null)CLSV=!!j.sv;clAfter()}
     catch(e){rtErr('cl',e);CLERR=e.code==='AUTH'?'':e.message||'โหลดไม่สำเร็จ';if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad');if(curView==='gc')renderClaims()}finally{CL_LOADING=null}})();return CL_LOADING}
-function clAfter(){if(PROJ==='p2'&&ME){renderCounts();if(curView==='gc')renderClaims();clWhAlert()}}
+function clAfter(){keepX(clAfter0)}
+function clAfter0(){if(PROJ==='p2'&&ME){renderCounts();if(curView==='gc')renderClaims();clWhAlert()}}
 /** แถบขั้นตอนเล็กในแถว */
 function clStpHTML(c){const cx=c.status==='CXL',k=CL_ORD[c.status],L=['รอ Vendor ยืนยัน',c.method==='credit'?'ลดหนี้':c.method==='return'?'คืนทันที':'เปลี่ยนสินค้า','รอส่งคืน','เสร็จ'];
   return `<span class="stp">${L.map((t,i)=>{const cl=cx?(i?'s':'x'):i<k||(k===3)?'d':i===k?'c':'';return `${i?`<i class="ln ${cl==='d'||cl==='c'?'on':''}"></i>`:''}<b class="${cl}" title="${esc(t)}"></b>`}).join('')}</span>`}
@@ -7075,7 +7079,8 @@ $('#sync').onclick=()=>refresh(false);$('#btnRefresh').onclick=()=>refresh(false
 $('#bellBtn').onclick=e=>{e.stopPropagation();renderBell();$('#bellPanel').classList.toggle('on')};
 document.addEventListener('click',e=>{if(!e.target.closest('#bellPanel,#bellBtn'))$('#bellPanel').classList.remove('on')});
 function renderView(){if(!ME)return;if(curView==='gc')renderClaims();if(curView==='no')renderNpOv();if(curView==='nh')renderNpHaul();if(curView==='nd')renderNpSpecial();if(curView==='nw')renderNpPlan();if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='ns')renderNpSap();if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='gp')renderGalPrint();if(curView==='gw')renderGalIn();if(curView==='sv')renderSV();if(curView==='qa')renderQA();if(curView==='wh')renderWH();if(curView==='tk')renderTK();if(curView==='us')renderUsers();if(curView==='gt')renderGT();if(curView==='cf')renderCfg();if(curView==='db')renderDash();renderDock();renderCounts()}
-function afterSync(){renderCounts();if(curView==='gt')renderGT();if(curView==='sv')renderSum();if(curView==='qa')renderQA(true);if(curView==='wh')renderWH(true);if(curView==='tk')renderTK(true);if(curView==='db')renderDash(true);if($('#drawer').classList.contains('on')&&DRDOC)openDetail(DRDOC)}
+function afterSync(){keepX(afterSync0)}
+function afterSync0(){renderCounts();if(curView==='gt')renderGT();if(curView==='sv')renderSum();if(curView==='qa')renderQA(true);if(curView==='wh')renderWH(true);if(curView==='tk')renderTK(true);if(curView==='db')renderDash(true);if($('#drawer').classList.contains('on')&&DRDOC)openDetail(DRDOC)}
 function renderCounts(){if(!ME)return;const t=todayISO();
   {const pg=$('#pnGt');if(pg){const n=gtShow()?gtOpenN():0;pg.textContent=n||'';pg.hidden=!n}}
   navDefs().forEach(d=>{const el=$(`[data-n="${d.v}"]`);if(el&&d.n){const v=d.n()||'';if(el.textContent!==String(v)){el.textContent=v;el.animate([{transform:'scale(1.4)'},{transform:'none'}],{duration:400,easing:'ease-out'})}}});
@@ -8963,7 +8968,7 @@ function renderDoc(keep){$('#modal').classList.remove('st2m');const doc=WDOC,r=r
   if(fk){const el=$(`#modal [data-wf="${fk}"]`);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(caret,caret)}catch(e){}}}}
 /** หน้าเอกสารแบบแอปมือถือ (WH_OP) */
 function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
-  const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.wf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,sc=keep&&$('.pd-b',box)?pdSc(box).scrollTop:0;
+  const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.wf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,mo=keep&&!!$('.pdx-more[open]',box),sc=keep&&$('.pd-b',box)?pdSc(box).scrollTop:0;
   const st=r.status,qw=st==='รอ QA',w=st==='รอเตรียม',p=st==='กำลังเตรียม',wc=st==='WH Cancel'||st==='SV Cancel',np=st==='No pass',dn=!w&&!p&&!qw&&!wc&&!np,ed=canWH()&&(p||(dn&&WEDIT.has(doc))),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],i=WLIST.indexOf(doc),loading=imgN(r)&&!IMGC[doc];
   const q=wdF(doc,'whQty'),fl=['whHeat','whLoc'].some(k=>String(wdF(doc,k)||'').trim());
   const S=[['เริ่ม',!w],['กรอกข้อมูล',fl],['รูป (ไม่บังคับ)',n>0],[st==='No stock'?'No stock':'เสร็จ',dn]];
@@ -8998,7 +9003,7 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
    </div></div>
    <div class="pd-f">${w&&canWH()?`<div class="pd-acts"><button class="btn ghost wcx-b" data-a="whcancel">⛔ ยกเลิกงาน</button><button class="btn ghost ret-b" data-a="whret" title="ส่งกลับให้ SV แก้ไขรายละเอียด (เลขที่เดิม)">↩ ส่งกลับ SV แก้</button></div><button class="btn pri pd-main" data-a="start">▶ เริ่มเตรียมงาน</button>`:dn&&ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':'<span class="pd-dirty ed">✎ กำลังแก้ไข · สถานะยังเป็น '+esc(st)+'</span>'}<div class="pd-acts"><button class="btn ghost" data-a="wcancel">ยกเลิกการแก้ไข</button><button class="btn ok" data-a="save" ${dirty?'':'disabled'}>💾 บันทึกการแก้ไข</button></div>`:ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':''}<div class="pd-acts"><button class="btn ghost" data-a="save" ${dirty?'':'disabled'}>💾 บันทึก</button><button class="btn bad" data-a="nostock">No stock</button><details class="pdx-more"><summary class="btn ghost" title="คำสั่งอื่น">⋯ อื่น ๆ</summary><div class="pdx-m"><button class="btn ghost wcx-b" data-a="whcancel">⛔ ยกเลิกงาน</button><button class="btn ghost ret-b" data-a="whret" title="ส่งกลับให้ SV แก้ไขรายละเอียด (เลขที่เดิม)">↩ ส่งกลับ SV แก้</button></div></details></div><button class="btn ok pd-main" data-a="done">✓ เตรียมเสร็จ</button>`
      :`<div class="pd-fin">${dn?`${st==='Complete'?'✅ เตรียมเสร็จแล้ว':'⚠️ No stock'} · ${fmtDT(r.whTime)}`:wc?`⛔ ${st==='SV Cancel'?'SV':'WH'} ยกเลิกงาน · ${fmtDT(r.cancelTime||r.whTime)}`:qw?'🔍 รอ QA คัดสภาพ · ดูอย่างเดียว':np?'⛔ QA ไม่ผ่าน':'ดูอย่างเดียว'}</div>${canWhCf(r)?`<button class="btn pri pd-main" data-a="whcf">✅ ยืนยันจัดเตรียม · แจ้ง QA</button>`:''}${dn&&canWH()?'<button class="btn pri pd-main" data-a="unlock">✎ แก้ไข</button>':''}`}</div></div>`;
-  box.classList.add('pdm');if(sc)pdSc(box).scrollTop=sc;
+  box.classList.add('pdm');if(sc)pdSc(box).scrollTop=sc;if(mo&&$('.pdx-more',box))$('.pdx-more',box).open=true;
   if(fk){const el=$(`#modal [data-wf="${fk}"]`);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(caret,caret)}catch(e){}}}}
 /** ย่อรูปก่อนอัปโหลด (17 ธ.ค. 2569 · ผู้ใช้สั่ง: ให้พื้นที่รูป 1 GB ของ Supabase เต็มช้าที่สุด)
  *  WebP ด้านยาว 1280px คุณภาพ .78 (ปกติ ~70–140 KB · สูงสุด ≈ 140 KB) — เบราว์เซอร์ทำ WebP ไม่ได้ (iPhone รุ่นเก่า) → JPEG 1280px ≤ ~190 KB
@@ -9307,7 +9312,8 @@ function npLoad(silent,full){if(!ME||!(hubOK()||tpUser()))return Promise.resolve
       if(hasS)npSapSet(j.sapRows||[],true);if(hasD)NDS=j.special===undefined?null:j.special;NPDV=j.dv||null;
       if(hasJ||hasS||hasD){npAfter();ndMigrate()}}
     catch(e){rtErr('np',e);if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}finally{NP_LOADING=null}})();return NP_LOADING}
-function npAfter(){if(PROJ==='p3'&&ME){renderCounts();if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='ns')renderNpSap();if(curView==='no')renderNpOv();if(curView==='nw')renderNpPlan();if(curView==='nh')renderNpHaul();if(curView==='nd')renderNpSpecial()}
+function npAfter(){keepX(npAfter0)}
+function npAfter0(){if(PROJ==='p3'&&ME){renderCounts();if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='ns')renderNpSap();if(curView==='no')renderNpOv();if(curView==='nw')renderNpPlan();if(curView==='nh')renderNpHaul();if(curView==='nd')renderNpSpecial()}
   const c=$('#hbGrid [data-proj=p3] .hb-st');if(c)c.innerHTML=npHubStats().map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}
 function npHubStats(){if(!NP_AT)return [['—','สั่งงานวันนี้'],['—','สาขา'],['—','DO']];const t=NJ.filter(j=>j.orderDate===todayISO());   // ยึดวันที่สั่งงาน (16 ธ.ค. 2569)
   return [[t.length,'สั่งงานวันนี้'],[npBranchN(t),'สาขา'],[npDoN(t),'DO']]}
