@@ -1582,6 +1582,8 @@ body.phone .wh-tool{background:rgba(255,255,255,.7);-webkit-backdrop-filter:var(
 .due.late{animation:none}.stp b.c{animation:none}
 /* รายการยาว: ข้ามการวาดการ์ดที่อยู่นอกจอ */
 .tkc,.dc{content-visibility:auto;contain-intrinsic-size:auto 220px}
+/* รายการที่ทุกแถวอยู่ในกล่องเดียว: วาดใหม่แล้วเบราว์เซอร์นับสูง 220px ชั่วครู่ → จอที่เลื่อนอยู่กระโดด (23 ธ.ค. 2569) */
+.tkc.tk-flat{content-visibility:visible}
 @media (prefers-reduced-motion:reduce){.ld-orbs i,.lx-bg i{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* หน้าเข้าสู่ระบบ: การ์ดกระจก */
 .lg-side{background:radial-gradient(600px 420px at 100% 0%,rgba(243,112,33,.14),transparent 65%),radial-gradient(560px 460px at 0% 100%,rgba(44,91,166,.14),transparent 62%),linear-gradient(160deg,#F5F8FC,#E6ECF6)}
@@ -4667,6 +4669,8 @@ body.phone .imp-card .card-b{display:flex;flex-direction:column}body.phone .imh{
 body.phone .pkf-add>.btn{grid-column:1/-1}body.phone .pkf-add{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}body.phone .pkf-add.m1{grid-template-columns:repeat(2,minmax(0,1fr))}body.phone .pkf-top .seg button{padding:6px 4px}body.phone .pkf-add>:first-child{grid-column:1/-1}body.phone .pkf-add.m1>.btn{grid-column:auto}body.phone .pkf-top .seg{flex:1 1 100%}body.phone .pkf-g:has(.m){grid-template-columns:minmax(0,1fr)}
 @media(max-height:480px){.pkf-b{height:auto;overflow:visible}}
 @media(min-height:481px) and (max-height:620px){.pkf-h{display:none}.pkf-top{margin:6px 0}}
+/* ปุ่มในการ์ดตั้งค่า: จอแคบ + ตัวอักษรใหญ่ → ขึ้นบรรทัดใหม่ ไม่ถูกตัด (23 ธ.ค. 2569) */
+@media(max-width:640px){:is(#p-cf,#usUpHost) .cf-act{flex-wrap:wrap}}
 
 </style>
 </head>
@@ -10502,7 +10506,7 @@ $('#tkList').addEventListener('click',e=>{if(e.target.id==='tkReset')return tkRe
 $('#tkList').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('tki'))openDetail(e.target.dataset.doc)});
 let DRDOC=null;
 const rec=doc=>R.find(r=>r.docNo===doc);
-function openDetail(doc){const r=rec(doc);if(!r)return;DRDOC=doc;
+function openDetail(doc){const r=rec(doc);if(!r)return;const sy=DRDOC===doc&&$('#drawer').classList.contains('on')?[$('#drBody').scrollTop,$('#drawer').scrollTop]:[0,0];DRDOC=doc;   // เอกสารเดิมที่เปิดอยู่ (ข้อมูลอัปเดตเอง) → คงตำแหน่งเลื่อน
   const has=v=>v!=null&&String(v).trim()!==''&&String(v).trim()!=='-',st=r.status,fac=facOf(r);
   const hist=shipHist(r);
   $('#drTitle').textContent=r.docNo;
@@ -10562,7 +10566,7 @@ function openDetail(doc){const r=rec(doc);if(!r)return;DRDOC=doc;
     const ds=[...nt.querySelectorAll('.dn')],box1=$('.dr-notes',nt),nt2=nt.cloneNode(true);nt2.id='drNotes2';const box2=$('.dr-notes',nt2);box2.innerHTML='';c2.appendChild(nt2);
     ds.forEach(d=>d.remove());ds.forEach(d=>{(c1.offsetHeight<=c2.offsetHeight?box1:box2).appendChild(d)});
     if(!box2.children.length)nt2.remove();if(!box1.children.length)nt.remove()}
-  $('#drBody').scrollTop=$('#drawer').scrollTop=0;$('#drawer').classList.add('on');$('#scrim').classList.add('on');dockSync()}
+  $('#drawer').classList.add('on');$('#drBody').scrollTop=sy[0];$('#drawer').scrollTop=sy[1];$('#scrim').classList.add('on');dockSync()}
 
 /* ---- เปลี่ยนวันขึ้นของ (รายเลขที่เอกสาร) ---- */
 const SHIP_WHY=['ลูกค้าขอเลื่อน','ลูกค้าขอเร็วขึ้น','รอของ / รอผลิต','เปลี่ยนรถ / ขนส่ง'];
