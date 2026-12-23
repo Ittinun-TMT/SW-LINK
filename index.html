@@ -4647,6 +4647,8 @@ body.phone .imp-card .card-b{display:flex;flex-direction:column}body.phone .imh{
 /* ปุ่มเลือก Batch: ช่องแคบ = ปุ่มละบรรทัด รหัสไม่ถูกหักกลาง (เดิม 01400/2) */
 @container grw (min-width:94em) and (max-width:118em){.items .slc.bat.sug{display:flex;flex-wrap:wrap}.items .slc.bat.sug .slk{flex:1 1 auto;width:auto;max-width:100%}.items .slc.bat.sug .bat-add{flex:1 1 auto}}
 /* ฟอร์ม ADMIN */
+.pkf-top .seg button b{display:block;font-weight:500;font-size:calc(13px*var(--fz,1));color:inherit;line-height:1.3}.pkf-top .seg button small{display:block;font-size:calc(11px*var(--fz,1));line-height:1.3;color:var(--muted)}.pkf-top .seg button.on b{color:var(--o5)}
+.pkf-g:has(.pkf-ml){grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(250*var(--u))),1fr))}.pkf-h{margin:0 2px 8px}.modal.pkf :is(.pkf-h,.pkf-b)[hidden]{display:none}.pkf-ml{flex:none;border:1px dashed var(--line);border-radius:9px;background:none;color:var(--n6);font:inherit;font-size:calc(11.5px*var(--fz,1));padding:0 8px;min-height:32px;white-space:nowrap;cursor:pointer}.pkf-ml:hover{border-color:var(--n6)}
 .modal.pkf{width:min(920px,calc(100vw - 32px))}
 .pkf-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0}.pkf-top .seg{flex-wrap:nowrap}.pkf-top .seg button{min-height:34px;padding:6px 14px}.pkf-top #pkfP{margin-left:auto}.pkf-top :is(.chip,.btn){min-height:36px}.pkf-top .chip[hidden]{display:none}
 .pkf-q{margin-bottom:8px;width:100%}
@@ -4660,9 +4662,9 @@ body.phone .imp-card .card-b{display:flex;flex-direction:column}body.phone .imh{
 .pkf-n{margin:8px 2px 0}
 /* คอม / แท็บเล็ต: เลื่อนเฉพาะรายการ ปุ่มบันทึกอยู่ในจอเสมอ */
 @media(min-width:601px) and (min-height:481px){body:not(.phone) .modal.pkf{display:flex;flex-direction:column;overflow:hidden}body:not(.phone) .pkf>*{flex:none}body:not(.phone) .pkf>.pkf-b{flex:1 1 460px;height:auto;min-height:0}}
-.pkf-add .btn{justify-content:center}
-@media(max-width:600px){.pkf-add>.btn{grid-column:1/-1}.pkf-add{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.pkf-add>:first-child{grid-column:1/-1}.pkf-top .seg{flex:1 1 100%}.pkf-g:has(.m){grid-template-columns:minmax(0,1fr)}}
-body.phone .pkf-add>.btn{grid-column:1/-1}body.phone .pkf-add{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}body.phone .pkf-add>:first-child{grid-column:1/-1}body.phone .pkf-top .seg{flex:1 1 100%}body.phone .pkf-g:has(.m){grid-template-columns:minmax(0,1fr)}
+.pkf-add .btn{justify-content:center}.pkf-add.m1{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr) auto}
+@media(max-width:600px){.pkf-add>.btn{grid-column:1/-1}.pkf-add{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.pkf-add.m1{grid-template-columns:repeat(2,minmax(0,1fr))}.pkf-add.m1>.btn{grid-column:auto}.pkf-top .seg button{padding:6px 4px}.pkf-add>:first-child{grid-column:1/-1}.pkf-top .seg{flex:1 1 100%}.pkf-g:has(.m){grid-template-columns:minmax(0,1fr)}}
+body.phone .pkf-add>.btn{grid-column:1/-1}body.phone .pkf-add{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}body.phone .pkf-add.m1{grid-template-columns:repeat(2,minmax(0,1fr))}body.phone .pkf-top .seg button{padding:6px 4px}body.phone .pkf-add>:first-child{grid-column:1/-1}body.phone .pkf-add.m1>.btn{grid-column:auto}body.phone .pkf-top .seg{flex:1 1 100%}body.phone .pkf-g:has(.m){grid-template-columns:minmax(0,1fr)}
 @media(max-height:480px){.pkf-b{height:auto;overflow:visible}}
 
 </style>
@@ -10797,14 +10799,15 @@ $('#usAdd').onclick=()=>openForm(`<h3>เพิ่มผู้ใช้</h3><p c
 
 /* ================= Packing: จำนวนเส้นต่อมัด (23 ธ.ค. 2569 · ผู้ใช้สั่ง) =================
  * ข้อมูลอยู่ในตาราง wh.packing (wh-gate packGet / packSet · ADMIN แก้ที่หน้าข้อมูล Config) · เครื่องจำชุดล่าสุดไว้ (svwh_pack)
- *  - size: ท่อ / ตัวซี ตามขนาด — R = ท่อเหลี่ยม / แป๊บแบน (ด้านยาวก่อน) · O = ท่อกลม (นิ้ว) · C = ตัวซี · อ่านขนาดจาก Description · เฉพาะความยาว 6 เมตร
+ *  - size: ท่อ / ตัวซี Code 3 (รหัสสินค้าขึ้นต้น 3) ตามขนาด · size1: ท่อ / ตัวซี Code 1 ตามขนาด + Mill (batch = Mill · ว่าง = ทุก Mill · ใบงานไม่บอก Mill → หลาย Mill มัดไม่เท่ากัน = แสดงช่วง) · Code 2 ไม่แสดง (ผู้ใช้เลือก)
+ *    คีย์ขนาด: R = ท่อเหลี่ยม / แป๊บแบน (ด้านยาวก่อน) · O = ท่อกลม (นิ้ว) · C = ตัวซี · อ่านขนาดจาก Description · เฉพาะความยาว 6 เมตร
  *  - mat: เหล็กรูปพรรณ (Sloc 2L04) ตาม Material + Batch (โรงงานผู้ผลิตมัดไม่เท่ากัน) · Batch ว่างในตาราง = ใช้กับทุก Batch
  * แสดงอย่างเดียว ไม่เตือน ไม่บล็อก (ผู้ใช้เลือก) · ไม่มีในตาราง = ไม่แสดง ไม่เดา */
 const PK_OD={'21.7':'1/2','27.2':'3/4','34':'1','42.7':'1 1/4','48.6':'1 1/2','60.5':'2','76.3':'2 1/2','89.1':'3','101.6':'3 1/2','114.3':'4','139.8':'5','165.2':'6','216.3':'8'};
 const PK_6M=/(^|[x\s])(6000|6(\.0+)?\s*m(?!m))/i,PKC=new Map();
-let PKR=[],PKS={},PKM={},PKV='',PK_AT=0,PK_ST='';   // PKR แถวทั้งหมด [typ,k,batch,pcs,descr] · PKS ขนาด → เส้น · PKM Material → {batch: เส้น} · PK_ST ok / old (เซิร์ฟเวอร์ยังไม่มีคำสั่งนี้)
+let PKR=[],PKS={},PKS1={},PKM={},PKV='',PK_AT=0,PK_ST='';   // PKR แถวทั้งหมด [typ,k,batch,pcs,descr] · PKS Code 3 ขนาด → เส้น · PKS1 Code 1 ขนาด → {mill: เส้น} · PKM Material → {batch: เส้น} · PK_ST ok / old (เซิร์ฟเวอร์ยังไม่มีคำสั่งนี้)
 function pkTake(j){if(!j)return;if(!j.same){PKR=j.rows||[];PKV=j.v||'';LS.set('svwh_pack',{rows:PKR,v:PKV})}pkIdx()}
-function pkIdx(){PKS={};PKM={};PKR.forEach(([t,k,b,n])=>{if(t==='size')PKS[k]=+n;else (PKM[k]=PKM[k]||{})[b||'']=+n})}
+function pkIdx(){PKS={};PKS1={};PKM={};PKR.forEach(([t,k,b,n])=>{if(t==='size')PKS[k]=+n;else{const o=t==='size1'?PKS1:PKM;(o[k]=o[k]||{})[b||'']=+n}})}
 {const c=LS.get('svwh_pack',null);if(c&&Array.isArray(c.rows)){PKR=c.rows;PKV=c.v||'';pkIdx()}}
 /** Description → คีย์ขนาด ('' = ไม่ใช่ท่อ / ตัวซี หรือไม่ใช่ 6 เมตร) */
 function pkKey(d){const s=String(d||'');if(!s)return '';let k=PKC.get(s);if(k!==undefined)return k;k='';let m;
@@ -10815,17 +10818,19 @@ function pkKey(d){const s=String(d||'');if(!s)return '';let k=PKC.get(s);if(k!==
       if(h){if(m=h.match(/(?:^|\D)(?:(\d)[\s-]*)?(\d)\/(\d)$/))k=`O${m[1]?m[1]+' ':''}${m[2]}/${m[3]}`;else if(m=h.match(/(?:^|[^\d.\/])(\d{1,2})$/))k='O'+(+m[1])}
       else if(m=s.match(/ท่อ[^\d]{0,14}(\d{2,3}(?:\.\d+)?)\s*x/)){const o=PK_OD[String(+m[1])];if(o)k='O'+o}}}
   if(PKC.size>20000)PKC.clear();PKC.set(s,k);return k}
-/** จำนวนต่อมัดของรายการ → [ต่ำสุด, สูงสุด] (เท่ากัน = รู้แน่นอน) · null = ไม่มีข้อมูล · ต่างกัน = ยังไม่ระบุ Batch และแต่ละ Batch มัดไม่เท่ากัน */
+/** จำนวนต่อมัดของรายการ → [ต่ำสุด, สูงสุด] (เท่ากัน = รู้แน่นอน) · null = ไม่มีข้อมูล · ต่างกัน = ยังไม่ระบุ Batch และแต่ละ Batch มัดไม่เท่ากัน · ตัวที่ 3 = 1 เมื่อต่างกันตาม Mill (ท่อ Code 1) */
 function pkOf(r){const c=String(r.material||'').trim().toUpperCase(),m=PKM[c];
   if(m){const b=String(r.batch||'').trim().toUpperCase();if(m[b])return [m[b],m[b]];if(m[''])return [m[''],m['']];if(b)return null;const v=Object.values(m);return [Math.min(...v),Math.max(...v)]}
-  const d=D.mat[c],n=PKS[pkKey(r.desc)||pkKey(d&&d[0])];return n?[n,n]:null}
+  if(c[0]!=='3'&&c[0]!=='1')return null;const d=D.mat[c],k=pkKey(r.desc)||pkKey(d&&d[0]);
+  if(c[0]==='1'){const v=Object.values(PKS1[k]||{});return v.length?[Math.min(...v),Math.max(...v),1]:null}
+  const n=PKS[k];return n?[n,n]:null}
 const pkUnit=r=>/ลวด/.test(r.desc||'')?'PC.':'เส้น';
 /** {t: "3 มัด + 8 เส้น", h: "มัดละ 64 เส้น"} · null = ไม่แสดง (ไม่มีในตาราง / จำนวนไม่ใช่เลขเต็ม) */
 function pkInfo(r){const p=pkOf(r),q=toNum(r.qty);if(!p||!(q>0)||Math.round(q)!==q)return null;const u=pkUnit(r);
-  if(p[0]!==p[1])return {t:`มัดละ ${fmtN(p[0])}–${fmtN(p[1])}`,h:'จำนวนต่อมัดขึ้นกับ Batch — ใส่ Batch แล้วระบบคำนวณมัดให้',v:1};
+  if(p[0]!==p[1])return {t:`มัดละ ${fmtN(p[0])}–${fmtN(p[1])}`,h:p[2]?'ท่อ Code 1 — จำนวนต่อมัดขึ้นกับ Mill':'จำนวนต่อมัดขึ้นกับ Batch — ใส่ Batch แล้วระบบคำนวณมัดให้',v:p[2]?'Mill':'Batch'};
   const n=p[0],b=Math.floor(q/n),e=q%n;return {t:b?`${fmtN(b)} มัด${e?` + ${fmtN(e)} ${u}`:''}`:'ไม่ถึง 1 มัด',h:`มัดละ ${fmtN(n)} ${u}`}}
 const pkTx=r=>{const i=pkInfo(r);return i&&!i.v?i.t:''};
-const pkTag=(r,full)=>{const i=pkInfo(r);return i?`<var class="pkb" title="${esc(i.h)}">${esc(i.t)}${i.v?(full?' แล้วแต่ Batch':''):full?` <i>(${esc(i.h)})</i>`:''}</var>`:''};
+const pkTag=(r,full)=>{const i=pkInfo(r);return i?`<var class="pkb" title="${esc(i.h)}">${esc(i.t)}${i.v?(full?' แล้วแต่ '+i.v:''):full?` <i>(${esc(i.h)})</i>`:''}</var>`:''};
 /** ตารางสั่งงาน: ข้างช่องจำนวน (อัปเดตตอนพิมพ์ผ่าน renderSum · มีแถวที่แสดงมัด = ตารางเปิดที่ว่างให้ .pk-on) */
 const pkCell=l=>{const i=pkInfo(l);return `<var class="pkb" data-pkb ${i?`title="${esc(i.h)}"`:'hidden'}>${i?esc(i.t):''}</var>`};
 function pkRefresh(){const tb=$('#itemsBody');if(!tb)return;const m=new Map(L.map(l=>[String(l.id),l]));let on=false;
@@ -10842,84 +10847,90 @@ const PK_G=[['s','ท่อเหลี่ยม','มม.'],['r','แป๊บ�
 const pkG=k=>k[0]==='O'?'o':k[0]==='C'?'c':(p=>p[0]===p[1])(k.slice(1).split('x'))?'s':'r';
 const pkVs=k=>k[0]==='O'?[k.slice(1).split(' ').reduce((a,x)=>{const f=x.split('/');return a+(f[1]?f[0]/f[1]:+x)},0)]:k.slice(1).split('x').map(Number);
 const pkSort=(a,b)=>{const x=pkVs(a),y=pkVs(b);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0);return 0};
-/** สินค้าที่มีในระบบแต่ยังไม่มีจำนวนต่อมัด → ขนาดท่อ / ตัวซี [คีย์, จำนวนรหัส] · เหล็กรูปพรรณ 2L04 ที่มี Batch [Material, Batch, Description] */
-function pkMissS(){const o={};Object.values(D.mat).forEach(m=>{if(/ใด\s*ๆ|วัตถุดิบ/.test(m[0]))return;const k=pkKey(m[0]);if(k&&!PKS[k])o[k]=(o[k]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1]||pkSort(a[0],b[0]))}
+/** สินค้าที่มีในระบบแต่ยังไม่มีจำนวนต่อมัด → ขนาดท่อ / ตัวซี ของ Code นั้น ('3' / '1') [คีย์, จำนวนรหัส] · เหล็กรูปพรรณ 2L04 ที่มี Batch [Material, Batch, Description] */
+function pkMissS(c){const o={},has=c==='1'?PKS1:PKS;Object.entries(D.mat).forEach(([id,m])=>{if(id[0]!==c||PKM[id]||/ใด\s*ๆ|วัตถุดิบ/.test(m[0]))return;const k=pkKey(m[0]);if(k&&!has[k])o[k]=(o[k]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1]||pkSort(a[0],b[0]))}
 function pkMissM(){const o=[];Object.entries(D.bat).forEach(([ks,bs])=>{const [c,s]=ks.split('|');if(s!=='2L04')return;const d=(D.mat[c]||[])[0]||'';if(/ใด\s*ๆ|ยกเลิก/.test(d))return;const m=PKM[c]||{};if(m[''])return;[...bs].forEach(b=>{if(!m[b])o.push([c,b,d])})});return o.sort((a,b)=>natCmp(a[0],b[0])||natCmp(a[1],b[1]))}
-function pkCard(){if(!ME||ME.role!=='ADMIN')return '';const old=PK_ST==='old',a=Object.keys(PKS).length,b=PKR.length-a,ms=pkMissS().length+pkMissM().length;
-  return `<div class="card cf-card" data-t="pack"><div class="cf-top"><span class="cf-ic">${ic('cf_mat')}</span><div class="cf-tt"><h3>Packing · จำนวนเส้นต่อมัด</h3><p>ท่อ / ตัวซี ตามขนาด (ยาว 6 เมตร) และเหล็กรูปพรรณ ตาม Material + Batch · แสดงจำนวนมัดใน Link-Order</p></div></div>
-    <div class="cf-meta"><b>${PKR.length}</b><span>แถว · ท่อ / ตัวซี ${a} ขนาด · เหล็กรูปพรรณ ${b} แถว</span></div>
+function pkCard(){if(!ME||ME.role!=='ADMIN')return '';const old=PK_ST==='old',a=Object.keys(PKS).length,a1=PKR.filter(r=>r[0]==='size1').length,b=PKR.length-a-a1,ms=pkMissS('3').length+pkMissS('1').length+pkMissM().length;
+  return `<div class="card cf-card" data-t="pack"><div class="cf-top"><span class="cf-ic">${ic('cf_mat')}</span><div class="cf-tt"><h3>Packing · จำนวนเส้นต่อมัด</h3><p>แยก Code 3 · Code 1 (หลาย Mill) · เหล็กรูปพรรณ ตาม Material + Batch · แสดงจำนวนมัดใน Link-Order</p></div></div>
+    <div class="cf-meta"><b>${PKR.length}</b><span>แถว · Code 3 ${a} ขนาด · Code 1 ท่อ / ตัวซี ${a1} แถว · เหล็กรูปพรรณ ${b} แถว</span></div>
     <div class="cf-last"><span class="hint">${old?'⚠ เซิร์ฟเวอร์ยังไม่รองรับ Packing — ต้องอัปเดตเซิร์ฟเวอร์ก่อน':ms?`มีสินค้าในระบบที่ยังไม่ได้ใส่จำนวนต่อมัด ${ms} รายการ`:'ใส่ครบทุกรายการที่มีในระบบ'}</span></div>
     <div class="cf-act"><button class="btn sm pri" data-cf="pk" ${old?'disabled':''}>${ic('cf_edit')}แก้ไข / เพิ่ม</button></div></div>`}
 /* ---- ฟอร์ม ADMIN: ทุกแถวเป็นช่องตัวเลข · ล้างช่อง = ลบแถวนั้น · แก้ค้างไว้ใน PKF.ed ข้ามแท็บ / ค้นหาได้ แล้วบันทึกครั้งเดียว ---- */
-let PKF=null;   // {t:'size'|'mat', q, miss, ed:Map(id → ข้อความ), ex:Map(id → [typ,k,batch,descr]) แถวที่เพิ่ม}
+let PKF=null;   // {t:'size' Code 3|'size1' Code 1 + Mill|'mat', q, miss, ed:Map(id → ข้อความ), ex:Map(id → [typ,k,batch,descr]) แถวที่เพิ่ม}
 const pkId=(t,k,b)=>t+'¦'+k+'¦'+(b||'');
 const pkInN=v=>{const s=String(v).trim().replace(/,/g,'');return /^\d{1,4}$/.test(s)&&+s>=1&&+s<=5000?+s:0};
 const pkCur=()=>new Map(PKR.map(([t,k,b,n])=>[pkId(t,k,b),+n]));
 async function pkOpen(){await pkLoad(true);if(PK_ST!=='ok')return toast('โหลดตาราง Packing ไม่สำเร็จ ลองใหม่อีกครั้ง','bad');
   if(PKF&&pkCh().length)toast('ยังมีการแก้ไขที่ค้างไว้ — ตรวจแล้วกด “บันทึก”');else PKF={t:'size',q:'',miss:false,ed:new Map(),ex:new Map()};
   openForm(`<h3>Packing · จำนวนเส้นต่อมัด</h3>
-    <div class="pkf-top"><div class="seg" id="pkfT"><button type="button" data-t="size">ท่อ / ตัวซี</button><button type="button" data-t="mat">เหล็กรูปพรรณ</button></div><button type="button" class="chip" id="pkfM"></button><button type="button" class="btn sm" id="pkfP">วางจาก Excel</button></div>
-    <div id="pkfX"></div><div class="pkf-b" id="pkfB"></div><p class="hint pkf-n" id="pkfC"></p>`,'บันทึก',b=>pkSave(b));
+    <div class="pkf-top"><div class="seg" id="pkfT"><button type="button" data-t="size"><b>Code 3</b><small>ท่อ / ตัวซี</small></button><button type="button" data-t="size1"><b>Code 1</b><small>ท่อ / ตัวซี</small></button><button type="button" data-t="mat"><b>Code 1</b><small>เหล็กรูปพรรณ</small></button></div><button type="button" class="chip" id="pkfM"></button><button type="button" class="btn sm" id="pkfP">วางจาก Excel</button></div>
+    <p class="hint pkf-h" id="pkfH"></p><div id="pkfX"></div><div class="pkf-b" id="pkfB"></div><p class="hint pkf-n" id="pkfC"></p>`,'บันทึก',b=>pkSave(b));
   $('#modal').classList.add('pkf');$('#fmX').onclick=async()=>{if(!pkCh().length||await uiConfirm('ทิ้งการแก้ไขที่ยังไม่บันทึก?','',{ok:'ทิ้งการแก้ไข',danger:true})){PKF=null;closeOverlays()}};
-  $('#pkfT').onclick=e=>{const b=e.target.closest('[data-t]');if(b&&b.dataset.t!==PKF.t){Object.assign(PKF,{t:b.dataset.t,q:'',miss:false});pkBar();pkList()}};
+  $('#pkfT').onclick=e=>{const b=e.target.closest('[data-t]');if(b&&b.dataset.t!==PKF.t){Object.assign(PKF,{t:b.dataset.t,q:'',miss:b.dataset.t==='size1'&&!Object.keys(PKS1).length&&!pkCh().some(c=>c[0]==='size1')});pkBar();pkList()}};
   $('#pkfM').onclick=()=>{PKF.miss=!PKF.miss;pkList()};$('#pkfP').onclick=()=>{const x=$('#pkfX');if(x.dataset.m==='p')pkBar();else pkPasteUI()};
+  $('#pkfB').addEventListener('click',e=>{const b=e.target.closest('[data-pkm]');if(!b)return;e.preventDefault();const k=b.dataset.pkm;if($('#pkfX').dataset.m==='p')pkBar();$('#pkfK').value=k[0];$('#pkfZ').value=k.slice(1).replace(/x/g,' x ');$('#pkfL').value='';$('#pkfX').scrollIntoView({block:'nearest'});$('#pkfL').focus()});
   $('#pkfB').addEventListener('input',e=>{const i=e.target.closest('[data-pk]');if(!i)return;PKF.ed.set(i.dataset.pk,i.value);pkMark(i);pkCnt()});
   pkBar();pkList()}
-/** แถบเพิ่มแถว: ท่อ / ตัวซี = ชนิด + ขนาด · เหล็กรูปพรรณ = Material + Batch */
-function pkBar(){const x=$('#pkfX'),s=PKF.t==='size';x.dataset.m='';
-  x.innerHTML=(s?'':`<input class="in pkf-q" id="pkfQ" placeholder="ค้นหา Material / ขนาด / Batch" value="${esc(PKF.q)}" aria-label="ค้นหา">`)+`<div class="pkf-add">${s?`<select class="in" id="pkfK" aria-label="ชนิด"><option value="R">ท่อเหลี่ยม / แป๊บแบน</option><option value="O">ท่อกลม (นิ้ว)</option><option value="C">ตัวซี</option></select><input class="in" id="pkfZ" placeholder="เช่น 60x30" aria-label="ขนาด">`:`<input class="in" id="pkfK" placeholder="Material" maxlength="40" aria-label="Material"><input class="in" id="pkfZ" placeholder="Batch (ไม่บังคับ)" title="ไม่ใส่ = ใช้กับทุก Batch ของ Material นี้" maxlength="40" aria-label="Batch">`}<input class="in r" id="pkfN" inputmode="numeric" maxlength="5" placeholder="เส้น/มัด" aria-label="เส้นต่อมัด"><button type="button" class="btn sm navy" id="pkfA">${ic('cf_plus')}เพิ่ม</button></div>`;
+const PK_H={size:'รหัสสินค้าขึ้นต้นด้วย <b>3</b> · ยาว 6 เมตร · ขนาดละ 1 ตัวเลข',size1:'รหัสสินค้าขึ้นต้นด้วย <b>1</b> · ยาว 6 เมตร · 1 ขนาดใส่ได้หลาย Mill (มัดไม่เท่ากัน = หน้าเว็บแสดงเป็นช่วง)',mat:'รหัสสินค้าขึ้นต้นด้วย <b>1</b> · แยกตาม Batch ซึ่งบอก Mill'};
+const pkMills=()=>[...new Set([...PKR.filter(r=>r[0]==='size1'&&r[2]).map(r=>r[2]),...[...PKF.ex.values()].filter(x=>x[0]==='size1'&&x[2]).map(x=>x[2])])].sort(natCmp);
+/** แถบเพิ่มแถว: ท่อ / ตัวซี = ชนิด + ขนาด (+ Mill สำหรับ Code 1) · เหล็กรูปพรรณ = Material + Batch */
+function pkBar(){const x=$('#pkfX'),s=PKF.t!=='mat',s1=PKF.t==='size1';x.dataset.m='';$('#pkfH').innerHTML=PK_H[PKF.t];$('#pkfH').hidden=$('#pkfB').hidden=false;
+  x.innerHTML=(s?'':`<input class="in pkf-q" id="pkfQ" placeholder="ค้นหา Material / ขนาด / Batch" value="${esc(PKF.q)}" aria-label="ค้นหา">`)+`<div class="pkf-add${s1?' m1':''}">${s?`<select class="in" id="pkfK" aria-label="ชนิด"><option value="R">ท่อเหลี่ยม / แป๊บแบน</option><option value="O">ท่อกลม (นิ้ว)</option><option value="C">ตัวซี</option></select><input class="in" id="pkfZ" placeholder="เช่น 60x30" aria-label="ขนาด">${s1?`<input class="in" id="pkfL" list="pkfLs" placeholder="Mill" title="ไม่ใส่ = ใช้กับทุก Mill ของขนาดนี้" maxlength="40" autocomplete="off" aria-label="Mill"><datalist id="pkfLs">${pkMills().map(m=>`<option value="${esc(m)}">`).join('')}</datalist>`:''}`:`<input class="in" id="pkfK" placeholder="Material" maxlength="40" aria-label="Material"><input class="in" id="pkfZ" placeholder="Batch (ไม่บังคับ)" title="ไม่ใส่ = ใช้กับทุก Batch ของ Material นี้" maxlength="40" aria-label="Batch">`}<input class="in r" id="pkfN" inputmode="numeric" maxlength="5" placeholder="เส้น/มัด" aria-label="เส้นต่อมัด"><button type="button" class="btn sm navy" id="pkfA">${ic('cf_plus')}เพิ่ม</button></div>`;
   if(s)$('#pkfK').onchange=()=>{$('#pkfZ').placeholder='เช่น '+{R:'60x30',O:'2 1/2',C:'150x75x20'}[$('#pkfK').value]};
   else $('#pkfQ').oninput=deb(()=>{if(!PKF||!$('#pkfQ'))return;PKF.q=$('#pkfQ').value;pkList()},150);
-  $('#pkfA').onclick=pkAdd;['pkfZ','pkfN'].forEach(id=>$('#'+id).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();pkAdd()}})}
+  $('#pkfA').onclick=pkAdd;['pkfZ','pkfL','pkfN'].forEach(id=>$('#'+id)&&($('#'+id).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();pkAdd()}}))}
 /** ขนาดที่พิมพ์ → คีย์ ('' = รูปแบบไม่ถูก) */
 function pkIn(t,z){const s=String(z).trim().replace(/["”″]/g,'').replace(/[×X*]/g,'x').replace(/\s*x\s*/g,'x').replace(/\s+/g,' ');
   if(t==='O')return /^(\d{1,2}|\d\/\d|\d{1,2} \d\/\d)$/.test(s)?'O'+s:'';const a=s.split('x');if(a.length!==(t==='C'?3:2)||a.some(x=>!/^\d{1,3}$/.test(x)||!+x))return '';
   const n=a.map(Number);return t==='C'?'C'+n.join('x'):`R${Math.max(...n)}x${Math.min(...n)}`}
 function pkPut(t,k,b,n,d){const id=pkId(t,k,b);if(!pkCur().has(id))PKF.ex.set(id,[t,k,b,d||(t==='mat'?(D.mat[k]||[])[0]||'':'')]);PKF.ed.set(id,String(n));return id}
-function pkAdd(){const s=PKF.t==='size',n=pkInN($('#pkfN').value),k=s?pkIn($('#pkfK').value,$('#pkfZ').value):$('#pkfK').value.trim().toUpperCase(),b=s?'':$('#pkfZ').value.trim().toUpperCase();
+const pkMl=v=>String(v||'').replace(/[¦\s]+/g,' ').trim().toUpperCase().slice(0,40);
+function pkAdd(){const s=PKF.t!=='mat',s1=PKF.t==='size1',n=pkInN($('#pkfN').value),k=s?pkIn($('#pkfK').value,$('#pkfZ').value):$('#pkfK').value.trim().toUpperCase(),b=s1?pkMl($('#pkfL').value):s?'':$('#pkfZ').value.trim().toUpperCase();
   if(s&&!k)return toast('ขนาดไม่ถูกต้อง — '+$('#pkfZ').placeholder,'bad');if(!s&&!/^[0-9A-Z][0-9A-Z._\/-]{2,39}$/.test(k))return toast('รหัส Material ไม่ถูกต้อง','bad');
   if(!n)return toast('จำนวนเส้นต่อมัดต้องเป็นตัวเลข 1–5000','bad');if(!s&&!D.mat[k])toast(`ไม่มี ${esc(k)} ในข้อมูลสินค้า — เพิ่มให้แล้ว ตรวจรหัสอีกครั้ง`);
-  const id=pkPut(PKF.t,k,b,n);PKF.miss=false;PKF.q='';if($('#pkfQ'))$('#pkfQ').value='';pkList();$('#pkfZ').value='';$('#pkfN').value='';if(!s)$('#pkfK').value='';
+  const id=pkPut(PKF.t,k,b,n);PKF.miss=false;PKF.q='';if($('#pkfQ'))$('#pkfQ').value='';pkList();$('#pkfN').value='';if(s1){$('#pkfL').value='';$('#pkfLs').innerHTML=pkMills().map(m=>`<option value="${esc(m)}">`).join('');$('#pkfL').focus()}else $('#pkfZ').value='';if(!s)$('#pkfK').value='';
   const i=$$('#pkfB [data-pk]').find(x=>x.dataset.pk===id);if(i)i.closest('.pkf-r').scrollIntoView({block:'center'})}
 function pkMark(i,cur){const v=(cur||pkCur()).get(i.dataset.pk)||0,s=i.value.trim();i.classList.toggle('err',s!==''&&!pkInN(s));i.closest('.pkf-r').classList.toggle('ch',s===''?!!v:pkInN(s)!==v)}
 /** รายการที่เปลี่ยนจริง [typ,k,batch,จำนวน|null ลบ|NaN ผิด,descr,id] */
 function pkCh(){if(!PKF)return [];const cur=pkCur(),o=[];PKF.ed.forEach((v,id)=>{const s=v.trim(),n=pkInN(s),c=cur.get(id)||0;if(s===''?!c:n===c)return;const [t,k,b]=id.split('¦');
   o.push([t,k,b,s===''?null:n||NaN,t==='mat'?(PKF.ex.get(id)||[])[3]||(D.mat[k]||[])[0]||'':'',id])});return o}
 function pkCnt(){const c=pkCh(),d=c.filter(x=>x[3]===null).length,n=c.length-d,ok=$('#fmOk');$('#pkfC').innerHTML=c.length?[n?`เพิ่ม / แก้ <b>${n}</b> แถว`:'',d?`<b class="bad-t">ลบ ${d} แถว</b>`:''].filter(Boolean).join(' · ')+' · ยังไม่บันทึก':'ล้างตัวเลขในช่อง = ลบแถวนั้น';ok.disabled=!c.length}
-function pkList(){const s=PKF.t==='size',cur=pkCur(),miss=s?pkMissS():pkMissM();
+function pkList(){const s=PKF.t!=='mat',s1=PKF.t==='size1',cur=pkCur(),miss=s?pkMissS(s1?'1':'3'):pkMissM();
   $$('#pkfT button').forEach(b=>b.classList.toggle('on',b.dataset.t===PKF.t));
-  const mb=$('#pkfM');mb.hidden=!miss.length;mb.classList.toggle('on',PKF.miss);mb.textContent=`ยังไม่ได้ใส่ ${miss.length}`;mb.title=s?'ขนาดที่มีสินค้าในระบบ แต่ยังไม่มีจำนวนต่อมัด':'เหล็กรูปพรรณที่มี Batch ใน Sloc 2L04 แต่ยังไม่มีจำนวนต่อมัด';
+  const mb=$('#pkfM');mb.hidden=!miss.length;mb.classList.toggle('on',PKF.miss);mb.textContent=`ยังไม่ได้ใส่ ${miss.length}`;mb.title=s?`ขนาดที่มีสินค้า Code ${s1?1:3} ในระบบ แต่ยังไม่มีจำนวนต่อมัด`:'เหล็กรูปพรรณที่มี Batch ใน Sloc 2L04 แต่ยังไม่มีจำนวนต่อมัด';
   const val=id=>PKF.ed.has(id)?PKF.ed.get(id):String(cur.get(id)||'');
   const inp=(id,lb)=>`<input class="in r" inputmode="numeric" maxlength="5" data-pk="${esc(id)}" value="${esc(val(id))}" aria-label="เส้นต่อมัด ${esc(lb)}">`;
-  const szR=(k,sub)=>`<label class="pkf-r"><span><b>${esc(pkLbl(k))}</b>${sub?`<small>${sub}</small>`:''}</span>${inp(pkId('size',k),pkLbl(k))}</label>`;
+  const szR=(k,sub,m)=>`<label class="pkf-r"><span><b>${esc(pkLbl(k))}</b>${sub?`<small>${sub}</small>`:''}</span>${s1?`<button type="button" class="pkf-ml" data-pkm="${esc(k)}" title="ใส่จำนวนต่อมัดของอีก Mill ในขนาดนี้">+ Mill</button>`:''}${inp(pkId(PKF.t,k,m),pkLbl(k)+(m?' '+m:''))}</label>`;
   const mtR=(k,b,d)=>`<label class="pkf-r m"><span><b>${esc(d||k)}</b><small><code>${esc(k)}</code> · ${b?`Batch ${esc(b)}`:'ทุก Batch'}</small></span>${inp(pkId('mat',k,b),k+' '+b)}</label>`;
   const sec=(t,u,h)=>h?`<section class="pkf-s"><h4>${t} <small>${u}</small></h4><div class="pkf-g">${h}</div></section>`:'';
   let h='';
-  if(s){const ks=[...new Set([...Object.keys(PKS),...[...PKF.ex.values()].filter(x=>x[0]==='size').map(x=>x[1])])];
+  if(s){const ks=[...new Map([...PKR,...PKF.ex.values()].filter(x=>x[0]===PKF.t).map(x=>[x[1]+'¦'+x[2],[x[1],x[2]]])).values()];
     h=PKF.miss?sec('มีสินค้าในระบบ แต่ยังไม่ได้ใส่',`${miss.length} ขนาด`,miss.map(([k,n])=>szR(k,`${PK_G.find(g=>g[0]===pkG(k))[1].split(' /')[0]} · ${n} รหัส`)).join(''))
-      :PK_G.map(([g,t,u])=>sec(t,u,ks.filter(k=>pkG(k)===g).sort(pkSort).map(k=>szR(k)).join(''))).join('')}
+      :PK_G.map(([g,t,u])=>sec(t,u,ks.filter(x=>pkG(x[0])===g).sort((a,b)=>pkSort(a[0],b[0])||natCmp(a[1],b[1])).map(x=>szR(x[0],s1?(x[1]?'Mill '+esc(x[1]):'ทุก Mill'):'',x[1])).join(''))).join('')}
   else{const seen=new Set(),rows=(PKF.miss?miss:[...PKR.filter(r=>r[0]==='mat').map(([,k,b,,d])=>[k,b,d||(D.mat[k]||[])[0]||'']),...[...PKF.ex.values()].filter(x=>x[0]==='mat').map(x=>x.slice(1))])
       .filter(r=>{const id=r[0]+'¦'+r[1];if(seen.has(id))return false;seen.add(id);return true}).sort((a,b)=>natCmp(a[0],b[0])||natCmp(a[1],b[1]));
     const q=PKF.q.trim().toLowerCase().replace(/\s*x\s*/g,'x').split(/\s+/).filter(Boolean),f=q.length?rows.filter(r=>{const t=r.join(' ').toLowerCase().replace(/\s*x\s*/g,'x');return q.every(w=>t.includes(w))}):rows,gs=new Map();
     f.forEach(r=>{const g=((r[2]||'').match(/^[^\d(]*/)[0].replace(/\s*(SS|SM|SD|SR)\s*$/i,'').trim())||'อื่น ๆ';(gs.get(g)||gs.set(g,[]).get(g)).push(r)});
     h=[...gs].map(([g,a])=>sec(esc(g),`${a.length} แถว`,a.map(r=>mtR(...r)).join(''))).join('')}
-  $('#pkfB').innerHTML=h||`<div class="empty">${PKF.q?'ไม่พบ “'+esc(PKF.q)+'”':'ยังไม่มีข้อมูล'}</div>`;$('#pkfB').scrollTop=0;$$('#pkfB [data-pk]').forEach(i=>pkMark(i,cur));pkCnt()}
-/** วางจาก Excel: ใช้ค่ากับช่องในฟอร์มก่อน (ยังไม่บันทึก) · เหล็กรูปพรรณ = Material | Description | Batch | จำนวน/Pack · ท่อ / ตัวซี = ขนาด | จำนวน */
-function pkPasteUI(){const x=$('#pkfX'),s=PKF.t==='size';x.dataset.m='p';
-  x.innerHTML=`<div class="pkf-pa"><textarea class="in" id="pkfTx" rows="4" placeholder="${s?'วาง 2 คอลัมน์: ขนาด (เช่น 60x30 · 2 1/2&quot; · 150x75x20) และจำนวนต่อมัด':'วางตาราง: Material · Description · Batch · จำนวน/Pack'}" aria-label="วางจาก Excel"></textarea><div class="pkf-pf"><button type="button" class="btn sm" id="pkfPx">ยกเลิก</button><button type="button" class="btn sm navy" id="pkfPg">ใช้ข้อมูลที่วาง</button></div></div>`;
+  $('#pkfB').innerHTML=h||`<div class="empty">${PKF.q?'ไม่พบ “'+esc(PKF.q)+'”':s1?'ยังไม่มีข้อมูล — ใส่ขนาด + Mill ที่ช่องด้านบน':'ยังไม่มีข้อมูล'}</div>`;$('#pkfB').scrollTop=0;$$('#pkfB [data-pk]').forEach(i=>pkMark(i,cur));pkCnt()}
+/** วางจาก Excel: ใช้ค่ากับช่องในฟอร์มก่อน (ยังไม่บันทึก) · เหล็กรูปพรรณ = Material | Description | Batch | จำนวน/Pack · ท่อ / ตัวซี Code 3 = ขนาด | จำนวน · Code 1 = ขนาด | Mill | จำนวน */
+const pkInZ=z=>{const y=z.replace(/^[^\d]*/,'').replace(/[×*]/g,'x').replace(/x\s*(6(\.0+)?\s*m|6000).*$/i,'').trim();return pkIn(/["”″\/]/.test(y)||/^\d{1,2}$/.test(y)?'O':(y.match(/x/gi)||[]).length>=2?'C':'R',y)};
+function pkPasteUI(){const x=$('#pkfX'),s=PKF.t!=='mat';x.dataset.m='p';$('#pkfH').hidden=$('#pkfB').hidden=true;
+  x.innerHTML=`<div class="pkf-pa"><textarea class="in" id="pkfTx" rows="7" placeholder="${PKF.t==='size1'?'วาง 3 คอลัมน์: ขนาด (เช่น 60x30 · 2 1/2&quot; · 150x75x20) · Mill · จำนวนต่อมัด':s?'วาง 2 คอลัมน์: ขนาด (เช่น 60x30 · 2 1/2&quot; · 150x75x20) และจำนวนต่อมัด':'วางตาราง: Material · Description · Batch · จำนวน/Pack'}" aria-label="วางจาก Excel"></textarea><div class="pkf-pf"><button type="button" class="btn sm" id="pkfPx">ยกเลิก</button><button type="button" class="btn sm navy" id="pkfPg">ใช้ข้อมูลที่วาง</button></div></div>`;
   $('#pkfPx').onclick=pkBar;$('#pkfPg').onclick=pkPaste;$('#pkfTx').focus()}
-function pkPaste(){const s=PKF.t==='size',bad=[];let n=0;
+function pkPaste(){const s=PKF.t!=='mat',s1=PKF.t==='size1',bad=[];let n=0;
   const cells=s=>{const o=[];s.replace(/\r\n?/g,'\n').split('\n').forEach(l=>{if(l.trim())o.push(l.split('\t').map(c=>{c=c.trim();if(/^".*"$/.test(c)&&c.length>1)c=c.slice(1,-1).replace(/""/g,'"');return c}))});return o};
   cells($('#pkfTx').value).forEach((c,i)=>{while(c.length&&!c[c.length-1])c.pop();const q=pkInN(c[c.length-1]||'');
     if(i===0&&!q&&!/\d/.test(c[c.length-1]||''))return;   // หัวตาราง
-    if(s){const z=c.slice(0,-1).filter(Boolean).pop()||'',t=/["”″\/]/.test(z)||/^\d{1,2}$/.test(z)?'O':(z.match(/x/gi)||[]).length>=2?'C':'R',k=pkIn(t,z.replace(/^[^\d]*/,'').replace(/x\s*6(\.0+)?\s*m.*$/i,''));if(!k||!q)return bad.push(c.join(' ').slice(0,40));pkPut('size',k,'',q);n++}
+    if(s1){const h=c.slice(0,-1),z=h.findIndex(v=>v&&pkInZ(v));if(z<0||!q)return bad.push(c.join(' ').slice(0,40));pkPut('size1',pkInZ(h[z]),pkMl(h.slice(z+1).filter(Boolean).pop()),q);n++}
+    else if(s){const k=pkInZ(c.slice(0,-1).filter(Boolean).pop()||'');if(!k||!q)return bad.push(c.join(' ').slice(0,40));pkPut('size',k,'',q);n++}
     else{const k=String(c[0]||'').toUpperCase(),b=c.length>=4?c[c.length-2].toUpperCase():c.length===3&&!/\s/.test(c[1])?c[1].toUpperCase():'';if(!q||c.length<2||!/^[0-9A-Z][0-9A-Z._\/-]{2,39}$/.test(k)||b.length>40)return bad.push(c.join(' ').slice(0,40));pkPut('mat',k,b,q,c.length>=4?c[1]:'');n++}});
   if(!n)return toast('ไม่พบข้อมูลที่ใช้ได้ — '+(s?'ต้องมีขนาดและจำนวนต่อมัด':'ต้องมี Material และจำนวนต่อมัด'),'bad');
   PKF.miss=false;PKF.q='';pkBar();pkList();const c=pkCh().length;toast(`อ่านได้ <b>${n}</b> แถว · ต่างจากเดิม ${c} แถว — กด “บันทึก” เพื่อใช้${bad.length?`<br>ข้าม ${bad.length} แถว: ${esc(bad.slice(0,3).join(' · '))}`:''}`,bad.length?'':'okk')}
 async function pkSave(b){const c=pkCh();if(!c.length)return;const x=c.find(r=>Number.isNaN(r[3]));
   if(x){if(PKF.t!==x[0]){PKF.t=x[0];pkBar()}PKF.miss=false;PKF.q='';if($('#pkfQ'))$('#pkfQ').value='';if(!pkCur().has(x[5]))PKF.ex.set(x[5],[x[0],x[1],x[2],x[4]]);pkList();const i=$$('#pkfB [data-pk]').find(e=>e.dataset.pk===x[5]);if(i){i.scrollIntoView({block:'center'});i.focus()}return toast('จำนวนเส้นต่อมัดต้องเป็นตัวเลข 1–5000','bad')}
   if($('#pkfN')&&$('#pkfN').value.trim())return toast('ยังไม่ได้กด “เพิ่ม” ในช่องด้านบน','bad');
-  const del=c.filter(r=>r[3]===null);if(del.length&&!await uiConfirm(`ลบ ${del.length} แถวจากตาราง Packing?`,`${esc(del.slice(0,5).map(r=>(r[0]==='size'?pkLbl(r[1]):r[1]+(r[2]?' / '+r[2]:''))).join(', '))}${del.length>5?' …':''} · รายการนี้จะไม่แสดงจำนวนมัด`,{ok:'บันทึกและลบ',danger:true}))return;
+  const del=c.filter(r=>r[3]===null);if(del.length&&!await uiConfirm(`ลบ ${del.length} แถวจากตาราง Packing?`,`${esc(del.slice(0,5).map(r=>((r[0]==='mat'?r[1]:pkLbl(r[1]))+(r[2]?' / '+r[2]:''))).join(', '))}${del.length>5?' …':''} · รายการนี้จะไม่แสดงจำนวนมัด`,{ok:'บันทึกและลบ',danger:true}))return;
   b.disabled=true;b.textContent='กำลังบันทึก…';
   try{let j;for(let i=0;i<c.length;i+=1000)j=await api1('packSet',{set:c.slice(i,i+1000).map(r=>r.slice(0,5))},null,GATE_URL);pkTake(j);PKF=null;closeOverlays();pkRefresh();if(curView==='cf')renderCfg();toast(`บันทึก Packing แล้ว <b>${c.length}</b> แถว`,'okk')}
   catch(e){b.disabled=false;b.textContent='บันทึก';if(e.code!=='AUTH')toast(esc(e.message),'bad')}}
