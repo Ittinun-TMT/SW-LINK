@@ -4446,7 +4446,7 @@ html{--u:calc(1px*var(--fz,1))}.gridwrap{container:grw/inline-size;font-size:cal
  .items tr.it.spl>td:is(:nth-child(3),:nth-child(4),:nth-child(6)){display:none}.items tr.it.spl>td:is(:nth-child(5),:nth-child(7)){grid-row:1/-1}.items tr.it.spl>td:nth-child(2){grid-area:1/2/-1/4;padding-top:6px}
  .slc.sug:not(.bat){flex-wrap:wrap}}
 .slc.bat.sug .slk{white-space:normal}.slc.bat.sug .slk b{overflow:visible;text-overflow:clip;overflow-wrap:anywhere;text-align:left}.items td:nth-child(10) input[data-f=grade]:not(:focus){border-color:var(--line);background:#fff}
-@container grw (max-width:100em){table.items{--igc:38px calc(98*var(--u)) calc(44*var(--u)) minmax(calc(160*var(--u)),1fr) calc(66*var(--u)) minmax(calc(132*var(--u)),calc(160*var(--u))) calc(90*var(--u)) calc(64*var(--u)) minmax(calc(172*var(--u)),calc(220*var(--u))) 44px 32px}}
+@container grw (max-width:100em){table.items{--igc:38px calc(96*var(--u)) calc(42*var(--u)) minmax(calc(156*var(--u)),1fr) calc(66*var(--u)) minmax(calc(152*var(--u)),calc(160*var(--u))) calc(86*var(--u)) calc(64*var(--u)) minmax(calc(172*var(--u)),calc(220*var(--u))) 44px 32px}}
 /* กรอบ ≤ 939 (แท็บเล็ต / จอ 1024 / มือถือ): ช่องที่ SV กรอกลงมาอยู่ใต้ข้อมูล SAP มีชื่อช่องกำกับ → ไม่ต้องเลื่อนข้างเลย */
 @container grw (max-width:93.9em){
  table.items{--igc:38px repeat(20,minmax(0,1fr));min-width:0}
@@ -4623,6 +4623,47 @@ body.phone .imp-card .card-b{display:flex;flex-direction:column}body.phone .imh{
 .dup-bar .dpx-p .db-t{color:var(--n8)}.dup-bar .dpx-p .db-t span{color:var(--muted)}.dup-bar .dpx-p .db-i{border-color:var(--line);box-shadow:none}
 .dpx-k{font-size:calc(11.5px*var(--fz,1));font-weight:600;line-height:1;padding:5px 9px;border-radius:999px;background:var(--sx-done1);color:var(--sx-done);white-space:nowrap}
 .dup-bar.dpx-info{background:linear-gradient(135deg,#F6F9FE,#EEF3FB);border-color:#D3DFEF}
+
+/* ---- Packing: จำนวนมัด ข้างช่องจำนวน · ตัวเล็ก 1 บรรทัด (23 ธ.ค. 2569) ---- */
+.pkb{font-style:normal;font-size:calc(11.5px*var(--fz,1));font-weight:400;line-height:1.45;color:var(--n6);white-space:nowrap}.pkb[hidden]{display:none}.pkb i{font-style:normal;color:var(--muted)}
+.dc-q>.pkb,.dh-st>.pkb{font-size:calc(12.5px*var(--fz,1))}
+.wd-mat>.pkb{font-size:calc(13px*var(--fz,1))}
+.pd-mat+.pkb{display:block;text-align:right;font-size:calc(13px*var(--fz,1));margin-top:4px}
+.dh-st>.pkb{margin-top:2px;white-space:normal}.dh-st>.pkb i{white-space:nowrap}
+.cfs-g .cf-l .m .mt>.pkb{margin-left:auto}.cfs-g .cf-l .m .mt>.pkb+.q{margin-left:0}.cfs-g .cf-l .m .mt{flex-wrap:wrap}
+.wdc-g dd>.pkb{margin-left:6px}
+/* ตารางสั่งงาน: ค่าเริ่ม = ใต้ช่อง (ยื่นไปทางซ้าย) · กรอบกว้างพอ = อยู่ขวาของช่องจำนวน */
+.pkq>.pkb{font-size:calc(11px*var(--fz,1));padding:0 5px}
+@container grw ((min-width:101.9em) or ((min-width:56.1em) and (max-width:93.9em))){
+ table.items.pk-on .pkq{display:grid;grid-template-columns:calc(60*var(--u)) calc(82*var(--u));align-items:center;justify-content:end;width:auto;min-width:0;gap:2px 4px}
+ table.items.pk-on .pkq>.pkb{grid-area:1/2;padding:0}table.items.pk-on .pkq>.spl-s{grid-area:2/1/3/3;justify-self:start}}
+@container grw (min-width:101.9em) and (max-width:156.9em){
+ table.items.pk-on{--igc:42px calc(95*var(--u)) calc(40*var(--u)) minmax(calc(156*var(--u)),1fr) calc(154*var(--u)) minmax(calc(152*var(--u)),calc(172*var(--u))) calc(84*var(--u)) calc(58*var(--u)) minmax(calc(163*var(--u)),calc(244*var(--u))) 42px 32px}
+ table.items.pk-on th:nth-child(7){text-align:left}}
+@container grw (min-width:56.1em) and (max-width:93.9em){
+ table.items.pk-on th:nth-child(5){grid-column:span 8}table.items.pk-on th:nth-child(7){grid-column:span 6;text-align:left}
+ table.items.pk-on tr.it>td:nth-child(5),table.items.pk-on tr.it.spl>td:nth-child(5){grid-area:1/8/2/span 8}table.items.pk-on tr.it>td:nth-child(7),table.items.pk-on tr.it.spl>td:nth-child(7){grid-area:1/16/2/span 6}}
+@container grw (min-width:157em) and (max-width:176em){table.items.pk-on th:nth-child(4){min-width:calc(148*var(--u))!important}table.items.pk-on .lcu textarea{min-width:118px}table.items.pk-on th:nth-child(6){min-width:calc(214*var(--u))!important}table.items.pk-on textarea[data-f=desc]{min-width:200px}table.items.pk-on th:nth-child(8){min-width:calc(170*var(--u))!important}table.items.pk-on th:nth-child(11){min-width:calc(214*var(--u))!important}}
+/* ปุ่มเลือก Batch: ช่องแคบ = ปุ่มละบรรทัด รหัสไม่ถูกหักกลาง (เดิม 01400/2) */
+@container grw (min-width:94em) and (max-width:118em){.items .slc.bat.sug{display:flex;flex-wrap:wrap}.items .slc.bat.sug .slk{flex:1 1 auto;width:auto;max-width:100%}.items .slc.bat.sug .bat-add{flex:1 1 auto}}
+/* ฟอร์ม ADMIN */
+.modal.pkf{width:min(920px,calc(100vw - 32px))}
+.pkf-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0}.pkf-top .seg{flex-wrap:nowrap}.pkf-top .seg button{min-height:34px;padding:6px 14px}.pkf-top #pkfP{margin-left:auto}.pkf-top :is(.chip,.btn){min-height:36px}.pkf-top .chip[hidden]{display:none}
+.pkf-q{margin-bottom:8px;width:100%}
+.pkf-add{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,.7fr) auto;gap:8px;align-items:center;padding:10px;border-radius:14px;background:var(--n05)}.pkf-add .btn{min-height:40px;white-space:nowrap}
+.pkf-pa textarea{width:100%;resize:vertical}.pkf-pf{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.pkf-pf .btn{min-height:36px}
+.pkf-b{height:min(46vh,460px);overflow:auto;margin-top:12px;padding:0 6px 4px 2px}
+.pkf-s{margin:0 0 18px}.pkf-s h4{margin:0 0 8px;font-size:calc(14px*var(--fz,1));font-weight:600;color:var(--n8)}.pkf-s h4 small{font-weight:400;font-size:calc(12px*var(--fz,1));color:var(--muted);margin-left:4px}
+.pkf-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(186*var(--u)),1fr));gap:8px 18px}.pkf-g:has(.m){grid-template-columns:repeat(auto-fill,minmax(calc(330*var(--u)),1fr))}
+.pkf-r{display:flex;align-items:center;gap:10px;min-width:0}.pkf-r>span{flex:1;min-width:0;overflow-wrap:anywhere}.pkf-r b{display:block;font-size:calc(14px*var(--fz,1));font-weight:500;color:var(--n8);line-height:1.35}.pkf-r.m b{font-size:calc(13px*var(--fz,1));font-weight:400}.pkf-r small{display:block;margin-top:3px;font-size:calc(11.5px*var(--fz,1));color:var(--muted)}.pkf-r code{font-size:calc(11.5px*var(--fz,1))}
+.pkf-r .in{width:calc(70*var(--u));flex:none;text-align:right}.pkf-r.ch .in{border-color:var(--sx-att2);background:var(--sx-att1)}.pkf-r .in.err{border-color:var(--bad);background:var(--sx-stop1)}
+.pkf-n{margin:8px 2px 0}
+/* คอม / แท็บเล็ต: เลื่อนเฉพาะรายการ ปุ่มบันทึกอยู่ในจอเสมอ */
+@media(min-width:601px) and (min-height:481px){body:not(.phone) .modal.pkf{display:flex;flex-direction:column;overflow:hidden}body:not(.phone) .pkf>*{flex:none}body:not(.phone) .pkf>.pkf-b{flex:1 1 460px;height:auto;min-height:0}}
+.pkf-add .btn{justify-content:center}
+@media(max-width:600px){.pkf-add>.btn{grid-column:1/-1}.pkf-add{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.pkf-add>:first-child{grid-column:1/-1}.pkf-top .seg{flex:1 1 100%}.pkf-g:has(.m){grid-template-columns:minmax(0,1fr)}}
+body.phone .pkf-add>.btn{grid-column:1/-1}body.phone .pkf-add{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}body.phone .pkf-add>:first-child{grid-column:1/-1}body.phone .pkf-top .seg{flex:1 1 100%}body.phone .pkf-g:has(.m){grid-template-columns:minmax(0,1fr)}
+@media(max-height:480px){.pkf-b{height:auto;overflow:visible}}
 
 </style>
 </head>
@@ -7962,13 +8003,14 @@ function splAdd(l,kind){const m=splMain(l);if(!m.sg&&!(toNum(m.qty)>0)){toast('�
   if(splSub(l)&&SPL_RO.includes(k)){const g=splG(l),v=k==='cust'?custOf(l).name:l[k];
     if(k==='so')return `<div class="spl-tag" title="แบ่งจากรายการ ${esc(soOf(l))} / ${esc(l.item)} — ข้อมูลเดียวกับแถวแรก">↳ แบ่ง ${g.indexOf(l)+1}/${g.length}</div>`;
     return `<div class="spl-mu" title="เหมือนแถวแรก (แก้ที่แถวแรก)">${esc(v||'')}</div>`}
-  if(k==='qty'&&l.sg){const er=lineErrs(l).includes('qty'),g=splG(l);return `<div class="spl-q"><input data-f="qty" inputmode="decimal" style="text-align:right" class="${er?'err':''}" value="${esc(l.qty)}">${g[g.length-1]===l?splSumHTML(l):''}</div>`}
+  if(k==='qty'&&l.sg){const er=lineErrs(l).includes('qty'),g=splG(l);return `<div class="spl-q pkq"><input data-f="qty" inputmode="decimal" style="text-align:right" class="${er?'err':''}" value="${esc(l.qty)}">${pkCell(l)}${g[g.length-1]===l?splSumHTML(l):''}</div>`}
   const h=_c(l,k);
+  if(k==='qty')return `<div class="spl-q pkq">${h}${pkCell(l)}</div>`;
   if(k==='sloc')return `<div class="spl-w" data-slc>${h}${l.sloc?`<button type="button" class="spl-add" data-spla="sloc" title="Sloc นี้ของไม่พอ — แบ่งจำนวนไปอีก Sloc (แต่ละ Sloc ได้เลขเอกสารแยก)">＋ เพิ่ม Sloc</button>`:''}</div>`;
   if(k==='batch')return `<div class="spl-w" data-bat>${h}${String(l.batch||'').trim()?`<button type="button" class="spl-add" data-spla="batch" title="ใช้หลาย Batch — แบ่งจำนวนไปอีก Batch ใน Sloc ${esc(l.sloc||'')}">＋ เพิ่ม Batch</button>`:''}</div>`;
   return h}}
 {const _ri=renderItems;renderItems=function(){splSync();return _ri.apply(this,arguments)}}
-{const _rs=renderSum;renderSum=function(){const x=_rs.apply(this,arguments);splRefresh();return x}}
+{const _rs=renderSum;renderSum=function(){const x=_rs.apply(this,arguments);splRefresh();pkRefresh();return x}}
 tbody.addEventListener('click',e=>{const b=e.target.closest('[data-spla]');if(!b)return;const tr=b.closest('tr'),l=tr&&L.find(x=>x.id==tr.dataset.id);if(l)splAdd(l,b.dataset.spla)});
 tbody.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.f,tr=e.target.closest('tr'),l=tr&&L.find(x=>x.id==tr.dataset.id);
   if(l&&l.sg&&!splSub(l)&&/^(so|item|custName|material|desc|itemCat|grade)$/.test(k||''))setTimeout(()=>{splSync();renderItems()},0)});
@@ -8146,7 +8188,7 @@ function confirmSubmit(){return new Promise(ok=>{const MC_=multiCust();const n=L
      <div class="cf-n">ผู้จัดทำ <b>${esc(ME.creator||ME.nickname)}</b> · ${esc(ME.dep||'')} · มี Remark ${nr}/${n} รายการ</div>
     </div>
     <div class="cfs-r"><div class="cfs-rh">รายการที่จะส่ง <b>${n}</b></div>
-     <div class="cf-l ${n>9?'two three':n>6?'two':''}">${L.map((l,i)=>`<div><i>${i+1}</i><div class="m"><div class="mt"><code>${esc(l.material)}</code><b class="q">${fmtN(l.qty)}</b></div><div class="d">${esc(l.desc||'')}</div><small>${MC_?`<b class="cf-lc">${esc(custOf(l).name)}${shipOf(l)!==(H.shipDate||'')?` · 📅 ${fmtD(shipOf(l))}`:''}</b> · `:''}${soK(soOf(l))} ${esc(soOf(l))}/${esc(l.item)} · ${esc(l.sloc)}${l.batch?' · Batch '+esc(l.batch):''}${l.sg?` · <em class="spl">แบ่ง ${splG(l).indexOf(l)+1}/${splG(l).length}</em>`:''} · ${esc(l.itemCat||'ไม่มี Item Cat.')}${l.qa?' · <em class="qa">QA</em>':''}${finalRemark(l)?` · <span class="rm" title="${esc(finalRemark(l))}">💬 ${esc(finalRemark(l))}</span>`:''}</small></div></div>`).join('')}</div>
+     <div class="cf-l ${n>9?'two three':n>6?'two':''}">${L.map((l,i)=>`<div><i>${i+1}</i><div class="m"><div class="mt"><code>${esc(l.material)}</code>${pkTag(l)}<b class="q">${fmtN(l.qty)}</b></div><div class="d">${esc(l.desc||'')}</div><small>${MC_?`<b class="cf-lc">${esc(custOf(l).name)}${shipOf(l)!==(H.shipDate||'')?` · 📅 ${fmtD(shipOf(l))}`:''}</b> · `:''}${soK(soOf(l))} ${esc(soOf(l))}/${esc(l.item)} · ${esc(l.sloc)}${l.batch?' · Batch '+esc(l.batch):''}${l.sg?` · <em class="spl">แบ่ง ${splG(l).indexOf(l)+1}/${splG(l).length}</em>`:''} · ${esc(l.itemCat||'ไม่มี Item Cat.')}${l.qa?' · <em class="qa">QA</em>':''}${finalRemark(l)?` · <span class="rm" title="${esc(finalRemark(l))}">💬 ${esc(finalRemark(l))}</span>`:''}</small></div></div>`).join('')}</div>
     </div>
    </div>
    <div class="cf-f"><button type="button" class="cfx-hint" id="cfHint" hidden>⚠ ติ๊ก “วันที่นี้ถูกต้อง ส่งได้” ก่อน ถึงจะส่งได้</button><button class="btn ghost" id="cfNo">← กลับไปแก้ไข</button><button class="btn pri lg" id="cfOk">ยืนยันส่ง ${n} รายการ</button></div>`;
@@ -8757,7 +8799,7 @@ function docCard(r,i,ani){const st=r.status,sel=WSEL.has(r.docNo),w=st==='รอ
    <div class="dc-h">${w&&canWH()?`<label class="ck dc-ck" title="เลือก"><input type="checkbox" data-sel ${sel?'checked':''}><i></i></label>`:''}<span class="dc-no">${esc(r.docNo)}</span>${stTag(st)}${qaResTag(r)}<span class="sp"></span>${OPEN.includes(st)?dueTag(r):`<span class="dc-t">${(a=>a.startsWith(todayISO())?fmtDT(a).slice(9):fmtDT(a))(np?r.qaTime||'':whClosedAt(r))}</span>`}</div>
    <div class="dc-so">${soK(r.so)} <b>${esc(r.so)}</b> / ${esc(r.item||'-')} · <span>${esc(r.custName)}</span></div>
    <div class="dc-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div>
-   <div class="dc-q"><b>${fmtN(r.qty)}</b><small>PC.</small>${r.whQty!==''&&r.whQty!=null&&String(r.whQty)!==String(r.qty)?`<em class="wq">จ่ายจริง ${fmtN(r.whQty)}</em>`:''}${facTag(r)}${gateTag(r)}<span class="sl">${esc(r.sloc||'-')}</span>${r.itemCat?`<span class="ic">${esc(r.itemCat)}</span>`:''}${r.grade?`<span class="ic">${esc(r.grade)}</span>`:''}</div>
+   <div class="dc-q"><b>${fmtN(r.qty)}</b><small>PC.</small>${pkTag(r)}${r.whQty!==''&&r.whQty!=null&&String(r.whQty)!==String(r.qty)?`<em class="wq">จ่ายจริง ${fmtN(r.whQty)}</em>`:''}${facTag(r)}${gateTag(r)}<span class="sl">${esc(r.sloc||'-')}</span>${r.itemCat?`<span class="ic">${esc(r.itemCat)}</span>`:''}${r.grade?`<span class="ic">${esc(r.grade)}</span>`:''}</div>
    ${WH_CX.includes(st)?`<div class="dc-cx">⛔ ${st==='SV Cancel'?'SV ยกเลิก':'WH ยกเลิก'}${r.cancelBy?' โดย '+esc(r.cancelBy):''}${r.cancelReason?' · '+esc(r.cancelReason):''}</div>`:st==='No stock'&&r.whRemark?`<div class="dc-cx ns">⚠️ No stock · ${esc(r.whRemark)}</div>`:''}
    ${r.remark?`<div class="dc-rm" title="${esc(r.remark)}">💬 ${esc(r.remark)}</div>`:''}${r.qaAck||r.whCf?qaAckBox(r,'dc-qak'):np?`<div class="dc-qx"><b>${r.svCf?'⏳ QA ไม่ผ่าน · SV ยืนยันส่ง — รอ QA รับทราบ':'⛔ QA ไม่ผ่าน'}${canWhCf(r)?' · ลูกค้ายังต้องการ → กด <span class="fmw-no">✅ ยืนยันจัดเตรียม</span>':''}</b>${r.qaRemark?`<span>${esc(r.qaRemark)}</span>`:''}</div>`:qp?`<div class="dc-qok"><b>✅ QA ผ่าน · จัดเตรียมได้</b>${r.qaRemark?`<span>${esc(r.qaRemark)}</span>`:''}</div>`:r.qaRemark?`<div class="dc-qa">QA: ${esc(r.qaRemark)}</div>`:''}
    <div class="dc-f">${np?`<span class="pp">🔍 ตรวจโดย ${esc(r.qaBy||'-')}</span>`:qw?'<span class="pp qwait">🔍 รอ QA คัดสภาพ · เตรียมของให้ QA ตรวจ</span>':r.startTime||r.whPrep?`<span class="pp">${r.startTime?`👷 ${esc(r.prepBy||'-')} · 🔍 ${esc(r.checkBy||'-')}`:`📌 ${esc(r.prepBy)}`}</span>`:'<span class="pp mut">ยังไม่เริ่ม</span>'}
@@ -8865,7 +8907,7 @@ function renderDoc(keep){$('#modal').classList.remove('st2m');const doc=WDOC,r=r
      <div class="wd-nav"><button type="button" data-nav="-1" ${i>0?'':'disabled'} title="เอกสารก่อนหน้า">‹</button><small>${i>=0?`${i+1}/${WLIST.length}`:''}</small><button type="button" data-nav="1" ${i>=0&&i<WLIST.length-1?'':'disabled'} title="เอกสารถัดไป">›</button></div>
      <button class="whm-x" data-a="close" title="ปิด (Esc)">✕</button></div>
    <div class="whm-b">
-    <div class="wd-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span><b>${fmtN(r.qty)}<small> PC.</small></b></div>
+    <div class="wd-mat"><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span><b>${fmtN(r.qty)}<small> PC.</small></b>${pkTag(r,1)}</div>
     ${r.remark?`<div class="req"><small>ความต้องการลูกค้า (Remark SV)</small>${esc(r.remark)}</div>`:''}${r.qaAck||r.whCf?qaAckBox(r,'wd-qak'):''}
     <div class="whm-info wd-info">
       <div><small>Sloc · โรงงาน</small><b>${esc(r.sloc||'-')} · ${esc(facOf(r)||'ไม่ระบุ')}</b><span>${esc(divOf(r)||'')}</span></div>
@@ -8916,7 +8958,7 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
     <div class="pd-hero ${qw?'st-q':w?'st-w':p?'st-p':st==='Complete'?'st-c':'st-x'}">
       <div class="pd-r1">${stTag(st)}${qaResTag(r)}${gateTag(r)}${OPEN.includes(st)?dueTag(r):`<span class="pd-tm">${fmtDT(np?r.qaTime:r.whTime)}</span>`}</div>
       <div class="pd-so">${soK(r.so)} <b>${esc(r.so)}</b> · Item <b>${esc(r.item||'-')}</b></div><div class="pd-cu">${esc(r.custName)}</div>
-      <div class="pd-mat"><div><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div><div class="pd-q"><b>${fmtN(r.qty)}</b><small>PC.</small></div></div>
+      <div class="pd-mat"><div><code>${esc(r.material)}</code><span>${esc(r.desc||'')}</span></div><div class="pd-q"><b>${fmtN(r.qty)}</b><small>PC.</small></div></div>${pkTag(r,1)}
     </div>
     ${r.remark?`<div class="pd-rm"><small>💬 ความต้องการลูกค้า</small>${esc(r.remark)}</div>`:''}${r.qaAck||r.whCf?qaAckBox(r,'pd-qak'):''}
     <div class="pd-chips"><div><small>Sloc · โรงงาน</small><b>${esc(r.sloc||'-')} · ${esc(facOf(r)||'-')}</b></div><div><small>Item Cat. · เกรด</small><b>${esc(r.itemCat||'-')} · ${esc(r.grade||'-')}</b></div>
@@ -9006,7 +9048,7 @@ function whEndConfirm(doc,kind,reason){const K=WH_END[kind],r=rec(doc),q=wdF(doc
       <p class="wdc-s"><b>#${esc(doc)}</b> · ${esc(r.custName||'')}</p>
       <div class="wdc-m">${esc(r.material||'')}${r.desc?` · ${esc(r.desc)}`:''}</div>
       <dl class="wdc-g">
-        <div><dt>จำนวน</dt><dd><b>${fmtN(r.qty)}</b> PC.</dd></div>
+        <div><dt>จำนวน</dt><dd><b>${fmtN(r.qty)}</b> PC.${pkTag(r)}</dd></div>
         <div><dt>สถานะหลังยืนยัน</dt><dd>${stTag(K.st)}</dd></div>
         ${wk?`<div><dt>Coil / Heat No.</dt><dd>${v(wdF(doc,'whHeat'))}</dd></div>
         <div><dt>ตำแหน่งกอง</dt><dd>${v(wdF(doc,'whLoc'))}</dd></div>`:''}
@@ -10181,7 +10223,7 @@ function openMe(){const t=todayISO(),mine=R.filter(r=>(r.whPrep===ME.emp||r.whCh
     if(m==='lite')return liteSet(!LITE);if(m==='hub')return showHub();if(m==='tour'){closeOverlays();return setTimeout(()=>startTour(true),350)}if(m==='ui')return switchUI();if(m==='gate'){if(curView!=='wh')go('wh');return setTimeout(()=>openGatePick(false),300)}if(m==='refresh')refresh(false);if(m==='tk')go('tk');if(m==='out')$('#btnOut').click()}}
 /** ใบจัดเตรียม (พิมพ์ A4 แนวนอน) */
 function printPick(g){if(!g||!g.length)return;const r=g[0],rs=[...new Set(g.map(x=>x.remark).filter(Boolean))],ac=g.filter(x=>x.status!=='รอเตรียม'),pp=uniq(ac.map(x=>x.prepBy)),cc=uniq(ac.map(x=>x.checkBy));
-  const rows=g.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.docNo)}</td><td>${esc(x.item)}</td><td>${esc(x.material)}</td><td>${esc(x.desc)}</td><td class="r"><b>${fmtN(x.qty)}</b></td><td>${esc(x.grade)}</td><td>${esc(x.batch)}</td><td>${esc(x.sloc)}${gateKey(x)?'<br><small>'+esc(gateOf(x)[1]?gateOf(x)[1]+' · '+gateOf(x)[0]:'Gate '+gateOf(x)[0])+'</small>':''}</td><td>${esc(x.itemCat)}</td><td>${esc(x.qaRemark)}</td><td>${rs.length>1?esc(x.remark):''}</td><td>${esc(x.whHeat||'')}${x.whLoc?'<br><small>'+esc(x.whLoc)+'</small>':''}</td><td class="r">${x.whQty!==''&&x.whQty!=null?fmtN(x.whQty):''}</td></tr>`).join('');
+  const rows=g.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.docNo)}</td><td>${esc(x.item)}</td><td>${esc(x.material)}</td><td>${esc(x.desc)}</td><td class="r"><b>${fmtN(x.qty)}</b>${pkTx(x)?`<br><small style="white-space:nowrap">${pkTx(x)}</small>`:''}</td><td>${esc(x.grade)}</td><td>${esc(x.batch)}</td><td>${esc(x.sloc)}${gateKey(x)?'<br><small>'+esc(gateOf(x)[1]?gateOf(x)[1]+' · '+gateOf(x)[0]:'Gate '+gateOf(x)[0])+'</small>':''}</td><td>${esc(x.itemCat)}</td><td>${esc(x.qaRemark)}</td><td>${rs.length>1?esc(x.remark):''}</td><td>${esc(x.whHeat||'')}${x.whLoc?'<br><small>'+esc(x.whLoc)+'</small>':''}</td><td class="r">${x.whQty!==''&&x.whQty!=null?fmtN(x.whQty):''}</td></tr>`).join('');
   const html=`<!doctype html><html><head><meta charset="utf-8"><title>ใบจัดเตรียม ${soK(r.so)} ${esc(r.so)}</title><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet"><style>@page{size:A4 landscape;margin:10mm}body{font-family:Kanit,Tahoma,sans-serif;font-size:11px;color:#111;margin:0}
    h1{font-size:18px;margin:0;color:#0F2A4A}.hd{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid #F37021;padding-bottom:8px}.big{font-size:15px}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #9aa7b8;padding:5px 6px;vertical-align:top}th{background:#EEF3FA;font-weight:500;text-align:left}.r{text-align:right}
    .box{border:1px solid #F3B38A;background:#FFF6EE;padding:6px 10px;margin-top:8px;white-space:pre-line}.sig{display:flex;gap:40px;margin-top:34px}.sig div{flex:1;border-top:1px solid #333;padding-top:4px;text-align:center}</style></head><body>
@@ -10220,7 +10262,7 @@ function plbClick(e){const P=PLB,b=e.target.closest('[data-plbn],[data-plbcp],[d
   else if(b.dataset.plbst)P.st=+b.dataset.plbst;else if(b.hasAttribute('data-plball')){if(P.on.size===P.rs.length)P.on.clear();else P.rs.forEach(r=>P.on.add(r.docNo))}
   renderPlb()}
 function plbChk(e){const d=e.target.dataset.plbd;if(d==null)return;e.target.checked?PLB.on.add(d):PLB.on.delete(d);renderPlb()}
-function plbCard(r){const g=gateOf(r),gt=g?(g[1]?g[1]+' · ':'')+'Gate '+g[0]:'',ex=[r.grade&&'เกรด '+r.grade,r.batch&&'Batch '+r.batch,r.whHeat&&'Heat '+r.whHeat].filter(Boolean);
+function plbCard(r){const g=gateOf(r),gt=g?(g[1]?g[1]+' · ':'')+'Gate '+g[0]:'',ex=[pkTx(r),r.grade&&'เกรด '+r.grade,r.batch&&'Batch '+r.batch,r.whHeat&&'Heat '+r.whHeat].filter(Boolean);
   return `<div class="lb"><div class="t"><span>#${esc(r.docNo)}</span><span>${r.shipDate?'ขึ้นของ <b>'+fmtD(r.shipDate)+'</b>':''}</span></div>
   <div class="cu">${esc(r.custName||'-')}</div><div class="so">${soK(r.so)} <b>${esc(r.so||'-')}</b> · Item <b>${esc(r.item||'-')}</b></div>
   <div class="m">${esc(r.material||'')}</div>${r.desc?`<div class="d">${esc(r.desc)}</div>`:''}
@@ -10469,7 +10511,7 @@ function openDetail(doc){const r=rec(doc);if(!r)return;DRDOC=doc;
    <section class="dr-hero">
      <div class="dh-mat"><small>Material</small><code>${esc(r.material||'-')}</code><p>${esc(r.desc||'')}</p>
        <div class="dh-tags">${[r.sloc?`Sloc ${esc(r.sloc)}${fac?' · '+esc(fac):''}`:'',has(r.itemCat)?esc(r.itemCat):'',has(r.grade)?'เกรด '+esc(r.grade):'',has(r.batch)?'Batch '+esc(r.batch):''].filter(Boolean).map(t=>`<span>${t}</span>`).join('')}</div></div>
-     <div class="dh-st"><small>จำนวน</small><b>${fmtN(r.qty)}<em>PC.</em></b>${paid?`<span class="${diff?'bad':'ok'}">จ่ายจริง ${fmtN(r.whQty)}</span>`:''}</div>
+     <div class="dh-st"><small>จำนวน</small><b>${fmtN(r.qty)}<em>PC.</em></b>${pkTag(r,1)}${paid?`<span class="${diff?'bad':'ok'}">จ่ายจริง ${fmtN(r.whQty)}</span>`:''}</div>
      <div class="dh-st dh-ship"><small>วันขึ้นของ${canShip(r)?`<button type="button" class="dh-ed" id="drShip" title="เปลี่ยนวันขึ้นของของเอกสารนี้">✎ เปลี่ยน</button>`:''}</small><b class="d">${r.shipDate?fmtThai(r.shipDate):'-'}</b>${!r.shipDate?'':OPEN.includes(st)?dueTag(r):tpdTag(r.svTime,r.shipDate,1)}${hist.length?`<span class="moved" title="${esc(hist.map(h=>`${fmtD(h.from)} → ${fmtD(h.to)} · ${h.by}${h.why?' · '+h.why:''}`).join('\n'))}">↻ เลื่อน ${hist.length} ครั้ง · เดิม ${fmtD(hist[hist.length-1].from)}</span>`:''}</div>
    </section>
    <div class="dr-g">
@@ -10753,6 +10795,135 @@ $('#usAdd').onclick=()=>openForm(`<h3>เพิ่มผู้ใช้</h3><p c
   closeOverlays();const j=await task(`กำลังเพิ่ม ${user.nickname}`,['ส่งข้อมูล','บันทึกลงฐานข้อมูลผู้ใช้'],async ld=>{const r=await api('saveUser',{user,isNew:true});ld.step(1);return r},'เพิ่มผู้ใช้แล้ว');if(j){USERS=j.users;renderUsers()}});
 
 
+/* ================= Packing: จำนวนเส้นต่อมัด (23 ธ.ค. 2569 · ผู้ใช้สั่ง) =================
+ * ข้อมูลอยู่ในตาราง wh.packing (wh-gate packGet / packSet · ADMIN แก้ที่หน้าข้อมูล Config) · เครื่องจำชุดล่าสุดไว้ (svwh_pack)
+ *  - size: ท่อ / ตัวซี ตามขนาด — R = ท่อเหลี่ยม / แป๊บแบน (ด้านยาวก่อน) · O = ท่อกลม (นิ้ว) · C = ตัวซี · อ่านขนาดจาก Description · เฉพาะความยาว 6 เมตร
+ *  - mat: เหล็กรูปพรรณ (Sloc 2L04) ตาม Material + Batch (โรงงานผู้ผลิตมัดไม่เท่ากัน) · Batch ว่างในตาราง = ใช้กับทุก Batch
+ * แสดงอย่างเดียว ไม่เตือน ไม่บล็อก (ผู้ใช้เลือก) · ไม่มีในตาราง = ไม่แสดง ไม่เดา */
+const PK_OD={'21.7':'1/2','27.2':'3/4','34':'1','42.7':'1 1/4','48.6':'1 1/2','60.5':'2','76.3':'2 1/2','89.1':'3','101.6':'3 1/2','114.3':'4','139.8':'5','165.2':'6','216.3':'8'};
+const PK_6M=/(^|[x\s])(6000|6(\.0+)?\s*m(?!m))/i,PKC=new Map();
+let PKR=[],PKS={},PKM={},PKV='',PK_AT=0,PK_ST='';   // PKR แถวทั้งหมด [typ,k,batch,pcs,descr] · PKS ขนาด → เส้น · PKM Material → {batch: เส้น} · PK_ST ok / old (เซิร์ฟเวอร์ยังไม่มีคำสั่งนี้)
+function pkTake(j){if(!j)return;if(!j.same){PKR=j.rows||[];PKV=j.v||'';LS.set('svwh_pack',{rows:PKR,v:PKV})}pkIdx()}
+function pkIdx(){PKS={};PKM={};PKR.forEach(([t,k,b,n])=>{if(t==='size')PKS[k]=+n;else (PKM[k]=PKM[k]||{})[b||'']=+n})}
+{const c=LS.get('svwh_pack',null);if(c&&Array.isArray(c.rows)){PKR=c.rows;PKV=c.v||'';pkIdx()}}
+/** Description → คีย์ขนาด ('' = ไม่ใช่ท่อ / ตัวซี หรือไม่ใช่ 6 เมตร) */
+function pkKey(d){const s=String(d||'');if(!s)return '';let k=PKC.get(s);if(k!==undefined)return k;k='';let m;
+  if(PK_6M.test(s)){
+    if(/ซีมีขอบ|ตัวซี/.test(s)){m=s.match(/(\d+)\s*x\s*(\d+)\s*x\s*(\d+)/i);if(m)k=`C${+m[1]}x${+m[2]}x${+m[3]}`}
+    else if(/ท่อ\s*เหลี่ยม|แป[๊็]?[บป]/.test(s)){m=s.match(/(\d+)\s*x\s*(\d+)/i);if(m){const a=+m[1],b=+m[2];k=`R${Math.max(a,b)}x${Math.min(a,b)}`}}
+    else if(/ท่อ/.test(s)){const q=s.indexOf('"'),h=q>0?s.slice(0,q).trimEnd():'';
+      if(h){if(m=h.match(/(?:^|\D)(?:(\d)[\s-]*)?(\d)\/(\d)$/))k=`O${m[1]?m[1]+' ':''}${m[2]}/${m[3]}`;else if(m=h.match(/(?:^|[^\d.\/])(\d{1,2})$/))k='O'+(+m[1])}
+      else if(m=s.match(/ท่อ[^\d]{0,14}(\d{2,3}(?:\.\d+)?)\s*x/)){const o=PK_OD[String(+m[1])];if(o)k='O'+o}}}
+  if(PKC.size>20000)PKC.clear();PKC.set(s,k);return k}
+/** จำนวนต่อมัดของรายการ → [ต่ำสุด, สูงสุด] (เท่ากัน = รู้แน่นอน) · null = ไม่มีข้อมูล · ต่างกัน = ยังไม่ระบุ Batch และแต่ละ Batch มัดไม่เท่ากัน */
+function pkOf(r){const c=String(r.material||'').trim().toUpperCase(),m=PKM[c];
+  if(m){const b=String(r.batch||'').trim().toUpperCase();if(m[b])return [m[b],m[b]];if(m[''])return [m[''],m['']];if(b)return null;const v=Object.values(m);return [Math.min(...v),Math.max(...v)]}
+  const d=D.mat[c],n=PKS[pkKey(r.desc)||pkKey(d&&d[0])];return n?[n,n]:null}
+const pkUnit=r=>/ลวด/.test(r.desc||'')?'PC.':'เส้น';
+/** {t: "3 มัด + 8 เส้น", h: "มัดละ 64 เส้น"} · null = ไม่แสดง (ไม่มีในตาราง / จำนวนไม่ใช่เลขเต็ม) */
+function pkInfo(r){const p=pkOf(r),q=toNum(r.qty);if(!p||!(q>0)||Math.round(q)!==q)return null;const u=pkUnit(r);
+  if(p[0]!==p[1])return {t:`มัดละ ${fmtN(p[0])}–${fmtN(p[1])}`,h:'จำนวนต่อมัดขึ้นกับ Batch — ใส่ Batch แล้วระบบคำนวณมัดให้',v:1};
+  const n=p[0],b=Math.floor(q/n),e=q%n;return {t:b?`${fmtN(b)} มัด${e?` + ${fmtN(e)} ${u}`:''}`:'ไม่ถึง 1 มัด',h:`มัดละ ${fmtN(n)} ${u}`}}
+const pkTx=r=>{const i=pkInfo(r);return i&&!i.v?i.t:''};
+const pkTag=(r,full)=>{const i=pkInfo(r);return i?`<var class="pkb" title="${esc(i.h)}">${esc(i.t)}${i.v?(full?' แล้วแต่ Batch':''):full?` <i>(${esc(i.h)})</i>`:''}</var>`:''};
+/** ตารางสั่งงาน: ข้างช่องจำนวน (อัปเดตตอนพิมพ์ผ่าน renderSum · มีแถวที่แสดงมัด = ตารางเปิดที่ว่างให้ .pk-on) */
+const pkCell=l=>{const i=pkInfo(l);return `<var class="pkb" data-pkb ${i?`title="${esc(i.h)}"`:'hidden'}>${i?esc(i.t):''}</var>`};
+function pkRefresh(){const tb=$('#itemsBody');if(!tb)return;const m=new Map(L.map(l=>[String(l.id),l]));let on=false;
+  $$('[data-pkb]',tb).forEach(el=>{const tr=el.closest('tr'),l=tr&&m.get(tr.dataset.id);if(!l)return;const i=pkInfo(l),t=i?i.t:'';if(el.textContent!==t)el.textContent=t;el.hidden=!t;if(i){el.title=i.h;on=true}});
+  tb.closest('table').classList.toggle('pk-on',on)}
+/** ดึงตารางล่าสุด: ตอนเข้า Link-Order แล้วไม่ถี่กว่าชั่วโมงละครั้ง · ดึงไม่ได้ = ใช้ชุดที่เครื่องจำไว้ */
+async function pkLoad(force){if(!ME||!TOKEN||tpUser()||(!force&&Date.now()-PK_AT<36e5))return;PK_AT=Date.now();
+  try{const was=PKV,j=await api1('packGet',{v:PKV},null,GATE_URL);PK_ST='ok';pkTake(j);if(PKV!==was){pkRefresh();if(PROJ==='wo'&&curView==='wh'&&has('whView'))renderWH(true)}}
+  catch(e){if(e.code==='BAD')PK_ST='old';else if(e.code!=='AUTH')PK_AT=Date.now()-33e5}
+  if(curView==='cf'&&CFI&&!CFE&&!CFU)renderCfg()}
+setInterval(()=>{if(PROJ==='wo'&&ME&&TOKEN&&document.visibilityState==='visible')pkLoad()},3000);
+const pkLbl=k=>k[0]==='O'?k.slice(1)+'"':k.slice(1).replace(/x/g,' × ');
+const PK_G=[['s','ท่อเหลี่ยม','มม.'],['r','แป๊บแบน / ท่อแบน','มม.'],['o','ท่อกลม','นิ้ว'],['c','ตัวซี','มม.']];
+const pkG=k=>k[0]==='O'?'o':k[0]==='C'?'c':(p=>p[0]===p[1])(k.slice(1).split('x'))?'s':'r';
+const pkVs=k=>k[0]==='O'?[k.slice(1).split(' ').reduce((a,x)=>{const f=x.split('/');return a+(f[1]?f[0]/f[1]:+x)},0)]:k.slice(1).split('x').map(Number);
+const pkSort=(a,b)=>{const x=pkVs(a),y=pkVs(b);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0);return 0};
+/** สินค้าที่มีในระบบแต่ยังไม่มีจำนวนต่อมัด → ขนาดท่อ / ตัวซี [คีย์, จำนวนรหัส] · เหล็กรูปพรรณ 2L04 ที่มี Batch [Material, Batch, Description] */
+function pkMissS(){const o={};Object.values(D.mat).forEach(m=>{if(/ใด\s*ๆ|วัตถุดิบ/.test(m[0]))return;const k=pkKey(m[0]);if(k&&!PKS[k])o[k]=(o[k]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1]||pkSort(a[0],b[0]))}
+function pkMissM(){const o=[];Object.entries(D.bat).forEach(([ks,bs])=>{const [c,s]=ks.split('|');if(s!=='2L04')return;const d=(D.mat[c]||[])[0]||'';if(/ใด\s*ๆ|ยกเลิก/.test(d))return;const m=PKM[c]||{};if(m[''])return;[...bs].forEach(b=>{if(!m[b])o.push([c,b,d])})});return o.sort((a,b)=>natCmp(a[0],b[0])||natCmp(a[1],b[1]))}
+function pkCard(){if(!ME||ME.role!=='ADMIN')return '';const old=PK_ST==='old',a=Object.keys(PKS).length,b=PKR.length-a,ms=pkMissS().length+pkMissM().length;
+  return `<div class="card cf-card" data-t="pack"><div class="cf-top"><span class="cf-ic">${ic('cf_mat')}</span><div class="cf-tt"><h3>Packing · จำนวนเส้นต่อมัด</h3><p>ท่อ / ตัวซี ตามขนาด (ยาว 6 เมตร) และเหล็กรูปพรรณ ตาม Material + Batch · แสดงจำนวนมัดใน Link-Order</p></div></div>
+    <div class="cf-meta"><b>${PKR.length}</b><span>แถว · ท่อ / ตัวซี ${a} ขนาด · เหล็กรูปพรรณ ${b} แถว</span></div>
+    <div class="cf-last"><span class="hint">${old?'⚠ เซิร์ฟเวอร์ยังไม่รองรับ Packing — ต้องอัปเดตเซิร์ฟเวอร์ก่อน':ms?`มีสินค้าในระบบที่ยังไม่ได้ใส่จำนวนต่อมัด ${ms} รายการ`:'ใส่ครบทุกรายการที่มีในระบบ'}</span></div>
+    <div class="cf-act"><button class="btn sm pri" data-cf="pk" ${old?'disabled':''}>${ic('cf_edit')}แก้ไข / เพิ่ม</button></div></div>`}
+/* ---- ฟอร์ม ADMIN: ทุกแถวเป็นช่องตัวเลข · ล้างช่อง = ลบแถวนั้น · แก้ค้างไว้ใน PKF.ed ข้ามแท็บ / ค้นหาได้ แล้วบันทึกครั้งเดียว ---- */
+let PKF=null;   // {t:'size'|'mat', q, miss, ed:Map(id → ข้อความ), ex:Map(id → [typ,k,batch,descr]) แถวที่เพิ่ม}
+const pkId=(t,k,b)=>t+'¦'+k+'¦'+(b||'');
+const pkInN=v=>{const s=String(v).trim().replace(/,/g,'');return /^\d{1,4}$/.test(s)&&+s>=1&&+s<=5000?+s:0};
+const pkCur=()=>new Map(PKR.map(([t,k,b,n])=>[pkId(t,k,b),+n]));
+async function pkOpen(){await pkLoad(true);if(PK_ST!=='ok')return toast('โหลดตาราง Packing ไม่สำเร็จ ลองใหม่อีกครั้ง','bad');
+  if(PKF&&pkCh().length)toast('ยังมีการแก้ไขที่ค้างไว้ — ตรวจแล้วกด “บันทึก”');else PKF={t:'size',q:'',miss:false,ed:new Map(),ex:new Map()};
+  openForm(`<h3>Packing · จำนวนเส้นต่อมัด</h3>
+    <div class="pkf-top"><div class="seg" id="pkfT"><button type="button" data-t="size">ท่อ / ตัวซี</button><button type="button" data-t="mat">เหล็กรูปพรรณ</button></div><button type="button" class="chip" id="pkfM"></button><button type="button" class="btn sm" id="pkfP">วางจาก Excel</button></div>
+    <div id="pkfX"></div><div class="pkf-b" id="pkfB"></div><p class="hint pkf-n" id="pkfC"></p>`,'บันทึก',b=>pkSave(b));
+  $('#modal').classList.add('pkf');$('#fmX').onclick=async()=>{if(!pkCh().length||await uiConfirm('ทิ้งการแก้ไขที่ยังไม่บันทึก?','',{ok:'ทิ้งการแก้ไข',danger:true})){PKF=null;closeOverlays()}};
+  $('#pkfT').onclick=e=>{const b=e.target.closest('[data-t]');if(b&&b.dataset.t!==PKF.t){Object.assign(PKF,{t:b.dataset.t,q:'',miss:false});pkBar();pkList()}};
+  $('#pkfM').onclick=()=>{PKF.miss=!PKF.miss;pkList()};$('#pkfP').onclick=()=>{const x=$('#pkfX');if(x.dataset.m==='p')pkBar();else pkPasteUI()};
+  $('#pkfB').addEventListener('input',e=>{const i=e.target.closest('[data-pk]');if(!i)return;PKF.ed.set(i.dataset.pk,i.value);pkMark(i);pkCnt()});
+  pkBar();pkList()}
+/** แถบเพิ่มแถว: ท่อ / ตัวซี = ชนิด + ขนาด · เหล็กรูปพรรณ = Material + Batch */
+function pkBar(){const x=$('#pkfX'),s=PKF.t==='size';x.dataset.m='';
+  x.innerHTML=(s?'':`<input class="in pkf-q" id="pkfQ" placeholder="ค้นหา Material / ขนาด / Batch" value="${esc(PKF.q)}" aria-label="ค้นหา">`)+`<div class="pkf-add">${s?`<select class="in" id="pkfK" aria-label="ชนิด"><option value="R">ท่อเหลี่ยม / แป๊บแบน</option><option value="O">ท่อกลม (นิ้ว)</option><option value="C">ตัวซี</option></select><input class="in" id="pkfZ" placeholder="เช่น 60x30" aria-label="ขนาด">`:`<input class="in" id="pkfK" placeholder="Material" maxlength="40" aria-label="Material"><input class="in" id="pkfZ" placeholder="Batch (ไม่บังคับ)" title="ไม่ใส่ = ใช้กับทุก Batch ของ Material นี้" maxlength="40" aria-label="Batch">`}<input class="in r" id="pkfN" inputmode="numeric" maxlength="5" placeholder="เส้น/มัด" aria-label="เส้นต่อมัด"><button type="button" class="btn sm navy" id="pkfA">${ic('cf_plus')}เพิ่ม</button></div>`;
+  if(s)$('#pkfK').onchange=()=>{$('#pkfZ').placeholder='เช่น '+{R:'60x30',O:'2 1/2',C:'150x75x20'}[$('#pkfK').value]};
+  else $('#pkfQ').oninput=deb(()=>{if(!PKF||!$('#pkfQ'))return;PKF.q=$('#pkfQ').value;pkList()},150);
+  $('#pkfA').onclick=pkAdd;['pkfZ','pkfN'].forEach(id=>$('#'+id).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();pkAdd()}})}
+/** ขนาดที่พิมพ์ → คีย์ ('' = รูปแบบไม่ถูก) */
+function pkIn(t,z){const s=String(z).trim().replace(/["”″]/g,'').replace(/[×X*]/g,'x').replace(/\s*x\s*/g,'x').replace(/\s+/g,' ');
+  if(t==='O')return /^(\d{1,2}|\d\/\d|\d{1,2} \d\/\d)$/.test(s)?'O'+s:'';const a=s.split('x');if(a.length!==(t==='C'?3:2)||a.some(x=>!/^\d{1,3}$/.test(x)||!+x))return '';
+  const n=a.map(Number);return t==='C'?'C'+n.join('x'):`R${Math.max(...n)}x${Math.min(...n)}`}
+function pkPut(t,k,b,n,d){const id=pkId(t,k,b);if(!pkCur().has(id))PKF.ex.set(id,[t,k,b,d||(t==='mat'?(D.mat[k]||[])[0]||'':'')]);PKF.ed.set(id,String(n));return id}
+function pkAdd(){const s=PKF.t==='size',n=pkInN($('#pkfN').value),k=s?pkIn($('#pkfK').value,$('#pkfZ').value):$('#pkfK').value.trim().toUpperCase(),b=s?'':$('#pkfZ').value.trim().toUpperCase();
+  if(s&&!k)return toast('ขนาดไม่ถูกต้อง — '+$('#pkfZ').placeholder,'bad');if(!s&&!/^[0-9A-Z][0-9A-Z._\/-]{2,39}$/.test(k))return toast('รหัส Material ไม่ถูกต้อง','bad');
+  if(!n)return toast('จำนวนเส้นต่อมัดต้องเป็นตัวเลข 1–5000','bad');if(!s&&!D.mat[k])toast(`ไม่มี ${esc(k)} ในข้อมูลสินค้า — เพิ่มให้แล้ว ตรวจรหัสอีกครั้ง`);
+  const id=pkPut(PKF.t,k,b,n);PKF.miss=false;PKF.q='';if($('#pkfQ'))$('#pkfQ').value='';pkList();$('#pkfZ').value='';$('#pkfN').value='';if(!s)$('#pkfK').value='';
+  const i=$$('#pkfB [data-pk]').find(x=>x.dataset.pk===id);if(i)i.closest('.pkf-r').scrollIntoView({block:'center'})}
+function pkMark(i,cur){const v=(cur||pkCur()).get(i.dataset.pk)||0,s=i.value.trim();i.classList.toggle('err',s!==''&&!pkInN(s));i.closest('.pkf-r').classList.toggle('ch',s===''?!!v:pkInN(s)!==v)}
+/** รายการที่เปลี่ยนจริง [typ,k,batch,จำนวน|null ลบ|NaN ผิด,descr,id] */
+function pkCh(){if(!PKF)return [];const cur=pkCur(),o=[];PKF.ed.forEach((v,id)=>{const s=v.trim(),n=pkInN(s),c=cur.get(id)||0;if(s===''?!c:n===c)return;const [t,k,b]=id.split('¦');
+  o.push([t,k,b,s===''?null:n||NaN,t==='mat'?(PKF.ex.get(id)||[])[3]||(D.mat[k]||[])[0]||'':'',id])});return o}
+function pkCnt(){const c=pkCh(),d=c.filter(x=>x[3]===null).length,n=c.length-d,ok=$('#fmOk');$('#pkfC').innerHTML=c.length?[n?`เพิ่ม / แก้ <b>${n}</b> แถว`:'',d?`<b class="bad-t">ลบ ${d} แถว</b>`:''].filter(Boolean).join(' · ')+' · ยังไม่บันทึก':'ล้างตัวเลขในช่อง = ลบแถวนั้น';ok.disabled=!c.length}
+function pkList(){const s=PKF.t==='size',cur=pkCur(),miss=s?pkMissS():pkMissM();
+  $$('#pkfT button').forEach(b=>b.classList.toggle('on',b.dataset.t===PKF.t));
+  const mb=$('#pkfM');mb.hidden=!miss.length;mb.classList.toggle('on',PKF.miss);mb.textContent=`ยังไม่ได้ใส่ ${miss.length}`;mb.title=s?'ขนาดที่มีสินค้าในระบบ แต่ยังไม่มีจำนวนต่อมัด':'เหล็กรูปพรรณที่มี Batch ใน Sloc 2L04 แต่ยังไม่มีจำนวนต่อมัด';
+  const val=id=>PKF.ed.has(id)?PKF.ed.get(id):String(cur.get(id)||'');
+  const inp=(id,lb)=>`<input class="in r" inputmode="numeric" maxlength="5" data-pk="${esc(id)}" value="${esc(val(id))}" aria-label="เส้นต่อมัด ${esc(lb)}">`;
+  const szR=(k,sub)=>`<label class="pkf-r"><span><b>${esc(pkLbl(k))}</b>${sub?`<small>${sub}</small>`:''}</span>${inp(pkId('size',k),pkLbl(k))}</label>`;
+  const mtR=(k,b,d)=>`<label class="pkf-r m"><span><b>${esc(d||k)}</b><small><code>${esc(k)}</code> · ${b?`Batch ${esc(b)}`:'ทุก Batch'}</small></span>${inp(pkId('mat',k,b),k+' '+b)}</label>`;
+  const sec=(t,u,h)=>h?`<section class="pkf-s"><h4>${t} <small>${u}</small></h4><div class="pkf-g">${h}</div></section>`:'';
+  let h='';
+  if(s){const ks=[...new Set([...Object.keys(PKS),...[...PKF.ex.values()].filter(x=>x[0]==='size').map(x=>x[1])])];
+    h=PKF.miss?sec('มีสินค้าในระบบ แต่ยังไม่ได้ใส่',`${miss.length} ขนาด`,miss.map(([k,n])=>szR(k,`${PK_G.find(g=>g[0]===pkG(k))[1].split(' /')[0]} · ${n} รหัส`)).join(''))
+      :PK_G.map(([g,t,u])=>sec(t,u,ks.filter(k=>pkG(k)===g).sort(pkSort).map(k=>szR(k)).join(''))).join('')}
+  else{const seen=new Set(),rows=(PKF.miss?miss:[...PKR.filter(r=>r[0]==='mat').map(([,k,b,,d])=>[k,b,d||(D.mat[k]||[])[0]||'']),...[...PKF.ex.values()].filter(x=>x[0]==='mat').map(x=>x.slice(1))])
+      .filter(r=>{const id=r[0]+'¦'+r[1];if(seen.has(id))return false;seen.add(id);return true}).sort((a,b)=>natCmp(a[0],b[0])||natCmp(a[1],b[1]));
+    const q=PKF.q.trim().toLowerCase().replace(/\s*x\s*/g,'x').split(/\s+/).filter(Boolean),f=q.length?rows.filter(r=>{const t=r.join(' ').toLowerCase().replace(/\s*x\s*/g,'x');return q.every(w=>t.includes(w))}):rows,gs=new Map();
+    f.forEach(r=>{const g=((r[2]||'').match(/^[^\d(]*/)[0].replace(/\s*(SS|SM|SD|SR)\s*$/i,'').trim())||'อื่น ๆ';(gs.get(g)||gs.set(g,[]).get(g)).push(r)});
+    h=[...gs].map(([g,a])=>sec(esc(g),`${a.length} แถว`,a.map(r=>mtR(...r)).join(''))).join('')}
+  $('#pkfB').innerHTML=h||`<div class="empty">${PKF.q?'ไม่พบ “'+esc(PKF.q)+'”':'ยังไม่มีข้อมูล'}</div>`;$('#pkfB').scrollTop=0;$$('#pkfB [data-pk]').forEach(i=>pkMark(i,cur));pkCnt()}
+/** วางจาก Excel: ใช้ค่ากับช่องในฟอร์มก่อน (ยังไม่บันทึก) · เหล็กรูปพรรณ = Material | Description | Batch | จำนวน/Pack · ท่อ / ตัวซี = ขนาด | จำนวน */
+function pkPasteUI(){const x=$('#pkfX'),s=PKF.t==='size';x.dataset.m='p';
+  x.innerHTML=`<div class="pkf-pa"><textarea class="in" id="pkfTx" rows="4" placeholder="${s?'วาง 2 คอลัมน์: ขนาด (เช่น 60x30 · 2 1/2&quot; · 150x75x20) และจำนวนต่อมัด':'วางตาราง: Material · Description · Batch · จำนวน/Pack'}" aria-label="วางจาก Excel"></textarea><div class="pkf-pf"><button type="button" class="btn sm" id="pkfPx">ยกเลิก</button><button type="button" class="btn sm navy" id="pkfPg">ใช้ข้อมูลที่วาง</button></div></div>`;
+  $('#pkfPx').onclick=pkBar;$('#pkfPg').onclick=pkPaste;$('#pkfTx').focus()}
+function pkPaste(){const s=PKF.t==='size',bad=[];let n=0;
+  const cells=s=>{const o=[];s.replace(/\r\n?/g,'\n').split('\n').forEach(l=>{if(l.trim())o.push(l.split('\t').map(c=>{c=c.trim();if(/^".*"$/.test(c)&&c.length>1)c=c.slice(1,-1).replace(/""/g,'"');return c}))});return o};
+  cells($('#pkfTx').value).forEach((c,i)=>{while(c.length&&!c[c.length-1])c.pop();const q=pkInN(c[c.length-1]||'');
+    if(i===0&&!q&&!/\d/.test(c[c.length-1]||''))return;   // หัวตาราง
+    if(s){const z=c.slice(0,-1).filter(Boolean).pop()||'',t=/["”″\/]/.test(z)||/^\d{1,2}$/.test(z)?'O':(z.match(/x/gi)||[]).length>=2?'C':'R',k=pkIn(t,z.replace(/^[^\d]*/,'').replace(/x\s*6(\.0+)?\s*m.*$/i,''));if(!k||!q)return bad.push(c.join(' ').slice(0,40));pkPut('size',k,'',q);n++}
+    else{const k=String(c[0]||'').toUpperCase(),b=c.length>=4?c[c.length-2].toUpperCase():c.length===3&&!/\s/.test(c[1])?c[1].toUpperCase():'';if(!q||c.length<2||!/^[0-9A-Z][0-9A-Z._\/-]{2,39}$/.test(k)||b.length>40)return bad.push(c.join(' ').slice(0,40));pkPut('mat',k,b,q,c.length>=4?c[1]:'');n++}});
+  if(!n)return toast('ไม่พบข้อมูลที่ใช้ได้ — '+(s?'ต้องมีขนาดและจำนวนต่อมัด':'ต้องมี Material และจำนวนต่อมัด'),'bad');
+  PKF.miss=false;PKF.q='';pkBar();pkList();const c=pkCh().length;toast(`อ่านได้ <b>${n}</b> แถว · ต่างจากเดิม ${c} แถว — กด “บันทึก” เพื่อใช้${bad.length?`<br>ข้าม ${bad.length} แถว: ${esc(bad.slice(0,3).join(' · '))}`:''}`,bad.length?'':'okk')}
+async function pkSave(b){const c=pkCh();if(!c.length)return;const x=c.find(r=>Number.isNaN(r[3]));
+  if(x){if(PKF.t!==x[0]){PKF.t=x[0];pkBar()}PKF.miss=false;PKF.q='';if($('#pkfQ'))$('#pkfQ').value='';if(!pkCur().has(x[5]))PKF.ex.set(x[5],[x[0],x[1],x[2],x[4]]);pkList();const i=$$('#pkfB [data-pk]').find(e=>e.dataset.pk===x[5]);if(i){i.scrollIntoView({block:'center'});i.focus()}return toast('จำนวนเส้นต่อมัดต้องเป็นตัวเลข 1–5000','bad')}
+  if($('#pkfN')&&$('#pkfN').value.trim())return toast('ยังไม่ได้กด “เพิ่ม” ในช่องด้านบน','bad');
+  const del=c.filter(r=>r[3]===null);if(del.length&&!await uiConfirm(`ลบ ${del.length} แถวจากตาราง Packing?`,`${esc(del.slice(0,5).map(r=>(r[0]==='size'?pkLbl(r[1]):r[1]+(r[2]?' / '+r[2]:''))).join(', '))}${del.length>5?' …':''} · รายการนี้จะไม่แสดงจำนวนมัด`,{ok:'บันทึกและลบ',danger:true}))return;
+  b.disabled=true;b.textContent='กำลังบันทึก…';
+  try{let j;for(let i=0;i<c.length;i+=1000)j=await api1('packSet',{set:c.slice(i,i+1000).map(r=>r.slice(0,5))},null,GATE_URL);pkTake(j);PKF=null;closeOverlays();pkRefresh();if(curView==='cf')renderCfg();toast(`บันทึก Packing แล้ว <b>${c.length}</b> แถว`,'okk')}
+  catch(e){b.disabled=false;b.textContent='บันทึก';if(e.code!=='AUTH')toast(esc(e.message),'bad')}}
+
 /* ================= อัปโหลดข้อมูล Config (Admin) =================
  * อ่านไฟล์ .xlsx / .xls / .csv หรือวางจาก Excel → ส่งให้เซิร์ฟเวอร์ตรวจ (dry) → แสดงสิ่งที่จะเปลี่ยน → กดบันทึก
  * เซิร์ฟเวอร์สำรองชีทเดิมไว้ทุกครั้ง → กด "ย้อนกลับ" ได้ 1 ครั้งล่าสุด */
@@ -10760,7 +10931,7 @@ const CF_ORDER=['cust','mat','bat','fac','gate','config'];   // ผู้ใช�
 const CF_IC={users:'us',cust:'cf_cust',mat:'cf_mat',fac:'wh',gate:'wh',bat:'cf_mat',config:'cf_cfg'};
 const CF_DESC={bat:'Material + Storage Location → Batch · ตัวเลือก Batch ของ SV (มีค่าเดียว = ใส่ให้อัตโนมัติ) · SV พิมพ์ Batch ใหม่ = เพิ่มเข้าชุดนี้เอง',users:'เพิ่มผู้ใช้ เปลี่ยนบทบาท ทีม หรือปิดใช้งานหลายคนพร้อมกัน',cust:'รหัสและชื่อลูกค้า แผนก Sales Team',mat:'รหัสสินค้า คำอธิบาย กลุ่มสินค้า Sloc.',fac:'Sloc. → โรงงาน และสาย (ใช้แบ่งงาน Warehouse)',gate:'Material + Sloc. → Gate (Layout) และทีม · WH มือถือแบ่งงานตาม Gate (2L04 แบ่งตามทีม)',config:'จำนวนวันที่แสดง รอบดึงข้อมูล Item Cat. ลำดับคอลัมน์ SAP'};
 let CFI=null,CFU=null;   // CFI = ข้อมูลสรุปแต่ละชุด · CFU = งานอัปโหลดที่กำลังทำ {t,mode,file,head,rows,sheets,pv}
-async function loadCfg(){if(!has('config'))return;topline(true);loadArch();loadGst();loadUse();try{const j=await api('cfgInfo');CFI=j.info;renderCfg()}catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad')}finally{topline(false)}}
+async function loadCfg(){if(!has('config'))return;topline(true);loadArch();loadGst();loadUse();pkLoad(true);try{const j=await api('cfgInfo');CFI=j.info;renderCfg()}catch(e){if(e.code!=='AUTH')toast(esc(e.message),'bad')}finally{topline(false)}}
 function cfLast(x){const l=x.last;if(!l)return '<span class="hint">ยังไม่เคยแก้จากหน้าเว็บ</span>';
   if(l.mode==='restore')return `<span class="hint">ย้อนกลับเมื่อ ${fmtDT(l.at)} · ${esc(l.by)}</span>`;
   const p=[l.added?`เพิ่ม ${l.added}`:'',l.updated?`แก้ ${l.updated}`:'',l.removed?`ลบ ${l.removed}`:''].filter(Boolean).join(' · ')||'ไม่มีการเปลี่ยน';
@@ -10768,13 +10939,13 @@ function cfLast(x){const l=x.last;if(!l)return '<span class="hint">ยังไ�
 /* หน้า Config แบ่งตามประเภท — แถบเลือกประเภทด้านบน (จำไว้ในเครื่อง) · "ทั้งหมด" = แสดงทุกประเภทพร้อมหัวข้อ */
 const CF_CATS=[
   {k:'master',ic:'cf_mat',t:'ข้อมูลหลัก',d:'ลูกค้า สินค้า (Material) และ Batch ที่ใช้สร้างใบสั่งงาน',items:['cust','mat','bat']},
-  {k:'wh',ic:'wh',t:'คลังสินค้า',d:'Sloc → โรงงาน และ Gate / ทีม สำหรับแบ่งงาน Warehouse',items:['fac','gate']},
+  {k:'wh',ic:'wh',t:'คลังสินค้า',d:'Sloc → โรงงาน · Gate / ทีม สำหรับแบ่งงาน Warehouse · จำนวนเส้นต่อมัด',items:['fac','gate','@pk']},
   {k:'cfg',ic:'cf_cfg',t:'ตั้งค่าระบบ',d:'ค่าการทำงานของระบบ เช่น จำนวนวันที่แสดง รอบดึงข้อมูล',items:['config']},
   {k:'bk',ic:'cf_sheet',t:'สำรอง & คลังเอกสาร',d:'เชื่อม Google Sheet สำรองข้อมูล และย้ายงานเก่าไปไฟล์คลัง',items:['@bk','@arch']},
   {k:'sys',ic:'cf_gauge',t:'ดูแลระบบ',d:'การใช้โควตา Supabase และล้างข้อมูลทดสอบแยกตาม Project',items:['@use','@clr']}];
 let CFCAT=null;
 const cfCat=()=>{if(CFCAT===null)CFCAT=String(LS.get('svwh_cfcat','all')||'all');return CFCAT};
-function cfCatHTML(c){const parts=c.items.map(t=>t==='@bk'?bkCard():t==='@arch'?archCard():t==='@use'?useCard():t==='@clr'?clrCard():CFI[t]?cfDataCard(t):'').filter(Boolean);return parts}
+function cfCatHTML(c){const parts=c.items.map(t=>t==='@bk'?bkCard():t==='@arch'?archCard():t==='@use'?useCard():t==='@clr'?clrCard():t==='@pk'?pkCard():CFI[t]?cfDataCard(t):'').filter(Boolean);return parts}
 function cfCatMeta(c){const n=c.items.filter(t=>t[0]!=='@'&&CFI[t]).reduce((a,t)=>a+(+CFI[t].rows||0),0);
   if(c.k==='user')return n?`${n.toLocaleString()} คน`:'';if(c.k==='bk')return GST?(GST.connected?'เชื่อมแล้ว':'ยังไม่เชื่อม'):'';
   if(c.k==='sys')return USE&&USE.quota?(USE.quota.level==='ok'?'ปกติ':USE.quota.level==='warn'?'ใกล้เต็ม':'เกินกำหนด'):'';
@@ -10795,7 +10966,7 @@ function cfDataCard(t){{const x=CFI[t],on=(CFU&&CFU.t===t)||(CFE&&CFE.t===t);ret
 $('#cfCards').addEventListener('click',e=>{const nb=e.target.closest('[data-cat]');if(nb&&nb.classList.contains('cf-nb')){CFCAT=nb.dataset.cat;LS.set('svwh_cfcat',CFCAT);renderCfg();const n=$('#cfCards .cf-nb.on');if(n)n.scrollIntoView({inline:'nearest',block:'nearest'});return}
   const cl=e.target.closest('[data-clr]');if(cl&&CLR_P[cl.dataset.clr])return CLR_P[cl.dataset.clr].f();
   const b=e.target.closest('[data-cf]'),c=e.target.closest('.cf-card');if(!b||!c)return;const t=c.dataset.t;
-  if(b.dataset.cf==='arun')return archRun();if(b.dataset.cf==='aauto')return archAuto();if(b.dataset.cf==='bkcon')return bkConnect();if(b.dataset.cf==='bknow')return bkNow();if(b.dataset.cf==='bkmig')return bkMigrate();if(b.dataset.cf==='use'){USE=null;renderCfg();return loadUse()}
+  if(b.dataset.cf==='pk')return pkOpen();if(b.dataset.cf==='arun')return archRun();if(b.dataset.cf==='aauto')return archAuto();if(b.dataset.cf==='bkcon')return bkConnect();if(b.dataset.cf==='bknow')return bkNow();if(b.dataset.cf==='bkmig')return bkMigrate();if(b.dataset.cf==='use'){USE=null;renderCfg();return loadUse()}
   if(b.dataset.cf==='up'){(async()=>{if(CFE&&!await cfeLeave())return;CFE=null;CFU={t,mode:'merge'};renderCfg();setTimeout(()=>$('#cfUp').scrollIntoView({behavior:'smooth',block:'start'}),40)})()}
   if(b.dataset.cf==='ed')cfeOpen(t);
   if(b.dataset.cf==='dl')cfDownload(t);if(b.dataset.cf==='rs')cfRestore(t)});
