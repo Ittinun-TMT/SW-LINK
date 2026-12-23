@@ -4666,6 +4666,7 @@ body.phone .imp-card .card-b{display:flex;flex-direction:column}body.phone .imh{
 @media(max-width:600px){.pkf-add>.btn{grid-column:1/-1}.pkf-add{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.pkf-add.m1{grid-template-columns:repeat(2,minmax(0,1fr))}.pkf-add.m1>.btn{grid-column:auto}.pkf-top .seg button{padding:6px 4px}.pkf-add>:first-child{grid-column:1/-1}.pkf-top .seg{flex:1 1 100%}.pkf-g:has(.m){grid-template-columns:minmax(0,1fr)}}
 body.phone .pkf-add>.btn{grid-column:1/-1}body.phone .pkf-add{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}body.phone .pkf-add.m1{grid-template-columns:repeat(2,minmax(0,1fr))}body.phone .pkf-top .seg button{padding:6px 4px}body.phone .pkf-add>:first-child{grid-column:1/-1}body.phone .pkf-add.m1>.btn{grid-column:auto}body.phone .pkf-top .seg{flex:1 1 100%}body.phone .pkf-g:has(.m){grid-template-columns:minmax(0,1fr)}
 @media(max-height:480px){.pkf-b{height:auto;overflow:visible}}
+@media(min-height:481px) and (max-height:620px){.pkf-h{display:none}.pkf-top{margin:6px 0}}
 
 </style>
 </head>
@@ -5149,21 +5150,43 @@ function qaAckN(r){if(r&&typeof r.qaRemark==='string'){let m;
   if(!r.svCf&&(m=r.qaRemark.match(SV_CF_RE))){r.svCf={by:m[1].trim(),at:m[2].trim(),note:m[3].trim()};r.qaRemark=r.qaRemark.slice(0,m.index).trim()}}return r}
 function merge(recs){(recs||[]).forEach(r=>{qaAckN(r);const i=R.findIndex(x=>x.docNo===r.docNo);if(i>=0)R[i]=r;else R.push(r)})}
 const rfBusy=on=>$$('#btnRefresh,[data-p=refresh]').forEach(b=>b.classList.toggle('rf-on',on));
-async function refresh(silent){if(PROJ==='p2'&&TOKEN&&ME)galLoad(silent);if(PROJ==='p3'&&TOKEN&&ME)npLoad(silent);if(syncing||!TOKEN||!ME)return;syncing=true;setSync('ing');rfBusy(true);topline(true);
+async function refresh(silent,wo){if(!wo&&PROJ==='p2'&&TOKEN&&ME){galLoad(silent);clLoad(silent)}if(!wo&&PROJ==='p3'&&TOKEN&&ME)npLoad(silent);if(syncing||!TOKEN||!ME)return;syncing=true;rtGo('wo');setSync('ing');rfBusy(true);topline(true);
   try{const j=await api('list',{days:CFG.listDays,dv:DV,delta:R.length?1:0});lastSync=Date.now();setSync('');
     if(j.same)saveSnap();                                                       // ข้อมูลไม่เปลี่ยน → ไม่ต้องโหลด/วาดใหม่
     else if(j.delta){merge(j.records);if(j.gone&&j.gone.length){const g=new Set(j.gone);R=R.filter(r=>!g.has(r.docNo))}DV=j.dv||'';saveSnap();afterSync()}   // รับเฉพาะรายการที่เปลี่ยน
     else{R=(j.records||[]).map(qaAckN);DV=j.dv||'';saveSnap();afterSync()}
     if(!silent)toast('อัปเดตข้อมูลล่าสุดแล้ว','okk')}
-  catch(e){setSync('err');if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}
+  catch(e){setSync('err');rtErr('wo',e);if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}
   finally{syncing=false;syncLabel();topline(false);rfBusy(false)}}
 /** สถานะการอัปเดต (จุดสีในเมนู) */
 function setSync(st){const e=$('#sync');if(!e)return;e.classList.toggle('ing',st==='ing');e.classList.toggle('err',st==='err');e.dataset.tip=st==='err'?'อัปเดตไม่สำเร็จ — แตะเพื่อลองใหม่':st==='ing'?'กำลังอัปเดต…':($('#syncT').textContent||'อัปเดตข้อมูล')+' · แตะเพื่ออัปเดต'}
 function syncLabel(){$('#syncT').textContent=lastSync?'อัปเดตล่าสุด '+new Date(lastSync).toTimeString().slice(0,5):'—';const e=$('#sync');if(e&&!e.classList.contains('ing')&&!e.classList.contains('err'))e.dataset.tip=$('#syncT').textContent+' · แตะเพื่ออัปเดต'}
-/* รีเฟรชแบบฉลาด (ประหยัดโควตา Supabase): realtime ทำงาน → โหลดเฉพาะเมื่อมีการเปลี่ยนแปลงจริง + เช็กสำรองทุก 15 นาที · realtime หลุด → เช็กทุก ~20 วิ · แท็บที่ไม่มีใครดูไม่โหลด (จำไว้ แล้วโหลดตอนกลับมา) */
-const SAFETY_MS=15*60e3;
-setInterval(()=>{if(TOKEN&&ME&&document.visibilityState==='visible'&&!$('#ld').classList.contains('on')&&Date.now()-lastSync>(RTOK?SAFETY_MS:Math.min(CFG.refreshSec||45,20)*1000))refresh(true)},4000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!ME)return;if(RTDIRTY||Date.now()-lastSync>(RTOK?SAFETY_MS:15000)){RTDIRTY=false;refresh(true)}});
+/* ===== คุมจำนวนครั้งที่เรียกเซิร์ฟเวอร์ (23 ธ.ค. 2569 · โควตาฟรี 500,000 ครั้ง / เดือน รวมทุก Project) =====
+ * 1) โหลดเมื่อเซิร์ฟเวอร์บอกว่าข้อมูลเปลี่ยน (Realtime · ฟังเฉพาะช่องของ Project ที่เปิดอยู่) + เช็กสำรองทุก 15 นาที — ไม่ถามซ้ำทุก 30 วินาที
+ * 2) เว้นระยะตามการใช้งานจริง: ใช้อยู่ 8 วิ · ไม่แตะจอ 2 นาที 45 วิ · 20 นาที 3 นาที — กลับมาแตะจอ = โหลดทันที · แท็บที่ซ่อนไม่โหลด (ซ่อนเกิน 5 นาที = ปิดช่องสัญญาณ)
+ * 3) PACE จากเซิร์ฟเวอร์ (wh.rt_pace · 1 / 2 / 4 / 8 / 16) = ใช้เร็วกว่างบของเดือน → ทุกจอเว้นระยะนานขึ้นเอง · ปุ่มอัปเดตและการบันทึกไม่ถูกหน่วง */
+const SAFETY_MS=15*60e3,RT_TOP={wo:'wh2',p2:'sw-sp',p3:'sw-np'},RT_KS={wo:['wo'],p2:['sp','cl'],p3:['np']},RT_NP={np:'np',nps:'np',npd:'np',sp:'sp',cl:'cl'};
+let RT=null,RTCH=null,RTTP='',RTOK=false,RTR='',PACE=1,ACT_AT=Date.now(),RT_HID=0;
+const RTD={wo:0,np:0,sp:0,cl:0},RTRY={wo:0,np:0,sp:0,cl:0},RT_LD={wo:[()=>lastSync,()=>refresh(true,1)],np:[()=>NP_AT,()=>npLoad(true)],sp:[()=>GAL_AT,()=>galLoad(true)],cl:[()=>CL_AT,()=>clLoad(true)]};
+['pointerdown','pointermove','keydown','wheel'].forEach(e=>addEventListener(e,()=>{ACT_AT=Date.now()},{passive:true,capture:true}));
+const rtBy=(a,b,c)=>{const t=Date.now()-ACT_AT;return (t<120e3?a:t<1200e3?b:c)*PACE},rtGap=()=>rtBy(8e3,45e3,180e3),rtPoll=()=>rtBy(30e3,90e3,300e3);   // rtPoll = ต่อช่องสัญญาณไม่ได้ → ถามเป็นระยะ
+const rtGo=k=>{RTD[k]=0;RTRY[k]=Date.now()};
+const rtErr=(k,e)=>{if(['AUTH','PERM','BAD','CONFIG'].includes(e&&e.code))return;RTD[k]=RTD[k]||Date.now();RTRY[k]=Date.now()+12e3};   // โหลดไม่สำเร็จ → ลองใหม่ (ไม่ถี่)
+const rtLast=k=>Math.max(RT_LD[k][0]()||0,RTRY[k]);
+function rtTick(){if(!TOKEN||!ME)return;const now=Date.now();if(document.hidden){if(RTCH&&RT_HID&&now-RT_HID>300e3)rtOff();return}if(syncing||$('#ld').classList.contains('on'))return;
+  const ks=RT_KS[PROJ]||RT_KS.wo;
+  ks.forEach(k=>{if(k==='wo'&&RTD.wo&&RTR&&RTR===String(DV))RTD.wo=0;   // สัญญาณของการบันทึกตัวเอง (DV ขยับแล้ว) → ไม่ต้องโหลด
+    const age=now-rtLast(k);if(RTD[k]?now-RTD[k]>=1500&&age>=rtGap():age>=(RTOK?SAFETY_MS:rtPoll())){rtGo(k);RT_LD[k][1]()}});
+  if(!ks.includes('wo')&&now-rtLast('wo')>SAFETY_MS){rtGo('wo');RT_LD.wo[1]()}}
+setInterval(rtTick,1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){RT_HID=Date.now();return}RT_HID=0;if(!TOKEN||!ME)return;ACT_AT=Date.now();if(RT&&!RTCH){(RT_KS[PROJ]||[]).forEach(k=>RTD[k]=1);RTR='';rtSub()}else if(!RTOK)(RT_KS[PROJ]||[]).forEach(k=>{if(Date.now()-rtLast(k)>15e3)RTD[k]=1});rtTick()});
+function rtOff(){const c=RTCH;RTCH=null;RTTP='';RTOK=false;if(c&&RT)try{RT.removeChannel(c)}catch(e){}}
+/** ฟังช่องของ Project ที่เปิดอยู่ช่องเดียว · เข้า Link-Order จาก Project อื่น = โหลดส่วนที่พลาดไป */
+function rtSub(){if(!RT||!TOKEN||!ME)return;const tp=RT_TOP[PROJ]||'wh2',ks=RT_KS[PROJ]||RT_KS.wo;if(RTCH&&RTTP===tp)return;
+  const was=RTTP;rtOff();RTTP=tp;RTR='';if(was&&tp==='wh2')RTD.wo=1;
+  const ch=RTCH=RT.channel(tp);ch.on('broadcast',{event:'chg'},m=>{if(RTCH!==ch)return;const p=m&&m.payload||{};if(+p.pace>=1)PACE=Math.min(+p.pace,16);
+    if(tp==='wh2'){RTR=p.rev==null?'':String(p.rev);if(!RTR||RTR!==String(DV))RTD.wo=RTD.wo||Date.now()}else{const k=RT_NP[p.k];(k?[k]:ks).forEach(x=>RTD[x]=RTD[x]||Date.now())}})
+   .subscribe(st=>{if(RTCH!==ch)return;RTOK=st==='SUBSCRIBED';if(RTOK)ks.forEach(k=>{if(Date.now()-rtLast(k)>10e3){RTR='';RTD[k]=RTD[k]||1}})})}   // ต่อกลับได้ → โหลดครั้งเดียวเผื่อพลาดการเปลี่ยนแปลงระหว่างหลุด
 
 /* ================= master ================= */
 let D={cust:{},mat:{},msl:{},gate:{},gteam:{},bat:{},batm:{}},DESCSET=new Set(),NAME2CODE={},NAMEN2CODE={},MATKEYS=[];
@@ -5244,7 +5267,7 @@ function renderHub(){const h=new Date().getHours();
   $('#hbGrid').innerHTML=PROJECTS.map((p,i)=>{const n=String(i+1).padStart(2,'0');
     if(!p.live)return `<div class="hb-card soon" aria-disabled="true"><div class="hb-ct"><span class="hb-n">${n}</span><span class="hb-lk">${LOCK_IC}</span></div><span class="hb-ic"><svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5" stroke-dasharray="3 3"/></svg></span><b>${esc(p.t)}</b><small>${esc(p.d)}</small><div class="hb-cf"><em>Coming soon</em></div></div>`;
     return `<button type="button" class="hb-card on" data-proj="${p.k}"><div class="hb-ct"><span class="hb-n">${n}</span><em class="lv">LIVE</em></div><span class="hb-ic"><svg viewBox="0 0 24 24">${p.ic||''}</svg></span><b>${esc(p.t)}</b><small>${esc(p.d)}</small><div class="hb-st">${(p.k==='p2'?galHubStats():p.k==='p3'?npHubStats():hubStats()).map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}</div><div class="hb-cf"><span>เข้าใช้งาน</span><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div></button>`}).join('')}
-function showHub(){if(!hubOK())return false;HUBWANT=true;renderHub();if(Date.now()-GAL_AT>15000)galLoad(true);if(Date.now()-NP_AT>15000)npLoad(true);const el=$('#hub');el.hidden=false;requestAnimationFrame(()=>el.classList.add('on'));document.body.classList.add('hub-on');
+function showHub(){if(!hubOK())return false;HUBWANT=true;renderHub();if(Date.now()-GAL_AT>60e3)galLoad(true);if(Date.now()-NP_AT>60e3)npLoad(true);const el=$('#hub');el.hidden=false;requestAnimationFrame(()=>el.classList.add('on'));document.body.classList.add('hub-on');
   setTimeout(()=>{const b=$('#hbGrid [data-proj]');b&&b.focus({preventScroll:true})},350);return true}
 function hubEnter(k){try{sessionStorage.setItem(HUBK,k)}catch(e){}HUBWANT=false;const chg=projK(k)!==PROJ;projApply(k,chg);if(PROJ==='wo'&&curView==='wh')setTimeout(()=>renderWH(),480);const el=$('#hub');el.classList.remove('on');document.body.classList.remove('hub-on');setTimeout(()=>{if(!el.classList.contains('on'))el.hidden=true},450);
   setTimeout(()=>{if(ME&&PROJ==='wo'&&!$('#secp.on')&&!navigator.webdriver)startTour()},700)}
@@ -5333,8 +5356,8 @@ async function spApi(a,d={}){for(let i=0;;i++){try{return await api1(a,d,null,SP
   catch(e){if(a==='spList'&&(e.code==='RETRY'||e.code==='NET')&&i<2){await sleep(800*2**i);continue}throw e}}}
 /** โหลดงาน Project 2 · ส่ง dv (เวอร์ชันข้อมูลที่มีอยู่) → เซิร์ฟเวอร์ตอบ same เมื่อไม่มีอะไรเปลี่ยน (sw-special 1.7.0 · ประหยัดโควตา) · full = ขอทั้งหมด (หลังข้อผิดพลาด) */
 function galLoad(silent,full){if(!ME||!hubOK())return Promise.resolve();if(GAL_LOADING)return GAL_LOADING;
-  GAL_LOADING=(async()=>{try{const j=await spApi('spList',{days:90,...(GDV&&!full?{dv:GDV}:{})});GAL_AT=Date.now();if(j.version)GSPV=j.version;GDV=j.dv||null;if(j.same)return;GJ=j.jobs||[];if(j.stock!=null)GSTOCK=!!j.stock;galAfter()}
-    catch(e){if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}finally{GAL_LOADING=null}})();return GAL_LOADING}
+  GAL_LOADING=(async()=>{rtGo('sp');try{const j=await spApi('spList',{days:90,...(GDV&&!full?{dv:GDV}:{})});GAL_AT=Date.now();if(j.version)GSPV=j.version;GDV=j.dv||null;if(j.same)return;GJ=j.jobs||[];if(j.stock!=null)GSTOCK=!!j.stock;galAfter()}
+    catch(e){rtErr('sp',e);if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}finally{GAL_LOADING=null}})();return GAL_LOADING}
 function galAfter(){if(PROJ==='p2'&&ME){if(GSTOCK!=null&&!!$('.nav-it[data-v="gs"]')!==galStock())buildNav();renderCounts();if(curView==='gl')renderGal();if(curView==='gr')renderGalReq();if(curView==='gs')renderGalStock();if(curView==='gp')renderGalPrint();if(curView==='gw')renderGalIn()}
   const c=$('#hbGrid [data-proj=p2] .hb-st');if(c)c.innerHTML=galHubStats().map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}
 function galPut(j){if(!j)return;const i=GJ.findIndex(x=>x.docNo===j.docNo);if(i>=0)GJ[i]=j;else GJ.unshift(j)}
@@ -5350,9 +5373,8 @@ function projApply(k,goFirst){PROJ=projK(k);document.body.dataset.proj=PROJ;cons
   else{pn.dataset.n=ME.group==='QA'?'qa':'wh';$('i',pn).textContent=ME.group==='QA'?'🔍':'📦';$('span',pn).textContent='งานของฉัน'}
   {const g=PROJ==='wo'&&gtShow();$('#pNav [data-n=gt]').hidden=!g;$('#pNav').classList.toggle('n3',g)}scanVis();
   buildNav();if(goFirst)go(projFirst());
-  if(PROJ==='p2'&&Date.now()-GAL_AT>15000)galLoad(true);if(PROJ==='p2'&&Date.now()-CL_AT>15000)clLoad(true);if(PROJ==='p3'&&Date.now()-NP_AT>15000)npLoad(true)}
+  if(PROJ==='p2'&&Date.now()-GAL_AT>15000)galLoad(true);if(PROJ==='p2'&&Date.now()-CL_AT>15000)clLoad(true);if(PROJ==='p3'&&Date.now()-NP_AT>15000)npLoad(true);rtSub()}
 function galFirst(){return galStock()?'gs':galSV()?'gr':'gl'}
-setInterval(()=>{if(PROJ==='p2'&&ME&&TOKEN&&document.visibilityState==='visible'&&Date.now()-GAL_AT>30000)galLoad(true)},5000);
 /* ===================== Project 2 · Claim — งานรอเคลม (Edge Function sw-claim 1.0.0 · 21 ธ.ค. 2569 · ผู้ใช้สั่ง) =====================
  * แทนแท็บ "เหล็กรอเคลม" ใน Google Sheet · ผู้ใช้ตัดสิน: SV บันทึก / เดินสถานะ · WH ดูอย่างเดียว · สถานะเป็นขั้นตอน · รูปตำหนิ 1 รูป ไม่บังคับ · วางงานเดิมจาก Excel
  * WAIT รอ Vendor ยืนยัน → REPL รอเปลี่ยนสินค้า (Vendor มาส่ง / TMT ไปรับ) → BACK รอส่งคืน (ของเสียยังอยู่) → DONE (ต้องมี DO ออก)
@@ -5386,8 +5408,8 @@ async function clApi(a,d={}){for(let i=0;;i++){try{return await api1(a,d,null,CL
   catch(e){if(a==='clList'&&(e.code==='RETRY'||e.code==='NET')&&i<2){await sleep(800*2**i);continue}throw e}}}
 /** โหลดงานเคลม · ส่ง dv → same เมื่อไม่เปลี่ยน · full = ขอทั้งหมด */
 function clLoad(silent,full){if(!clSeeOk())return Promise.resolve();if(CL_LOADING)return CL_LOADING;
-  CL_LOADING=(async()=>{try{const j=await clApi('clList',{...(CDV&&!full?{dv:CDV}:{})});CL_AT=Date.now();CLERR='';CDV=j.dv||null;if(j.same)return;CJ=j.claims||[];if(j.sv!=null)CLSV=!!j.sv;clAfter()}
-    catch(e){CLERR=e.code==='AUTH'?'':e.message||'โหลดไม่สำเร็จ';if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad');if(curView==='gc')renderClaims()}finally{CL_LOADING=null}})();return CL_LOADING}
+  CL_LOADING=(async()=>{rtGo('cl');try{const j=await clApi('clList',{...(CDV&&!full?{dv:CDV}:{})});CL_AT=Date.now();CLERR='';CDV=j.dv||null;if(j.same)return;CJ=j.claims||[];if(j.sv!=null)CLSV=!!j.sv;clAfter()}
+    catch(e){rtErr('cl',e);CLERR=e.code==='AUTH'?'':e.message||'โหลดไม่สำเร็จ';if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad');if(curView==='gc')renderClaims()}finally{CL_LOADING=null}})();return CL_LOADING}
 function clAfter(){if(PROJ==='p2'&&ME){renderCounts();if(curView==='gc')renderClaims();clWhAlert()}}
 /** แถบขั้นตอนเล็กในแถว */
 function clStpHTML(c){const cx=c.status==='CXL',k=CL_ORD[c.status],L=['รอ Vendor ยืนยัน',c.method==='credit'?'ลดหนี้':c.method==='return'?'คืนทันที':'เปลี่ยนสินค้า','รอส่งคืน','เสร็จ'];
@@ -5626,7 +5648,6 @@ async function clSumXl(D){const H=['ผู้ผลิต','งาน','ค้�
 /* วาง (Ctrl+V) ที่หน้างานรอเคลม (SV · ไม่ได้อยู่ในช่องกรอก) → เปิดหน้าวางจาก Excel */
 document.addEventListener('paste',e=>{if(PROJ!=='p2'||curView!=='gc'||!ME||!clSV()||e.defaultPrevented||$('#modal').classList.contains('on'))return;
   const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;const s=(e.clipboardData||window.clipboardData).getData('text');if(!s||!/\t/.test(s))return;e.preventDefault();clImpOpen(s)},true);
-setInterval(()=>{if(PROJ==='p2'&&ME&&TOKEN&&document.visibilityState==='visible'&&Date.now()-CL_AT>30000)clLoad(true)},5000);
 
 /* ---------- แบ่งตาม Gate / ทีม (17 ธ.ค. 2569 · ผู้ใช้สั่ง: เหมือนใบสั่งงาน) ----------
  * ใช้ Mat.Gate (Material + Sloc → Gate / ทีม) ชุดเดียวกับ Link-Order (gateOf / gateKey / gateSort) · ไม่พบ = '?' ไม่ระบุ Gate
@@ -6501,7 +6522,7 @@ function lgTick(){const el=$('#lgClock');if(!el||$('#login').classList.contains(
   el.textContent=d.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.'}
 lgTick();setInterval(lgTick,15000);
 function showLogin(msg){lgTick();$('#login').classList.remove('hide');$('#lgErr').textContent=msg||'';const e=LS.get('svwh_emp','');$('#lgEmp').value=e;setTimeout(()=>{$('#lgEmp').focus();$('#lgEmp').select()},80)}
-function toLogin(msg){$$('.qban').forEach(x=>x.remove());document.body.classList.remove('qb-on');$('#toasts').innerHTML='';document.body.classList.remove('phone');try{ME&&sessionStorage.removeItem('svwh_sec_'+ME.emp)}catch(e){}$('#secp').classList.remove('on');TOKEN='';ME=null;R=[];DV='';document.title='SW-LINK';LS.del('svwh_tok');LS.del('svwh_snap');IDB.del('snap');$('#shell').hidden=true;hubHide();try{sessionStorage.removeItem(HUBK)}catch(e){}$('#dock').classList.remove('on');closeOverlays();LD.hide();showLogin(msg)}
+function toLogin(msg){$$('.qban').forEach(x=>x.remove());document.body.classList.remove('qb-on');$('#toasts').innerHTML='';document.body.classList.remove('phone');try{ME&&sessionStorage.removeItem('svwh_sec_'+ME.emp)}catch(e){}$('#secp').classList.remove('on');rtOff();TOKEN='';ME=null;R=[];DV='';document.title='SW-LINK';LS.del('svwh_tok');LS.del('svwh_snap');IDB.del('snap');$('#shell').hidden=true;hubHide();try{sessionStorage.removeItem(HUBK)}catch(e){}$('#dock').classList.remove('on');closeOverlays();LD.hide();showLogin(msg)}
 /* ---------- เปิดเร็ว: เก็บ Master + ข้อมูลล่าสุดไว้ในเครื่อง · Master ส่งซ้ำเฉพาะเมื่อมีการแก้ชีท ---------- */
 /* แคชในเครื่อง: รายการงาน (snap) + ลูกค้า/สินค้า (master) เก็บใน IndexedDB (ไม่ติดเพดาน ~5 MB ของ localStorage) · IndexedDB ใช้ไม่ได้ → ใช้ localStorage แทน */
 let MASTERC=null;
@@ -6555,7 +6576,7 @@ async function resume(){
   LD.show('กำลังโหลดข้อมูล','',['เชื่อมต่อเซิร์ฟเวอร์','รับข้อมูลลูกค้า · Material · ใบสั่งงาน','จัดเตรียมหน้าจอ'],[.62,.3,.08]);
   try{const j=await api('bootstrap',{days:CFG.listDays,mv:''},byteProg(LD,1));LD.step(2);await frame();applyBoot(j);HUBWANT=hubOK()&&!hubPicked();startApp();if(HUBWANT)showHub();await LD.ok('พร้อมใช้งาน')}
   catch(e){LD.hide();if(e.code!=='AUTH')showLogin(e.message)}}
-async function bgBoot(){syncing=true;setSync('ing');$('#syncT').textContent='กำลังอัปเดต…';rfBusy(true);topline(true);
+async function bgBoot(){syncing=true;rtGo('wo');setSync('ing');$('#syncT').textContent='กำลังอัปเดต…';rfBusy(true);topline(true);
   try{const dl=!!(DV&&SNAPDAYS),j=await api('bootstrap',dl?{days:CFG.listDays,mv:mvLocal(),bv:BATS.v,dv:DV,delta:1,sd:SNAPDAYS}:{days:CFG.listDays,mv:mvLocal(),bv:BATS.v}),rc=j.user.role!==ME.role||j.user.dep!==ME.dep;SNAPDAYS=0;
     if(rc&&j.delta){DV='';return await bgBoot()}   // บทบาท/ทีมเปลี่ยน → ขอข้อมูลทั้งหมดใหม่
     applyBoot(j);
@@ -6955,15 +6976,9 @@ $('#btnOut').onclick=async()=>{if(!await uiConfirm('ออกจากระบ�
 /* ================= Supabase: อัปเดตทันที (Realtime) + Google Sheet สำรอง =================
  * เซิร์ฟเวอร์ส่งสัญญาณสั้น ๆ {rev} ทุกครั้งที่มีคนบันทึก → หน้าเว็บดึงเฉพาะรายการที่เปลี่ยน (ไม่มีข้อมูลลูกค้าในสัญญาณ)
  * ถ้าเชื่อม Realtime ไม่ได้ ระบบกลับไปเช็กทุก ~20 วินาทีเหมือนเดิม */
-let RT=null,RTOK=false;
 const isSB=()=>CFG&&CFG.backend==='supabase';
-/* มีการเปลี่ยนแปลง → แท็บซ่อนอยู่: จำไว้ก่อน · แท็บที่เปิดดูอยู่: รอ 1.5 วิ (รวมหลายการเปลี่ยนแปลงติด ๆ กันเป็นครั้งเดียว · รอนานสุด 4 วิ) */
-let rtT=0,rtFirst=0,RTDIRTY=false,RTEVER=false;
-function rtKick(){if(!TOKEN||!ME)return;if(document.hidden){RTDIRTY=true;return}const now=Date.now();if(!rtT)rtFirst=now;clearTimeout(rtT);
-  rtT=setTimeout(()=>{rtT=0;RTDIRTY=false;if(TOKEN&&ME)refresh(true)},Math.max(0,Math.min(1500,rtFirst+4000-now)))}
-async function rtStart(){if(RT||!isSB()||typeof SB==='undefined'||!SB.url)return;
-  try{if(!window.supabase)await loadScript(SB.rt);RT=window.supabase.createClient(SB.url,SB.key,{auth:{persistSession:false,autoRefreshToken:false}});
-    RT.channel('wh2').on('broadcast',{event:'chg'},m=>{const r=m&&m.payload&&m.payload.rev;if(r==null||String(r)!==String(DV))rtKick()}).subscribe(st=>{RTOK=st==='SUBSCRIBED';if(RTOK){if(RTEVER)rtKick();RTEVER=true}})/* ต่อกลับได้ → โหลดครั้งเดียวเผื่อพลาดการเปลี่ยนแปลงระหว่างหลุด */}catch(e){RT=null}}
+async function rtStart(){if(!isSB()||typeof SB==='undefined'||!SB.url)return;if(RT)return rtSub();
+  try{if(!window.supabase)await loadScript(SB.rt);if(!RT)RT=window.supabase.createClient(SB.url,SB.key,{auth:{persistSession:false,autoRefreshToken:false}});rtSub()}catch(e){RT=null}}
 /** เรียก Apps Script (Google Sheet สำรอง) — ใช้กับงานสำรองข้อมูล / ย้ายข้อมูล / ย้ายงานเก่าไปคลัง */
 function gas(action,data={}){if(typeof GAS_URL==='undefined'||!GAS_URL)return Promise.reject(Object.assign(new Error('ยังไม่ได้ตั้งค่า GAS_URL ใน index.html'),{code:'CONFIG'}));return api1(action,data,null,GAS_URL)}
 
@@ -9282,12 +9297,12 @@ async function npApi(a,d={}){for(let i=0;;i++){try{return await api1(a,d,null,NP
   catch(e){if(a==='npList'&&(e.code==='RETRY'||e.code==='NET')&&i<2){await sleep(800*2**i);continue}throw e}}}
 /** โหลด Night-Prep · ส่ง dv → ได้เฉพาะส่วนที่เปลี่ยน (ใบแจ้ง / SAP / WH Special) · full = ขอทั้งหมด (หลังข้อผิดพลาด) */
 function npLoad(silent,full){if(!ME||!(hubOK()||tpUser()))return Promise.resolve();if(NP_LOADING)return NP_LOADING;
-  NP_LOADING=(async()=>{try{const dv=NPDV&&!full?NPDV:null,j=await npApi('npList',{days:60,...(dv?{dv}:{})});NP_AT=Date.now();
+  NP_LOADING=(async()=>{rtGo('np');try{const dv=NPDV&&!full?NPDV:null,j=await npApi('npList',{days:60,...(dv?{dv}:{})});NP_AT=Date.now();
       const part=!!(dv&&j.dv),hasJ=!part||!!j.jobs,hasS=!part||!!j.sapRows,hasD=!part||'special' in j;   // part = ตอบเฉพาะส่วนที่เปลี่ยน (night-prep 1.11.0) · ส่วนที่ไม่ส่งมา = เหมือนเดิม
       if(hasJ){NJ=(j.jobs||[]).map(npFix);NPT=new Map((j.points||[]).map(x=>[x.load+'|'+x.key,x]));NPICK=j.picks===undefined?null:npPickSet(j.picks);NFAC=j.fac||[];NSC=j.scope===undefined?null:j.scope;NCANSAP=!!j.canSap}
       if(hasS)npSapSet(j.sapRows||[],true);if(hasD)NDS=j.special===undefined?null:j.special;NPDV=j.dv||null;
       if(hasJ||hasS||hasD){npAfter();ndMigrate()}}
-    catch(e){if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}finally{NP_LOADING=null}})();return NP_LOADING}
+    catch(e){rtErr('np',e);if(!silent&&e.code!=='AUTH')toast(esc(e.message),'bad')}finally{NP_LOADING=null}})();return NP_LOADING}
 function npAfter(){if(PROJ==='p3'&&ME){renderCounts();if(curView==='nl')renderNp();if(curView==='nm')renderNpReq();if(curView==='ns')renderNpSap();if(curView==='no')renderNpOv();if(curView==='nw')renderNpPlan();if(curView==='nh')renderNpHaul();if(curView==='nd')renderNpSpecial()}
   const c=$('#hbGrid [data-proj=p3] .hb-st');if(c)c.innerHTML=npHubStats().map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}
 function npHubStats(){if(!NP_AT)return [['—','สั่งงานวันนี้'],['—','สาขา'],['—','DO']];const t=NJ.filter(j=>j.orderDate===todayISO());   // ยึดวันที่สั่งงาน (16 ธ.ค. 2569)
@@ -10099,7 +10114,6 @@ function npDelAsk(doc){const j=NJ.find(x=>x.docNo===doc);if(!j||!npEdit(j))retur
   openForm(`<h3>🗑 ลบรายการแจ้งเตรียม?</h3><p class="np-dq"><b>${esc(j.cust)}</b>${j.branch?' · สาขา '+esc(j.branch):''}<br>ขึ้น ${esc(fmtD(j.loadDate))} · DO ${j.dos.length} ใบ (${esc(j.dos.slice(0,4).join(', '))}${j.dos.length>4?' …':''})</p><p class="hint">WH จะไม่เห็นรายการนี้อีก</p>`,'🗑 ลบรายการ',async btn=>{btn.disabled=true;
     try{await npApi('npDel',{docNo:doc});NJ=NJ.filter(x=>x.docNo!==doc);closeOverlays();npAfter();toast(`ลบรายการ ${esc(j.cust)} แล้ว`,'okk')}
     catch(x){if(x.code!=='AUTH')toast(esc(x.message),'bad');if(x.code==='GONE'){NJ=NJ.filter(y=>y.docNo!==doc);closeOverlays();npAfter()}}finally{btn.disabled=false}},'bad')}
-setInterval(()=>{if(PROJ==='p3'&&ME&&TOKEN&&document.visibilityState==='visible'&&Date.now()-NP_AT>30000)npLoad(true)},5000);
 /* ===================== UI ใหม่ (15 ธ.ค. 2569 · แนว Operational clarity ที่ผู้ใช้อนุมัติ) =====================
  * มือถือ: ปุ่ม "สแกน" กลางแถบล่าง (WH · Link-Order) → กล้องอ่าน Code128 บนใบงาน/ป้าย → whFind (เลขเอกสาร หรือ SO+Item ของบาร์โค้ด)
  *   ใช้ BarcodeDetector ของเบราว์เซอร์ถ้ามี (Android Chrome) ไม่งั้นโหลด ZXing จาก CDN ตอนกดครั้งแรก (iPhone) · ไม่มีสิทธิ์กล้อง → ไปช่องพิมพ์แทน
@@ -11119,7 +11133,7 @@ function useCard(){if(!isSB()||!ME||ME.role!=='ADMIN')return '';const u=USE;
     ${row('ฐานข้อมูล',u.db,L.db,`${fmtMB(u.db)} / 500 MB`,`${u.orders.toLocaleString()} ใบสั่งงาน`)}
     ${row('เรียกเซิร์ฟเวอร์เดือนนี้',u.calls,L.calls,`${u.calls.toLocaleString()} / 500,000`,`วันนี้ ${u.today.toLocaleString()} · คาดสิ้นเดือน ~${pj.toLocaleString()}`,pj)}
     ${row('เปิดดูรูปเดือนนี้',eg,L.egress,`~${fmtMB(eg)} / 5 GB`,`คาดสิ้นเดือน ~${fmtMB(egp)}`,egp)}</div>
-    <div class="cf-last"><span class="hint">แถบลาย = คาดการณ์ถึงสิ้นเดือน · ตัวเลข "เรียกเซิร์ฟเวอร์" และ "เปิดดูรูป" เป็นค่าประมาณจากตัวนับของระบบ${u.since?` (เริ่มนับ ${fmtD(u.since)})`:''} · ค่าจริงดูที่หน้า Usage ของ Supabase · โควตาแพ็กเกจฟรีนับรวมทั้งองค์กร</span></div>${quotaMailLine()}
+    <div class="cf-last"><span class="hint">แถบลาย = คาดการณ์ถึงสิ้นเดือน · "เรียกเซิร์ฟเวอร์" (ทุก Project) และ "เปิดดูรูป" เป็นค่าประมาณจากตัวนับของระบบ${u.since?` (เริ่มนับ ${fmtD(u.since)})`:''} · ค่าจริงดูที่หน้า Usage ของ Supabase · โควตาแพ็กเกจฟรีนับรวมทั้งองค์กร · ใช้เร็วกว่างบของเดือน ระบบจะให้ทุกจออัปเดตห่างขึ้นเอง (${PACE>1?`ตอนนี้ห่างขึ้น ${PACE} เท่า`:'ตอนนี้ปกติ'})</span></div>${quotaMailLine()}
     <div class="cf-act"><button class="btn sm" data-cf="use">${ic('cf_undo')}โหลดใหม่</button><span class="sp"></span><a class="btn sm ghost cf-icb" href="https://supabase.com/dashboard/org/glxoatajvqyyuvrhfxap/usage" target="_blank" rel="noopener" title="เปิดหน้า Usage ของ Supabase" aria-label="เปิดหน้า Usage ของ Supabase">${ic('cf_ext')}</a></div></div>`}
 /* ---- แจ้งเตือนโควตา (Admin) — เช็กวันละครั้งตอนเข้าระบบ · เกิน 70% = แถบเตือนมุมล่างขวา ---- */
 function quotaMailLine(){if(!GST)return '';const q=GST.quota,old=GSV&&verLt(GSV,'2.5.0');
