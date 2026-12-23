@@ -916,7 +916,7 @@ select.popon,input.popon,.datebtn.popon{border-color:var(--o4)!important;box-sha
 @media(max-width:600px){
   .wh-tool{position:static;padding:10px}.wh-tool>.seg{flex-basis:100%;min-width:0}.wh-tf{flex-basis:100%;flex-wrap:wrap}.wh-tf .wh-q{flex-basis:100%}.wh-tf select{flex:1;width:auto}
   .wh-board{grid-template-columns:minmax(0,1fr);gap:10px}
-  .modal.whm{width:100vw;max-height:94dvh;top:auto;bottom:0;transform:translate(0,8%);border-radius:22px 22px 0 0}
+  .modal.whm{width:100vw;max-height:94%;max-height:94dvh;top:auto;bottom:0;transform:translate(0,8%);border-radius:22px 22px 0 0}
   .modal.whm.on{transform:none}
   .whm-h{padding:14px 14px 12px;border-radius:22px 22px 0 0}.whm-so{font-size:calc(19px*var(--fz,1))}
   .whm-f{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}.whm-f .kb{display:none}
@@ -1297,7 +1297,7 @@ body.phone .wh-q .in{font-size:calc(16px*var(--fz,1));padding-top:11px;padding-b
 body.phone .wh-docs{grid-template-columns:minmax(0,1fr);gap:10px}
 body.phone .dc{padding:12px}body.phone .dc-no{font-size:calc(20px*var(--fz,1))}body.phone .dc-f .btn{padding:9px 16px;font-size:calc(14px*var(--fz,1))}
 body.phone .wh-sel{max-width:min(var(--pw),96vw)}
-body.phone .modal.whm{width:min(100vw,var(--pw));max-height:94dvh;top:auto;bottom:0;transform:translate(0,8%);border-radius:22px 22px 0 0}
+body.phone .modal.whm{width:min(100vw,var(--pw));max-height:94%;max-height:94dvh;top:auto;bottom:0;transform:translate(0,8%);border-radius:22px 22px 0 0}
 body.phone .modal.whm.on{transform:none}
 body.phone .whm-h{padding:14px 14px 12px;border-radius:22px 22px 0 0}body.phone .wd-no{font-size:calc(22px*var(--fz,1))}body.phone .wd-nav small{display:none}
 body.phone .whm-info{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 14px 0}
@@ -1385,10 +1385,10 @@ body.phone .dock{display:none}
 body.phone[data-v=tk] .wrap{padding-bottom:110px}
 body.phone .ibtn.hamb{display:none}
 /* หน้าเอกสารเต็มจอ */
-body.phone .modal.whm{top:0;bottom:0;max-height:none;height:100dvh;border-radius:0;transform:translate(0,6%)}
+body.phone .modal.whm{top:0;bottom:0;max-height:none;height:100%;height:100dvh;border-radius:0;transform:translate(0,6%)}
 body.phone .modal.whm.on{transform:none}
 body.phone .whm-h{border-radius:0;padding-top:calc(14px + env(safe-area-inset-top))}
-body.phone .modal.pme{top:auto;bottom:0;height:auto;max-height:90dvh;border-radius:24px 24px 0 0}
+body.phone .modal.pme{top:auto;bottom:0;height:auto;max-height:90%;max-height:90dvh;border-radius:24px 24px 0 0}
 .wd-steps{display:flex;align-items:center;margin:16px 22px 0;padding:10px 12px;border-radius:14px;background:#F7F9FC;border:1px solid var(--line2)}
 .wd-steps>div{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none;min-width:58px}
 .wd-steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:calc(12px*var(--fz,1));background:#fff;border:2px solid #CFD8E5;color:var(--muted)}
@@ -2086,7 +2086,7 @@ body.phone.navmini .sb .nav-grp i{width:14px}body.phone.navmini .sb .nav-grp spa
 @media (prefers-reduced-motion:reduce){.tl-i.c .tl-dot i{animation:none}}
 /* ===== รายละเอียดเอกสาร: ป๊อปอัปกลางจอ · ตัวอักษรคมชัด (ไม่มี transform / will-change ค้างตอนแสดงผล) ===== */
 .modal,.drawer{will-change:auto}
-.drawer{top:0;right:0;bottom:0;left:0;margin:auto;width:min(920px,calc(100vw - 48px));height:fit-content;max-height:min(900px,calc(100dvh - 48px));
+.drawer{top:0;right:0;bottom:0;left:0;margin:auto;width:min(920px,calc(100vw - 48px));height:fit-content;max-height:min(900px,calc(100% - 48px));max-height:min(900px,calc(100dvh - 48px));
   border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.85);box-shadow:0 30px 80px rgba(7,24,48,.32),0 2px 6px rgba(7,24,48,.08);
   background:#fff;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(16px) scale(.97);
   transition:opacity .3s var(--soft),transform .4s var(--soft),visibility 0s linear .4s}
@@ -2102,12 +2102,12 @@ body.phone.navmini .sb .nav-grp i{width:14px}body.phone.navmini .sb .nav-grp spa
 .dr-r .kv{margin:0;padding:6px 0 0}
 .dr-ims{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));margin-top:18px}
 @media (max-width:820px){.dr-g{grid-template-columns:minmax(0,1fr);gap:14px}}
-body.phone .drawer{width:min(var(--pw,100vw),calc(100vw - 20px));max-height:calc(100dvh - 24px);border-radius:20px}
+body.phone .drawer{width:min(var(--pw,100vw),calc(100vw - 20px));max-height:calc(100% - 24px);max-height:calc(100dvh - 24px);border-radius:20px}
 body.phone .dr-g{grid-template-columns:minmax(0,1fr);gap:14px}
 body.phone .dr-b{padding:16px 14px 18px}
 @media (prefers-reduced-motion:reduce){.drawer{transform:none}}
 .dtl .tl-i{animation-fill-mode:backwards}
-@media (max-width:600px){.drawer{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);border-radius:20px}.dr-b{padding:16px 14px 18px}.dr-g{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media (max-width:600px){.drawer{width:calc(100vw - 20px);max-height:calc(100% - 20px);max-height:calc(100dvh - 20px);border-radius:20px}.dr-b{padding:16px 14px 18px}.dr-g{grid-template-columns:minmax(0,1fr);gap:14px}}
 /* Material Description: แสดงเต็ม ขึ้นบรรทัดใหม่ ไม่ตัด … */
 .items textarea[data-f=desc]{display:block;width:100%;min-width:230px;border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 7px;outline:none;font:inherit;font-weight:300;line-height:1.4;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;field-sizing:content;min-height:0;transition:border-color .2s,background .2s,box-shadow .2s}
 .items textarea[data-f=desc]:hover{border-color:var(--line)}
@@ -2217,7 +2217,7 @@ body.navmini .sb-bt,body.navmini .sb-tx,body.navmini .sb-me .t,body.navmini .sb 
 #shell{overflow-x:clip}
 .pd-cl,.pd-cr{display:contents}
 /* ===== ป๊อปอัปรายละเอียด SV: กว้างขึ้น 3 คอลัมน์ เห็นครบไม่ต้องเลื่อน ===== */
-.drawer{width:min(1340px,calc(100vw - 48px));max-height:calc(100dvh - 40px)}
+.drawer{width:min(1340px,calc(100vw - 48px));max-height:calc(100% - 40px);max-height:calc(100dvh - 40px)}
 .dr-g{grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,1.05fr);gap:18px}
 .dr-c3:empty{display:none}
 .dr-c3 .dr-imsec{margin-top:0}
@@ -2270,7 +2270,7 @@ body.phone .dr-g,body.phone .dr-g.no3{grid-template-columns:minmax(0,1fr)}
 @media (prefers-reduced-motion:reduce){.ibtn.rf-on .i{animation-duration:1.2s!important;animation-iteration-count:infinite!important}}
 [data-p=refresh].rf-on svg{animation:rot .9s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
 /* ===== หน้าสำเร็จหลังส่งใบสั่งงาน (ออกแบบใหม่) ===== */
-.modal.dn2{width:min(1100px,calc(100vw - 48px));max-height:calc(100dvh - 40px);padding:0;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#fff}
+.modal.dn2{width:min(1100px,calc(100vw - 48px));max-height:calc(100% - 40px);max-height:calc(100dvh - 40px);padding:0;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#fff}
 .dn2-h{display:flex;align-items:center;gap:18px;padding:22px 26px;background:linear-gradient(135deg,#EAF8F0 0%,#F4FBF7 55%,#FFFFFF 100%);border-bottom:1px solid #E3F0E8;flex:none}
 .dn2-h .okc{width:64px;height:64px;margin:0;flex:none}
 .dn2-t{flex:1;min-width:0}
@@ -2321,7 +2321,7 @@ body.phone .dr-g,body.phone .dr-g.no3{grid-template-columns:minmax(0,1fr)}
   .dn2-list td.n{grid-column:2;grid-row:2}
   .dn2-f .sp{display:none}.dn2-f .btn{flex:1;justify-content:center}.dn2-f .btn.lg{flex-basis:100%;order:-1}
 }
-body.phone .modal.dn2{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+body.phone .modal.dn2{width:calc(100vw - 20px);max-height:calc(100% - 20px);max-height:calc(100dvh - 20px)}
 .modal.dn2,.modal.dn2 *{text-align:left}
 .modal.dn2 .dn2-ref,.modal.dn2 .dn2-ref *{text-align:right}
 .modal.dn2 th.n,.modal.dn2 td.n,.modal.dn2 td.n *{text-align:right}
@@ -2794,7 +2794,7 @@ body.phone .tki-ret>span{flex-basis:100%;min-width:0}body.phone .tki-ret .btn{fl
 .rf-cuh{margin:8px 0 0;font-size:calc(12px*var(--fz,1));color:var(--muted)}.rf-cuh b{color:var(--n8)}
 /* หน้าติดตามงาน: รายการเรียงตามเลขที่เอกสาร (ไม่จัดกลุ่มตาม SO) */
 .tk-flat{padding:0;overflow:hidden}.tk-flat .tkc-l{border-top:0}
-.tkf-h,.tki.tkf{display:grid;grid-template-columns:118px minmax(170px,1.15fr) minmax(0,1.5fr) 64px 78px 112px 214px 40px;gap:10px;align-items:center;padding:8px 16px}
+.tkf-h,.tki.tkf{display:grid;grid-template-columns:calc(118*var(--u)) minmax(170px,1.15fr) minmax(0,1.5fr) 64px 78px 112px 214px 40px;gap:10px;align-items:center;padding:8px 16px}
 .tkf-h{background:var(--n05,#F5F7FB);border-bottom:1px solid var(--line);font-size:calc(11.5px*var(--fz,1));font-weight:600;color:var(--muted)}
 .tkf-h .r{text-align:right}
 .tkf-sort{border:0;background:none;padding:0;font:inherit;color:var(--n7);cursor:pointer;text-align:left;display:flex;flex-direction:column;line-height:1.2}
@@ -2808,7 +2808,7 @@ body.phone .tki-ret>span{flex-basis:100%;min-width:0}body.phone .tki-ret .btn{fl
 .tki.tkf .so b{font-weight:500;font-size:calc(13px*var(--fz,1));color:var(--n8)}.tki.tkf .so b i{font-style:normal;color:var(--muted);font-weight:400}
 .tki.tkf .so .cu{font-size:calc(12.5px*var(--fz,1));color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tki.tkf .so small{font-size:calc(11px*var(--fz,1));color:var(--muted2,#94A3B8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@container (max-width:1050px){.tkf-h,.tki.tkf{grid-template-columns:108px minmax(150px,1fr) minmax(0,1.3fr) 58px 128px 30px}.tkf-h>span:nth-child(5),.tkf-h>span:nth-child(6),.tki.tkf .sl,.tki.tkf .stp{display:none}}
+@container (max-width:1050px){.tkf-h,.tki.tkf{grid-template-columns:calc(108*var(--u)) minmax(150px,1fr) minmax(0,1.3fr) 58px calc(128*var(--u)) 30px}.tkf-h>span:nth-child(5),.tkf-h>span:nth-child(6),.tki.tkf .sl,.tki.tkf .stp{display:none}}
 @container (max-width:640px){
   .tkf-h{display:flex;padding:8px 12px}.tkf-h>span{display:none}.tkf-sort{flex-direction:row;gap:6px;align-items:baseline}
   .tki.tkf{grid-template-columns:minmax(0,1fr) auto;row-gap:5px;padding:10px 12px}
@@ -3340,7 +3340,7 @@ body.phone .gal-kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-
 body.phone .gal-docs{grid-template-columns:minmax(0,1fr);gap:10px}body.phone .gal-tool{position:sticky;top:58px;z-index:6;padding:8px;gap:8px;margin-bottom:10px}
 body.phone .gal-tabs{flex-basis:100%}body.phone .gal-sr{flex-basis:100%}body.phone .gal-sr .in{font-size:calc(16px*var(--fz,1))}
 body.phone .gal-mt{grid-template-columns:repeat(2,minmax(0,1fr))}body.phone .gal-ca .btn{padding:10px 14px;font-size:calc(15px*var(--fz,1))}
-body.phone .modal.gal-md,body.phone .modal.gal-md2{width:min(100vw,var(--pw));max-height:94dvh;top:auto;bottom:0;border-radius:22px 22px 0 0}
+body.phone .modal.gal-md,body.phone .modal.gal-md2{width:min(100vw,var(--pw));max-height:94%;max-height:94dvh;top:auto;bottom:0;border-radius:22px 22px 0 0}
 body.phone .gal-dl{grid-template-columns:1fr}body.phone .gal-mq{grid-template-columns:repeat(2,minmax(0,1fr))}body.phone .gal-fgrid{grid-template-columns:minmax(0,1fr)}
 body.phone .gal-tabs,.gal-tabs{flex-wrap:nowrap;scrollbar-width:none}.gal-tabs::-webkit-scrollbar{display:none}body.phone .gal-tabs button{flex:0 0 auto}
 /* Project 2 · ขอ PR/PO (gr) + คิวเปิด PR/PO (gs) — สีของขั้น "ขอ PR/PO" = ฟ้าอมเขียว */
@@ -3429,8 +3429,8 @@ body[data-proj=p2] #dock,body[data-proj=p3] #dock{display:none!important}
 @media(max-width:600px){.gal-sof .gal-soh{flex-direction:column;align-items:stretch}.gal-sono{flex:none}.gal-sono .gal-so-in,.gal-sono .hint{text-align:left}
   .gal-sog{grid-template-columns:minmax(0,1fr)}.gal-sog .fld.w2{grid-column:1/-1}.gal-sod{grid-template-columns:minmax(0,1fr)}.gal-sod div.w{grid-column:1/-1}
   .gal-rt tbody tr[data-i]{grid-template-columns:72px minmax(0,1fr) 36px}.gal-rt tr[data-i] td:nth-child(5),.gal-rt tr[data-i] td:nth-child(6){order:6}.gal-rt tr[data-i] td.gal-rtw{order:7;grid-column:1/-1;text-align:left;width:auto}.gal-rt tr[data-i] td.gal-rtw:empty{display:none}
-  .gal-rt tr[data-i] td:nth-child(8){grid-column:3;grid-row:1}.gal-rt tr[data-i] td:nth-child(5)::before{content:'นน./ชิ้น';font-size:calc(11px*var(--fz,1));color:var(--muted)}.gal-rt tr[data-i] td:nth-child(6)::before{content:'จำนวน';font-size:calc(11px*var(--fz,1));color:var(--muted)}
-  .gal-rt tr[data-i] td.gal-rtw::before{content:'รวม กก. ';font-size:calc(11px*var(--fz,1));color:var(--muted);font-weight:400}}
+  .gal-rt tr[data-i] td:nth-child(8){grid-column:3;grid-row:1}
+  .gal-rt td[data-lb]::before{content:attr(data-lb) ' ';font-size:calc(11px*var(--fz,1));color:var(--muted);font-weight:400}}
 body.phone .gal-sog{grid-template-columns:minmax(0,1fr)}body.phone .gal-sog .fld.w2{grid-column:1/-1}body.phone .gal-sod{grid-template-columns:minmax(0,1fr)}body.phone .gal-sod div.w{grid-column:1/-1}
 body.phone .gal-sof .gal-soh{flex-direction:column;align-items:stretch}body.phone .gal-sono{flex:none}
 /* ===== Link-Order · WH เห็นผล QA ชัด: แท็บ QA คัดสภาพ = รอ QA / ไม่ผ่าน / ผ่าน ===== */
@@ -4323,8 +4323,8 @@ body.phone .clm-kp{grid-template-columns:repeat(2,minmax(0,1fr))}body.phone .clm
 #clDocs{display:block}#clDocs>.gal-empty{margin:0}#clDocs .tkc-l>.gal-gh{margin:10px 16px 2px}
 #clDocs .tkc-l>.gal-gh{width:auto;box-sizing:border-box}
 /* ตรวจ UI งานรอเคลม (21 ธ.ค. 2569 · ผู้ใช้สั่ง · t_clui.py): คอลัมน์จำนวน / DO กว้างขึ้น · Material ยาวขึ้นบรรทัดใหม่ (ไม่ตัด …) · เลขที่ไม่แตกบรรทัด · มือถือ ปุ่มสูง 38px · แถบเครื่องมือไม่ถูกตัด */
-@container (min-width:1051px){.tkf-h.clm-h,.tki.tkf.clm{grid-template-columns:118px minmax(170px,1.15fr) minmax(0,1.5fr) 84px 106px 100px 180px 28px}}
-@container (min-width:641px) and (max-width:1050px){.tkf-h.clm-h,.tki.tkf.clm{grid-template-columns:108px minmax(150px,1fr) minmax(0,1.3fr) 80px 128px 30px}}
+@container (min-width:1051px){.tkf-h.clm-h,.tki.tkf.clm{grid-template-columns:calc(118*var(--u)) minmax(170px,1.15fr) minmax(0,1.5fr) 84px 106px 100px 180px 28px}}
+@container (min-width:641px) and (max-width:1050px){.tkf-h.clm-h,.tki.tkf.clm{grid-template-columns:calc(108*var(--u)) minmax(150px,1fr) minmax(0,1.3fr) 80px calc(128*var(--u)) 30px}}
 .tki.clm .m code{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;max-width:100%}
 .tki.clm .d b{white-space:nowrap}.tki.clm .q small{display:block;white-space:nowrap}.tki.clm .sl,.tki.clm .sl small{white-space:nowrap}
 @container (max-width:640px){.tki.tkf.clm .d{flex-wrap:wrap;row-gap:2px}.tki.clm .gtk-a .btn{min-height:38px;padding:7px 14px;font-size:calc(13.5px*var(--fz,1))}}
@@ -4389,6 +4389,187 @@ body.phone .clm-tool .gal-tbar .btn{flex:1 1 auto}body.phone .clm-tool .gal-tbar
  body.navmini:not(.phone) .nvs-row.on{flex-direction:column;width:52px;gap:2px}
  body.navmini:not(.phone) .nvs-row.on #btnHub{flex:none;width:52px}
  body.navmini:not(.phone) .sb .nvs-row.on .nvs-b{width:52px;padding:0 10px}}
+/* ===== ตรวจ UI ในพื้นที่จอจริง (22 ธ.ค. 2569) — จอ 1366×768 หักแถบเบราว์เซอร์ + Windows แล้วเหลือสูง ~600–650 · มือถือแนวนอนสูง ~340 · เทสต์ t_uiall.py ===== */
+/* เมนูซ้ายจอเตี้ย: บีบแถวให้เห็นครบทุกเมนู */
+@media(max-height:650px){.sb .nav-it,.sb .nav-ind{height:40px}.sb .nav-grp{height:22px;padding-top:4px}
+ .sb .nvg .nav-it,.sb .nvg .nav-ind{height:38px}.sb .nav-grp.nvg-h,.sb .nav-grp.nvg-h:first-of-type{height:24px}}
+@media(max-height:615px){.sb{--ht:6px}.sb-head{min-height:58px;padding-bottom:6px}.sb-row{height:34px}.sb-foot{padding-top:8px;padding-bottom:10px}
+ .sb .nvg .nav-it,.sb .nvg .nav-ind{height:36px}.sb .nav-grp.nvg-h,.sb .nav-grp.nvg-h:first-of-type{height:22px}}
+/* ADMIN (เมนูเยอะ): ปุ่มเครื่องมือรวมแถวเดียว เหลือไอคอน (ชี้ = เห็นชื่อ) · การ์ดผู้ใช้ 2 บรรทัด */
+@media(min-width:901px) and (max-height:760px){
+ body:not(.navmini):not(.phone) .nvg+.sb-foot{padding-top:6px;padding-bottom:10px;gap:6px}
+ body:not(.navmini):not(.phone) .nvg+.sb-foot .sb-tools{display:flex;flex-wrap:wrap;gap:2px}
+ body:not(.navmini):not(.phone) .nvg+.sb-foot .sb-tools>.sb-row{flex:1 1 40px;width:auto;min-width:0;height:34px;padding:0;gap:0;justify-content:center}
+ body:not(.navmini):not(.phone) .nvg+.sb-foot .sb-tools>.sb-row .sb-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ body:not(.navmini):not(.phone) .nvg+.sb-foot #fzSide{display:none}
+ body:not(.navmini):not(.phone) .nvg+.sb-foot .nvs-row{order:9;flex:0 0 224px}
+ body:not(.navmini):not(.phone) .nvg+.sb-foot .sb-me .t small span+span{display:none}
+ /* เมนูแบบหุบ: ขนาดอักษร / โหมดประหยัด / คำแนะนำ อยู่ในเมนูแบบกาง */
+ body.navmini:not(.phone) :is(#fzRow,#btnLite,#btnTour){display:none}
+ body.navmini:not(.phone) .sb .nav-grp.nvg-h{height:10px;padding-top:0}}
+@media(min-width:901px) and (max-height:650px){body.navmini:not(.phone) .sb-head{min-height:calc(var(--ht) + 98px)}body.navmini:not(.phone) .sb-tg{top:calc(var(--ht) + 52px)}
+ body.navmini:not(.phone) .sb .nvg :is(.nav-it,.nav-ind){height:34px}body.navmini:not(.phone) .sb .nav-grp.nvg-h{height:6px}body.navmini:not(.phone) .sb-row{height:30px}}
+/* ยังมีเมนูด้านล่างให้เลื่อน = ขอบล่างจาง */
+.sb .nav-items.nvg-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}
+/* เมนูแบบลิ้นชัก (≤ 900) / จอเตี้ยมาก: เลื่อนทั้งแถบ — เดิมมือถือแนวนอนไม่เหลือที่ให้เมนูเลย */
+@media(max-width:900px),(max-height:560px){.sb-in{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+ .sb .nav-items{flex:1 0 auto;min-height:auto;overflow:visible}}
+body.phone .sb-in{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}body.phone .sb .nav-items{flex:1 0 auto;min-height:auto;overflow:visible}
+/* หน้าสร้างใบสั่งงาน: ปุ่มแถบล่างไม่ตกบรรทัด (เดิมสูง 125px) · ไม่ตรึงหัวการ์ดรายการ (เดิมบังหัวคอลัมน์ + แถวบนสุดเมื่อเลื่อนลงสุด) */
+.dock>.sp{flex:none;flex-wrap:nowrap}
+.items-card .card-h{position:static}
+/* รายการที่จะสั่งงาน: ตารางเดิมกว้าง 1,668px → จอแคบกว่านั้นช่องที่ SV ต้องกรอก (Sloc / เกรด / Batch / QA) หลุดขวา · กรอบ ≤ 1569 จัดเป็นรายการละ 3 บรรทัด (SO · Item · Material · จำนวน / Description / ลูกค้า) เห็นทุกช่องไม่ต้องเลื่อนข้าง */
+/* จุดเปลี่ยนรูปแบบเป็น em ของกรอบ (10px × ขนาดตัวอักษร) → ตัวอักษรใหญ่ = เปลี่ยนรูปแบบเร็วขึ้น ช่อง SO / Material ไม่ถูกตัด · --u = 1px × ขนาดตัวอักษร */
+html{--u:calc(1px*var(--fz,1))}.gridwrap{container:grw/inline-size;font-size:calc(10px*var(--fz,1))}
+@container grw (min-width:157em) and (max-width:166.7em){.items th:nth-child(4){min-width:calc(184*var(--u))!important}.items th:nth-child(6){min-width:calc(230*var(--u))!important}.items th:nth-child(8){min-width:calc(176*var(--u))!important}.items th:nth-child(11){min-width:calc(234*var(--u))!important}.items .lcu textarea{min-width:160px}.items textarea[data-f=desc]{min-width:200px}}
+@container grw (max-width:156.9em){
+ table.items{--igc:42px calc(98*var(--u)) calc(52*var(--u)) minmax(calc(160*var(--u)),1fr) calc(70*var(--u)) minmax(calc(140*var(--u)),calc(172*var(--u))) calc(100*var(--u)) calc(66*var(--u)) minmax(calc(184*var(--u)),calc(244*var(--u))) 48px 36px;display:block;min-width:908px}
+ .items :is(thead,tbody){display:block}.items thead{position:sticky;top:0;z-index:4;background:#fff}.items th{position:static;min-width:0!important}
+ .items :is(thead tr,tr.it:not(.cuf-x)){display:grid;grid-template-columns:var(--igc)}.items tr.it:not(.cuf-x){grid-template-rows:auto auto 1fr}
+ .items th:is(:nth-child(4),:nth-child(6)){display:none}.items th:nth-child(5)::after{content:" · Description · ลูกค้า"}.items th:nth-child(7){text-align:right}.items th:is(:nth-child(5),:nth-child(7)){white-space:normal;line-height:1.25}
+ .items tr:not(.it,.rmr){display:block}.items tr:not(.it,.rmr)>td{display:block}
+ .items tr.rmr:not(.cuf-x){display:grid;grid-template-columns:42px minmax(0,1fr)}.items .rml{left:42px}
+ .items tr.it>td{min-width:0;grid-row:1/-1}
+ .items tr.it>td:nth-child(1){grid-column:1;padding-top:10px;width:auto}
+ .items tr.it>td:nth-child(2){grid-area:1/2}.items tr.it>td:nth-child(3){grid-area:1/3}.items tr.it>td:nth-child(5){grid-area:1/4}.items tr.it>td:nth-child(7){grid-area:1/5}
+ .items tr.it>td:nth-child(6){grid-area:2/2/3/6;padding-top:0;padding-bottom:0}.items tr.it>td:nth-child(4){grid-area:3/2/4/6;padding-top:0}
+ .items tr.it>td:nth-child(8){grid-column:6}.items tr.it>td:nth-child(9){grid-column:7}.items tr.it>td:nth-child(10){grid-column:8}.items tr.it>td:nth-child(11){grid-column:9}
+ .items tr.it>td:nth-child(12){grid-column:10;padding-top:10px}.items tr.it>td:nth-child(13){grid-column:11;padding-top:6px}
+ .items textarea[data-f=desc]{min-width:0;padding-top:2px;padding-bottom:3px}.items .lcu textarea{min-width:0;font-size:calc(12.5px*var(--fz,1));padding-top:2px;padding-bottom:4px}.items .lcu.inh textarea{font-weight:400;color:var(--muted);padding-right:7px}.items .lcu .lcu-x{top:4px}.items tr.it>td:nth-child(-n+7) input:not([type=checkbox]){padding-left:5px;padding-right:5px}.items tr.it>td:nth-child(-n+6) textarea{padding-left:5px}
+ /* แถวที่แบ่ง Sloc / Batch: บรรทัดเดียว (ข้อมูลร่วมอยู่ที่แถวแรก) */
+ .items tr.it.spl>td:is(:nth-child(3),:nth-child(4),:nth-child(6)){display:none}.items tr.it.spl>td:is(:nth-child(5),:nth-child(7)){grid-row:1/-1}.items tr.it.spl>td:nth-child(2){grid-area:1/2/-1/4;padding-top:6px}.spl-s{white-space:normal;text-align:right;line-height:1.3}
+ .slc.sug:not(.bat){flex-wrap:wrap}}
+.slc.bat.sug .slk{white-space:normal}.slc.bat.sug .slk b{overflow:visible;text-overflow:clip;overflow-wrap:anywhere;text-align:left}.items td:nth-child(10) input[data-f=grade]:not(:focus){border-color:var(--line);background:#fff}
+@container grw (max-width:100em){table.items{--igc:38px calc(98*var(--u)) calc(44*var(--u)) minmax(calc(160*var(--u)),1fr) calc(66*var(--u)) minmax(calc(132*var(--u)),calc(160*var(--u))) calc(90*var(--u)) calc(64*var(--u)) minmax(calc(172*var(--u)),calc(220*var(--u))) 44px 32px}}
+/* กรอบ ≤ 939 (แท็บเล็ต / จอ 1024 / มือถือ): ช่องที่ SV กรอกลงมาอยู่ใต้ข้อมูล SAP มีชื่อช่องกำกับ → ไม่ต้องเลื่อนข้างเลย */
+@container grw (max-width:93.9em){
+ table.items{--igc:38px repeat(20,minmax(0,1fr));min-width:0}
+ .items tr.it:not(.cuf-x){grid-template-rows:repeat(4,auto)}
+ .items th:nth-child(n+8){display:none}.items th:nth-child(2){grid-column:span 3}.items th:nth-child(3){grid-column:span 2}.items th:nth-child(5){grid-column:span 12}.items th:nth-child(7){grid-column:span 3}
+ .items tr.it>td:nth-child(1){grid-area:1/1/-1/2}
+ .items tr.it>td:nth-child(2){grid-area:1/2/2/span 3}.items tr.it>td:nth-child(3){grid-area:1/5/2/span 2}.items tr.it>td:nth-child(5){grid-area:1/7/2/span 12}.items tr.it>td:nth-child(7){grid-area:1/19/2/span 3}
+ .items tr.it>td:nth-child(6){grid-area:2/2/3/-1}.items tr.it>td:nth-child(4){grid-area:3/2/4/-1}
+ .items tr.it>td:nth-child(8){grid-area:4/2/5/span 5}.items tr.it>td:nth-child(9){grid-area:4/7/5/span 3}.items tr.it>td:nth-child(10){grid-area:4/10/5/span 3}.items tr.it>td:nth-child(11){grid-area:4/13/5/span 6}
+ .items tr.it>td:nth-child(12){grid-area:4/19/5/span 2}.items tr.it>td:nth-child(13){grid-area:4/21/5/span 1;padding:24px 0 0}
+ .items tr.it>td:nth-child(n+8):nth-child(-n+12){padding-top:6px}.items tr.it>td:nth-child(n+8):nth-child(-n+12)::before{display:block;font-size:calc(11px*var(--fz,1));line-height:1.3;color:#A64A0E;margin:0 0 3px 2px}
+ .items tr.it>td:nth-child(8)::before{content:"Sloc"}.items tr.it>td:nth-child(9)::before{content:"Item Cat."}.items tr.it>td:nth-child(10)::before{content:"เกรด"}.items tr.it>td:nth-child(11)::before{content:"Batch"}
+ .items tr.it>td:nth-child(12)::before{content:"QA";color:var(--qa)}
+ .items tr.it>td:nth-child(2){padding-left:2px;padding-right:0}
+ .items tr.it.spl{border-top:1px dashed #C9DAF5}.items tr.it.spl>td{border-top:0}
+ .items tr.it.spl>td:nth-child(2){grid-area:1/2/2/span 5}.items tr.it.spl>td:nth-child(5){grid-area:1/7/2/span 12}.items tr.it.spl>td:nth-child(7){grid-area:1/19/2/span 3}}
+@container grw (max-width:56em){
+ table.items{--igc:36px repeat(20,minmax(0,1fr))}.items tr.it:not(.cuf-x){grid-template-rows:repeat(7,auto)}
+ .items th:nth-child(5){display:none}.items th:nth-child(2){grid-column:span 8}.items th:nth-child(3){grid-column:span 4}.items th:nth-child(7){grid-column:span 5}
+ .items tr.it>td:nth-child(2){grid-area:1/2/2/span 8}.items tr.it>td:nth-child(3){grid-area:1/10/2/span 4}.items tr.it>td:nth-child(7){grid-area:1/14/2/span 5}.items tr.it>td:nth-child(13){grid-area:1/19/2/span 3;padding:6px 0 0}
+ .items tr.it>td:nth-child(5){grid-area:2/2/3/-1;padding-top:0;padding-bottom:0}.items tr.it>td:nth-child(6){grid-area:3/2/4/-1}.items tr.it>td:nth-child(4){grid-area:4/2/5/-1}
+ .items tr.it>td:nth-child(8){grid-area:5/2/6/span 12}.items tr.it>td:nth-child(9){grid-area:5/14/6/span 8}.items tr.it>td:nth-child(11){grid-area:6/2/7/-1}.items tr.it>td:nth-child(10){grid-area:7/2/8/span 12}.items tr.it>td:nth-child(12){grid-area:7/14/8/span 8}
+ .items tr.it.spl>td:nth-child(2){grid-area:1/2/2/span 7}.items tr.it.spl>td:nth-child(5){grid-area:2/2/3/-1}.items tr.it.spl>td:nth-child(7){grid-area:1/9/2/span 10}}
+/* จอเตี้ย: หัวการ์ด / QA / Remark ด่วน กระชับ → เห็นรายการแรกทันที (เดิม 1366×768 ตารางเริ่มใต้ขอบจอ) */
+@media(min-width:701px) and (max-height:760px){.wz{padding:5px 14px;margin-bottom:12px}.items-card .card-h{padding:9px 18px}.items-card .card-h>.st+div{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;flex:1 1 420px}
+ .items-card .card-h .lo-lg{margin:0!important}.items-card .card-h p:not(.lo-lg){order:2;flex:1 1 100%}
+ #itemsCard .qa-sw.qa-bar{padding:6px 18px}#itemsCard .qa-sw.qa-bar .lo-ic{width:28px;height:28px;font-size:calc(14px*var(--fz,1))}#itemsCard .qa-sw.qa-bar>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+ #itemsCard .rm-bar{padding:7px 18px 8px;row-gap:5px}#itemsCard .rm-bar .rm-tg{order:1}#itemsCard .rm-bar .chips{order:2;flex:1 1 100%}}
+/* แถบบนที่ไม่มีการ์ดตัวเลข: ปุ่มดึงข้อมูลชิดขวาเสมอ (เดิมตำแหน่งเลื่อนตามความยาวชื่อหน้า) */
+body:is(.phone,[data-proj=p2],[data-proj=p3]) .bar #btnRefresh{margin-left:auto}@media(max-width:900px){.bar #btnRefresh{margin-left:auto}}
+/* ข้อความในรายการ: ขึ้นบรรทัดใหม่แทนการตัด "…" (ท้ายชื่อเหล็ก = เกรด / ความยาว สำคัญ) · เลขที่เอกสารไม่แตกบรรทัด */
+.tki.tkf .m small,.qa-doc .cu,.gtr-m small,.st2-cu,.is-l em,.gal-rqs,.gal-stp li span,.wkc span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.tki.tkf .so .cu{display:block;overflow:visible}.cuf{border-radius:16px;text-align:left}.gal-stp li span{line-height:1.3}.wkc span{line-height:1.2}
+.tki.tkf .d b,.gal-rqh b{white-space:nowrap}.gal-rqh{flex-wrap:wrap}@container (max-width:640px){.tki.tkf .d{flex-wrap:wrap;row-gap:2px}}
+.gal-mh{flex-wrap:wrap}.gal-mh:has(>:is(.gal-st,.clm-st)) h3{white-space:nowrap}.ed-g2 .ef[data-k=custName]{grid-column:1/-1}
+/* ตัวอักษรรองที่เป็นข้อมูลจริง (PR / PO / DO · ผู้สั่ง · ขั้นที่ยังไม่ถึง) เข้มขึ้น อ่านได้ในแสงจ้า */
+.bat-free{color:#718097}.spl-mu{color:#7C8AA0}.tkf-sort b{color:#C2560F}.tki.tkf .so small{color:var(--muted)}.dn small span{color:#66748A}.tl-i.s .tl-s,.tl-i.p .tl-s{color:#718097}
+/* ขอ PR/PO + หน้าตรวจจาก PDF: ช่องแคบ → รายการสินค้าลงบรรทัดที่ 2 เห็นรหัสสินค้า + ชื่อเต็ม (เดิมจอ 1366 ช่อง "รายการ" เหลือ 36px) */
+@media(min-width:1181px) and (max-width:1560px){.gal-rq{grid-template-columns:minmax(0,1fr) 320px}}
+.gal-rl{container:galrl/inline-size;font-size:calc(10px*var(--fz,1))}
+@media(min-width:601px){@container galrl (max-width:90em){
+ table.gal-rt{min-width:0}.gal-rt,.gal-rt :is(thead,tbody),.gal-rt tr.sor-drw,.gal-rt tr.sor-drw td{display:block}
+ .gal-rt thead tr,.gal-rt tr:is([data-i],[data-sl]){display:grid;gap:0 6px;align-items:end}.gal-rt thead tr{border-bottom:1px solid var(--line)}.gal-rt tr:is([data-i],[data-sl])+tr~tr:is([data-i],[data-sl]){border-top:1px solid var(--line2);padding-top:4px}
+ .gal-sof .gal-rt thead tr,.gal-rt tr[data-i]{grid-template-columns:20px calc(66*var(--u)) minmax(0,1fr) calc(78*var(--u)) calc(92*var(--u)) calc(70*var(--u)) 34px}.sor-tl .gal-rt thead tr,.gal-rt tr[data-sl]{grid-template-columns:calc(56*var(--u)) minmax(0,1fr) calc(72*var(--u)) calc(88*var(--u)) 34px}
+ .gal-rt th,.gal-rt tr:is([data-i],[data-sl])>td{width:auto!important;padding:4px 0;border:0}.gal-rt th{white-space:normal;line-height:1.25}
+ .gal-sof .gal-rt th:nth-child(4),.sor-tl .gal-rt th:nth-child(3){display:none}
+ .gal-rt tr[data-i]>td:nth-child(4){grid-area:2/2/auto/-1}.gal-rt tr[data-sl]>td:nth-child(3){grid-area:2/1/auto/-1}.gal-rt tr:is([data-i],[data-sl])>td:is(.gal-rn,.gal-rtw){align-self:center}
+ .gal-rt tr:is(.gal-rdt,.gal-rmsg:not([hidden])){display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 6px}.gal-rt tr:is(.gal-rdt,.gal-rmsg) td{padding-left:0;padding-right:0}}}
+/* แก้ไขงานชุบ: ลูกค้า / Description กว้าง 2 ช่อง */
+.gal-fgrid{grid-auto-flow:dense}.gal-f.w2{grid-column:span 2}@media(max-width:560px){.gal-f.w2{grid-column:auto}}body.phone .gal-f.w2{grid-column:auto}
+/* การ์ดตัวเลข ≥ 5 ใบบนมือถือ: 4 ใบต่อแถว (งานรอเคลมเดิม 4 แถว รายการตกจอ) */
+@media(max-width:600px){.gal-kp:has(.gal-k:nth-child(5)){grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.gal-kp:has(.gal-k:nth-child(5)) .gal-k{padding:7px 8px;border-radius:11px}
+ .gal-kp:has(.gal-k:nth-child(5)) .gal-k b{font-size:calc(18px*var(--fz,1))}.gal-kp:has(.gal-k:nth-child(5)) .gal-k span{font-size:calc(11px*var(--fz,1));line-height:1.25}
+ /* ปุ่มในแถบเครื่องมือ: กว้างตามข้อความ ไม่ล้นปุ่ม · ชิป / เลข DO สูงพอให้นิ้วแตะ */
+ .gal-tool .gal-tbar .btn,.nwg-f .btn{flex:1 1 auto}.gc,.fc,.sfb-f,.chip,.np-do,.np-d{min-height:32px}
+ .cx-i{grid-template-columns:24px minmax(0,1fr) 34px 34px 34px}.cx-i .hd{display:none}.cx-i .in{grid-column:2/-1}.cx-i>:nth-child(4){grid-column:3}.cx-i>:nth-child(5){grid-column:4}.cx-i>:nth-child(6){grid-column:5}}
+body.phone .gal-kp:has(.gal-k:nth-child(5)){grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}body.phone .gal-kp:has(.gal-k:nth-child(5)) .gal-k{padding:7px 8px;border-radius:11px}
+body.phone .gal-kp:has(.gal-k:nth-child(5)) .gal-k b{font-size:calc(18px*var(--fz,1))}body.phone .gal-kp:has(.gal-k:nth-child(5)) .gal-k span{font-size:calc(11px*var(--fz,1));line-height:1.25}
+body.phone :is(.gc,.fc,.sfb-f,.chip,.np-do,.np-d){min-height:32px}
+body.phone .gal-tbar{flex:1 1 100%;flex-wrap:wrap;min-width:0}body.phone .gal-tbar .btn{flex:1 1 auto}body.phone .gal-tbar select{flex:1 1 100%;min-width:0}
+/* มือถือ: ปุ่มเล็กสูงพอให้นิ้วแตะ (เดิม 14–29px) */
+@media(max-width:600px){:is(.np-a .btn.sm,.nov-rme,.gal-rqf .lnk,button.np-sc,.tki .btn.xs,.spl-add,.tkf-sort,.clip-alt .lnk,.clm-sp .gc,.np-sapd>summary,.db-tbl>summary){min-height:34px;align-items:center}.np-a .btn.sm,.tki .btn.xs{min-width:40px}:is(.nov-rme,.gal-rqf .lnk,.clip-alt .lnk,.spl-add){display:inline-flex}:is(.np-sapd,.db-tbl)>summary{padding:8px 0}}
+body.phone :is(.np-a .btn.sm,.nov-rme,.gal-rqf .lnk,button.np-sc,.tki .btn.xs,.spl-add,.tkf-sort,.clip-alt .lnk,.clm-sp .gc,.np-sapd>summary,.db-tbl>summary){min-height:34px;align-items:center}body.phone .tki .btn.xs{min-width:40px;padding:5px 14px;font-size:calc(13.5px*var(--fz,1))}
+/* มือถือ: แถบบนเหลือชื่อหน้า (คำอธิบายเดิม 2–3 บรรทัดตรึงจอตลอด) · แถบล่างหน้าสั่งงานที่ยังขาดข้อมูล = ข้อความเต็มบรรทัด ปุ่มอยู่ใต้ (เดิม 6 บรรทัดในช่องแคบ) · ตารางสั่งงานเลื่อนไปกับหน้า ไม่ซ้อนสองชั้น · คำใบ้ในช่องเล็กลงให้เห็นครบ */
+@media(max-width:600px){.bar p{display:none}.gridwrap{max-height:none}
+ .dock{flex-wrap:wrap;gap:6px 10px}.dock .cnt{display:none}.dock .msg{flex:1 1 auto;max-width:100%}.dock>.sp{margin-left:auto}
+ :is(input,textarea)::placeholder{font-size:.875em}}
+body.phone :is(input,textarea)::placeholder{font-size:.875em}
+/* งานรอเคลมบนมือถือ: แถบค้นหา + ปุ่มไม่ตรึงจอ (เดิมบังรายการ 40% ของจอ) */
+body.phone #clPage .gal-tool{position:static}
+/* หน้าผู้ใช้งาน: ช่องกว้างตามข้อมูลจริง (ตำแหน่งยาวสุด ~36 ตัว) · จอเตี้ยตารางไม่เหลือแค่หัว */
+.ut .ued-i[data-k=nickname]{width:calc(78*var(--u))}.ut .ued-i[data-k=name]{width:calc(188*var(--u))}.ut .ued-i[data-k=position]{width:calc(238*var(--u))}.ut .ued-i[data-k=dep]{width:calc(102*var(--u))}.ut .ued-i.w0{width:calc(48*var(--u))}table.ut.ued{min-width:0}.ut.ued :is(td,th){padding-left:4px;padding-right:4px}.ut.ued :is(td,th):first-child{padding-left:12px}.ut.ued td.hint{white-space:normal;line-height:1.3;min-width:calc(56*var(--u))}
+.tbl-wrap{max-height:max(360px,calc(100vh - 290px))}
+/* แก้แถวไหน ปุ่มบันทึกของแถวนั้นอยู่ขอบขวาเสมอ (จอ ≤ 1366 ตารางยังต้องเลื่อนข้าง) */
+.ut.ued tr.dirty .ued-act{position:sticky;right:0;z-index:1;box-shadow:-1px 0 0 var(--line2)}
+/* หน้า "ฉัน" (มือถือ): เลื่อนได้ + หัวเตี้ยลงบนจอเตี้ย — เดิมปุ่มออกจากระบบ / ปิด หลุดใต้จอ กดไม่ได้ */
+body.phone .modal.pme{overflow-y:auto;overscroll-behavior:contain}.modal.pme>*{flex:none}.modal.pme .pme-fz{margin:12px 16px 0}@media(min-width:640px){body.phone .modal.pme{top:auto}}
+@media(max-height:780px){.pme-h{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;justify-items:start;text-align:left;padding:16px 18px 12px}
+ .pme-h .av{grid-row:1/4;align-self:center;width:54px;height:54px;border-radius:17px;margin:0;font-size:calc(22px*var(--fz,1))}.pme-h b{font-size:calc(18px*var(--fz,1))}
+ .pme-st div{padding:7px 6px}.pme-st b{font-size:calc(19px*var(--fz,1))}.modal.pme .pme-fz{padding:8px 12px;margin-top:9px}.pme-l{padding:10px 16px;gap:7px}.pme-l button{padding:11px 14px}}
+/* กล่องยืนยันสูงกว่าจอ → เลื่อนได้ (เดิมกล่องล้างข้อมูลบนจอเตี้ยกดปุ่มไม่ถึง) */
+.cfm{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-y:auto}
+/* กรอบมือถือบนคอม (WH_OP): เนื้อหาไม่โผล่ใต้แถบล่าง */
+@media(min-width:640px) and (min-height:481px){body.phone .p-nav{box-shadow:0 -8px 30px rgba(10,30,60,.08),0 30px 0 #0A1A33}}
+/* มือถือแนวนอน: เต็มจอ (ไม่มีกรอบ) · แถบที่ตรึงไว้ไม่บังรายการ · หน้าต่างเลื่อนทั้งใบ */
+@media(max-height:560px){.bar{padding-top:7px;padding-bottom:7px}.dock{padding-top:7px;padding-bottom:7px;bottom:8px}}
+@media(max-height:480px){.bar{position:relative}.pd,.st2{display:block;overflow-y:auto}.pd{height:auto;max-height:100vh;max-height:100dvh}.pd-b,.st2-b,.np-spl{overflow:visible}.np-spl,.tbl-wrap{max-height:none}.st2-f{position:sticky;bottom:0;z-index:2}
+ body.phone :is(.gal-tool,.wh-tool){position:static}body.phone .p-nav{padding-top:2px;padding-bottom:2px}.p-nav button{padding:3px 2px}.p-nav .pn-scan i{width:48px;height:48px}}
+@media(min-width:640px) and (max-height:480px){body.phone{--pw:100vw}body.phone .main{margin:0;border-radius:0;min-height:100vh;box-shadow:none}
+ body.phone .p-nav{bottom:0;border-radius:0}body.phone .p-head{border-radius:0 0 26px 26px}body.phone .modal.whm{top:0;bottom:0;border-radius:0}body.phone .modal.pme{top:auto;bottom:0;border-radius:24px 24px 0 0}}
+/* ===== ตัวอักษรใหญ่ (ปุ่ม A+) — ขนาดตัวอักษรคูณ --fz แต่ความกว้าง / ความสูงที่เป็น px ไม่โตตาม → ใช้ calc(N*var(--u)) หรือให้ขึ้นบรรทัดใหม่ ===== */
+/* บรรทัดเล็กเหนือเลขใหญ่: วรรณยุกต์ / สระล่างไม่ชนกัน */
+.pd-t small{line-height:1.5}.pd-t b{line-height:1.3}
+.gpk-t small{line-height:1.5}.gpk-t b{line-height:1.25}.gpk-t.un b{line-height:1.45}
+/* แถบขั้นตอน / แท็บ QA / การ์ดสถานะ / เมนู: ขึ้นบรรทัดใหม่แทนการตัด */
+.wz-t small{max-width:calc(230*var(--u));white-space:normal;overflow:visible;text-overflow:clip}
+.qa-filters .seg button{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+.tk-flow .tf span{white-space:normal;line-height:1.25;text-align:left}
+#liteT{white-space:normal;line-height:1.2}
+.dc-so{-webkit-line-clamp:4}
+.dh-st b.d{white-space:normal}
+.tki.tkf .d .due{white-space:normal;line-height:1.35}.tki.tkf .m code{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;max-width:100%}
+html[data-fz="3"] .ed-g4 .ef[data-k=so] .in{padding-left:7px;padding-right:4px}
+@media(min-width:601px){.gal-tabs{flex-wrap:wrap}}
+@media(max-width:1560px){html[data-fz="3"] .gal-rq{grid-template-columns:minmax(0,1fr)}html[data-fz="3"] .gal-rml{max-height:none}}@media(max-width:1340px){html[data-fz="2"] .gal-rq{grid-template-columns:minmax(0,1fr)}html[data-fz="2"] .gal-rml{max-height:none}}
+/* กล่องยืนยันส่ง: ช่องซ้ายเลื่อนได้ (จอเตี้ยเดิมท้ายช่องหาย) · ชื่อลูกค้าเต็มทุกราย */
+@media(min-width:861px){.modal.cfs>.cfs-g{grid-template-rows:minmax(0,1fr)}.cfs-l{overflow-y:auto;min-height:0;scrollbar-width:thin}.cfs-l>*{flex:none}}
+.cf-cus span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.4}
+/* มือถือ: ปุ่มท้ายหน้าต่างไม่เบียด / ข้อความไม่ชิดขอบปุ่ม · ชิปขั้นตอนไม่แตกกลางคำ · ป้ายไม่ผ่าน QA ไม่ทับไอคอน */
+@media(max-width:600px){.m-f,.gal-pf{flex-wrap:wrap}.gal-pf .hint{flex:1 1 100%}.gal-pf .hint:empty{display:none}.gal-pf .btn{flex:1 1 auto;justify-content:center}
+ .cf-f .btn{padding-left:10px;padding-right:10px;white-space:normal;line-height:1.3}
+ .whm-h:has(>.whm-t>.whm-cu){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 8px}.whm-h>.whm-t:has(>.whm-cu){display:contents}.whm-t>small{grid-area:1/1;justify-self:start}.whm-t>.wd-no{grid-area:2/1}.whm-t>.whm-cu{grid-area:3/1/4/-1}.whm-h>.wd-nav{grid-area:1/2/3/3;align-self:start}.whm-h>.whm-x{grid-area:1/3/3/4}
+ .wkc{padding:8px;gap:5px}.wkc span{font-size:min(12.5*var(--u),14px)}
+ html[data-fz="3"] .gal-rt tbody tr[data-i]>td:nth-child(3){grid-column:1/-1;grid-row:2}}
+body.phone :is(.m-f,.gal-pf){flex-wrap:wrap}body.phone .gal-pf .hint{flex:1 1 100%}body.phone .gal-pf .hint:empty{display:none}body.phone .gal-pf .btn{flex:1 1 auto;justify-content:center}
+#pTabs .whq-x{top:-7px;right:-3px}
+/* 5 แท็บบนมือถือ: ตัวอักษรใหญ่โตได้เท่าที่ช่องรับไหว (3.05% ของจอ) ชื่อแท็บไม่ทับกัน */
+.ph-tabs span{font-size:min(11.5*var(--u),3.2vw)}#pTabs.ph-tabs span{font-size:min(10.5*var(--u),3.05vw)}
+/* ตัวอักษรส้ม / เทาอ่อนที่เป็นข้อมูลจริง: เข้มขึ้น อ่านได้ในแสงจ้า */
+.wd-steps .cur span,.gc.fix b,.cf-st .w b,.p-nav button.on span{color:#C2560F}.gpk-t.z .n,.items td.idx span,.np-ovh b.mut{color:#718097}
+/* มือถือแนวนอน: หน้าต่างที่หัว + ท้ายตรึง เหลือที่เลื่อน 34–109px → เลื่อนทั้งใบ ปุ่มท้ายติดขอบล่าง */
+@media(max-height:480px){.modal.whm:not(.pdm),.modal.nwg,.gpk-s,.drawer{display:block;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+ .whm-b,.nwg-bd,.gpk-b,.dr-b{overflow:visible}:is(.whm-f,.nwg-f,.dr-f){position:sticky;bottom:0;z-index:3}:is(.pd-f,.whm-f){background:#fff}.gpk-h{padding:12px 16px 10px}.gpk-all{width:calc(100% - 28px)}
+ .pd-f{position:sticky;bottom:0;z-index:3;flex-flow:row wrap;align-items:center;gap:6px 8px;padding:6px 12px calc(6px + env(safe-area-inset-bottom))}.pd-f>.pd-acts{flex:1 1 300px}
+ :is(.pd-f,body.phone .pd-f)>.pd-main{flex:1 1 240px;width:auto;min-height:44px;margin-top:0;font-size:calc(16px*var(--fz,1))}.pd-f>:is(.pd-fin,.qak-btn){flex:1 1 auto;width:auto;margin-top:0;padding-top:4px;padding-bottom:4px}
+ :is(.gc,.fc,.sfb-f,.chip,.np-do,.np-d,.cuf){min-height:32px}
+ :is(.np-a .btn.sm,.nov-rme,.gal-rqf .lnk,button.np-sc,.tki .btn.xs,.spl-add,.tkf-sort,.clip-alt .lnk,.clm-sp .gc,.np-sapd>summary,.db-tbl>summary){min-height:34px;align-items:center}.np-a .btn.sm,.tki .btn.xs{min-width:40px}}
+@media(max-width:600px){.cuf,.sfb-c{min-height:32px}}
+@media(max-width:900px){.sb .fz-seg button{height:34px}}
 
 </style>
 </head>
@@ -4548,7 +4729,7 @@ body.phone .clm-tool .gal-tbar .btn{flex:1 1 auto}body.phone .clm-tool .gal-tbar
             <div class="card-h"><span class="st">2</span><div><h3>หัวใบงาน</h3><p>พิมพ์ชื่อลูกค้า — รหัส Sold-to pt ขึ้นให้อัตโนมัติ</p></div></div>
             <div class="card-b">
               <div class="fld cust-fld"><label>ชื่อลูกค้า <span class="rq">*</span></label>
-                <div class="cust-in"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in lg" id="hCustName" data-ac="custName" placeholder="พิมพ์ชื่อลูกค้า เช่น เอ.เอ็น.สตีล แล้วเลือกจากรายการ" autocomplete="off"></div></div>
+                <div class="cust-in"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in lg" id="hCustName" data-ac="custName" placeholder="พิมพ์ชื่อลูกค้า แล้วเลือกจากรายการ" autocomplete="off"></div></div>
               <div class="hdr-row">
                 <div class="fld"><label>Sold-to pt <span class="auto-l">อัตโนมัติ</span></label>
                   <div class="code-in"><input class="in" id="hCust" readonly placeholder="ขึ้นเองเมื่อเลือกชื่อลูกค้า" autocomplete="off" inputmode="numeric"><button type="button" class="code-ed" id="hCustEd" title="แก้รหัสเอง">✎</button></div></div>
@@ -4581,7 +4762,7 @@ body.phone .clm-tool .gal-tbar .btn{flex:1 1 auto}body.phone .clm-tool .gal-tbar
           <div class="p-head" id="qpHead">
             <div class="ph-top"><div class="ph-hi"><span class="av" id="qpAv"></span><div><small>สวัสดี</small><b id="qpName"></b><span>🔍 QA · ตรวจคัดสภาพ</span></div></div>
               <button class="ph-ib" data-p="refresh" title="อัปเดต"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>
-            <div class="ph-search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="qpSearch" placeholder="สแกน / พิมพ์เลขที่เอกสาร, SO/DO, ลูกค้า" autocomplete="off" enterkeyhint="search"><button type="button" id="qpClr" hidden>✕</button></div>
+            <div class="ph-search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="qpSearch" placeholder="สแกน / พิมพ์เลขที่, SO, ลูกค้า" title="สแกน หรือพิมพ์ เลขที่เอกสาร / SO / DO / ลูกค้า" autocomplete="off" enterkeyhint="search"><button type="button" id="qpClr" hidden>✕</button></div>
             <div class="ph-tabs" id="qpTabs"></div>
           </div>
           <div class="sfb ph-sfb" id="qpSloc" aria-label="กรองตาม Sloc"></div>
@@ -4617,7 +4798,7 @@ body.phone .clm-tool .gal-tbar .btn{flex:1 1 auto}body.phone .clm-tool .gal-tbar
         <div class="card wh-tool fx">
           <div class="seg" id="whTabs"><button data-t="qa">QA คัดสภาพ <b id="whN0"></b><i class="whq-x" hidden></i></button><button data-t="wait" class="on">รอเตรียม <b id="whN1"></b></button><button data-t="prog">กำลังเตรียม <b id="whN2"></b></button><button data-t="done">✅ Completed <b id="whN3"></b></button><button data-t="cx">⛔ Cancel <b id="whN4"></b></button></div>
           <div class="wh-tf">
-            <div class="wh-q"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="whSearch" placeholder="พิมพ์ / สแกนเลขที่เอกสาร แล้วกด Enter · หรือค้นหา SO / Material / ลูกค้า" autocomplete="off"></div>
+            <div class="wh-q"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="whSearch" placeholder="สแกน / ค้นหา เลขที่ · SO · ลูกค้า" title="พิมพ์ / สแกนเลขที่เอกสาร แล้วกด Enter · หรือค้นหา SO / Material / ลูกค้า" autocomplete="off"></div>
             <select class="in" id="whDue"><option value="">ทุกวันขึ้นของ</option><option value="late">เลยกำหนด</option><option value="today">ขึ้นวันนี้</option><option value="tmr">พรุ่งนี้</option><option value="later">หลังจากนั้น</option></select>
             <div class="wh-per" id="whPer" hidden></div>
             <label class="wh-mine" id="whMineL"><span class="tg" id="whMine"></span>งานของฉัน</label>
@@ -4635,7 +4816,7 @@ body.phone .clm-tool .gal-tbar .btn{flex:1 1 auto}body.phone .clm-tool .gal-tbar
         <div class="tk-flow fx" id="tkFlow"></div>
         <div class="card tk-tool fx">
           <div class="scope" id="tkScope"></div>
-          <div class="wh-q tk-q"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="tkSearch" placeholder="ค้นหา SO / ลูกค้า / Material / เลขที่เอกสาร / ผู้จัดทำ"></div>
+          <div class="wh-q tk-q"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="tkSearch" placeholder="ค้นหา SO / ลูกค้า / Material" title="ค้นหา SO / ลูกค้า / Material / เลขที่เอกสาร / ผู้จัดทำ"></div>
           <select class="in" id="tkDate"><option value="">ทุกช่วงเวลา</option><option value="sv0">สั่งงานวันนี้</option><option value="sv7">สั่งงาน 7 วันล่าสุด</option><option value="late">ขึ้นของเลยกำหนด (ยังไม่ปิด)</option><option value="d0">ขึ้นของวันนี้</option><option value="d1">ขึ้นของพรุ่งนี้</option><option value="w0">ปิดงาน (WH) วันนี้</option></select>
           <select class="in" id="tkTeam"></select>
           <select class="in" id="tkCreator"></select>
@@ -4947,7 +5128,7 @@ function hubStats(){const t=todayISO(),c=s=>R.filter(r=>r.status===s).length;
   return [[c('รอ QA'),'รอ QA'],[c('รอเตรียม')+c('กำลังเตรียม'),'รอ WH'],[c('รอ SV แก้ไข'),'ส่งกลับแก้ไข']]}
 const LOCK_IC='<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg>';
 function renderHub(){const h=new Date().getHours();
-  $('#hbHi').textContent=(h<5?'สวัสดีตอนดึก':h<11?'อรุณสวัสดิ์':h<16?'สวัสดีตอนบ่าย':h<19?'สวัสดีตอนเย็น':'สวัสดีตอนค่ำ')+' · คุณ'+(ME.nickname||'');
+  $('#hbHi').textContent=(h<5?'สวัสดีตอนดึก':h<12?'อรุณสวัสดิ์':h<16?'สวัสดีตอนบ่าย':h<19?'สวัสดีตอนเย็น':'สวัสดีตอนค่ำ')+' · คุณ'+(ME.nickname||'');
   $('#hbAv').innerHTML=AV_IC;$('#hbNick').textContent=ME.nickname||'';$('#hbRole').innerHTML=(ME.roleLabel?`<span class="r">${esc(ME.roleLabel)}</span>`:'')+(ME.roleLabel&&ME.dep?'<span class="r"> · </span>':'')+esc(ME.dep||'');
   $('#hbGrid').innerHTML=PROJECTS.map((p,i)=>{const n=String(i+1).padStart(2,'0');
     if(!p.live)return `<div class="hb-card soon" aria-disabled="true"><div class="hb-ct"><span class="hb-n">${n}</span><span class="hb-lk">${LOCK_IC}</span></div><span class="hb-ic"><svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5" stroke-dasharray="3 3"/></svg></span><b>${esc(p.t)}</b><small>${esc(p.d)}</small><div class="hb-cf"><em>Coming soon</em></div></div>`;
@@ -5122,7 +5303,7 @@ const CL_KP=[['new','WH แจ้งใหม่','clk-n'],['open','ค้าง
 function renderClaims(){const box=$('#clPage');if(!box||!ME)return;const sv=clSV();
   if(box.dataset.k!==ME.emp+'|'+sv){box.dataset.k=ME.emp+'|'+sv;
     box.innerHTML=`<div class="gal-kp clm-kp fx" id="clKp"></div>
-     <div class="card gal-tool clm-tool fx" style="--i:1"><div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="clQ" placeholder="ค้นหา เลขที่ / ผู้ผลิต / Heat / Material / ลักษณะ / DO" autocomplete="off" enterkeyhint="search"></div>
+     <div class="card gal-tool clm-tool fx" style="--i:1"><div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="clQ" placeholder="ค้นหา เลขที่ / Heat / Material / DO" title="ค้นหา เลขที่ / ผู้ผลิต / Heat / Material / ลักษณะ / DO" autocomplete="off" enterkeyhint="search"></div>
       <div class="gal-tbar"><select class="in gtk-sort" id="clVd" title="กรองตามผู้ผลิต"></select><button type="button" class="btn sm" id="clSm" title="จำนวน / น้ำหนัก / ระยะเวลาปิดงาน แยกตามผู้ผลิต">📊 สรุป Vendor</button><button type="button" class="btn sm" id="clXl" title="ดาวน์โหลดตามหัวข้อเดิมของชีท เหล็กรอเคลม">⬇ Excel</button>${sv?'<button type="button" class="btn sm" id="clImp" title="Copy แถวจาก Google Sheet / Excel แล้ววาง">📋 วางจาก Excel</button><button type="button" class="btn sm pri" id="clAdd">＋ บันทึกเคลม</button>':'<button type="button" class="btn sm pri" id="clAdd">📣 แจ้งพบตำหนิ</button>'}</div>
       ${sv?'':'<p class="hint clm-ro">📣 พบเหล็กมีตำหนิ → กด <b>แจ้งพบตำหนิ</b> (แนบรูปได้) · Service รับเรื่องและดำเนินการเคลมต่อ · แก้ / ยกเลิกรายการที่แจ้งได้จนกว่า Service รับเรื่อง</p>'}</div>
      <div class="gal-docs" id="clDocs"></div><p class="hint gal-foot" id="clFoot"></p>`;
@@ -5221,7 +5402,7 @@ function clForm(doc){const c=doc?CJ.find(x=>x.docNo===doc):null;if(doc&&!c)retur
    <div class="clm-fg">
     ${I('clFd','วันที่พบ <span class="rq">*</span>',v.found,`type="date" max="${t}"`)}${I('clFv','ผู้ผลิต (Vendor)'+(sv?' <span class="rq">*</span>':''),v.vendor,`list="clVdL" maxlength="120" autocomplete="off"${sv?'':' placeholder="ไม่ทราบ = เว้นว่าง"'}`)}
     ${I('clFm','Material',v.material,'maxlength="40" autocomplete="off" placeholder="เช่น 1AK106-040-00110"')}${I('clFh','เลขที่ Heat.NO',v.heat,'maxlength="60" placeholder="ไม่มี = เว้นว่าง"')}
-    <div class="fld w">${'<label>รายการสินค้า</label>'}<input class="in" id="clFs" value="${esc(v.desc||'')}" maxlength="300" placeholder="ประเภท ขนาด ความหนา ความยาว มาตรฐาน"></div>
+    <div class="fld w">${'<label>รายการสินค้า</label>'}<input class="in" id="clFs" value="${esc(v.desc||'')}" maxlength="300" placeholder="ประเภท ขนาด ความยาว มาตรฐาน" title="ประเภท ขนาด ความหนา ความยาว มาตรฐาน"></div>
     ${I('clFw','Weight / pc. (กก.)',v.wpc,'inputmode="decimal" placeholder="0.00"')}${I('clFq','จำนวน (เส้น) <span class="rq">*</span>',v.qty,'inputmode="decimal"')}
     <div class="fld w clm-tw">น้ำหนักรวม <b id="clFt">–</b> กก. <small>(Weight / pc. × จำนวน)</small></div>
     <div class="fld w"><label>ลักษณะ <span class="rq">*</span></label><input class="in" id="clFx" value="${esc(v.defect||'')}" maxlength="120" placeholder="อาการตำหนิ"><div class="clm-cs">${dfs.map(x=>`<button type="button" class="qcd-c" data-dx="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
@@ -5372,7 +5553,7 @@ const GW_K={late:'เลยกำหนด',today:'วันนี้',tmr:'พ�
 function renderGalIn(){const box=$('#galIn');if(!box||!ME)return;
   if(box.dataset.k!==ME.emp){box.dataset.k=ME.emp;
     box.innerHTML=`<div class="gal-kp fx" id="gwKp"></div>
-     <div class="card gal-tool fx" style="--i:1"><div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="gwQ" placeholder="ค้นหา เลขที่ / SO / DO รับเข้า / PO / ลูกค้า / Material" autocomplete="off" enterkeyhint="search"></div></div>
+     <div class="card gal-tool fx" style="--i:1"><div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="gwQ" placeholder="ค้นหา เลขที่ / SO / DO / PO / ลูกค้า" title="ค้นหา เลขที่ / SO / DO รับเข้า / PO / ลูกค้า / Material" autocomplete="off" enterkeyhint="search"></div></div>
      <div class="gal-docs gwk-docs" id="gwDocs"></div><p class="hint gal-foot" id="gwFoot"></p>`;
     $('#gwQ').addEventListener('input',deb(()=>renderGalIn(),120));
     $('#gwKp').onclick=e=>{const b=e.target.closest('[data-f]');if(b){GWF=GWF===b.dataset.f?'':b.dataset.f;renderGalIn()}};
@@ -5390,7 +5571,7 @@ function renderGal(){const box=$('#galList');if(!box||!ME)return;document.body.c
   if(box.dataset.k!==ME.emp+'|'+ME.role){box.dataset.k=ME.emp+'|'+ME.role;GMINE=false;
     box.innerHTML=`<div class="gal-kp fx" id="galKp"></div>
      <div class="card gal-tool fx" style="--i:1"><div class="seg gal-tabs" id="galTabs"></div>
-      <div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="galQ" placeholder="ค้นหา เลขที่ / SO / PO / ลูกค้า / Material / Dummy / GR" autocomplete="off" enterkeyhint="search"></div>
+      <div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="galQ" placeholder="ค้นหา เลขที่ / SO / PO / ลูกค้า" title="ค้นหา เลขที่ / SO / PO / ลูกค้า / Material / Dummy / GR" autocomplete="off" enterkeyhint="search"></div>
       <div class="gal-tbar"><select class="in gtk-sort" id="galSort" title="เรียงลำดับรายการ"></select>${galSV()?'<button type="button" class="btn sm" id="galMine">👤 ของฉัน</button>':''}<button type="button" class="btn sm" id="galCopy" title="คัดลอกตามโครงสร้างไฟล์ Special_OPS ไปวางใน Excel">คัดลอก</button>${isPhone()?'':'<button type="button" class="btn sm" id="galPrt" title="Print ใบงานแยกตาม Gate / ทีม">🖨 Print</button>'}${galSV()?'<button type="button" class="btn sm pri" id="galAdd">＋ ขอ PR/PO</button>':''}</div>
       <div class="gal-gc" id="galGc" hidden></div></div>
      <div class="gal-docs" id="galDocs"></div><p class="hint gal-foot" id="galFoot"></p>`;
@@ -5516,7 +5697,7 @@ const gpSum=ls=>[ls.reduce((s,j)=>s+(+j.qty||0),0),ls.reduce((s,j)=>s+(+j.weight
 function renderGalPrint(){const box=$('#galPrint');if(!box||!ME)return;
   if(box.dataset.k!==ME.emp+'|'+ME.role){box.dataset.k=ME.emp+'|'+ME.role;GPSEL.clear();
     box.innerHTML=`<div class="card gal-tool fx"><div class="seg gal-tabs" id="gpTabs"></div>
-      <div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="gpQ" placeholder="ค้นหา เลขที่ / SO / PO / ลูกค้า / Material / Dummy" autocomplete="off"></div>
+      <div class="gal-sr"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="in" id="gpQ" placeholder="ค้นหา เลขที่ / SO / PO / ลูกค้า" title="ค้นหา เลขที่ / SO / PO / ลูกค้า / Material / Dummy" autocomplete="off"></div>
       <div class="gal-tbar"><button type="button" class="btn sm" id="gpAll">เลือกทั้งหมด</button><button type="button" class="btn sm" id="gpNone">ล้างที่เลือก</button>${slipSelHTML('gp','gpSlip')}<button type="button" class="btn sm pri" id="gpGo"></button></div>
       <div class="gal-gc" id="gpGc" hidden></div></div>
      <p class="hint gal-gpi">Print = ป้ายเล็ก 1 ป้ายต่อ Gate / ทีม (เลขที่ · Desc. · Batch · จำนวน · ✓ · ตัดตามเส้นประ · พอดีเนื้อหา หรือเลือก 4–12 ป้ายต่อหน้า) หรือตารางรวม 1 ป้ายต่อ Gate / ทีม · ไม่เลือกงาน = Print ทุกงานที่แสดง · กดแถว = เลือก / ไม่เลือก</p>
@@ -5690,8 +5871,8 @@ function galFld([k,l,t,len,rq],v,dis){let val=v[k]==null?'':String(v[k]);if(t===
   const a=`data-k="${k}" ${dis?'disabled':''}`;
   const inp=t==='area'?`<textarea class="in" ${a} rows="2" maxlength="1000">${esc(val)}</textarea>`
     :`<input class="in" ${a} ${t==='date'?'type="date"':t==='num'?'inputmode="numeric" maxlength="20"':t==='dec'?'inputmode="decimal"':'maxlength="300"'} value="${esc(val)}">`;
-  return `<div class="fld gal-f ${t==='area'?'w':''}"><label>${l}${rq?' <span class="rq">*</span>':''}${len?` <small>${len} หลัก</small>`:''}</label>${inp}</div>`}
-function galFormHTML(v,lock){return `<div class="gal-fm"><div class="gal-fg"><h4>ข้อมูลตาม SO${lock?' <small>🔒 WH เตรียมสินค้าแล้ว — แก้ไม่ได้</small>':''}</h4><div class="gal-fgrid">${GAL_F.slice(0,13).map(f=>galFld(f,v,lock)).join('')}</div></div>
+  return `<div class="fld gal-f ${t==='area'?'w':k==='cust'||k==='desc'?'w2':''}"><label>${l}${rq?' <span class="rq">*</span>':''}${len?` <small>${len} หลัก</small>`:''}</label>${inp}</div>`}
+function galFormHTML(v,lock){return `<div class="gal-fm"><div class="gal-fg"><h4>ข้อมูลตาม SO${lock?' <small>🔒 WH เตรียมสินค้าแล้ว — แก้ไม่ได้</small>':''}</h4><div class="gal-fgrid">${[0,1,2,3,4,6,5,8,7,9,10,11,12].map(i=>galFld(GAL_F[i],v,lock)).join('')}</div></div>
   <div class="gal-fg"><h4>ติดตามงานชุบ <small>น้ำหนัก = น้ำหนักสเปค × จำนวน (ระบบคำนวณ)</small></h4><div class="gal-fgrid">${GAL_F.slice(13).map(f=>galFld(f,v,false)).join('')}</div></div></div>`}
 function galFormRead(){const o={};$$('#modal .gal-fm [data-k]').forEach(i=>{if(!i.disabled)o[i.dataset.k]=i.value.trim()});return o}
 function galEdit(doc){const j=GJ.find(x=>x.docNo===doc);if(!j)return;const lock=!galPre(j);
@@ -5760,11 +5941,11 @@ function grLinesHTML(){return GRQ.lines.map((l,i)=>`<tr data-i="${i}"><td class=
    <td><input class="in" data-k="item" inputmode="numeric" maxlength="6" value="${esc(l.item)}" placeholder="Item"></td>
    <td><input class="in" data-k="material" maxlength="40" value="${esc(l.material)}" placeholder="รหัสสินค้า" autocapitalize="characters"></td>
    <td><input class="in" data-k="desc" maxlength="300" value="${esc(l.desc)}" placeholder="ระบบเติมจากรหัสสินค้า"></td>
-   <td><input class="in r" data-k="qty" inputmode="decimal" value="${esc(l.qty)}" placeholder="จำนวน"></td>
-   <td><input class="in r" data-k="tw" inputmode="decimal" value="${esc(l.tw!=null&&l.tw!==''?l.tw:(grTW(l)??''))}" placeholder="กก."></td>
-   <td class="r gal-rtw" data-tw></td>
+   <td data-lb="จำนวน"><input class="in r" data-k="qty" inputmode="decimal" value="${esc(l.qty)}" placeholder="จำนวน"></td>
+   <td data-lb="น้ำหนักรวม (กก.)"><input class="in r" data-k="tw" inputmode="decimal" value="${esc(l.tw!=null&&l.tw!==''?l.tw:(grTW(l)??''))}" placeholder="กก."></td>
+   <td class="r gal-rtw" data-tw data-lb="นน./ชิ้น"></td>
    <td><button type="button" class="btn sm ghost" data-del="${i}" title="ลบรายการนี้" aria-label="ลบรายการ ${i+1}">✕</button></td></tr>
-   <tr class="gal-rdt" data-d="${i}"><td></td><td colspan="7"><input class="in" data-k="detail" maxlength="1000" value="${esc(l.detail||'')}" placeholder="รายละเอียด — ข้อมูลใน SO ที่ลูกค้าเน้น (Texts / Material sales text)"></td></tr>
+   <tr class="gal-rdt" data-d="${i}"><td></td><td colspan="7"><input class="in" data-k="detail" maxlength="1000" value="${esc(l.detail||'')}" placeholder="รายละเอียดที่ลูกค้าเน้นใน SO" title="ข้อมูลใน SO ที่ลูกค้าเน้น (Texts / Material sales text)"></td></tr>
    <tr class="gal-rmsg" data-m="${i}" hidden><td></td><td colspan="7"></td></tr>`).join('')}
 function grSync(){const c=grCheck(),so=String(GRQ.so||'').trim(),lo=grLO(so);
   $('#grSoH').innerHTML=lo.length?`พบใน Link-Order <b>${lo.length}</b> รายการ · <button type="button" class="lnk" id="grPull">ดึงรายการมาใส่</button>`:so&&!/^\d{10}$/.test(so)?'<span class="gal-bad">ต้องเป็นตัวเลข 10 หลัก</span>':'ระบบหาลูกค้า / รายการจาก Link-Order ให้';
@@ -5809,7 +5990,7 @@ function grMineHTML(){const ST=['ขอ PR/PO','โอน SO & QI · WH เต�
   return gs.map(g=>{const live=g.jobs.filter(j=>j.status!==GS.CANCEL),cx=!live.length,s=cx?-1:Math.min(...live.map(stg)),pr=[...new Set(live.map(j=>j.pr).filter(Boolean))],po=[...new Set(live.map(j=>j.po).filter(Boolean))];
     const lbl=cx?'ยกเลิก':s===0?'รอ Service Stock':s===3&&live.every(galClosed)?'เสร็จแล้ว':ST[s],cls=cx?'cx':['rqs','out','part','done'][s];
     return `<div class="gal-rqi" data-req="${esc(g.req)}" tabindex="0"><div class="gal-rqh"><b>${esc(g.req)}</b><span class="gal-st ${cls}">${lbl}</span><small>${fmtDT(g.at)}</small></div>
-     <div class="gal-rqs">SO <b>${esc(g.so)}</b> · ${esc(short(g.cust||'',34))}</div>
+     <div class="gal-rqs">SO <b>${esc(g.so)}</b> · ${esc(g.cust||'')}</div>
      ${cx?'':`<ol class="gal-stp">${ST.map((t,i)=>`<li class="${i<s?'on':i===s?'cur':''}"><i></i><span>${t}</span></li>`).join('')}</ol>`}
      <div class="gal-rqf"><span>${g.jobs.length} รายการ${pr.length?` · PR ${esc(pr.join(', '))} · PO ${esc(po.join(', '))}`:''}</span>${g.jobs.some(j=>j.status===GS.REQ)?`<button type="button" class="lnk bad" data-cx="${esc(g.req)}">ยกเลิกคำขอ</button>`:''}</div></div>`}).join('')}
 function renderGalReq(){const box=$('#galReq');if(!box||!ME)return;
@@ -5824,7 +6005,7 @@ function renderGalReq(){const box=$('#galReq');if(!box||!ME)return;
       <div class="gal-sec"><b>ลูกค้า</b><small>หัวใบสั่งขาย</small></div>
       <div class="gal-sog">${gf('custCode','รหัสลูกค้า','inputmode="numeric" maxlength="12" autocomplete="off" placeholder="เช่น 10002289"')}
        <div class="fld w2"><label>ชื่อลูกค้า <span class="rq">*</span></label><input class="in" id="grCu" maxlength="200" autocomplete="off"></div>
-       ${gf('custPo','PO No. ลูกค้า','maxlength="60" autocomplete="off" placeholder="เช่น PO2026120041"')}
+       ${gf('custPo','PO No. ลูกค้า','maxlength="60" autocomplete="off" placeholder="PO2026120041"')}
        ${gf('soDate','วันที่ SO','type="date"')}${gf('sales','พนักงานขาย','maxlength="100" autocomplete="off"')}</div>
       <div class="gal-sec"><b>รายการสินค้า</b><small>Item ที่จะส่งชุบ ตามใบสั่งขาย (ไม่ต้องใส่บรรทัดค่าชุบ KTAC)</small><span class="gal-sect" id="grTot"></span></div>
       <div class="gal-rl"><table class="gal-rt"><thead><tr><th>#</th><th>Item <span class="rq">*</span></th><th>รหัสสินค้า <span class="rq">*</span></th><th>รายการ</th><th class="r">จำนวน <span class="rq">*</span></th><th class="r">น้ำหนักรวม (กก.)</th><th class="r">นน./ชิ้น</th><th></th></tr></thead><tbody id="grLines"></tbody></table></div>
@@ -5838,7 +6019,7 @@ function renderGalReq(){const box=$('#galReq');if(!box||!ME)return;
        <div class="fld gal-ckf"><label>เอกสารที่ต้องการ</label><label class="gal-ck"><input type="checkbox" data-n="cert"> รับประกัน + Cert การชุบ</label><label class="gal-ck"><input type="checkbox" data-n="mill"> Mill's Cert</label></div></div>
       <div class="gal-sec"><b>การจัดส่ง &amp; หมายเหตุ</b></div>
       <div class="gal-sog">${gf('place','สถานที่ส่งสินค้า','maxlength="200" placeholder="เช่น โกดังลูกค้า เขตบางเขน"','w2')}${gf('contact','ผู้ติดต่อ / โทร','maxlength="100"','w2')}
-       <div class="fld w4"><label>Note to Operation / หมายเหตุถึง Service Stock</label><input class="in" id="grNt" maxlength="500" placeholder="เช่น เหล็กแผ่นความหนาสามารถขึ้นได้ -0.3 / ความเร่งด่วน"></div></div>
+       <div class="fld w4"><label>Note to Operation / หมายเหตุถึง Service Stock</label><input class="in" id="grNt" maxlength="500" placeholder="เช่น ความหนาขึ้นได้ -0.3 / เร่งด่วน" title="เช่น เหล็กแผ่นความหนาสามารถขึ้นได้ -0.3 / ความเร่งด่วน"></div></div>
       <div class="gal-pf"><span class="hint" id="grSum"></span><button type="button" class="btn ghost" id="grClr">ล้างใบ</button><button type="button" class="btn pri" id="grGo">ส่งคำขอ PR/PO</button></div></div>
      <div class="card gal-rm fx" style="--i:1"><div class="card-h"><span class="st o">2</span><div><h3>คำขอของฉัน</h3><p>ติดตามว่าคำขออยู่ขั้นไหน · คลิกเพื่อดูรายการ</p></div></div><div class="gal-rml" id="grMine"></div></div></div>`;
     $('#grSo').value=GRQ.so;$('#grCu').value=GRQ.cust;$('#grNt').value=GRQ.note;
@@ -6044,7 +6225,7 @@ function soCheck(){const keep=GRQ;GRQ=soReq(SOP);try{return grCheck()}finally{GR
 function soReview(){const P=SOP;if(!P)return;const f=P.info;
   const ip=(k,l,v,a,w)=>`<div class="fld${w?' '+w:''}"><label>${l}</label><input class="in${String(v==null?'':v).trim()===''?' sor-miss':''}" data-sp="${k}" value="${esc(v==null?'':v)}" ${a||''} placeholder="${a&&/type="date"/.test(a)?'':'ไม่พบในไฟล์ — กรอกเอง'}"></div>`;
   const rows=()=>P.lines.map((l,i)=>`<tr data-sl="${i}"><td><input class="in" data-k="item" inputmode="numeric" maxlength="6" value="${esc(l.item)}"></td><td><input class="in" data-k="material" maxlength="40" value="${esc(l.material)}"></td>
-    <td><input class="in" data-k="desc" maxlength="300" value="${esc(l.desc)}"></td><td><input class="in r" data-k="qty" inputmode="decimal" value="${esc(l.qty)}"></td><td><input class="in r" data-k="tw" inputmode="decimal" value="${esc(l.tw||'')}" placeholder="กก."></td>
+    <td><input class="in" data-k="desc" maxlength="300" value="${esc(l.desc)}"></td><td data-lb="จำนวน"><input class="in r" data-k="qty" inputmode="decimal" value="${esc(l.qty)}"></td><td data-lb="น้ำหนักรวม (กก.)"><input class="in r" data-k="tw" inputmode="decimal" value="${esc(l.tw||'')}" placeholder="กก."></td>
     <td><button type="button" class="btn sm ghost" data-sdel="${i}" aria-label="ลบรายการ ${i+1}">✕</button></td></tr>
     <tr class="sor-drw" data-sd="${i}"><td colspan="6"><label>รายละเอียด Item ${esc(l.item||i+1)}</label><textarea class="in" data-k="detail" rows="2" maxlength="1000" placeholder="ข้อมูลใน SO ที่ลูกค้าเน้น">${esc(l.detail||'')}</textarea></td></tr>`).join('');
   const had=GRQ&&(String(GRQ.so||'').trim()||GRQ.lines.some(grUsed));
@@ -6138,9 +6319,9 @@ function gsCheck(g,d){const out={},h=[];if(d.h.docDate&&!/^\d{4}-\d{2}-\d{2}$/.t
 function gsSO(g,item){const js=GJ.filter(j=>j.reqNo===g.req&&j.status!==GS.CANCEL&&(item==null||j.item===item)),t=js.reduce((a,j)=>a+(+j.qty||0),0),w=js.filter(j=>j.status===GS.REQ).reduce((a,j)=>a+(+j.qty||0),0);return {t,sent:t-w,wait:w}}
 function gsCard(g,sel){const tq=g.jobs.reduce((a,j)=>a+(+j.qty||0),0),note=(g.jobs[0]||{}).detail||'';
   return `<button type="button" class="gal-sqc${sel?' on':''}" data-req="${esc(g.req)}"><div class="gal-rqh"><b>${esc(g.req)}</b><span class="gal-age">${galAge(g.at)}</span></div>
-   <div class="gal-rqs">SO <b>${esc(g.so)}</b> · ${esc(short(g.cust||'',30))}</div>
-   <div class="gal-sqm"><span>${g.jobs.length} รายการ · ${fmtN(tq)}${gsSO(g).sent?` · ส่งแล้ว ${fmtN(gsSO(g).sent)}/${fmtN(gsSO(g).t)}`:''}</span><span>${esc(g.by||'-')}${g.team?' · '+esc(g.team):''}</span></div>${g.info.shipDate||g.info.vendor?`<div class="gal-sqm"><span>${g.info.shipDate?'🚚 ส่งลูกค้า '+galDT(g.info.shipDate):''}</span><span>${esc(short(g.info.vendor||'',26))}</span></div>`:''}${note?`<div class="gal-sqn">💬 ${esc(short(note,70))}</div>`:''}</button>`}
-function gsWork(g){if(!g)return `<div class="gal-empty">${galReqOpenN()?'เลือกคำขอทางซ้ายเพื่อเปิด PR/PO':'ไม่มีคำขอที่รอเปิด PR/PO 🎉'}</div>`;const d=gsDraft(g);
+   <div class="gal-rqs">SO <b>${esc(g.so)}</b> · ${esc(g.cust||'')}</div>
+   <div class="gal-sqm"><span>${g.jobs.length} รายการ · ${fmtN(tq)}${gsSO(g).sent?` · ส่งแล้ว ${fmtN(gsSO(g).sent)}/${fmtN(gsSO(g).t)}`:''}</span><span>${esc(g.by||'-')}${g.team?' · '+esc(g.team):''}</span></div>${g.info.shipDate||g.info.vendor?`<div class="gal-sqm"><span>${g.info.shipDate?'🚚 ส่งลูกค้า '+galDT(g.info.shipDate):''}</span><span>${esc(g.info.vendor||'')}</span></div>`:''}${note?`<div class="gal-sqn">💬 ${esc(short(note,70))}</div>`:''}</button>`}
+function gsWork(g){if(!g)return `<div class="gal-empty">${galReqOpenN()?'เลือกคำขอในรายการเพื่อเปิด PR/PO':'ไม่มีคำขอที่รอเปิด PR/PO 🎉'}</div>`;const d=gsDraft(g);
   const hf=(k,l,t,ph)=>`<div class="fld"><label>${l}</label><input class="in" data-h="${k}" ${t==='date'?'type="date"':'inputmode="numeric" maxlength="20"'} value="${esc(d.h[k]||'')}" ${ph?`placeholder="${ph}"`:''}></div>`;
   return `<div class="gal-swh"><div><small>คำขอ PR/PO</small><h3>${esc(g.req)}</h3><p>SO <b>${esc(g.so)}</b> · ${esc(g.cust||'')} · ขอโดย ${esc(g.by||'-')}${g.team?' ('+esc(g.team)+')':''} · ${fmtDT(g.at)}</p></div>
     <button type="button" class="btn sm bad" data-x="cx">ยกเลิกคำขอ</button></div>
@@ -6205,7 +6386,7 @@ async function gsSubmit(g){const d=gsDraft(g),c=gsCheck(g,d);if(!c.ok)return toa
   if(left.length||back){left.forEach(j=>d.l[j.docNo].on=true);d.h.dummy='';d.h.vendorDate='';d.h.inDate=''}else{delete GSD[g.req];GSEL=''}gsSave();$('#galStock').dataset.w='';galAfter()}
 $('#btnHub').onclick=()=>{closeOverlays();showHub()};
 function lgTick(){const el=$('#lgClock');if(!el||$('#login').classList.contains('hide'))return;const d=new Date(),h=d.getHours();
-  $('#lgHi').textContent=h<5?'สวัสดีตอนดึก':h<11?'อรุณสวัสดิ์':h<16?'สวัสดีตอนบ่าย':h<19?'สวัสดีตอนเย็น':'สวัสดีตอนค่ำ';
+  $('#lgHi').textContent=h<5?'สวัสดีตอนดึก':h<12?'อรุณสวัสดิ์':h<16?'สวัสดีตอนบ่าย':h<19?'สวัสดีตอนเย็น':'สวัสดีตอนค่ำ';
   el.textContent=d.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.'}
 lgTick();setInterval(lgTick,15000);
 function showLogin(msg){lgTick();$('#login').classList.remove('hide');$('#lgErr').textContent=msg||'';const e=LS.get('svwh_emp','');$('#lgEmp').value=e;setTimeout(()=>{$('#lgEmp').focus();$('#lgEmp').select()},80)}
@@ -6699,7 +6880,10 @@ const NV_D={wo:{sv:'S',qa:'Q',wh:'W',gt:'W',tk:'A',db:'A'},p2:{gr:'S',gs:'S',gw:
 const nvDept=()=>!!ME&&ME.role==='ADMIN',nvOf=v=>(NV_D[PROJ]||{})[v]||'A',nvKey=()=>'nav_fold_'+ME.emp;
 const nvFold=g=>!!(LS.get(nvKey(),{})||{})[PROJ+'|'+g];
 function nvToggle(g){const o=LS.get(nvKey(),{})||{},k=PROJ+'|'+g;o[k]=o[k]?0:1;LS.set(nvKey(),o);nvSync()}
-function nvSync(){$$('#navItems .nvg-h').forEach(h=>{const f=nvFold(h.dataset.ng),b=$('#nvg-'+h.dataset.ng);h.classList.toggle('fold',f);h.setAttribute('aria-expanded',String(!f));b.classList.toggle('fold',f);h.classList.toggle('act',f&&!!$('.nav-it.on',b))});moveInd()}
+function nvSync(){$$('#navItems .nvg-h').forEach(h=>{const f=nvFold(h.dataset.ng),b=$('#nvg-'+h.dataset.ng);h.classList.toggle('fold',f);h.setAttribute('aria-expanded',String(!f));b.classList.toggle('fold',f);h.classList.toggle('act',f&&!!$('.nav-it.on',b))});nvMore();moveInd()}
+/** จอเตี้ย: เลื่อนให้เห็นเมนูที่เปิดอยู่ · ขอบล่างจาง (.nvg-more) = ยังมีเมนูด้านล่าง */
+function nvMore(){const n=$('#navItems');n.classList.toggle('nvg-more',n.scrollHeight-n.clientHeight-n.scrollTop>8)}
+function nvSee(){const n=$('#navItems'),a=$('.nav-it.on',n);if(a&&a.getClientRects().length){const t=a.offsetTop,b=t+a.offsetHeight;if(t-26<n.scrollTop)n.scrollTop=t-26;else if(b+30>n.scrollTop+n.clientHeight)n.scrollTop=b+30-n.clientHeight}nvMore()}
 const navBtn=d=>`<button class="nav-it" data-v="${d.v}" data-tip="${d.t}" aria-label="${d.t}"><span class="sb-ic">${ic(d.ic)}</span><span class="sb-tx">${d.t}</span>${d.n?`<b class="n" data-n="${d.v}"></b>`:''}</button>`;
 function nvBuild(){const ds=navDefs(),dept=nvDept(),set=dept?ds.filter(d=>d.g==='s'):[],pop=$('#setPop');
   $('#nvsRow').classList.toggle('on',!!set.length);$('#btnSet').hidden=!set.length;setPop(false);pop.innerHTML=set.map(navBtn).join('');$('#navItems').classList.toggle('nvg',dept);
@@ -6710,12 +6894,12 @@ function nvBuild(){const ds=navDefs(),dept=nvDept(),set=dept?ds.filter(d=>d.g===
 function setPop(on){const p=$('#setPop'),b=$('#btnSet');if(!p||!b)return;p.hidden=!on;b.setAttribute('aria-expanded',String(!!on));if(!on)return;sbTipOff();const r=b.getBoundingClientRect();
   p.style.left=Math.max(8,Math.min(r.left,innerWidth-p.offsetWidth-8))+'px';p.style.top=Math.max(8,r.top-p.offsetHeight-8)+'px'}
 function buildNav(){let lg='';if(!nvBuild())$('#navItems').innerHTML='<span class="nav-ind" id="navInd"></span>'+navDefs().map(d=>`${d.g!==lg?(lg=d.g,`<div class="nav-grp" role="presentation"><i></i><span>${NAV_G[d.g]}</span></div>`):''}<button class="nav-it" data-v="${d.v}" data-tip="${d.t}" aria-label="${d.t}"><span class="sb-ic">${ic(d.ic)}</span><span class="sb-tx">${d.t}</span>${d.soon?'<em class="soon">เร็ว ๆ นี้</em>':''}${d.n?`<b class="n" data-n="${d.v}"></b>`:''}</button>`).join('');
-  $$('.nav-it').forEach(b=>b.onclick=()=>{go(b.dataset.v);document.body.classList.remove('navopen')});$$('.nav-it').forEach(t=>t.classList.toggle('on',t.dataset.v===curView));nvSync()}
+  $$('.nav-it').forEach(b=>b.onclick=()=>{go(b.dataset.v);document.body.classList.remove('navopen')});$$('.nav-it').forEach(t=>t.classList.toggle('on',t.dataset.v===curView));nvSync();nvSee()}
 function moveInd(){const b=$('#navItems .nav-it.on'),i=$('#navInd');if(!b||!i||!b.getClientRects().length){if(i)i.style.opacity=0;return}i.style.opacity=1;i.style.transform=`translateY(${b.offsetTop}px)`}
 function go(v,first){closeOverlays();$('#bellPanel').classList.remove('on');if(!$(`.nav-it[data-v="${v}"]`))v=projFirst();curView=v;document.body.dataset.v=v;$$('#pNav [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));LS.set(projVK(),v);
   $$('.nav-it').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+v));
   $('#pgTitle').textContent=v==='nm'&&tpUser()?'Urgent':PAGES[v][0];$('#pgSub').textContent=v==='nm'&&tpUser()?'Night-Prep · แจ้งเตรียมด่วน (วันที่ขึ้น / วันที่ส่ง / ลูกค้า / สาขา / DO) → WH เห็นรายการ':PAGES[v][1];
-  $('#btnSet').classList.toggle('on',v==='us'||v==='cf');setPop(false);nvSync();renderView();if(v!=='us'&&(CFU&&CFU.t==='users'||CFE&&CFE.t==='users')){CFU=null;CFE=null;renderCfUp()}if(v==='us'){loadUsers();usCfInfo()}if(v==='cf')loadCfg();if(!first)window.scrollTo({top:0,behavior:'smooth'})}
+  $('#btnSet').classList.toggle('on',v==='us'||v==='cf');setPop(false);nvSync();nvSee();renderView();if(v!=='us'&&(CFU&&CFU.t==='users'||CFE&&CFE.t==='users')){CFU=null;CFE=null;renderCfUp()}if(v==='us'){loadUsers();usCfInfo()}if(v==='cf')loadCfg();if(!first)window.scrollTo({top:0,behavior:'smooth'})}
 function navMiniUI(){const m=document.body.classList.contains('navmini'),t=$('#navToggle');if(t){t.dataset.tip=m?'ขยายเมนู':'ย่อเมนู';t.setAttribute('aria-label',t.dataset.tip);t.setAttribute('aria-expanded',String(!m))}}
 /* ย่อ/ขยายเมนูแบบลื่น: เนื้อหาเลื่อนด้วย transform (ไม่คำนวณหน้าใหม่ทุกเฟรม) แล้วคืนค่าเป็น none ตอนจบ → ตัวอักษรคมเหมือนเดิม */
 function setNavMini(m){const b=document.body;if(b.classList.contains('navmini')===m)return;const main=$('.main');
@@ -6727,12 +6911,14 @@ function setNavMini(m){const b=document.body;if(b.classList.contains('navmini')=
 $('#navToggle').onclick=()=>setNavMini(!document.body.classList.contains('navmini'));
 /* เมนูแบบหุบ: แสดงชื่อเมนูลอยข้าง ๆ ตอนชี้ / โฟกัส */
 const sbTipOff=()=>{const t=$('#sbTip');if(t)t.hidden=true};
-function sbTipOn(el){if((!document.body.classList.contains('navmini')&&el.id!=='navToggle')||document.body.classList.contains('phone')||innerWidth<=900)return;const t=$('#sbTip'),r=el.getBoundingClientRect(),n=el.querySelector('.n');
-  t.textContent=el.dataset.tip+(n&&n.textContent?` · ${n.textContent}`:'');t.hidden=false;t.style.transform=`translate(${Math.round(r.right+12)}px,${Math.round(r.top+r.height/2-t.offsetHeight/2)}px)`}
+function sbTipOn(el){const tx=el.querySelector('.sb-tx'),ico=!!tx&&tx.offsetWidth<2;   // ico = ปุ่มที่เหลือแต่ไอคอน (เมนู ADMIN บนจอเตี้ย) → ชื่อขึ้นเหนือปุ่ม
+  if((!document.body.classList.contains('navmini')&&el.id!=='navToggle'&&!ico)||document.body.classList.contains('phone')||innerWidth<=900)return;const t=$('#sbTip'),r=el.getBoundingClientRect(),n=el.querySelector('.n');
+  t.textContent=(ico&&el.id!=='fzRow'&&tx.textContent.trim()||el.dataset.tip)+(n&&n.textContent?` · ${n.textContent}`:'');t.hidden=false;
+  t.style.transform=ico?`translate(${Math.round(Math.max(8,r.left+r.width/2-t.offsetWidth/2))}px,${Math.round(r.top-t.offsetHeight-6)}px)`:`translate(${Math.round(r.right+12)}px,${Math.round(r.top+r.height/2-t.offsetHeight/2)}px)`}
 $('#nav').addEventListener('pointerover',e=>{const el=e.target.closest('[data-tip]');if(el)sbTipOn(el);else sbTipOff()});
 $('#nav').addEventListener('pointerleave',sbTipOff);
-$('#nav').addEventListener('scroll',e=>{const n=e.currentTarget;if(n.scrollLeft)n.scrollLeft=0},true);   // กันแถบเมนูเลื่อนข้างตอนโฟกัส (เบราว์เซอร์เก่าที่ไม่รองรับ overflow:clip)
-$('#nav').addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el)sbTipOn(el)});$('#nav').addEventListener('focusout',sbTipOff);
+$('#nav').addEventListener('scroll',e=>{const n=e.currentTarget;if(n.scrollLeft)n.scrollLeft=0;sbTipOff();if(!$('#setPop').hidden)setPop(false);nvMore()},true);if(window.ResizeObserver)new ResizeObserver(()=>nvSee()).observe($('#navItems'));   // กันแถบเมนูเลื่อนข้างตอนโฟกัส (เบราว์เซอร์เก่าที่ไม่รองรับ overflow:clip)
+$('#nav').addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el&&e.target.matches(':focus-visible'))sbTipOn(el)});$('#nav').addEventListener('focusout',sbTipOff);
 $('#btnSet').onclick=()=>setPop($('#setPop').hidden);
 document.addEventListener('pointerdown',e=>{if(!$('#setPop').hidden&&!e.target.closest('#setPop,#btnSet'))setPop(false)});window.addEventListener('resize',()=>setPop(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#setPop').hidden){setPop(false);$('#btnSet').focus()}});
@@ -7349,7 +7535,7 @@ const finalRemark=l=>String(l.remark||'').trim();
 function addRm(l,t){t=String(t||'').trim();if(!t)return;const c=String(l.remark||'').trim();if(c.includes(t))return;l.remark=c?c+' · '+t:t;l.remarkOwn=true}
 function rmRowHTML(l,i){
   return `<tr class="rmr ${SEL.has(l.id)?'sel':''} ${finalRemark(l)?'has':''}" data-id="${l.id}"><td class="idx"></td><td colspan="${GF.length+1}"><div class="rml">
-    <span class="rml-l">💬 Remark SV</span><textarea data-f="remark" rows="1" placeholder="ความต้องการลูกค้าของรายการนี้ (ไม่บังคับ) — เช่น เน้นเหล็กไทย · เรียบสวย ไม่เป็นสนิม · วางข้อความยาวจากระบบได้เลย ช่องขยายให้เห็นครบเอง" maxlength="1000">${esc(l.remark||'')}</textarea>
+    <span class="rml-l">💬 Remark SV</span><textarea data-f="remark" rows="1" placeholder="ความต้องการลูกค้าของรายการนี้ (ไม่บังคับ) เช่น เน้นเหล็กไทย · เรียบสวย ไม่เป็นสนิม" title="วางข้อความยาวจากระบบได้เลย — ช่องขยายให้เห็นครบเอง" maxlength="1000">${esc(l.remark||'')}</textarea>
 ${lphHTML(l)}<span class="rml-a">${rmBtns(l,i)}</span></div></td></tr>`}
 /* Remark เป็นของลูกค้าแต่ละราย — คัดลอก / ใส่ให้หลายรายการได้เฉพาะรายการของลูกค้าเดียวกัน */
 const cuKey=l=>custOf(l).name.replace(/\s+/g,' ').toLowerCase();
@@ -7372,11 +7558,11 @@ function renderItems(){const tb=$('#itemsBody');
 /** ตัวกรองลูกค้า (แสดงเมื่อมีมากกว่า 1 ราย) */
 function renderCuFilt(){const el=$('#cuFilt');if(!el)return;updRmBtns();const cl=cuList();if(CUF&&!cl.some(g=>g.name===CUF))CUF='';
   el.hidden=cl.length<2;if(cl.length>=2){const ds=n=>{const l=L.find(x=>custOf(x).name===n);return l?shipOf(l):''};
-    el.innerHTML=`<span class="cuf-l">กรองลูกค้า</span><button type="button" class="cuf ${CUF?'':'on'}" data-cuf="">ทั้งหมด <b>${L.length}</b></button>`+cl.map((g,i)=>`<button type="button" class="cuf ${CUF===g.name?'on':''}" data-cuf="${i}" title="${esc(g.name)}${g.code?' ('+esc(g.code)+')':''}">${esc(short(g.name||'(ไม่มีชื่อ)',30))} <b>${g.n}</b>${ds(g.name)?`<small>📅 ${fmtD(ds(g.name))}</small>`:''}</button>`).join('')}
+    el.innerHTML=`<span class="cuf-l">กรองลูกค้า</span><button type="button" class="cuf ${CUF?'':'on'}" data-cuf="">ทั้งหมด <b>${L.length}</b></button>`+cl.map((g,i)=>`<button type="button" class="cuf ${CUF===g.name?'on':''}" data-cuf="${i}" title="${esc(g.name)}${g.code?' ('+esc(g.code)+')':''}">${esc(g.name||'(ไม่มีชื่อ)')} <b>${g.n}</b>${ds(g.name)?`<small>📅 ${fmtD(ds(g.name))}</small>`:''}</button>`).join('')}
   $$('#itemsBody tr[data-id]').forEach(tr=>{const l=L.find(x=>x.id==tr.dataset.id);tr.classList.toggle('cuf-x',!!l&&!cufOk(l))})}
 function renderSum(){renderCat();renderQASw();renderSlocOk();const n=L.length,qa=L.filter(l=>l.qa).length,bad=L.filter(l=>lineErrs(l).some(x=>x!=='sloc')).length,ns=L.filter(l=>!l.sloc).length,nr=L.filter(l=>finalRemark(l)).length,noCat=L.filter(l=>!l.itemCat).length,qty=L.reduce((s,l)=>s+(toNum(l.qty)||0),0);
   const sos=new Set(L.map(soOf).filter(Boolean)).size;
-  $('#sumbar').innerHTML=n?`<span class="s"><b>${n}</b>รายการ</span><span class="s"><b>${sos}</b>SO</span><span class="s"><b>${fmtN(qty)}</b>PC.</span><span class="s"><b style="color:var(--qa)">${qa}</b>ไป QA ก่อน</span><span class="s"><b style="color:var(--o5)">${n-qa}</b>ไป WH โดยตรง</span><span class="s"><b>${nr}</b>มี Remark</span>${ns?`<span class="s" style="color:var(--bad)"><b style="color:var(--bad)">${ns}</b>ยังไม่เลือก Sloc</span>`:''}${bad?`<span class="s" style="color:var(--bad)"><b style="color:var(--bad)">${bad}</b>รายการข้อมูลไม่ครบ (ช่องสีแดง)</span>`:''}${noCat?`<span class="s" style="color:#B7791F"><b style="color:#B7791F">${noCat}</b>ยังไม่เลือก Item Cat.</span>`:''}`:'<span class="hint">ยังไม่มีรายการ</span>';
+  $('#sumbar').innerHTML=n?`<span class="s"><b>${n}</b>รายการ</span><span class="s"><b>${sos}</b>SO</span><span class="s"><b>${fmtN(qty)}</b>PC.</span><span class="s"><b style="color:var(--qa)">${qa}</b>ไป QA ก่อน</span><span class="s"><b style="color:#C2560F">${n-qa}</b>ไป WH โดยตรง</span><span class="s"><b>${nr}</b>มี Remark</span>${ns?`<span class="s" style="color:var(--bad)"><b style="color:var(--bad)">${ns}</b>ยังไม่เลือก Sloc</span>`:''}${bad?`<span class="s" style="color:var(--bad)"><b style="color:var(--bad)">${bad}</b>รายการข้อมูลไม่ครบ (ช่องสีแดง)</span>`:''}${noCat?`<span class="s" style="color:#B7791F"><b style="color:#B7791F">${noCat}</b>ยังไม่เลือก Item Cat.</span>`:''}`:'<span class="hint">ยังไม่มีรายการ</span>';
   renderDock();saveDraft();renderCounts()}
 /* ---- ขั้นตอน (Wizard): 1 SAP → 2 หัวใบงาน → 3 รายการ ---- */
 const hdrCustNeed=()=>!L.length||L.some(l=>!(l.custName||'').trim());
@@ -7400,7 +7586,7 @@ function renderImpSum(){const box=$('#impSum');if(!box)return;const n=L.length;i
     <button class="btn sm ghost" data-is="3">ดู / แก้ไขรายการ</button></div>
     <div class="is-cat"><span class="lb">Item Cat.</span>${Object.entries(cnt).filter(([k])=>k).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="cs ok">${esc(k)} <b>${v}</b></span>`).join('')}
       ${nc?`<span class="cs bad">ไม่มีในข้อมูล <b>${nc}</b></span><span class="is-q">ใส่ให้ ${nc} รายการที่ว่าง:</span>${(CFG.itemCats||['TAC','KTAC','TAN']).map(c=>`<button type="button" class="chip" data-icat="${esc(c)}">${esc(c)}</button>`).join('')}`:'<span class="is-q ok">✓ ครบทุกรายการ</span>'}</div>
-    <div class="is-l">${L.slice(0,6).map((l,i)=>`<div><i>${i+1}</i><span>${esc(soOf(l)||'-')}/${esc(l.item||'-')}</span><code>${esc(l.material||'-')}</code><em>${esc(short(l.desc||'',40))}</em><u class="${l.itemCat?'':'no'}">${esc(l.itemCat||'—')}</u><b>${fmtN(l.qty)}</b></div>`).join('')}${n>6?`<div class="more">… อีก ${n-6} รายการ</div>`:''}</div></div>`}
+    <div class="is-l">${L.slice(0,6).map((l,i)=>`<div><i>${i+1}</i><span>${esc(soOf(l)||'-')}/${esc(l.item||'-')}</span><code>${esc(l.material||'-')}</code><em>${esc(l.desc||'')}</em><u class="${l.itemCat?'':'no'}">${esc(l.itemCat||'—')}</u><b>${fmtN(l.qty)}</b></div>`).join('')}${n>6?`<div class="more">… อีก ${n-6} รายการ</div>`:''}</div></div>`}
 $('#impSum').addEventListener('click',e=>{const c=e.target.closest('[data-icat]');if(c){const t=L.filter(l=>!l.itemCat);t.forEach(l=>l.itemCat=c.dataset.icat);renderSV();toast(`Item Cat. <b>${esc(c.dataset.icat)}</b> ให้ ${t.length} รายการที่ว่าง`,'okk');return}
   const b=e.target.closest('[data-is]');if(b)setStep(+b.dataset.is)});
 $('#wz').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)setStep(+b.dataset.step,{focus:true})});
@@ -7415,7 +7601,7 @@ function renderDock(){const n=L.length,bad=L.filter(l=>lineErrs(l).some(x=>x!=='
   $('#btnBack span').textContent=st===2?'SAP':'หัวใบงาน';$('#btnNext span').textContent=st===1?(n?'ถัดไป: หัวใบงาน':'ข้าม → กรอกหัวใบงาน'):'ถัดไป: รายการ';
   const ncu=uniq(L.map(l=>custOf(l).name).filter(Boolean)).length;
   const cust=(ncu>1?`ลูกค้า <b>${ncu} ราย</b>`:`ลูกค้า <b>${esc(H.custName||'-')}</b>${H.custCode?` (${esc(H.custCode)})`:''}`)+(()=>{const ds=uniq(L.map(shipOf).filter(Boolean));return ds.length>1?` · ขึ้นของ <b>${ds.length} วัน</b>`:` · ขึ้นของ <b>${(ds[0]||H.shipDate)?fmtD(ds[0]||H.shipDate):'-'}</b>`})();let m;
-  if(st===1)m=n?`นำเข้าแล้ว <b>${n}</b> รายการ${L.some(l=>l.itemCat)?` · Item Cat. <b>${esc(uniq(L.map(l=>l.itemCat)).join(', ')||'-')}</b>`:''}<br><span class="okt">วางเพิ่มได้อีก หรือไปขั้นตอนถัดไป</span>`:'ขั้นตอนที่ 1 · <b>นำเข้าจาก SAP</b><br><span>คัดลอกตารางใน SAP แล้วกด วางจาก Clipboard — หรือข้ามไปกรอกเอง</span>';
+  if(st===1)m=n?`นำเข้าแล้ว <b>${n}</b> รายการ${L.some(l=>l.itemCat)?` · Item Cat. <b>${esc(uniq(L.map(l=>l.itemCat)).join(', ')||'-')}</b>`:''}<span class="okt dm1"><br>วางเพิ่มได้อีก หรือไปขั้นตอนถัดไป</span>`:'ขั้นตอนที่ 1 · <b>นำเข้าจาก SAP</b><span class="dm1"><br>คัดลอกตารางใน SAP แล้วกด วางจาก Clipboard — หรือข้ามไปกรอกเอง</span>';
   else if(st===2){const hm=hdrMiss();m=`<span class="dm1">${cust}<br></span>`+(hm.length?`<span class="e">ยังขาด: ${hm.join(', ')}</span>`:'<span class="okt">หัวใบงานครบ ✓</span>')}
   else{const miss=[...hdrMiss()],ns=L.filter(l=>!l.sloc).length,nb=L.filter(batNeed).length,oth=L.filter(l=>lineErrs(l).some(x=>x!=='dup'&&x!=='sloc'&&x!=='batch')).length;if(!n)miss.push('รายการ');if(ns)miss.push(`Sloc ${ns} รายการ`);if(nb)miss.push(`Batch ${nb} รายการ`);if(oth)miss.push(`${oth} รายการช่องสีแดง`);if(dn)miss.push(`${dn} รายการเปิดซ้ำ`);
     m=`<span class="dm1"><b>${n}</b> รายการ · ${cust}<br></span>`+(miss.length?`<span class="e">ยังขาด: ${miss.join(', ')}</span>`:'<span class="okt">พร้อมส่ง ✓<i class="kbd-h"> · กด Ctrl+Enter ได้</i></span>')}
@@ -7557,7 +7743,7 @@ function openChipEditor(){const src=chipSrc();let scope=src==='team'&&canTeamPre
        <label class="ck" title="แสดง / ซ่อน"><input type="checkbox" data-k="on" ${x.on?'checked':''} ${ro?'disabled':''}><i></i></label>
        <input class="in" data-k="t" value="${esc(x.t)}" maxlength="80" ${ro?'disabled':''}>
        <button type="button" class="ib" data-mv="-1" ${ro||!i?'disabled':''} title="เลื่อนขึ้น">↑</button><button type="button" class="ib" data-mv="1" ${ro||i===work.length-1?'disabled':''} title="เลื่อนลง">↓</button><button type="button" class="ib bad" data-del ${ro?'disabled':''} title="ลบ">✕</button></div>`).join('')||'<div class="hint" style="padding:10px">ยังไม่มีปุ่ม</div>'}</div>
-     ${ro?'':`<div class="cx-add"><input class="in" id="cxNew" placeholder="เพิ่มปุ่มใหม่ เช่น ห้ามมีรอยเชื่อม แล้วกด Enter" maxlength="80"><button type="button" class="btn sm" id="cxAddB">+ เพิ่ม</button></div>`}
+     ${ro?'':`<div class="cx-add"><input class="in" id="cxNew" placeholder="ปุ่มใหม่ เช่น ห้ามมีรอยเชื่อม" title="พิมพ์แล้วกด Enter" maxlength="80"><button type="button" class="btn sm" id="cxAddB">+ เพิ่ม</button></div>`}
      <div class="cx-pv"><span class="hint">ตัวอย่าง:</span>${work.filter(x=>x.on&&x.t.trim()).map(x=>`<span class="chip">+ ${esc(x.t)}</span>`).join('')||'<span class="hint">— ไม่แสดงปุ่ม —</span>'}</div>
      <div class="m-f">${ro?'':`<button type="button" class="btn sm ghost" id="cxReset">${scope==='me'?(PREFS.me.rmChips?'ลบชุดของฉัน (กลับไปใช้ชุดทีม)':'เริ่มจากค่าเริ่มต้น'):(PREFS.team.rmChips?'ลบชุดของทีม (กลับค่าเริ่มต้น)':'เริ่มจากค่าเริ่มต้น')}</button>`}
        <span style="flex:1"></span><button type="button" class="btn ghost" id="cxX">${ro?'ปิด':'ยกเลิก'}</button>${ro?'':`<button type="button" class="btn pri" id="cxOk">บันทึก${scope==='team'?'ให้ทั้งทีม':'ของฉัน'}</button>`}</div>`;
@@ -7618,7 +7804,7 @@ function renderItemsKeepFocus(rm){if(rm){const a=document.activeElement,id=a&&a.
     });renderSum()}
 const tbody=$('#itemsBody');
 if(window.ResizeObserver&&$('header.bar'))new ResizeObserver(es=>{for(const e of es)document.documentElement.style.setProperty('--barH',Math.round(e.target.getBoundingClientRect().height)+'px')}).observe($('header.bar'));   // ความสูงแถบหัวหน้า (ให้แถบที่ติดด้านบนอยู่ใต้หัวหน้า)
-if(window.ResizeObserver)new ResizeObserver(es=>es.forEach(e=>$('#itemsCard').style.setProperty('--gw',Math.round(e.contentRect.width)+'px'))).observe($('#itemsCard .gridwrap'));
+if(window.ResizeObserver)new ResizeObserver(es=>es.forEach(e=>{$('#itemsCard').style.setProperty('--gw',Math.round(e.contentRect.width)+'px');dscFit()})).observe($('#itemsCard .gridwrap'));
 tbody.addEventListener('input',e=>{const el=e.target,tr=el.closest('tr'),l=tr&&L.find(x=>x.id==tr.dataset.id);if(!l||!el.dataset.f)return;
   const k=el.dataset.f;if(k==='remark'){l.remark=el.value;l.remarkOwn=el.value!=='';updRmBtns();saveDraft();return}else if(k==='item'){l.item=el.value;l.itemAuto=false}else l[k]=el.value;
   if(l.auto)delete l.auto[k];el.classList.remove('auto');renderSum()});
@@ -7830,7 +8016,7 @@ function confirmSubmit(){return new Promise(ok=>{const MC_=multiCust();const n=L
    <div class="cf-b cfs-g">
     <div class="cfs-l">
      <div class="cf-cu"><div>${(()=>{const cs={};L.forEach(l=>{const c=custOf(l);cs[c.name]=cs[c.name]||{code:c.code,n:0,d:shipOf(l)};cs[c.name].n++});const ks=Object.keys(cs);
-       return ks.length>1?`<small>ลูกค้า ${ks.length} ราย</small><div class="cf-cus">${ks.map(k=>`<span title="${esc(k)}">${esc(short(k,34))} <b>×${cs[k].n}</b>${cs[k].d?` <i>📅 ${fmtD(cs[k].d)}</i>`:''}${(c=>c?` <i>📷 ${c}</i>`:'')(lphCuN(k))}</span>`).join('')}</div>`
+       return ks.length>1?`<small>ลูกค้า ${ks.length} ราย</small><div class="cf-cus">${ks.map(k=>`<span title="${esc(k)}">${esc(k)} <b>×${cs[k].n}</b>${cs[k].d?` <i>📅 ${fmtD(cs[k].d)}</i>`:''}${(c=>c?` <i>📷 ${c}</i>`:'')(lphCuN(k))}</span>`).join('')}</div>`
        :`<small>ลูกค้า</small><b title="${esc(ks[0]||'')}">${esc(ks[0]||'')}</b><span>Sold-to pt ${esc((cs[ks[0]]||{}).code||'-')}</span>`})()}</div><div>${(()=>{const ds=uniq(L.map(shipOf).filter(Boolean)).sort();return ds.length>1?`<small>วันที่ขึ้นของ</small><b>${ds.length} วัน</b><span>${ds.map(fmtD).join(' · ')}</span>`:`<small>วันที่ขึ้นของ</small><b>${fmtThai(ds[0]||H.shipDate)}</b><span class="due ${dueClass(ds[0]||H.shipDate)}">${dueText(ds[0]||H.shipDate)}</span>`})()}</div></div>
      <div class="cf-st"><div><b>${n}</b><span>รายการ</span></div><div><b>${sos.length}</b><span>SO</span></div><div><b>${fmtN(pc)}</b><span>PC.</span></div><div class="q"><b>${qa}</b><span>ไป QA ก่อน</span></div><div class="w"><b>${n-qa}</b><span>ไป WH เลย</span></div></div>
      <div class="cf-fac">${Object.entries(fc).map(([k,v])=>`<span>🏭 ${esc(k)} <b>×${v}</b></span>`).join('')}${(()=>{const I=refPlan().imgs;if(!I.length)return '';return `<span>📷 รูปตัวอย่าง <b>${I.length}</b> รูป (เอา ${I.filter(x=>x.tag==='want').length} · ไม่เอา ${I.filter(x=>x.tag==='avoid').length})${' · แนบ '+L.filter(l=>splMain(l)===l&&lphOf(l).length).length+' รายการ'}</span>`})()}${(()=>{const k=L.filter(l=>l.dupOk).length;return k?`<span>♻ เปิดซ้ำ <b>${k}</b> รายการ</span>`:''})()}</div>
@@ -7839,7 +8025,7 @@ function confirmSubmit(){return new Promise(ok=>{const MC_=multiCust();const n=L
      <div class="cf-n">ผู้จัดทำ <b>${esc(ME.creator||ME.nickname)}</b> · ${esc(ME.dep||'')} · มี Remark ${nr}/${n} รายการ</div>
     </div>
     <div class="cfs-r"><div class="cfs-rh">รายการที่จะส่ง <b>${n}</b></div>
-     <div class="cf-l ${n>9?'two three':n>6?'two':''}">${L.map((l,i)=>`<div><i>${i+1}</i><div class="m"><div class="mt"><code>${esc(l.material)}</code><b class="q">${fmtN(l.qty)}</b></div><div class="d">${esc(l.desc||'')}</div><small>${MC_?`<b class="cf-lc">${esc(short(custOf(l).name,28))}${shipOf(l)!==(H.shipDate||'')?` · 📅 ${fmtD(shipOf(l))}`:''}</b> · `:''}${soK(soOf(l))} ${esc(soOf(l))}/${esc(l.item)} · ${esc(l.sloc)}${l.batch?' · Batch '+esc(l.batch):''}${l.sg?` · <em class="spl">แบ่ง ${splG(l).indexOf(l)+1}/${splG(l).length}</em>`:''} · ${esc(l.itemCat||'ไม่มี Item Cat.')}${l.qa?' · <em class="qa">QA</em>':''}${finalRemark(l)?` · <span class="rm" title="${esc(finalRemark(l))}">💬 ${esc(finalRemark(l))}</span>`:''}</small></div></div>`).join('')}</div>
+     <div class="cf-l ${n>9?'two three':n>6?'two':''}">${L.map((l,i)=>`<div><i>${i+1}</i><div class="m"><div class="mt"><code>${esc(l.material)}</code><b class="q">${fmtN(l.qty)}</b></div><div class="d">${esc(l.desc||'')}</div><small>${MC_?`<b class="cf-lc">${esc(custOf(l).name)}${shipOf(l)!==(H.shipDate||'')?` · 📅 ${fmtD(shipOf(l))}`:''}</b> · `:''}${soK(soOf(l))} ${esc(soOf(l))}/${esc(l.item)} · ${esc(l.sloc)}${l.batch?' · Batch '+esc(l.batch):''}${l.sg?` · <em class="spl">แบ่ง ${splG(l).indexOf(l)+1}/${splG(l).length}</em>`:''} · ${esc(l.itemCat||'ไม่มี Item Cat.')}${l.qa?' · <em class="qa">QA</em>':''}${finalRemark(l)?` · <span class="rm" title="${esc(finalRemark(l))}">💬 ${esc(finalRemark(l))}</span>`:''}</small></div></div>`).join('')}</div>
     </div>
    </div>
    <div class="cf-f"><button type="button" class="cfx-hint" id="cfHint" hidden>⚠ ติ๊ก “วันที่นี้ถูกต้อง ส่งได้” ก่อน ถึงจะส่งได้</button><button class="btn ghost" id="cfNo">← กลับไปแก้ไข</button><button class="btn pri lg" id="cfOk">ยืนยันส่ง ${n} รายการ</button></div>`;
@@ -7938,8 +8124,8 @@ function renderQA(fromSync){if(isPhone())renderQAPhone(fromSync);
   $$('#qaTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===QTAB));
   const ackL=R.filter(qaAckW).sort((a,b)=>qaCfAt(b).localeCompare(qaCfAt(a)));$('#qaN3').textContent=ackL.length;
   if(QTAB==='done'||QTAB==='ack'){const L=QTAB==='ack'?ackL:done;
-    $('#qaList').innerHTML=L.length?L.filter(r=>matchQ(r,q)&&slOk(r,QSLOC)).map((r,i)=>`<div class="job-li ani" style="--i:${i}" data-doc="${r.docNo}"><div class="l1"><span class="so">${r.docNo}</span>${stTag(r.status)}${qaResTag(r)}${canUndo(r)?`<button class="btn xs ghost sp" data-undo="${r.docNo}" title="ย้อนกลับไปรอ QA">↺ ย้อน</button>`:''}</div><div class="cu">${esc(r.material)} · ${esc(r.qaRemark||'-')}</div>${r.svCf&&!r.qaAck?`<div class="cu qa-svcf">✅ SV: ${esc(r.svCf.note)} · ${esc(r.svCf.by)} · ${fmtDT(r.svCf.at)}</div>`:''}<div class="cu">${esc(short(r.custName,40))} · ${fmtDT(r.qaTime).slice(9)} · ${esc(r.qaBy||'')}</div><div class="fac-r">${facChips([r])}${layTag(r)}</div></div>`).join(''):`<div class="empty">${QTAB==='ack'?'ไม่มีงานรอ QA รับทราบ':'ยังไม่มีงานที่ตรวจวันนี้'}</div>`;
-    $('#qaDetail').innerHTML=`<div class="empty" style="padding:80px 20px">${ic('ok')}<div>เลือกรายการทางซ้ายเพื่อดูรายละเอียด</div></div>`;return}
+    $('#qaList').innerHTML=L.length?L.filter(r=>matchQ(r,q)&&slOk(r,QSLOC)).map((r,i)=>`<div class="job-li ani" style="--i:${i}" data-doc="${r.docNo}"><div class="l1"><span class="so">${r.docNo}</span>${stTag(r.status)}${qaResTag(r)}${canUndo(r)?`<button class="btn xs ghost sp" data-undo="${r.docNo}" title="ย้อนกลับไปรอ QA">↺ ย้อน</button>`:''}</div><div class="cu">${esc(r.material)} · ${esc(r.qaRemark||'-')}</div>${r.svCf&&!r.qaAck?`<div class="cu qa-svcf">✅ SV: ${esc(r.svCf.note)} · ${esc(r.svCf.by)} · ${fmtDT(r.svCf.at)}</div>`:''}<div class="cu">${esc(r.custName)} · ${fmtDT(r.qaTime).slice(9)} · ${esc(r.qaBy||'')}</div><div class="fac-r">${facChips([r])}${layTag(r)}</div></div>`).join(''):`<div class="empty">${QTAB==='ack'?'ไม่มีงานรอ QA รับทราบ':'ยังไม่มีงานที่ตรวจวันนี้'}</div>`;
+    $('#qaDetail').innerHTML=`<div class="empty" style="padding:80px 20px">${ic('ok')}<div>เลือกเอกสารในรายการเพื่อดูรายละเอียด</div></div>`;return}
   if(!gs.some(g=>g[0].docNo===QSEL))QSEL=gs.length?gs[0][0].docNo:null;
   $('#qaList').innerHTML=gs.length?gs.map((g,i)=>{const r=g[0];return `<button class="job-li qa-doc ${fromSync?'':'ani'} ${r.docNo===QSEL?'on':''}" style="--i:${i}" data-k="${esc(r.docNo)}"><div class="l1"><span class="so">${esc(r.docNo)}</span><span class="due ${dueClass(r.shipDate)}">${dueText(r.shipDate)}</span></div><div class="cu qa-mt"><code>${esc(r.material)}</code> ${esc(r.desc||'')}</div><div class="cu">${soK(r.so)} ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName)}</div><div class="cu">${esc(r.creator)} · ${esc(r.team||'')}${r.type?' · '+esc(r.type):''}</div><div class="fac-r">${facChips(g)}${layTag(r)}<b class="qa-q">${fmtN(r.qty)} <small>PC.</small></b></div></button>`}).join(''):QSLOC.size&&hit.length?`<div class="empty">${ic('ok')}<div>ไม่มีงานรอ QA ใน Sloc ที่เลือก</div><button type="button" class="btn sm" data-slclr>ดูทุก Sloc (${hit.length})</button></div>`:`<div class="empty">${ic('ok')}<div>ไม่มีงานรอ QA 🎉</div></div>`;
   renderQADetail(gs.find(g=>g[0].docNo===QSEL),fromSync)}
@@ -8078,7 +8264,7 @@ function qaFoot(){const doc=QDOC,r=rec(doc),st=r.status,w=st==='รอ QA',sp=qa
 function qaSteps(){const doc=QDOC,r=rec(doc),st=r.status,w=st==='รอ QA',sp=qaSplit(qaRm(doc)),id=qaId(r),S=[[id.lb,sp.tmt.length>0],['สภาพสินค้า',!!sp.cond],['รูป 2 รูป',qaImgs(doc).filter(Boolean).length>=2],[st==='No pass'?'ไม่ผ่าน':'ผลตรวจ',!w]];
   return `<div class="pd-stp">${S.map(([t,ok],k)=>`<div class="${ok?'ok':''} ${!ok&&S.slice(0,k).every(x=>x[1])?'cur':''} ${st==='No pass'&&k===3?'x':''}"><b>${ok?'✓':k+1}</b><span>${t}</span></div>`).join('<i></i>')}</div>`}
 function renderQADoc(keep){const doc=QDOC,r=rec(doc),box=$('#modal');if(!r)return closeOverlays();
-  const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.qf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,sc=keep&&$('.pd-b',box)?$('.pd-b',box).scrollTop:0;
+  const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.qf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,sc=keep&&$('.pd-b',box)?pdSc(box).scrollTop:0;
   const st=r.status,w=st==='รอ QA',ed=canQA()&&w,ims=qaImgs(doc),n=ims.filter(Boolean).length,i=QLIST.indexOf(doc),loading=qaImgN(r)&&!IMGC[doc],sp=qaSplit(qaRm(doc)),sug=ed?qaCondSug():[],id=qaId(r);
   const slot=no=>{const x=ims[no-11],k=no-10;if(loading&&!x&&k<=qaImgN(r))return `<div class="pp-s ld"><span class="spin"></span><small>กำลังโหลด…</small></div>`;
     if(x)return `<div class="pp-s has ${x.isNew?'new':''}"><img src="${x.thumb||x.data}" data-full="${x.data}" alt="รูป QA ${k}" data-zoom="${no}" loading="lazy"><span class="pp-n">${k}</span>${x.isNew?'<span class="pp-new">ยังไม่บันทึก</span>':''}
@@ -8101,14 +8287,14 @@ function renderQADoc(keep){const doc=QDOC,r=rec(doc),box=$('#modal');if(!r)retur
     </div><div class="pd-cr">
     ${qaSteps()}
     <div class="pd-card qtm" data-qid="${qaIdK(r)}"><h4>${id.lb} <span class="${sp.tmt.length?'ok':'need'}">${sp.tmt.length?sp.tmt.length+' ค่า':'ต้องใส่อย่างน้อย 1'}</span></h4>
-      ${ed?`<div class="qtm-in"><input class="in" data-qf="tmt" maxlength="${qaIdMx(id)}" value="${esc(QTMV)}" placeholder="${id.len?`${id.len} ตัว เช่น ${id.ex}`:`เช่น ${id.ex}`}" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-label="${id.lb}"><span class="qtm-cnt ${id.len?QTMV.trim().length===id.len?'ok':'':QTMV.trim()?'ok':''}">${id.len?`${QTMV.trim().length}/${id.len}`:`${QTMV.trim().length} ตัว`}</span><button type="button" class="btn pri" data-a="tadd">＋ เพิ่ม</button></div>`:''}
+      ${ed?`<div class="qtm-in"><input class="in" data-qf="tmt" maxlength="${qaIdMx(id)}" value="${esc(QTMV)}" placeholder="เช่น ${id.ex}" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-label="${id.lb}"><span class="qtm-cnt ${id.len?QTMV.trim().length===id.len?'ok':'':QTMV.trim()?'ok':''}">${id.len?`${QTMV.trim().length}/${id.len}`:`${QTMV.trim().length} ตัว`}</span><button type="button" class="btn pri" data-a="tadd">＋ เพิ่ม</button></div>`:''}
       <div class="qtm-l">${sp.tmt.length?sp.tmt.map((t,k)=>`<span class="qtm-c"><i>${k+1}</i><b>${esc(t)}</b>${ed?`<button type="button" data-tdel="${k}" aria-label="ลบ ${esc(t)}">✕</button>`:''}</span>`).join(''):`<span class="qtm-e">${ed?`ยังไม่มี — พิมพ์${id.len?` ${id.len} ตัว`:''}แล้วกด ＋ เพิ่ม หรือ Enter · ใส่ได้หลายค่า${id.len?'':' · ความยาวไม่จำกัด 10 ตัว'}`:'–'}</span>`}</div></div>
     <div class="pd-card"><h4>Remark QA · สภาพสินค้า <span class="${sp.cond?'ok':'need'}">${sp.cond?'✓':'ต้องใส่'}</span></h4>
       <textarea class="in qa-rm" data-qf="rm" rows="2" maxlength="200" placeholder="สภาพสินค้า เช่น เรียบสวย / สนิมระดับ 2" ${ed?'':'disabled'}>${esc(sp.cond)}</textarea>
       ${sug.length?`<div class="qcd-s"><small>คำล่าสุด · แตะเพื่อเลือก</small><div>${sug.map(c=>`<button type="button" class="qcd-c ${sp.cond===c?'on':''}" data-qcs="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`:''}</div>
     <div class="pd-card"><h4>รูป QA <span class="${n>=2?'ok':'need'}">${n}/2</span>${n?'<button type="button" class="lnk" data-a="dlall">⤓ ทั้งหมด</button>':''}</h4><div class="pp-g">${slot(11)}${slot(12)}</div>${ed?'<p class="pp-h">ต้องแนบครบ 2 รูป · ระบบย่อรูปให้อัตโนมัติ</p>':''}</div>
    </div></div>${qaFoot()}</div>`;
-  if(sc)$('.pd-b',box).scrollTop=sc;
+  if(sc)pdSc(box).scrollTop=sc;
   if(fk){const el=$(`#modal [data-qf="${fk}"]`);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(caret,caret)}catch(e){}}}}
 async function addQAImg(doc,no,file){if(!file||!/^image\//.test(file.type))return toast('รองรับเฉพาะไฟล์รูปภาพ','bad');topline(true);
   try{const x=await compressImg(file);qaDr(doc).im[no]={data:x.data,kb:x.kb,thumb:x.thumb};if(QDOC===doc)renderQADoc(true);toast(`แนบรูป QA ${no-10} แล้ว (${x.kb} KB)`,'okk')}
@@ -8222,7 +8408,7 @@ function openGatePick(force){const all=gateKeysAll(),ks=Object.keys(all).sort(ga
   R.filter(r=>whMine(r)&&(whOpen(r)||r.status==='รอ QA')).forEach(r=>{const k=gateKey(r)||'?';cnt[k]=(cnt[k]||0)+1});
   const facOfK=k=>{const s=[...all[k]][0];return (D.fac[s]||[])[0]||s},grp={};ks.forEach(k=>{const f=facOfK(k);(grp[f]||(grp[f]=[])).push(k)});
   const tile=k=>{const n=cnt[k]||0,sub=gateSub(k),tm=k[0]==='T';return `<button type="button" class="gpk-t ${tm?'tm':''} ${cur===k&&gateChosen()?'on':''} ${n?'':'z'}" data-g="${esc(k)}"><small>${tm?'👥 ทีม':'📍 Gate'}</small><b>${esc(tm?gateName(k).replace(/^team\s*/i,''):gateName(k))}</b>${sub?`<em>${esc(sub)}</em>`:''}<span class="n">${n?n+' งาน':'ไม่มีงาน'}</span></button>`};
-  const tot=Object.values(cnt).reduce((a,b)=>a+b,0),tmOnly=ks.length&&ks.every(k=>k[0]==='T'),W=tmOnly?'ทีม':'Gate';
+  const tot=Object.values(cnt).reduce((a,b)=>a+b,0),tmOnly=ks.length&&ks.every(k=>k[0]==='T'),W=tmOnly?'ทีม':' Gate ';
   el.innerHTML=`<div class="gpk-s" role="dialog" aria-modal="true" aria-labelledby="gpkT">
     <div class="gpk-h"><span class="gpk-hi">📍</span><div><h3 id="gpkT">เลือก${W}ที่คุณดูแล</h3><p>${force?'เลือกก่อนเริ่มงาน — ':''}แอปจะแสดงเฉพาะงานของ${W}นี้ · เครื่องนี้จะจำไว้ เปลี่ยนได้ทุกเมื่อ</p></div>${force?'':'<button type="button" class="gpk-x" data-gx aria-label="ปิด">✕</button>'}</div>
     <div class="gpk-b">${Object.entries(grp).map(([f,a])=>`<div class="gpk-f">🏭 ${esc(f)}</div><div class="gpk-g">${a.map(tile).join('')}</div>`).join('')}
@@ -8540,6 +8726,8 @@ function whRmChips(doc,ed){if(!ed)return '';const sg=whRmSug();if(!sg.length)ret
 const wdF=(doc,k)=>{const d=WD[doc];return d&&d.f&&k in d.f?d.f[k]:(rec(doc)||{})[k]??''};
 function wdSet(doc,k,v){const d=WD[doc]||(WD[doc]={f:{},im:{}});d.f[k]=v;wdClean(doc)}
 function wdClean(doc){const d=WD[doc],r=rec(doc);if(!d||!r)return;Object.keys(d.f).forEach(k=>{if(String(d.f[k]??'')===String(r[k]??''))delete d.f[k]});if(!Object.keys(d.f).length&&!Object.keys(d.im).length)delete WD[doc]}
+/** ตัวที่เลื่อนจริงของหน้าเอกสารมือถือ: แนวตั้ง = .pd-b · แนวนอน (จอเตี้ย) = .pd ทั้งใบ */
+function pdSc(b){const p=$('.pd',b);return p&&getComputedStyle(p).overflowY==='auto'?p:$('.pd-b',b)}
 function renderDoc(keep){$('#modal').classList.remove('st2m');const doc=WDOC,r=rec(doc),box=$('#modal');if(!r){closeOverlays();return}if(WSTART)return renderStart();if(isPhone())return renderDocPhone(keep);
   const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.wf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,sc=keep&&$('.whm-b',box)?$('.whm-b',box).scrollTop:0;
   const st=r.status,qw=st==='รอ QA',w=st==='รอเตรียม',p=st==='กำลังเตรียม',wc=st==='WH Cancel'||st==='SV Cancel',np=st==='No pass',dn=!w&&!p&&!qw&&!wc&&!np,ed=canWH()&&(p||(dn&&WEDIT.has(doc))),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],
@@ -8584,11 +8772,11 @@ function renderDoc(keep){$('#modal').classList.remove('st2m');const doc=WDOC,r=r
      ${dn&&canWH()&&!ed?`<button class="btn pri" data-a="unlock">✎ แก้ไข</button>`:''}
      ${dn&&ed?`<button class="btn ghost" data-a="wcancel">ยกเลิกแก้ไข</button><button class="btn ok" data-a="save" ${dirty?'':'disabled'}>💾 บันทึกการแก้ไข</button>`:ed?`<button class="btn ghost" data-a="save" ${dirty?'':'disabled'}>💾 บันทึก</button>`:''}
      ${ed&&p?`<button class="btn bad" data-a="nostock">✕ No stock</button><button class="btn ok" data-a="done">✓ เตรียมเสร็จ</button>`:''}</div>`;
-  if(sc)$('.whm-b',box).scrollTop=sc;
+  if(sc)$('.whm-b',box).scrollTop=sc;if(!keep)box.scrollTop=0;
   if(fk){const el=$(`#modal [data-wf="${fk}"]`);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(caret,caret)}catch(e){}}}}
 /** หน้าเอกสารแบบแอปมือถือ (WH_OP) */
 function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
-  const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.wf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,sc=keep&&$('.pd-b',box)?$('.pd-b',box).scrollTop:0;
+  const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.wf,caret=fk&&ae.selectionStart!=null?ae.selectionStart:0,sc=keep&&$('.pd-b',box)?pdSc(box).scrollTop:0;
   const st=r.status,qw=st==='รอ QA',w=st==='รอเตรียม',p=st==='กำลังเตรียม',wc=st==='WH Cancel'||st==='SV Cancel',np=st==='No pass',dn=!w&&!p&&!qw&&!wc&&!np,ed=canWH()&&(p||(dn&&WEDIT.has(doc))),ims=docImgs(doc),n=ims.filter(Boolean).length,dirty=!!WD[doc],i=WLIST.indexOf(doc),loading=imgN(r)&&!IMGC[doc];
   const q=wdF(doc,'whQty'),fl=['whHeat','whLoc'].some(k=>String(wdF(doc,k)||'').trim());
   const S=[['เริ่ม',!w],['กรอกข้อมูล',fl],['รูป (ไม่บังคับ)',n>0],[st==='No stock'?'No stock':'เสร็จ',dn]];
@@ -8623,7 +8811,7 @@ function renderDocPhone(keep){const doc=WDOC,r=rec(doc),box=$('#modal');
    </div></div>
    <div class="pd-f">${w&&canWH()?`<div class="pd-acts"><button class="btn ghost wcx-b" data-a="whcancel">⛔ ยกเลิกงาน</button><button class="btn ghost ret-b" data-a="whret" title="ส่งกลับให้ SV แก้ไขรายละเอียด (เลขที่เดิม)">↩ ส่งกลับ SV แก้</button></div><button class="btn pri pd-main" data-a="start">▶ เริ่มเตรียมงาน</button>`:dn&&ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':'<span class="pd-dirty ed">✎ กำลังแก้ไข · สถานะยังเป็น '+esc(st)+'</span>'}<div class="pd-acts"><button class="btn ghost" data-a="wcancel">ยกเลิกการแก้ไข</button><button class="btn ok" data-a="save" ${dirty?'':'disabled'}>💾 บันทึกการแก้ไข</button></div>`:ed?`${dirty?'<span class="pd-dirty">● ยังไม่บันทึก</span>':''}<div class="pd-acts"><button class="btn ghost" data-a="save" ${dirty?'':'disabled'}>💾 บันทึก</button><button class="btn bad" data-a="nostock">No stock</button><details class="pdx-more"><summary class="btn ghost" title="คำสั่งอื่น">⋯ อื่น ๆ</summary><div class="pdx-m"><button class="btn ghost wcx-b" data-a="whcancel">⛔ ยกเลิกงาน</button><button class="btn ghost ret-b" data-a="whret" title="ส่งกลับให้ SV แก้ไขรายละเอียด (เลขที่เดิม)">↩ ส่งกลับ SV แก้</button></div></details></div><button class="btn ok pd-main" data-a="done">✓ เตรียมเสร็จ</button>`
      :`<div class="pd-fin">${dn?`${st==='Complete'?'✅ เตรียมเสร็จแล้ว':'⚠️ No stock'} · ${fmtDT(r.whTime)}`:wc?`⛔ ${st==='SV Cancel'?'SV':'WH'} ยกเลิกงาน · ${fmtDT(r.cancelTime||r.whTime)}`:qw?'🔍 รอ QA คัดสภาพ · ดูอย่างเดียว':np?'⛔ QA ไม่ผ่าน':'ดูอย่างเดียว'}</div>${canWhCf(r)?`<button class="btn pri pd-main" data-a="whcf">✅ ยืนยันจัดเตรียม · แจ้ง QA</button>`:''}${dn&&canWH()?'<button class="btn pri pd-main" data-a="unlock">✎ แก้ไข</button>':''}`}</div></div>`;
-  box.classList.add('pdm');if(sc)$('.pd-b',box).scrollTop=sc;
+  box.classList.add('pdm');if(sc)pdSc(box).scrollTop=sc;
   if(fk){const el=$(`#modal [data-wf="${fk}"]`);if(el){el.focus({preventScroll:true});try{el.setSelectionRange(caret,caret)}catch(e){}}}}
 /** ย่อรูปก่อนอัปโหลด (17 ธ.ค. 2569 · ผู้ใช้สั่ง: ให้พื้นที่รูป 1 GB ของ Supabase เต็มช้าที่สุด)
  *  WebP ด้านยาว 1280px คุณภาพ .78 (ปกติ ~70–140 KB · สูงสุด ≈ 140 KB) — เบราว์เซอร์ทำ WebP ไม่ได้ (iPhone รุ่นเก่า) → JPEG 1280px ≤ ~190 KB
@@ -8974,7 +9162,7 @@ function npSapRows(ls,o={}){const S=npSecs(),my=o.my||[],hl=my.length&&my.length
 /* ---- หน้า WH "งานเตรียม" (nl): วันที่ขึ้น → ลูกค้า + สาขา · สถานะทุกส่วนงาน · ส่วนงานของฉันติ๊ก Print / ไม่มีงาน · รายการ SAP · คัดลอก DO ---- */
 function renderNp(){const box=$('#npList');if(!box||!ME)return;
   if(box.dataset.k!==ME.emp+'|'+ME.role){box.dataset.k=ME.emp+'|'+ME.role;
-    box.innerHTML=`${npDbHTML('nl','npQ','ค้นหา ลูกค้า / สาขา / DO / Material / Remark')}<div class="np-kp fx" id="npKp" style="--i:1"></div>
+    box.innerHTML=`${npDbHTML('nl','npQ','ค้นหา ลูกค้า / สาขา / DO / Material')}<div class="np-kp fx" id="npKp" style="--i:1"></div>
      <div id="npDocs"></div><p class="hint gal-foot" id="npFoot"></p>`;
     npDbBind('nl','npQ',()=>renderNp());
     $('#npKp').onclick=e=>{const b=e.target.closest('[data-t]');if(b){NTAB=NTAB===b.dataset.t?'':b.dataset.t;renderNp()}};
@@ -9103,7 +9291,7 @@ const npOvSt=x=>npPtSec(x.pt)?'set':x.lines?'wait':'nosap';
 const NP_VEHR=['ไม่เกิน 8 ตัน','8–17.5 ตัน','เกิน 17.5 ตัน'];
 function renderNpOv(){const box=$('#npOv');if(!box||!ME)return;const can=npSapUser();
   if(box.dataset.k!==ME.emp+'|'+can){box.dataset.k=ME.emp+'|'+can;NOF='';NOVH='';NOSL='';
-    box.innerHTML=`${npDbHTML('nov','novQ','ค้นหา ลูกค้า / สาขา / DO / ส่วนงาน / Sloc / Remark')}
+    box.innerHTML=`${npDbHTML('nov','novQ','ค้นหา ลูกค้า / สาขา / DO / Remark')}
      <div class="nov-gp fx" style="--i:1"><section class="nov-gs"><header class="nov-h"><b>สถานะจุดรวม</b><span>แตะการ์ดเพื่อกรอง</span></header><div class="nov-kp" id="novKp"></div></section>
        <section class="nov-gs"><header class="nov-h"><b>ประเภทรถ</b><span id="novTw"></span></header><div class="nov-vh" id="novVh"></div></section></div>
      <section class="nov-gs nov-gsl fx" style="--i:2"><header class="nov-h"><b>จุดรวมตามส่วนงาน (Sloc) · ประเภทรถ</b><span>แตะเพื่อดูสาขาที่รวมที่นั่น</span></header><div class="nov-sg" id="novSg"></div></section>
@@ -9192,7 +9380,7 @@ function nhRows(x,i){const b=x.b,n=Math.max(1,x.ls.length),rs=` rowspan="${n}"`,
 const NH_TH='<thead><tr><th>#</th><th>ลูกค้า · สาขา</th><th>จุดรวม</th><th>DO</th><th>Description</th><th>Batch</th><th class="nhp-r">จำนวน</th><th class="nhp-r">น้ำหนัก (กก.)</th><th>Sloc</th></tr></thead>';
 function renderNpHaul(){const box=$('#npHaul');if(!box||!ME)return;if(!npHaulUser()){box.innerHTML='<div class="card np-empty">หน้านี้สำหรับ WH เท่านั้น</div>';box.dataset.k='';return}
   if(box.dataset.k!==ME.emp){box.dataset.k=ME.emp;NHP='';
-    box.innerHTML=`${npDbHTML('nh','nhQ','ค้นหา ลูกค้า / สาขา / DO / Material / Sloc','<button type="button" class="btn pri nhp-pb" id="nhPr">🖨 Print A4 แนวนอน</button>')}
+    box.innerHTML=`${npDbHTML('nh','nhQ','ค้นหา ลูกค้า / DO / Material / Sloc','<button type="button" class="btn pri nhp-pb" id="nhPr">🖨 Print A4 แนวนอน</button>')}
      <div class="card nhp-sum fx" style="--i:1"><span class="nhp-sl">จุดรวม</span><div class="nhp-ch" id="nhCh"></div></div>
      <div id="nhDocs"></div><p class="hint gal-foot" id="nhFoot"></p>`;
     npDbBind('nh','nhQ',()=>renderNpHaul());
@@ -9314,7 +9502,7 @@ function renderNpSpecial(){const box=$('#npSpecial');if(!box||!ME)return;if(!npH
   if(box.dataset.k!==ME.emp){box.dataset.k=ME.emp;NDSEL=new Set();NDSEC='';
     box.innerHTML=`<div class="card nwp-st fx"><div class="nwp-sth"><div><b>📥 วางข้อมูล SAP (งานพิเศษ)</b><small>คัดลอกตารางจาก SAP (คอลัมน์เดียวกับ Center SAP: Delivery · Sold-to · Material · Description · Sloc · Batch · Quantity · Weight) แล้ววางที่นี่ · <b>แสดงเฉพาะ DO ที่วาง</b> · วาง DO เดิมซ้ำ = แทนที่<span id="ndShr"></span></small></div><span id="ndStS"></span></div>
       <textarea class="in nwp-in" id="ndIn" rows="2" placeholder="คลิกที่นี่แล้วกด Ctrl+V (วางตาราง SAP)" spellcheck="false"></textarea></div>
-     <div class="card nwp-tb fx" style="--i:1"><div class="nsd-tl"><div class="nwp-sec"><span>ส่วนงาน</span><div class="seg" id="ndSec"></div></div><input class="in nsd-q" id="ndQ" type="search" placeholder="ค้นหา DO / ลูกค้า / Material / Batch / Sloc" aria-label="ค้นหา"></div>
+     <div class="card nwp-tb fx" style="--i:1"><div class="nsd-tl"><div class="nwp-sec"><span>ส่วนงาน</span><div class="seg" id="ndSec"></div></div><input class="in nsd-q" id="ndQ" type="search" placeholder="ค้นหา DO / ลูกค้า / Material / Batch" title="ค้นหา DO / ลูกค้า / Material / Batch / Sloc" aria-label="ค้นหา"></div>
       <div class="nwp-act"><label class="nwp-ck"><input type="checkbox" id="ndAll"> เลือกทุก DO</label><button type="button" class="btn ghost" id="ndClr">ล้างข้อมูลทั้งหมด</button><span class="nsd-pr"><button type="button" class="btn" id="ndPr1" title="รวมจำนวนต่อรายการ (Material + Batch + Sloc) ของ DO ที่เลือก">🖨 Print 1 · จำนวนรวม</button><button type="button" class="btn pri" id="ndPr" title="1 DO = 1 ตาราง บอกรายการและจำนวน">🖨 Print 2 · แยกตาม DO</button></span></div></div>
      <div id="ndDocs"></div><p class="hint gal-foot" id="ndFoot"></p>`;
     $('#ndIn').addEventListener('paste',e=>{const t=e.clipboardData&&e.clipboardData.getData('text');if(!t)return;e.preventDefault();ndPreview(t)});
@@ -9504,7 +9692,7 @@ async function nwStockLoad(force){const D=npD(),mats=[...new Set(NJ.filter(j=>j.
   if(curView==='nw')renderNpPlan()}
 function renderNpPlan(){const box=$('#npPlan');if(!box||!ME)return;
   if(box.dataset.k!==ME.emp){box.dataset.k=ME.emp;NWSEL=new Set();NWSEC=Array.isArray(NSC)&&NSC.length===1?NSC[0]:'';
-    box.innerHTML=`${npDbHTML('nw','nwQ','ค้นหา ลูกค้า / สาขา / DO / Material / Batch')}
+    box.innerHTML=`${npDbHTML('nw','nwQ','ค้นหา ลูกค้า / DO / Material / Batch')}
      <div class="card nwp-st fx" style="--i:1"><div class="nwp-sth"><div><b>📦 Stock สินค้า</b><small>วางจาก Excel: Material Code · Description · Batch · จำนวนรวม · Gate · กองที่ (มีหัวตารางหรือไม่มีก็ได้) · <b>แทนที่เฉพาะ Gate ที่อยู่ในข้อมูล</b> — Gate อื่นไม่เปลี่ยน</small></div><span id="nwStS"></span></div>
       <div class="nwp-gs" id="nwStG"></div>
       <textarea class="in nwp-in" id="nwIn" rows="2" placeholder="คลิกที่นี่แล้วกด Ctrl+V (วาง Stock จาก Excel)" spellcheck="false"></textarea></div>
@@ -9684,7 +9872,7 @@ function npForm(doc){if(!npSV())return;const j=doc?NJ.find(x=>x.docNo===doc):nul
     <div class="np-f3"><label class="np-l">วันที่สั่งงาน<input class="in" type="date" id="npOd" value="${esc(v.orderDate)}"></label>
      <label class="np-l">วันที่ขึ้น<input class="in" type="date" id="npLd" value="${esc(v.loadDate)}"></label>
      <label class="np-l">วันที่ส่ง<input class="in" type="date" id="npSd" value="${esc(v.shipDate)}"></label></div>
-    <label class="np-l"><span>ชื่อลูกค้า <em>*</em></span><input class="in" id="npCu" data-ac="npCust" value="${esc(v.cust)}" autocomplete="off" spellcheck="false" placeholder="พิมพ์บางส่วนของชื่อ เช่น ไทยทัน — ระบบแนะนำให้"></label>
+    <label class="np-l"><span>ชื่อลูกค้า <em>*</em></span><input class="in" id="npCu" data-ac="npCust" value="${esc(v.cust)}" autocomplete="off" spellcheck="false" placeholder="พิมพ์บางส่วนของชื่อ เช่น ไทยทัน" title="พิมพ์บางส่วนของชื่อ ระบบแนะนำชื่อลูกค้าให้"></label>
     <label class="np-l">สาขา / คันรถ<input class="in" id="npBr" data-ac="npBr" value="${esc(v.branch)}" autocomplete="off" spellcheck="false" placeholder="ไม่มีสาขา เว้นว่างได้"></label>
     <label class="np-l"><span>DO <em>*</em> <small>วางจาก Excel ได้ — ตัด "" ให้เอง · คั่นด้วยเว้นวรรค / ขึ้นบรรทัด</small></span><textarea class="in" id="npDo" rows="4" inputmode="numeric" placeholder="เช่น 2300123456 2300123457">${esc((v.dos||[]).join('\n'))}</textarea></label>
     <label class="np-l">Remark<textarea class="in" id="npRm" rows="3" placeholder="เช่น ลูกค้ามารับเอง · ขึ้นรถคันแรก">${esc(v.remark||'')}</textarea></label>
@@ -9863,7 +10051,7 @@ function openMe(){const t=todayISO(),mine=R.filter(r=>(r.whPrep===ME.emp||r.whCh
   $('#modal').className='modal whm pme';$('#modal').innerHTML=`<div class="pme-h"><span class="av">${AV_IC}</span><b>${esc(ME.nickname)}</b><span>${esc(ME.name||'')}</span><small>${esc((ROLES[ME.role]||{}).label||ME.role)} · ${esc(ME.dep||'')} · EMP ${esc(ME.emp)}</small></div>
    <div class="pme-st">${stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
    <div class="pme-fz"><span>ขนาดตัวอักษร<small>อ่านง่ายขึ้นบนมือถือ · เครื่องนี้จะจำไว้</small></span>${fzSeg()}</div>
-   <div class="pme-l">${PROJ==='wo'&&Object.keys(gateKeysAll()).length&&ME.group==='WH'?`<button data-m="gate">📍 เปลี่ยน Gate <small>ตอนนี้: ${esc(gateCur()?gateName(gateCur()):'ทุก Gate')}</small></button>`:''}${hubOK()?`<button data-m="hub">🧩 เปลี่ยน Project <small>ตอนนี้: ${esc(projName())}</small></button>`:''}${PROJ==='wo'?'<button data-m="tour">❔ ดูคำแนะนำการใช้งาน</button>':''}<button data-m="lite">⚡ โหมดประหยัด: ${LITE?'เปิด':'ปิด'} <small>${LITE?'แตะเพื่อปิด · กลับไปหน้าตาเต็ม':'แตะเพื่อเปิด · ลื่นขึ้นบนเครื่องสเปคต่ำ'}${litePref()?'':' · ตั้งอัตโนมัติ'}</small></button>${uiFlex()?'<button data-m="ui">🖥️ ใช้หน้าจอคอม <small>เครื่องนี้จะจำไว้</small></button>':''}<button data-m="refresh">🔄 อัปเดตข้อมูลล่าสุด <small>${esc($('#syncT').textContent)}</small></button><button data-m="out" class="bad">🚪 ออกจากระบบ</button></div>
+   <div class="pme-l">${PROJ==='wo'&&Object.keys(gateKeysAll()).length&&ME.group==='WH'?`<button data-m="gate">📍 เปลี่ยน Gate <small>ตอนนี้: ${esc(gateCur()?gateName(gateCur()):'ทุก Gate')}</small></button>`:''}${hubOK()?`<button data-m="hub">🔀 เปลี่ยน Project <small>ตอนนี้: ${esc(projName())}</small></button>`:''}${PROJ==='wo'?'<button data-m="tour">❔ ดูคำแนะนำการใช้งาน</button>':''}<button data-m="lite">⚡ โหมดประหยัด: ${LITE?'เปิด':'ปิด'} <small>${LITE?'แตะเพื่อปิด · กลับไปหน้าตาเต็ม':'แตะเพื่อเปิด · ลื่นขึ้นบนเครื่องสเปคต่ำ'}${litePref()?'':' · ตั้งอัตโนมัติ'}</small></button>${uiFlex()?'<button data-m="ui">🖥️ ใช้หน้าจอคอม <small>เครื่องนี้จะจำไว้</small></button>':''}<button data-m="refresh">🔄 อัปเดตข้อมูลล่าสุด <small>${esc($('#syncT').textContent)}</small></button><button data-m="out" class="bad">🚪 ออกจากระบบ</button></div>
    <button class="btn ghost pme-x" data-m="x">ปิด</button>`;openModal();
   $('#modal').onclick=e=>{const b=e.target.closest('[data-m]');if(!b||!$('#modal').classList.contains('pme'))return;const m=b.dataset.m;closeOverlays();$('#modal').onclick=null;
     if(m==='lite')return liteSet(!LITE);if(m==='hub')return showHub();if(m==='tour'){closeOverlays();return setTimeout(()=>startTour(true),350)}if(m==='ui')return switchUI();if(m==='gate'){if(curView!=='wh')go('wh');return setTimeout(()=>openGatePick(false),300)}if(m==='refresh')refresh(false);if(m==='tk')go('tk');if(m==='out')$('#btnOut').click()}}
@@ -9900,7 +10088,7 @@ function renderPlb(){const P=PLB,[c]=PLB_SZ[P.n];if(P.st>P.n)P.st=1;
   <div class="plb-row"><div><div class="plb-l">ป้ายต่องาน</div><div class="plb-cp"><button type="button" data-plbcp="-1" aria-label="ลด">−</button><b>${P.cp}</b><button type="button" data-plbcp="1" aria-label="เพิ่ม">+</button></div><small class="hint">เช่น สินค้า 2 มัด = 2 ป้าย</small></div>
    <div><div class="plb-l">เริ่มที่ช่อง ${P.nx>1&&P.st===P.nx?'<small class="plb-nx">ต่อจากแผ่นที่เหลือรอบก่อน</small>':''}</div><div class="plb-st" style="grid-template-columns:repeat(${c},1fr)">${Array.from({length:P.n},(_,i)=>`<button type="button" data-plbst="${i+1}" class="${i+1<P.st?'used':i+1===P.st?'on':''}" title="${i+1<P.st?'ช่องที่ใช้ไปแล้ว':'เริ่มพิมพ์ช่องนี้'}">${i+1<P.st?'✕':i+1}</button>`).join('')}</div><small class="hint">แตะช่องแรกที่ยังว่างบนกระดาษ</small></div></div>
   <div class="plb-l">งานที่จะพิมพ์ <span class="hint">${sel.length}/${P.rs.length}</span>${P.rs.length>1?` <button type="button" class="lnk" data-plball>${sel.length===P.rs.length?'ไม่เลือกทั้งหมด':'เลือกทั้งหมด'}</button>`:''}</div>
-  <div class="plb-ls">${P.rs.map(r=>`<label class="${P.on.has(r.docNo)?'':'off'}"><input type="checkbox" class="ck" data-plbd="${esc(r.docNo)}" ${P.on.has(r.docNo)?'checked':''}><span><b>${esc(r.material)}</b> ${esc(short(r.desc||'',42))}<small>#${esc(r.docNo)} · ${soK(r.so)} ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(short(r.custName||'',26))} · ${fmtN(r.qty)} PC.</small></span></label>`).join('')}</div>
+  <div class="plb-ls">${P.rs.map(r=>`<label class="${P.on.has(r.docNo)?'':'off'}"><input type="checkbox" class="ck" data-plbd="${esc(r.docNo)}" ${P.on.has(r.docNo)?'checked':''}><span><b>${esc(r.material)}</b> ${esc(r.desc||'')}<small>#${esc(r.docNo)} · ${soK(r.so)} ${esc(r.so)} / ${esc(r.item||'-')} · ${esc(r.custName||'')} · ${fmtN(r.qty)} PC.</small></span></label>`).join('')}</div>
   <div class="plb-sum ${tot?'':'none'}">${tot?`พิมพ์ <b>${tot}</b> ป้าย · ใช้กระดาษ <b>${sheets}</b> แผ่น${left?` · แผ่นสุดท้ายเหลือ <b>${left}</b> ช่อง (เก็บไว้ใช้รอบหน้า)`:' · เต็มทุกช่อง 👍'}`:'ยังไม่ได้เลือกงาน'}</div>`;
   if($('.plb-ls'))$('.plb-ls').scrollTop=y;const ok=$('#fmOk');if(ok)ok.disabled=!tot}
 function plbClick(e){const P=PLB,b=e.target.closest('[data-plbn],[data-plbcp],[data-plbst],[data-plball]');if(!b)return;
@@ -10191,7 +10379,7 @@ function openDetail(doc){const r=rec(doc);if(!r)return;DRDOC=doc;
     const ds=[...nt.querySelectorAll('.dn')],box1=$('.dr-notes',nt),nt2=nt.cloneNode(true);nt2.id='drNotes2';const box2=$('.dr-notes',nt2);box2.innerHTML='';c2.appendChild(nt2);
     ds.forEach(d=>d.remove());ds.forEach(d=>{(c1.offsetHeight<=c2.offsetHeight?box1:box2).appendChild(d)});
     if(!box2.children.length)nt2.remove();if(!box1.children.length)nt.remove()}
-  $('#drBody').scrollTop=0;$('#drawer').classList.add('on');$('#scrim').classList.add('on');dockSync()}
+  $('#drBody').scrollTop=$('#drawer').scrollTop=0;$('#drawer').classList.add('on');$('#scrim').classList.add('on');dockSync()}
 
 /* ---- เปลี่ยนวันขึ้นของ (รายเลขที่เอกสาร) ---- */
 const SHIP_WHY=['ลูกค้าขอเลื่อน','ลูกค้าขอเร็วขึ้น','รอของ / รอผลิต','เปลี่ยนรถ / ขนส่ง'];
@@ -10775,7 +10963,7 @@ async function cfeSave(){const c=CFE,x=CFI[c.t];const U=cfeUpd(),A=c.adds.map((a
 
 /* ================= overlays / toast ================= */
 /** เปิดหน้าต่าง → ปิดข้อความแจ้งเตือนเก่า (ไม่ใช่ข้อผิดพลาด · เกิน 0.7 วินาที) ที่จะบังหัวหน้าต่าง (ผู้ใช้สั่ง 21 ธ.ค. 2569) · ข้อความที่เพิ่งขึ้นจากคำสั่งเดียวกันคงไว้ */
-function openModal(){$('#modal').classList.add('on');$('#scrim').classList.add('on');const now=Date.now();$$('#toasts .toast:not(.bad):not(.out)').forEach(t=>{if(now-(t._at||0)>700){const x=t.querySelector('.x');if(x)x.click()}})}
+function openModal(){if(!$('#modal').classList.contains('on'))$('#modal').scrollTop=0;$('#modal').classList.add('on');$('#scrim').classList.add('on');const now=Date.now();$$('#toasts .toast:not(.bad):not(.out)').forEach(t=>{if(now-(t._at||0)>700){const x=t.querySelector('.x');if(x)x.click()}})}
 function openForm(html,okLabel,onOk,kind){$('#modal').className='modal form';$('#modal').innerHTML=html+`<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn" id="fmX">ยกเลิก</button><button class="btn ${kind==='bad'?'bad':'pri'}" id="fmOk">${okLabel}</button></div>`;
   openModal();$('#fmX').onclick=closeOverlays;$('#fmOk').onclick=()=>onOk($('#fmOk'));setTimeout(()=>fmFoc($('#modal input,#modal textarea')),60)}
 /** ตั้งเคอร์เซอร์หลังเปิดฟอร์ม · ผู้ใช้เริ่มกรอกช่องอื่นไปแล้ว (เครื่องช้า) = ไม่ดึงกลับ */
