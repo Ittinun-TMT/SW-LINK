@@ -4731,6 +4731,11 @@ body.phone .gbk-r{grid-template-columns:minmax(0,1fr) auto}body.phone .gbk-r>spa
 .gpi-pn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:calc(13px*var(--fz,1));color:var(--n8)}
 .gpi-all{padding:12px;margin-bottom:12px;border-radius:14px;background:#FFF3E9;border:1px solid #F9CFAE}.gpi-all>b{display:block;font-size:calc(14px*var(--fz,1));font-weight:600;color:var(--n8);margin-bottom:8px}
 .gpi-co .gpi-f>b{display:block;font-size:calc(14px*var(--fz,1));font-weight:600;color:var(--n8);margin-bottom:6px}
+.gpi-f textarea.in{display:block;min-height:0;resize:vertical;line-height:1.4}
+.gpi-cs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}.gpi-cs>small{flex:1 0 100%;font-size:calc(12px*var(--fz,1));color:var(--muted)}
+.gpi-ch{display:inline-flex;align-items:stretch;min-width:0;max-width:100%;border:1px solid #F1C9A8;border-radius:12px;background:#fff;overflow:hidden}.gpi-ch button{border:0;background:none;font:inherit;font-size:calc(13px*var(--fz,1));line-height:1.35;color:var(--n8);cursor:pointer;text-align:left;min-height:32px;padding:5px 11px;min-width:0;overflow-wrap:anywhere}
+.gpi-ch .gpi-cx{flex:none;width:32px;padding:0;text-align:center;font-size:calc(11px*var(--fz,1));color:var(--muted);border-left:1px solid #F6E0CF}.gpi-ch button:hover{background:#FFF3E9}.gpi-ch.on{border-color:#F37021;background:#FFF3E9;box-shadow:inset 0 0 0 1px #F37021}.gpi-ch.on [data-cv]{font-weight:500}
+@media(max-width:600px){.gpi-ch button{min-height:38px}.gpi-ch .gpi-cx{width:38px}}body.phone .gpi-ch button{min-height:38px}body.phone .gpi-ch .gpi-cx{width:38px}
 .gpi-r{padding:12px;margin-bottom:10px;border-radius:14px;background:#fff;border:1px solid var(--line)}.gpi-r:last-child{margin-bottom:0}
 .gpi-rt{display:flex;align-items:center;gap:8px;font-size:calc(13px*var(--fz,1));color:var(--muted);margin-bottom:8px}.gpi-rt b{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:8px;background:#0F1E36;color:#fff;font-size:calc(12.5px*var(--fz,1));flex:none}
 .gpi-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(128*var(--u)),1fr));gap:9px 10px}.gpi-f{display:block;min-width:0;margin:0}.gpi-f.gpi-desc{grid-column:1/-1}
@@ -4750,6 +4755,7 @@ body.phone .gbk-r{grid-template-columns:minmax(0,1fr) auto}body.phone .gbk-r>spa
 .shp-row .datebtn{font-size:calc(15px*var(--fz,1))}.gpi-f em.rq{font-style:normal}
 .cal-g button:disabled{opacity:.35;cursor:not-allowed;background:none}
 @media(max-width:640px){.dtf.nov-di{flex:1 1 calc(150*var(--u));width:auto}}
+@media(max-width:400px){.dtf>.in.datebtn{padding-left:8px;padding-right:21px;background-position:right 5px center;background-size:14px}}
 
 /* ===== Project 2 · สรุปภาพรวม (29 ธ.ค. 2569 · ผู้ใช้สั่ง) · prefix gvo- · ใช้การ์ด / ตาราง db- ของ Link-Order ร่วม ===== */
 #gvPage{--gv:#257de0}#gvPage[data-v=clm]{--gv:#6a4ce2}
@@ -6086,31 +6092,39 @@ function renderGpi(box){const m=gpiMode(),M=GPI_M[m],key=ME.emp+'|'+ME.role+'|'+
      <div class="gal-gpw"><table class="gal-gpt"><thead><tr><th></th><th>เลขที่</th><th>PO No.</th>${m==='in'?'<th>GR / Inbound</th>':''}<th>Description</th><th class="r">จำนวน</th><th class="r">น้ำหนัก (กก.)</th><th>สถานะ</th></tr></thead><tbody>${L.map(j=>{const on=GPIS.has(j.docNo);
       return `<tr data-doc="${esc(j.docNo)}" class="${on?'on':''}"><td><input type="checkbox" data-sel="${esc(j.docNo)}" ${on?'checked':''} aria-label="เลือก ${esc(j.docNo)}"></td><td><b>${esc(j.docNo)}</b><small>SO ${esc(j.so)} / ${esc(j.item||'-')}</small></td><td>${esc(galPoT(j)||'–')}</td>${m==='in'?`<td>${esc(j.gr||'–')}<small>${esc(j.doIn||'–')}</small></td>`:''}<td><b>${esc(j.desc||j.material)}</b><small>${esc(j.cust||'')}</small></td><td class="r"><b>${fmtN(j.qty)}</b></td><td class="r">${fmtN(j.weight)}</td><td><span class="gal-st ${GS_CLS[j.status]||''}">${esc(galStLbl(j))}</span></td></tr>`}).join('')}</tbody></table></div></div>`}).join('')
     :`<div class="gal-empty">${!GAL_AT?'กำลังโหลด…':q?'ไม่พบรายการที่ค้นหา':`ไม่มีรายการ${M.tl}`}</div>`}
+/** ปุ่มเลือกชื่อบริษัทใต้ช่อง: ชื่อที่เคยใช้ (ลบชื่อที่พิมพ์ผิดได้) + โรงชุบจากใบคำขอ (ใบที่เลือกก่อน) */
+function gpiCoHTML(){const js=GPI.rows.map(r=>r.j),us=gpiCoLs().filter(x=>typeof x==='string'&&x.trim()),rq=[...new Set(js.concat(GJ).map(j=>String((j.info||{}).vendor||'').replace(/\s+/g,' ').trim()).filter(x=>x&&!us.includes(x)))].slice(0,5);
+  const ch=(x,d)=>`<span class="gpi-ch"><button type="button" data-cv="${esc(x)}">${esc(x)}</button>${d?`<button type="button" class="gpi-cx" data-cx="${esc(x)}" aria-label="เอาชื่อ ${esc(x)} ออก" title="เอาชื่อนี้ออกจากรายการ">✕</button>`:''}</span>`;
+  return (us.length?`<div class="gpi-cs"><small>เคยใช้</small>${us.map(x=>ch(x,1)).join('')}</div>`:'')+(rq.length?`<div class="gpi-cs"><small>จากใบคำขอ</small>${rq.map(x=>ch(x)).join('')}</div>`:'')}
+const gpiCoOn=()=>{const v=gpiCoT();$$('.gpi-ch [data-cv]',$('#modal')).forEach(b=>{const on=b.dataset.cv===v;b.parentElement.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};
 /** หน้าต่างกรอก + ตัวอย่างรูป */
 function gpiOpen(m,docs){const M=GPI_M[m],pl=gpiPl(),js=docs.map(d=>GJ.find(j=>j.docNo===d)).filter(Boolean).sort((a,b)=>(gpiDate(a,m)||'9').localeCompare(gpiDate(b,m)||'9')||(a.docNo<b.docNo?-1:1));if(!js.length)return toast('ยังไม่ได้เลือกรายการ','wh');
   GPI={m,rows:js.map(j=>{const q=m==='in'&&j.status===GS.OUT&&j.recvQty?Math.max(0,j.qty-j.recvQty):+j.qty||0;return {doc:j.docNo,j,date:gpiDate(j,m),po:j.po||'',gr:j.gr||'',desc:j.desc||j.material||'',qty:String(q),weight:String(gpiW(j,q)),plate:pl[m+'|'+j.docNo]||'',inb:j.doIn||''}})};
-  const co0=new Set(js.map(j=>pl['co|'+j.docNo]||''));GPI.co=co0.size===1?[...co0][0]:'';const coL=[...new Set(js.map(j=>String((j.info||{}).vendor||'').trim()).concat(gpiCoLs()).filter(Boolean))].slice(0,12);
-  const inp=(k,at,v)=>`<label class="gpi-f gpi-${k}"><span>${gpiLb(m,k)}${(M.req||[]).includes(k)?' <em class="rq">*</em>':''}</span>${k==='date'?`<input type="date" class="in" ${at} value="${esc(v)}">`:`<input class="in" ${at} value="${esc(v)}" autocomplete="off" maxlength="${k==='desc'?200:30}" ${['qty','weight'].includes(k)?'inputmode="decimal"':['po','gr','inb'].includes(k)?'inputmode="numeric"':''}>`}</label>`;
+  const co0=new Set(js.map(j=>pl['co|'+j.docNo]||''));GPI.co=co0.size===1?[...co0][0]:'';
+  const inp=(k,at,v)=>`<label class="gpi-f gpi-${k}"><span>${gpiLb(m,k)}${(M.req||[]).includes(k)?' <em class="rq">*</em>':''}</span>${k==='date'?`<input type="date" class="in" ${at} value="${esc(v)}">`:k==='desc'?`<textarea class="in" ${at} rows="2" maxlength="200" autocomplete="off">${esc(v)}</textarea>`:`<input class="in" ${at} value="${esc(v)}" autocomplete="off" maxlength="30" ${['qty','weight'].includes(k)?'inputmode="decimal"':['po','gr','inb'].includes(k)?'inputmode="numeric"':''}>`}</label>`;
   const phs=()=>$$('[data-all]',$('#modal')).forEach(a=>{a.placeholder=!a.value&&GPI.rows.some(r=>r[a.dataset.all])?'ต่างกัน':''});
   const same=k=>{const s=new Set(GPI.rows.map(r=>r[k]));return s.size===1?[...s][0]:''};
   $('#modal').className='modal gpi-m';$('#modal').innerHTML=`<div class="gpi-h"><h3>${M.ic} ${M.t} <small>${js.length} รายการ</small></h3><button type="button" class="btn sm" data-gp="x">ปิด</button></div>
-   <div class="gpi-b"><div class="gpi-l">${M.co?`<div class="gpi-all gpi-co"><label class="gpi-f"><b>ส่งออกไปที่ (ชื่อบริษัท)</b><input class="in" data-co list="gpiCoL" maxlength="120" value="${esc(GPI.co)}" autocomplete="off" placeholder="พิมพ์ชื่อบริษัท"></label><datalist id="gpiCoL">${coL.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>`:''}${js.length>1?`<div class="gpi-all"><b>ใส่ครั้งเดียวทุกรายการ</b><div class="gpi-g">${M.fill.map(k=>inp(k,`data-all="${k}"`,same(k))).join('')}</div></div>`:''}
+   <div class="gpi-b"><div class="gpi-l">${M.co?`<div class="gpi-all gpi-co"><label class="gpi-f"><b>ส่งออกไปที่ (ชื่อบริษัท)</b><input class="in" data-co maxlength="120" value="${esc(GPI.co)}" autocomplete="off" placeholder="พิมพ์ชื่อบริษัท หรือกดเลือกด้านล่าง"></label><div id="gpiCoL">${gpiCoHTML()}</div></div>`:''}${js.length>1?`<div class="gpi-all"><b>ใส่ครั้งเดียวทุกรายการ</b><div class="gpi-g">${M.fill.map(k=>inp(k,`data-all="${k}"`,same(k))).join('')}</div></div>`:''}
      ${GPI.rows.map((r,i)=>`<div class="gpi-r" data-i="${i}"><div class="gpi-rt"><b>${i+1}</b><span>${esc(r.doc)} · SO ${esc(r.j.so)} / ${esc(r.j.item||'-')}</span></div><div class="gpi-g">${inp('desc','data-k="desc"',r.desc)}${M.f.filter(k=>k!=='desc').map(k=>inp(k,`data-k="${k}"`,r[k])).join('')}</div></div>`).join('')}</div>
     <div class="gpi-p" id="gpiP"></div></div>
    <div class="gpi-ft"><span class="gpi-miss" id="gpiMiss"></span><button type="button" class="btn" data-gp="print">🖨 Print</button><button type="button" class="btn" data-gp="copy">📋 คัดลอกรูป</button><button type="button" class="btn pri" data-gp="save">⬇ บันทึกรูป</button></div>`;
   openModal();const draw=deb(()=>gpiPrev(),160);
-  $('#modal').oninput=e=>{const t=e.target;if(!GPI||!t.closest('.gpi-m'))return;const set=(i,k,v)=>{const r=GPI.rows[i];r[k]=v;if(k==='plate')gpiPlSet(m,r.doc,v.trim());
+  $('#modal').oninput=e=>{const t=e.target;if(!GPI||!t.closest('.gpi-m'))return;const set=(i,k,v)=>{const r=GPI.rows[i];if(k==='desc')v=v.replace(/\s*\n\s*/g,' ');r[k]=v;if(k==='plate')gpiPlSet(m,r.doc,v.trim());
       if(k==='qty'&&+v>=0&&v!==''){r.weight=String(gpiW(r.j,+v));const w=$(`.gpi-r[data-i="${i}"] [data-k=weight]`);if(w)w.value=r.weight}};
     if(t.dataset.co!=null){GPI.co=t.value;GPI.rows.forEach(r=>gpiPlSet('co',r.doc,gpiCoT()))}
     else if(t.dataset.all){const k=t.dataset.all;GPI.rows.forEach((r,i)=>{set(i,k,t.value);const x=$(`.gpi-r[data-i="${i}"] [data-k="${k}"]`);if(x)x.value=t.value})}
     else if(t.dataset.k){const k=t.dataset.k;set(+t.closest('.gpi-r').dataset.i,k,t.value);const a=$(`[data-all="${k}"]`,$('#modal'));if(a)a.value=same(k)}
     phs();gpiMiss();draw()};
   $$('[data-gp]',$('#modal')).forEach(b=>b.onclick=()=>b.dataset.gp==='x'?closeOverlays():gpiOut(b.dataset.gp,b));
+  const cl=$('#gpiCoL');if(cl)cl.onclick=e=>{const b=e.target.closest('[data-cv],[data-cx]');if(!b||!GPI)return;
+    if(b.dataset.cx!=null){LS.set('gpi_co_'+ME.emp,gpiCoLs().filter(x=>x!==b.dataset.cx));cl.innerHTML=gpiCoHTML();return gpiCoOn()}
+    const i=$('[data-co]',$('#modal'));i.value=b.dataset.cv;i.dispatchEvent(new Event('input',{bubbles:true}))};
   $('#gpiP').onclick=e=>{const b=e.target.closest('[data-pg]');if(b)gpiOut('copy',b,+b.dataset.pg)};
   phs();gpiMiss();gpiPrev();const f=$$('.gpi-l input',$('#modal')).find(x=>!x.value);if(f)setTimeout(()=>fmFoc(f),80)}
 /** ช่องที่ยังว่าง → ขอบส้ม + บอกจำนวน (ไม่บังคับ) */
 function gpiMiss(){if(!GPI)return;const M=GPI_M[GPI.m],c={};GPI.rows.forEach((r,i)=>M.f.forEach(k=>{const e=!String(r[k]).trim();if(e)c[k]=(c[k]||0)+1;const x=$(`.gpi-r[data-i="${i}"] [data-k="${k}"]`);if(x)x.classList.toggle('gpi-e',e)}));
-  const nc=!!M.co&&!gpiCoT(),ci=$('[data-co]',$('#modal'));if(ci)ci.classList.toggle('gpi-e',nc);
+  const nc=!!M.co&&!gpiCoT(),ci=$('[data-co]',$('#modal'));if(ci){ci.classList.toggle('gpi-e',nc);gpiCoOn()}
   $('#gpiMiss').textContent=nc||Object.keys(c).length?'ยังว่าง: '+(nc?['ชื่อบริษัท']:[]).concat(M.f.filter(k=>c[k]).map(k=>gpiLb(GPI.m,k)+(c[k]<GPI.rows.length?` ${c[k]} รายการ`:''))).join(' · '):'✓ ข้อมูลครบ'}
 let GPIIM=null;const gpiLogo=()=>GPIIM||(GPIIM=new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{GPIIM=null;ok(null)};i.src=TMT_LOGO}));
 const gpiFont=()=>Promise.race([Promise.all([400,500,600].map(w=>document.fonts.load(w+' 24px Kanit','กขAB12').catch(()=>0))),new Promise(r=>setTimeout(r,2500))]).catch(()=>0);
@@ -6120,7 +6134,7 @@ let GPIN=0;async function gpiPrev(){const n=++GPIN,ps=await gpiPages(1.25),b=$('
   b.scrollTop=st;const cp=$('[data-gp=copy]',$('#modal'));if(cp)cp.hidden=ps.length>1}
 async function gpiOut(k,btn,pg){if(!GPI)return;const M=GPI_M[GPI.m],bad=GPI.rows.findIndex(r=>['qty','weight'].some(x=>String(r[x]).trim()&&!(+r[x]>=0)));if(bad>=0)return toast(`รายการที่ ${bad+1}: จำนวน / น้ำหนัก ต้องเป็นตัวเลข`,'bad');
   for(const k of M.req||[]){const i=GPI.rows.findIndex(r=>!String(r[k]).trim());if(i>=0){fmFoc2($(`.gpi-r[data-i="${i}"] [data-k="${k}"]`));return toast(`รายการที่ ${i+1}: ต้องใส่ ${gpiLb(GPI.m,k)}`,'bad')}}
-  const blob=c=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png'));btn.disabled=true;gpiCoKeep();
+  const blob=c=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png'));btn.disabled=true;gpiCoKeep();{const cl=$('#gpiCoL');if(cl){cl.innerHTML=gpiCoHTML();gpiCoOn()}}
   try{if(k==='copy'){if(!navigator.clipboard||!window.ClipboardItem)throw new Error('clip');await navigator.clipboard.write([new ClipboardItem({'image/png':gpiPages(2).then(p=>blob(p[pg||0]))})]);return toast('คัดลอกรูปแล้ว — วางใน LINE / อีเมลได้เลย','okk')}
     const ps=await gpiPages(2);
     if(k==='print'){printDoc(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(gpiT())}</title><style>@page{size:A4 landscape;margin:8mm}body{margin:0}img{display:block;width:100%;max-height:192mm;object-fit:contain;object-position:top;break-after:page}img:last-child{break-after:auto}</style></head><body>${ps.map(c=>`<img src="${c.toDataURL('image/png')}">`).join('')}</body></html>`);return toast(`กำลัง Print ${M.t} ${ps.length} หน้า`,'ok')}
@@ -11841,7 +11855,7 @@ function openForm(html,okLabel,onOk,kind){$('#modal').className='modal form';$('
   openModal();$('#fmX').onclick=closeOverlays;$('#fmOk').onclick=()=>onOk($('#fmOk'));setTimeout(()=>fmFoc($('#modal input,#modal textarea')),60)}
 /** ตั้งเคอร์เซอร์หลังเปิดฟอร์ม · ผู้ใช้เริ่มกรอกช่องอื่นไปแล้ว (เครื่องช้า) = ไม่ดึงกลับ */
 function fmFoc2(el){if(el){el.focus();el.classList.add('err');el.addEventListener('input',()=>el.classList.remove('err'),{once:true})}}
-function fmFoc(el){const m=$('#modal'),a=document.activeElement;if(el&&(!m.contains(a)||a===$('input,textarea',m)))el.focus()}
+function fmFoc(el){const m=$('#modal'),a=document.activeElement,f=$('input,textarea',m);if(el&&(!m.contains(a)||a===f||(f&&f.matches('.dtf-i')&&a===f.nextElementSibling)))el.focus()}   // ช่องแรกเป็นวันที่ = โฟกัสอยู่ที่ปุ่มปฏิทินของช่องนั้น
 function closeOverlays(){closePop();WSH=null;ED=null;WDOC=null;WSTART=null;$('#modal').classList.remove('on');$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');DRDOC=null;document.body.classList.remove('tkdock');$$('#tkList .tki.sel').forEach(e=>e.classList.remove('sel'));closeScan()}
 $('#scrim').onclick=()=>{closeOverlays();document.body.classList.remove('navopen')};$('#drX').onclick=closeOverlays;
 function toast(html,type=''){const old=$$('#toasts .toast:not(.out)');if(old.length>=3)old[0].remove();const t=document.createElement('div');t.className='toast '+type;t._at=Date.now();t.innerHTML=`<div>${html}</div><button class="x">✕</button>`;$('#toasts').appendChild(t);
